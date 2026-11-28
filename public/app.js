@@ -882,11 +882,13 @@ function fCol(href,cap,capCls,t,name,trend){
 }
 function fPickTile(kind){
   var en=isEn(),bull=kind==="bull",r=fWk(kind),z={haussier:0,neutre:0,baissier:0,n:0},
-    ttl=bull?(en?"Most bullish company":"Société la plus en hausse"):(en?"Most bearish company":"Société la plus en baisse"),
-    sub=bull?(en?"Most bullish news":"Le plus d’actualités haussières"):(en?"Most bearish news":"Le plus d’actualités baissières");
-  var body=r?'<div class="fdons">'+fCol("#finance/"+r.id,"","",{haussier:r.bull,neutre:r.neu,baissier:r.bear,n:r.total},r.n,fTrend(bull))+'</div>':'<div class="fdons"><div class="fdon">'+fRing(z)+'<b class="fnm">—</b><p class="small mute">'+(en?"No standout company this week":"Aucune société ne ressort cette semaine")+'</p></div></div>';
+    sub=bull?(en?"Most bullish news":"Le plus d’actualités haussières"):(en?"Most bearish news":"Le plus d’actualités baissières"),
+    eb=(en?"Last 7 days · ":"7 derniers jours · ")+sub;
+  var t=r?{haussier:r.bull,neutre:r.neu,baissier:r.bear,n:r.total}:z;
+  var head='<div class="thead"><span class="eb">'+esc(eb)+'</span><h2 class="fh2">'+(r?esc(r.n)+fTrend(bull):'—')+'</h2></div>';
+  var body='<div class="hpbody fcring">'+fRing(t,true)+fLeg(t)+'</div>'+(r?'':'<p class="small mute">'+(en?"No standout company this week":"Aucune société ne ressort cette semaine")+'</p>');
   var foot=r?'<div class="hfoot"><button class="tlink" data-go="finance/'+esc(r.id)+'">'+(en?"See the company":"Voir la société")+' ›</button><button class="arw lg" data-go="finance/'+esc(r.id)+'" aria-label="'+esc(r.n)+'">'+ARW+'</button></div>':'';
-  return'<section class="tile half hpf fdt hpinf">'+tHead(en?"Last 7 days · "+sub:"7 derniers jours · "+sub,ttl)+body+foot+'</section>';
+  return'<section class="tile half hpf fdt hpm">'+head+body+foot+'</section>';
 }
 /* principales actualités haussières / baissières des 7 derniers jours (sociétés, secteur, macro) */
 function fTopNews(stance,n){
