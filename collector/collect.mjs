@@ -16,7 +16,7 @@ import { makeFigures, FIG_SYSTEM, FIG_SCHEMA } from "./chiffres.mjs";
 import { collectResults } from "./resultats.mjs";
 import { collectSec, SEC_ACTORS } from "./sec.mjs";
 import { buildActeurs } from "./acteurs.mjs";
-import { buildFinance, LABEL_SYSTEM, LABEL_SCHEMA, GENERAL_SYSTEM, INSIDER_SYSTEM, CASES_SYSTEM, CASES_SCHEMA } from "./finance.mjs";
+import { buildFinance, LABEL_SYSTEM, LABEL_SCHEMA, GENERAL_SYSTEM, GENERAL_SCHEMA, INSIDER_SYSTEM, INSIDER_SCHEMA, CASES_SYSTEM, CASES_SCHEMA } from "./finance.mjs";
 import { collectVoix, translateVoix, hotVoix, annotateVoix, VOIX_SYSTEM, VOIX_SCHEMA } from "./voix.mjs";
 import { collectShares } from "./shares.mjs";
 import { collectDatacenters } from "./datacenters.mjs";
@@ -723,7 +723,7 @@ export async function run(opts = {}) {
       ...(xd.items || []).map((it) => ({ id: it.id, ts: it.ts, who: xd.who?.[it.handle]?.name || "@" + it.handle, text: it.text_fr || it.text || it.title })),
       ...(vd.people || []).flatMap((p) => (p.items || []).map((n) => ({ id: n.url, ts: n.ts, who: p.n, text: n.title_fr || n.title }))),
     ];
-    fin = await buildFinance({ insiders, generateInsiders: mkGen(INSIDER_SYSTEM, LABEL_SCHEMA), acteurs, feed: { items: keep }, outlook: await readJson("outlook.json", {}), prev: finPrev, now: nowMs, generateLabels: mkGen(LABEL_SYSTEM, LABEL_SCHEMA), generateGeneral: mkGen(GENERAL_SYSTEM, LABEL_SCHEMA), stories: stories.doc || storiesPrev, generateCases: mkGen(CASES_SYSTEM, CASES_SCHEMA) });
+    fin = await buildFinance({ insiders, generateInsiders: mkGen(INSIDER_SYSTEM, INSIDER_SCHEMA), acteurs, feed: { items: keep }, outlook: await readJson("outlook.json", {}), prev: finPrev, now: nowMs, generateLabels: mkGen(LABEL_SYSTEM, LABEL_SCHEMA), generateGeneral: mkGen(GENERAL_SYSTEM, GENERAL_SCHEMA), stories: stories.doc || storiesPrev, generateCases: mkGen(CASES_SYSTEM, CASES_SCHEMA) });
   } catch (e) { fin.reason = String(e.message || e).slice(0, 120); }
   log("Finance : " + fin.reason);
 

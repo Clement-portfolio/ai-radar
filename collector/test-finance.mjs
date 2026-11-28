@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { buildFinance, fundamentals, tone, companyArticles, macroFacts, FIN_RULES, storyIndex, groupLabels, weekRanking } from "./finance.mjs";
+import { buildFinance, fundamentals, tone, companyArticles, macroFacts, FIN_RULES, storyIndex, groupLabels, weekRanking, weekTrend, LV } from "./finance.mjs";
 
 const now = Date.parse("2026-11-28T12:00:00Z"), iso = (d) => new Date(now - d * 864e5).toISOString();
 const fin = { quarter: { end: "2026-09-30", value: 127577000000, qoq: 6.5, yoy: 24.7, url: "https://sec.example/q", src: "SEC (10-Q)" }, ttm: { value: 471098000000, end: "2026-09-30" }, capex: { value: 159804000000, end: "2026-09-30", form: "10-Q", url: "https://sec.example/c" } };
@@ -124,4 +124,21 @@ assert.deepEqual(i1.doc.insiders.map((l) => l.id + ":" + l.stance), ["x1:haussie
 let icalls = 0;
 const i2 = await buildFinance({ acteurs, feed: gfeed, outlook, prev: i1.doc, now: now + 36e5, generateLabels: null, generateGeneral: null, generateCases: null, stories, insiders: pool.slice(0, 2), generateInsiders: async () => { icalls++; return []; } });
 assert.equal(icalls, 0, "déjà libellés : aucun nouvel appel"); assert.equal(i2.doc.insiders.length, 2);
+
+// v2 : société citée au passage (main:false) => neutre ; libellé ancien (sans lv) refait sur place
+const old1 = { id: "a1", ts: iso(1), title: "Nvidia annonce une demande record pour ses puces", source: "Reuters", url: "https://x.example/a1", stance: "haussier", scope: "societe", why: "Ancien libellé." };
+const v2 = await buildFinance({ acteurs, feed, outlook, prev: { v: 1, companies: [{ id: "nvidia", labels: [old1], tries: { a1: 1 } }] }, now, generateLabels: async (inp) => inp.map((x) => ({ i: x.i, main: x.titre.includes("salon") ? false : true, stance: "haussier", scope: "societe", why: "Le texte le dit : " + x.titre.slice(0, 40) })), generateCases: null });
+const lb = Object.fromEntries(v2.doc.companies[0].labels.map((l) => [l.id, l]));
+assert.equal(lb.a1.lv, LV, "ancien libellé remplacé"); assert.equal(v2.doc.companies[0].labels.filter((l) => l.id === "a1").length, 1, "pas de doublon");
+assert.equal(lb.a4.stance, "neutre", "main:false => neutre"); assert.equal(lb.a4.main, false);
+// une histoire de 3 articles dont 1 seul haussier : neutre (majorité simple)
+const so3 = (id) => (["m1", "m2", "m3"].includes(id) ? "S" : null);
+assert.equal(groupLabels([mk("m1", "haussier"), mk("m2", "neutre"), mk("m3", "neutre")], so3)[0].stance, "neutre");
+assert.equal(groupLabels([mk("m1", "haussier"), mk("m2", "haussier"), mk("m3", "neutre")], so3)[0].stance, "haussier");
+// tendance sur 4 semaines : plus ancienne d'abord
+const tr = weekTrend([mk("t1", "haussier", 1), mk("t2", "baissier", 9), mk("t3", "neutre", 16), mk("t4", "haussier", 24)], now, () => null);
+assert.deepEqual(tr.map((w) => w.n), [1, 1, 1, 1]); assert.equal(tr[0].haussier, 1); assert.equal(tr[1].neutre, 1); assert.equal(tr[2].baissier, 1); assert.equal(tr[3].haussier, 1);
+// articles rattachés à la fiche société (alias : Google pour Alphabet) même sans le nom dans le texte
+const feedG = { items: [art("g1", 1, "Google suspend un datacenter", "Sur ordre des autorités.")] };
+assert.deepEqual(companyArticles({ id: "alphabet", n: "Alphabet", news: [{ id: "g1" }] }, feedG, now).map((x) => x.id), ["g1"]);
 console.log("test-finance : OK");

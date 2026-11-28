@@ -12,20 +12,28 @@ const STANCES = ["haussier", "neutre", "baissier"], SCOPES = ["societe", "secteu
 const clean = (s) => String(s || "").trim().replace(/\s+/g, " ");
 const DAY = 864e5, HOUR = 36e5;
 
+export const LV = 2; // version des consignes de libellé : les libellés plus anciens sont refaits au fil des collectes
+const STRICT = `« haussier » UNIQUEMENT si l'article apporte un fait nouveau et concret favorable (contrat ou commande signés, capacité ajoutée, revenus ou résultats en hausse, autorisation obtenue, levée de fonds chiffrée) ; « baissier » UNIQUEMENT s'il apporte un fait nouveau et concret défavorable (client perdu, restriction, retard, sanction, procès, recul des revenus, pénurie) ; « neutre » dans tous les autres cas : lancement de produit, benchmark, record technique, partenariat ou discussion sans accord signé, opinion ou analyse sans fait nouveau, simple mention, article mitigé ou hors sujet.`;
 export const LABEL_SYSTEM = `Tu classes des articles de presse pour la page « Finance » d'un site sur l'infrastructure de l'intelligence artificielle. Pour chaque article (i, societe, titre, resume), juge ce qu'il implique pour l'activité de CETTE société (ses revenus, sa demande, ses coûts, ses risques, sa position concurrentielle), pas pour son cours de bourse.
 Renvoie :
-- stance : « haussier » si l'article apporte un élément favorable à l'activité de la société, « baissier » s'il apporte un élément défavorable, « neutre » s'il ne change rien de clair, s'il est mitigé ou s'il ne concerne pas la société de façon importante.
+- main : true si la société est le sujet principal de l'article (le titre porte sur elle), false si elle n'est citée qu'au passage, dans une liste ou comme simple contexte.
+- stance : ${STRICT} Si main est false, stance est « neutre ».
 - scope : « societe » si l'article parle de la société elle-même, « secteur » s'il parle de son secteur ou de ses concurrents, « macro » s'il parle de l'économie, des taux, du commerce ou de la réglementation.
 - why : une phrase française de 140 caractères au plus qui dit pourquoi, en reprenant uniquement ce que disent le titre et le résumé.
 Règles : aucun chiffre, nom ou date absent du texte ; aucune prédiction ; en cas de doute, « neutre ». ${UNITS_RULE} Réponds uniquement par un tableau JSON, un objet par article, avec le même champ i.`;
-export const LABEL_SCHEMA = {
+export const GENERAL_SCHEMA = {
   type: "ARRAY",
   items: { type: "OBJECT", properties: { i: { type: "INTEGER" }, stance: { type: "STRING", enum: STANCES }, scope: { type: "STRING", enum: SCOPES }, why: { type: "STRING" } }, required: ["i", "stance", "scope", "why"] },
+};
+export const INSIDER_SCHEMA = GENERAL_SCHEMA;
+export const LABEL_SCHEMA = {
+  type: "ARRAY",
+  items: { type: "OBJECT", properties: { i: { type: "INTEGER" }, main: { type: "BOOLEAN" }, stance: { type: "STRING", enum: STANCES }, scope: { type: "STRING", enum: SCOPES }, why: { type: "STRING" } }, required: ["i", "main", "stance", "scope", "why"] },
 };
 
 export const GENERAL_SYSTEM = `Tu classes des articles de presse pour la page « Finance » d'un site sur l'infrastructure de l'intelligence artificielle (puces, mémoire, serveurs, réseaux, centres de données, énergie, financement). Pour chaque article (i, titre, resume), juge ce qu'il implique pour la dynamique de CETTE industrie en général (demande, financement, capacité de production, contraintes d'énergie ou de réglementation), pas pour une société en particulier.
 Renvoie :
-- stance : « haussier » si l'article apporte un élément favorable à cette dynamique, « baissier » s'il apporte un élément défavorable, « neutre » s'il ne change rien de clair, s'il est mitigé ou s'il ne concerne pas cette industrie de façon importante.
+- stance : ${STRICT} Un article qui ne parle ni de l'infrastructure de l'IA ni de ses acteurs (voitures, robots grand public, formation, politique générale, litige entre deux entreprises, publication d'un modèle) est « neutre ».
 - scope : « macro » si l'article parle de l'économie, des taux, du commerce, des droits de douane, des sanctions ou de la politique publique ; « secteur » s'il parle de l'industrie de l'IA ou de ses acteurs.
 - why : une phrase française de 140 caractères au plus qui dit pourquoi, en reprenant uniquement ce que disent le titre et le résumé.
 Règles : aucun chiffre, nom ou date absent du texte ; aucune prédiction ; en cas de doute, « neutre ». ${UNITS_RULE} Réponds uniquement par un tableau JSON, un objet par article, avec le même champ i.`;
@@ -79,7 +87,7 @@ export function groupLabels(labels, storyOf) {
     if (l.ts > o.ts) o.ts = l.ts;
     o.labels.push(l); g.set(key, o);
   }
-  return [...g.values()].map((o) => ({ ...o, stance: o.h > o.b ? "haussier" : o.b > o.h ? "baissier" : "neutre" }));
+  return [...g.values()].map((o) => ({ ...o, stance: o.h > o.b && o.h * 2 >= o.labels.length ? "haussier" : o.b > o.h && o.b * 2 >= o.labels.length ? "baissier" : "neutre" }));
 }
 /** Ton des actualités libellées sur `days` jours, comptées par histoire : comptes et indice net (haussiers − baissiers) / total. */
 export function tone(labels, now, storyOf = null, days = FIN_RULES.days) {
@@ -91,6 +99,15 @@ export function tone(labels, now, storyOf = null, days = FIN_RULES.days) {
   return { ...c, n, net: +net.toFixed(2), label: n < FIN_RULES.minLabeled ? "peu d'articles" : net >= FIN_RULES.tone ? "haussière" : net <= -FIN_RULES.tone ? "baissière" : "mitigée" };
 }
 /** Classement de la semaine : par société, nombre d'histoires haussières / baissières (une histoire = un compte). */
+export function weekTrend(labels, now, storyOf, weeks = 4) {
+  const out = [];
+  for (let w = weeks - 1; w >= 0; w--) {
+    const hi = now - w * 7 * DAY, lo = hi - 7 * DAY;
+    const G = groupLabels((labels || []).filter((l) => { const t = Date.parse(l.ts); return t > lo && t <= hi; }), storyOf);
+    out.push({ haussier: G.filter((x) => x.stance === "haussier").length, neutre: G.filter((x) => x.stance === "neutre").length, baissier: G.filter((x) => x.stance === "baissier").length, n: G.length });
+  }
+  return out;
+}
 export function weekRanking({ companies, now, storyOf, days = 7, top = 3 }) {
   const pick = (x, st) => { const l = x.labels.slice().sort((a, b) => (a.stance === st ? 0 : 1) - (b.stance === st ? 0 : 1) || b.ts.localeCompare(a.ts))[0];
     return { id: l.id, title: l.title, title_en: l.title_en || "", source: l.source, url: l.url, ts: x.ts, media: x.labels.length }; };
@@ -109,9 +126,9 @@ export function weekRanking({ companies, now, storyOf, days = 7, top = 3 }) {
 
 /** Articles du fil qui nomment la société (30 jours, les plus récents d'abord). */
 export function companyArticles(actor, feed, now) {
-  const re = nameRe([actor.n]);
-  return (feed?.items || [])
-    .filter((i) => (i.importance || 1) >= 1 && now - Date.parse(i.ts) <= FIN_RULES.days * DAY && re.test(`${i.title} ${i.summary || ""}`))
+  const re = nameRe([actor.n]), items = feed?.items || [], linked = new Set((actor.news || []).map((x) => x.id));
+  return items
+    .filter((i) => (i.importance || 1) >= 1 && now - Date.parse(i.ts) <= FIN_RULES.days * DAY && (re.test(`${i.title} ${i.summary || ""}`) || linked.has(i.id)))
     .sort((a, b) => b.ts.localeCompare(a.ts)).slice(0, FIN_RULES.perCompany);
 }
 
@@ -139,7 +156,7 @@ export async function buildFinance({ acteurs, feed, outlook, prev, now, generate
   // 1) libellés : seulement les articles pas encore classés
   const todo = [];
   for (const co of cos) {
-    const have = new Set(co.labels.map((l) => l.id));
+    const have = new Set(co.labels.filter((l) => l.lv >= LV).map((l) => l.id));
     for (const it of co._arts) if (!have.has(it.id) && (co.tries[it.id] || 0) < R.tries) todo.push({ co, it });
   }
   todo.sort((a, b) => b.it.ts.localeCompare(a.it.ts));
@@ -160,7 +177,9 @@ export async function buildFinance({ acteurs, feed, outlook, prev, now, generate
         const why = clean(r.why), src = `${inp.titre} ${inp.resume}`;
         const pool = new Set(digitsOf(stripAmounts(src)));
         if (!STANCES.includes(r.stance) || !SCOPES.includes(r.scope) || !why || why.length > R.whyMax || foreignScript(why) || !digitsOf(stripAmounts(why)).every((d) => pool.has(d)) || !unitsOk(src, why, "fr", false)) { rejected++; continue; }
-        b.co.labels.push({ id: b.it.id, ts: b.it.ts, title: b.it.title, title_en: b.it.title_en || "", source: b.it.source, url: b.it.url, stance: r.stance, scope: r.scope, why: normalizeFr(src, why) });
+        const main = r.main !== false;
+        b.co.labels = b.co.labels.filter((l) => l.id !== b.it.id);
+        b.co.labels.push({ id: b.it.id, ts: b.it.ts, title: b.it.title, title_en: b.it.title_en || "", source: b.it.source, url: b.it.url, stance: main ? r.stance : "neutre", scope: r.scope, main, lv: LV, why: normalizeFr(src, why) });
         labeled++;
       }
     }
@@ -170,7 +189,7 @@ export async function buildFinance({ acteurs, feed, outlook, prev, now, generate
   // 1b) actualités générales (secteur de l'IA, macro) : importance ≥ 2, qui ne nomment aucune société suivie
   const compIds = new Set(cos.flatMap((co) => co._arts.map((x) => x.id)));
   let gen = (prev?.general || []).filter((l) => now - Date.parse(l.ts) <= R.genDays * DAY);
-  const gTries = { ...(prev?.general_tries || {}) }, gHave = new Set(gen.map((l) => l.id)); let gLabeled = 0, gRejected = 0, gCalls = 0;
+  const gTries = { ...(prev?.general_tries || {}) }, gHave = new Set(gen.filter((l) => l.lv >= LV).map((l) => l.id)); let gLabeled = 0, gRejected = 0, gCalls = 0;
   const gTodo = (feed?.items || []).filter((i) => (i.importance || 1) >= 2 && now - Date.parse(i.ts) <= R.genDays * DAY && !compIds.has(i.id) && !gHave.has(i.id) && (gTries[i.id] || 0) < R.tries).sort((a, b) => b.ts.localeCompare(a.ts));
   if (generateGeneral) {
     for (let off = 0; off < gTodo.length && gCalls < R.maxGeneralCalls; off += R.labelBatch, gCalls++) {
@@ -186,12 +205,13 @@ export async function buildFinance({ acteurs, feed, outlook, prev, now, generate
         seen.add(r.i); gTries[it.id] = (gTries[it.id] || 0) + 1;
         const why = clean(r.why), src = `${inp.titre} ${inp.resume}`, pool = new Set(digitsOf(stripAmounts(src)));
         if (!STANCES.includes(r.stance) || !SCOPES.includes(r.scope) || !why || why.length > R.whyMax || foreignScript(why) || !digitsOf(stripAmounts(why)).every((d) => pool.has(d)) || !unitsOk(src, why, "fr", false)) { gRejected++; continue; }
-        gen.push({ id: it.id, ts: it.ts, title: it.title, title_en: it.title_en || "", source: it.source, url: it.url, stance: r.stance, scope: r.scope === "macro" ? "macro" : "secteur", why: normalizeFr(src, why) });
+        gen = gen.filter((l) => l.id !== it.id);
+        gen.push({ id: it.id, ts: it.ts, title: it.title, title_en: it.title_en || "", source: it.source, url: it.url, stance: r.stance, scope: r.scope === "macro" ? "macro" : "secteur", lv: LV, why: normalizeFr(src, why) });
         gLabeled++;
       }
     }
   }
-  gen = gen.sort((a, b) => b.ts.localeCompare(a.ts)).slice(0, R.keepGeneral).map((l, k) => (k < R.fullGeneral || !l.title ? l : { id: l.id, ts: l.ts, stance: l.stance, scope: l.scope }));
+  gen = gen.sort((a, b) => b.ts.localeCompare(a.ts)).slice(0, R.keepGeneral).map((l, k) => (k < R.fullGeneral || !l.title ? l : { id: l.id, ts: l.ts, stance: l.stance, scope: l.scope, lv: l.lv }));
   for (const k of Object.keys(gTries)) if (!gen.some((l) => l.id === k) && !gTodo.some((i) => i.id === k)) delete gTries[k];
 
   // 1c) insiders (posts X, déclarations) : un simple libellé de ton par propos, affiché sur la page Insiders
@@ -251,7 +271,7 @@ export async function buildFinance({ acteurs, feed, outlook, prev, now, generate
     }
   }
 
-  const doc = { v: 1, generated_at: new Date(now).toISOString(), note: "Scénarios et libellés rédigés par IA à partir de sources citées ; ce ne sont ni des prévisions ni un conseil en investissement.", companies: cos.map((co) => ({ id: co.id, n: co.n, c: co.c, tone: tone(co.labels, now, storyOf), fund: co.fund, labels: co.labels, tries: co.tries, cases: co.cases })) };
+  const doc = { v: 1, generated_at: new Date(now).toISOString(), note: "Scénarios et libellés rédigés par IA à partir de sources citées ; ce ne sont ni des prévisions ni un conseil en investissement.", companies: cos.map((co) => ({ id: co.id, n: co.n, c: co.c, tone: tone(co.labels, now, storyOf), trend: weekTrend(co.labels, now, storyOf), fund: co.fund, labels: co.labels, tries: co.tries, cases: co.cases })) };
   doc.macro = macro;
   doc.general = gen; doc.general_tries = gTries; doc.insiders = ins; doc.insiders_tries = iTries;
   doc.market = { all: tone(gen, now, storyOf, R.genDays), macro: tone(gen.filter((l) => l.scope === "macro"), now, storyOf, R.genDays), secteur: tone(gen.filter((l) => l.scope !== "macro"), now, storyOf, R.genDays) };
