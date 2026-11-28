@@ -907,7 +907,7 @@ function fNewsCol(stance){
 }
 function fHome(){
   var en=isEn(),F=S.fin;
-  var h='<section class="hero fhero"><span class="hdate">'+esc(fmtDay(F.generated_at||new Date().toISOString()))+'</span><h1>Finance</h1><p>'+(en?'Which way the AI news leans, in general and company by company. Last 7 days.':'De quel côté penche l’actualité de l’IA, en général et société par société. 7 derniers jours.')+'</p></section>';
+  var h='<section class="hero fhero"><span class="hdate">'+esc(fmtDay(F.generated_at||new Date().toISOString()))+'</span><h1>Finance</h1><p>'+(en?'Which way the AI news leans, in general and company by company.':'De quel côté penche l’actualité de l’IA, en général et société par société.')+'</p></section>';
   h+=fGenDuo(true)+'<div class="duo">'+fPickTile("bear")+fPickTile("bull")+'</div>';
   h+='<section class="tile fnews">'+tHead(en?"Last 7 days":"7 derniers jours",en?"Main bearish and bullish news":"Principales actualités baissières et haussières")+'<div class="fncols">'+fNewsCol("baissier")+fNewsCol("haussier")+'</div><div class="fctaw"><button class="btn fcta" data-go="finance/entreprises">'+(en?"Explore the news of listed companies":"Découvrir les actualités des entreprises cotées")+' ›</button></div></section>';
   return h+fNote()+'<p class="small fupd">'+(en?'Updated ':'Mis à jour ')+esc(ago(F.generated_at))+'.</p>';
