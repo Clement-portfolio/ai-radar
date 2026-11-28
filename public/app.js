@@ -883,20 +883,21 @@ function fGenDuo(withGo){
   var M=(S.fin&&S.fin.market)||{},z={haussier:0,neutre:0,baissier:0,n:0,net:0,label:"peu d'articles"};
   return'<div class="duo">'+fDonTile("secteur",M.secteur||z,withGo)+fDonTile("macro",M.macro||z,withGo)+'</div>';
 }
+function fTrend(up){return'<svg class="ftr '+(up?'up':'dn')+'" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(up?'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>':'<path d="M3 7l6 6 4-4 8 8M15 17h6v-6"/>')+'</svg>'}
+function fCol(href,cap,capCls,t,name,trend){
+  return'<div class="fdon">'+(cap?'<span class="fcap '+capCls+'"><i></i>'+cap+'</span>':'<span class="fcap"></span>')+'<a class="fdl" href="'+esc(href)+'">'+fRing(t)+'<b class="fnm">'+esc(name)+(trend||"")+'</b></a>'+fLeg(t)+'</div>';
+}
 function fPick(kind){
-  var en=isEn(),bull=kind==="bull",r=fWk(kind),lab=bull?(en?"Most bullish news":"Le plus d’actualités haussières"):(en?"Most bearish news":"Le plus d’actualités baissières");
-  var h='<div class="fsel"><span class="fsk '+kind+'"><i></i>'+lab+'</span>';
-  if(!r)return h+'<p class="hpsub">'+(en?"No standout company this week.":"Aucune société ne ressort cette semaine.")+'</p></div>';
-  var t=fToneOf({haussier:r.bull,neutre:r.neu,baissier:r.bear});
-  return h+fLayer(r.id,r.n,t,"",true)+'</div>';
+  var en=isEn(),bull=kind==="bull",r=fWk(kind),cap=bull?(en?"Most bullish news":"Le plus d’actualités haussières"):(en?"Most bearish news":"Le plus d’actualités baissières");
+  if(!r)return'<div class="fdon"><span class="fcap '+kind+'"><i></i>'+cap+'</span>'+fRing({haussier:0,neutre:0,baissier:0,n:0})+'<b class="fnm">—</b><p class="small mute">'+(en?"No standout company this week":"Aucune société ne ressort cette semaine")+'</p></div>';
+  return fCol("#finance/"+r.id,cap,kind,{haussier:r.bull,neutre:r.neu,baissier:r.bear,n:r.total},r.n,fTrend(bull));
 }
 function fNewsBoxes(){return S.fin?fHomeDuo():""}
 function fHomeDuo(){
   var en=isEn(),F=S.fin;if(!F)return"";
   var M=F.market||{},z={haussier:0,neutre:0,baissier:0,n:0},eb=en?"Finance · last 7 days":"Finance · 7 derniers jours";
-  var left='<section class="tile half hpf fdt hpinf">'+tHead(eb,en?"Companies that stand out":"Sociétés qui ressortent")+'<div class="hpl">'+fPick("bull")+fPick("bear")+'</div><div class="hfoot"><button class="tlink" data-go="finance">'+(en?"Full ranking":"Classement complet")+' ›</button><button class="arw lg" data-go="finance" aria-label="Finance">'+ARW+'</button></div></section>';
-  var one=function(nm,t){return'<div class="fdon">'+fRing(t)+'<b>'+nm+'</b></div>'};
-  var right='<section class="tile half hpf fdt hpm">'+tHead(en?"Macro and sector":"Macro et secteur",en?"AI in general":"L’IA en général")+'<div class="fdons">'+one(en?"AI sector":"Secteur",M.secteur||z)+one("Macro",M.macro||z)+'</div>'+fLeg(fSum(M.secteur,M.macro))+
+  var left='<section class="tile half hpf fdt hpinf">'+tHead(eb,en?"Companies that stand out":"Sociétés qui ressortent")+'<div class="fdons">'+fPick("bull")+fPick("bear")+'</div><div class="hfoot"><button class="tlink" data-go="finance">'+(en?"Full ranking":"Classement complet")+' ›</button><button class="arw lg" data-go="finance" aria-label="Finance">'+ARW+'</button></div></section>';
+  var right='<section class="tile half hpf fdt hpm">'+tHead(en?"Macro and sector":"Macro et secteur",en?"AI in general":"L’IA en général")+'<div class="fdons">'+fCol("#finance/secteur","","",M.secteur||z,en?"AI sector":"Secteur")+fCol("#finance/secteur","","",M.macro||z,"Macro")+'</div>'+
    '<div class="hfoot"><button class="tlink" data-go="finance/secteur">'+(en?"See the details":"Voir le détail")+' ›</button><button class="arw lg" data-go="finance/secteur" aria-label="'+(en?"AI in general":"L’IA en général")+'">'+ARW+'</button></div></section>';
   return'<div class="duo fonly">'+left+right+'</div>';
 }

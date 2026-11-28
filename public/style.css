@@ -1298,17 +1298,21 @@ body.fin .duo.fonly{display:grid!important;margin-bottom:48px}
 .lstat{max-width:none}
 
 /* Finance : anneaux (même dessin que le cercle de tension), encadrés regroupés */
-.fring{width:104px;height:104px}.fring .rn{padding-top:34px}.fring .rn b{font-size:28px}
-.fring.big{width:128px;height:128px}.fring.big .rn{padding-top:44px}
+.fring{width:104px;height:104px}.fring .rn,.fring.big .rn{padding:0;align-items:center}.fring .rn b{font-size:28px}
+.fring.big{width:128px;height:128px}
 .fcring{display:flex;justify-content:center;align-items:center;gap:32px;margin:4px auto 28px}
 .hpm .fcring,.fdt .fcring{margin:8px 0 0;justify-content:flex-start}
 .fcring .leg{min-width:200px;flex:1;max-width:320px}
 .fdons{display:flex;justify-content:space-around;gap:16px}
-.fdon{display:flex;flex-direction:column;align-items:center;gap:8px}.fdon b{font:600 16px var(--display)}
+.fdon{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0;flex:1}
+.fdl{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink);text-decoration:none}
+.fdl:hover .fnm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.fnm{font:600 17px var(--display);display:flex;align-items:center;gap:6px;text-align:center}
+.ftr{flex:none}.ftr.up{color:var(--pos)}.ftr.dn{color:var(--neg)}
+.fcap{display:flex;align-items:flex-start;justify-content:center;gap:7px;font-size:13px;font-weight:600;color:var(--mute);text-align:center;min-height:34px;line-height:1.3}
+.fcap i{width:9px;height:9px;border-radius:50%;display:block;margin-top:4px;flex:none}.fcap.bull i{background:var(--pos)}.fcap.bear i{background:var(--neg)}
+.fdon .leg{width:100%}
 .fdt .leg{margin-top:12px}
 .duo .tile.half.fdt{height:auto!important;min-height:0!important;gap:18px}
-.fsel{display:flex;flex-direction:column;gap:6px;padding:4px 0}
-.fsk{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mute)}
-.fsk i{width:9px;height:9px;border-radius:50%;display:block}.fsk.bull i{background:var(--pos)}.fsk.bear i{background:var(--neg)}
-.fsel .layer{border:0}
 .tbar.f3{height:8px;border-radius:999px;overflow:hidden}
+@media(max-width:1000px){.fcap:empty{display:none}}
