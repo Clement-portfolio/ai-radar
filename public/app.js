@@ -6,11 +6,7 @@ var CATS={modeles:"LLMs",puces:"Puces",energie:"Énergie",capex:"Finance",politi
 var TABS=["une","actualites","recherche","marche","finance","infrastructure","acteurs","carte","methode"];
 var S={xfo:false,xq:"",lang:"fr",feed:[],brief:null,sec:null,market:null,layers:null,race:null,status:null,country:"ALL",cat:"ALL",top:false,tab:"une",layerSort:"tension",open:{},limit:120,run:null,fo:null,focus:null,figs:null,acteurs:null,voix:null,vc:"ALL",vv:"flux",vfo:null,vq:"",ve:false,vlimit:80,actor:null,aq:"",ab:"ALL",afo:false,arv:false,rech:null,rd:"ALL",rk:"ALL",rtop:false,rfo:null,rlimit:100,vsrc:"decl",xk:"ALL",xnr:false,xlimit:100};
 
-try{S.fmode=localStorage.getItem("fmode")==="1"}catch(e){}
-function fApply(){if(document.body)document.body.classList.toggle("fin",!!S.fmode);var b=document.getElementById("fbtn");if(b)b.setAttribute("aria-pressed",S.fmode?"true":"false")}
-function fSet(on){S.fmode=!!on;try{localStorage.setItem("fmode",on?"1":"0")}catch(e){}fApply()}
-function fBuild(){if(S._fi===S.fin)return;S._fi=S.fin;var m={},add=function(l){var o=m[l.id]||(m[l.id]={h:0,b:0,n:0});if(l.stance==="haussier")o.h++;else if(l.stance==="baissier")o.b++;else o.n++};((S.fin&&S.fin.companies)||[]).forEach(function(c){(c.labels||[]).forEach(add)});((S.fin&&S.fin.general)||[]).forEach(add);((S.fin&&S.fin.insiders)||[]).forEach(add);S.fm=m}
-function fAttr(ids){fBuild();var h=0,b=0,n=0;(ids||[]).forEach(function(id){var o=S.fm[id];if(o){h+=o.h;b+=o.b;n+=o.n}});if(!(h+b+n))return"";return' data-s="'+(h>b?"bull":b>h?"bear":"neu")+'"'}
+function fApply(){var on=S.tab==="finance";if(document.body)document.body.classList.toggle("fin",on);var b=document.getElementById("fbtn");if(b)b.setAttribute("aria-pressed",on?"true":"false")}
 try{var ql=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang");if(ql==="en"||ql==="fr")S.lang=ql}catch(e){}
 function isEn(){return S.lang==="en"}
 function loc(){return isEn()?"en-GB":"fr-FR"}
@@ -31,7 +27,7 @@ function imp(n){return '<span class="imp" title="Importance '+n+'/3">'+[1,2,3].m
 function cdot(c){var L={haute:'Source primaire',moyenne:'Presse',faible:'Non vérifié'};return '<i class="cd '+esc(c)+'" title="'+esc(L[c]||c)+'"></i>'}
 function rowHTML(it){
   var k='f'+it.id,open=S.open[k]?' open':'';
-  return '<div class="row i'+it.importance+open+'"'+fAttr([it.id])+'><span class="time">'+esc(fmtTime(it.ts))+'</span>'+ctag(it.country)+
+  return '<div class="row i'+it.importance+open+'"'+'><span class="time">'+esc(fmtTime(it.ts))+'</span>'+ctag(it.country)+
    '<a class="ttl" href="'+esc(link(it.url))+'" target="_blank" rel="noopener">'+esc(tx(it,'title'))+'</a>'+
    '<span class="rsrc">'+esc(it.source)+cdot(it.confidence)+'</span>'+
    '<button class="rtog" data-toggle="'+esc(k)+'" aria-label="Afficher le résumé">'+ARW+'</button>'+(it.why?'<p class="rwhy">'+esc(tx(it,'why'))+'</p>':'')+
@@ -122,12 +118,11 @@ function rUne(){
   if(!st.length)st=S.feed.filter(function(x){return!x.pending}).slice().sort(function(a,b){return (b.importance-a.importance)||b.ts.localeCompare(a.ts)}).slice(0,3).map(function(it){return{s:{head:tx(it,'title'),bullets:it.summary?[tx(it,'summary')]:[]},arts:[it]}});
   var h='<section class="hero"><span class="hdate">'+esc(fmtDay(u||new Date().toISOString()))+'</span><h1>'+(en?'AI, today':'L’IA, aujourd’hui')+'</h1><p>'+(en?'What’s happening, what’s being said, and what the numbers show.':'Ce qu’il se passe, ce qu’il se dit, et ce que les chiffres montrent.')+'</p></section>';
   var RS=S.resume,rtx=RS&&((en&&RS.text_en)||RS.text);
-  if(S.fin)h+=fHomeDuo();
   if(rtx&&Date.now()-Date.parse(RS.generated_at)<30*36e5)h+='<section class="tile resume">'+tHead(en?'Summary':'Résumé du jour',en?'The essentials, in one paragraph':'L’essentiel, en un paragraphe')+'<p class="rtext">'+esc(rtx)+'</p><span class="rmeta">'+(en?'Written by AI from today’s stories · updated ':'Rédigé par IA à partir des actualités du jour · mis à jour ')+esc(ago(RS.generated_at))+'</span></section>';
   h+='<section class="tile">'+tHead(en?'Top stories':'La une',en?'The three stories of the day':'Les trois histoires du jour')+'<div class="tgrid3">'+st.map(function(x,i){
     var s=x.s,lead=x.arts[0],ok=en&&s.head_en&&s.bullets_en&&s.bullets_en.length===(s.bullets||[]).length;
     var head=ok?s.head_en:s.head,bl=(ok?s.bullets_en:s.bullets)||[];
-    return'<article class="tcard"'+fAttr(x.arts.map(function(a){return a.id}))+'><span class="kick">'+esc(CLABEL[lead.country]||lead.country)+' · '+esc(CATS[lead.category]||lead.category)+'</span><h3>'+esc(head)+'</h3>'+(bl[0]?'<p>'+esc(bl[0])+'</p>':'')+
+    return'<article class="tcard"'+'><span class="kick">'+esc(CLABEL[lead.country]||lead.country)+' · '+esc(CATS[lead.category]||lead.category)+'</span><h3>'+esc(head)+'</h3>'+(bl[0]?'<p>'+esc(bl[0])+'</p>':'')+
      '<div class="tfoot"><span>'+esc(x.arts.slice(0,3).map(function(a){return a.source}).join(", "))+' · '+esc(ago(s.ts||lead.ts))+'</span>'+arrowA(link(lead.url),en?'Read':'Lire l’histoire',true)+'</div></article>';
   }).join("")+'</div>'+cta("actualites",en?'All news':'Toutes les actualités')+'</section>';
   var H=((S.voix&&S.voix.hot)||[]).slice(0,3);
@@ -224,10 +219,10 @@ function groupHTML(g,arts){
   var nm=Object.keys(media).length,head=tx(g,'head')||tx(lead,'title'),sum=tx(g,'summary')||(lead.pending?"":tx(lead,'summary'))||"";
   var badge=arts.length+(en?' articles':' articles')+' · '+nm+(en?' outlets':' médias');
   var MENU='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>';
-  var subs=arts.map(function(a){return'<div class="gsr"'+fAttr([a.id])+'><span class="time">'+esc(fmtTime(a.ts))+'</span>'+ctag(a.country)+
+  var subs=arts.map(function(a){return'<div class="gsr"'+'><span class="time">'+esc(fmtTime(a.ts))+'</span>'+ctag(a.country)+
    '<a class="ttl" href="'+esc(link(a.url))+'" target="_blank" rel="noopener">'+esc(tx(a,'title'))+'</a><span class="rsrc">'+esc(a.source)+cdot(a.confidence)+'</span>'+
    '<a class="rtog" href="'+esc(link(a.url))+'" target="_blank" rel="noopener" aria-label="'+(en?'Read the article':'Lire l\'article')+'">'+ARW+'</a></div>'}).join("");
-  return '<div class="row grp i'+imax+open+'"'+fAttr(arts.map(function(a){return a.id}))+'><span class="time">'+esc(fmtTime(arts[0].ts))+'</span>'+ctag(lead.country)+
+  return '<div class="row grp i'+imax+open+'"'+'><span class="time">'+esc(fmtTime(arts[0].ts))+'</span>'+ctag(lead.country)+
    '<button class="ttl gt" data-toggle="'+esc(k)+'">'+esc(head)+'</button><span class="rsrc gb">'+esc(badge)+'</span>'+
    '<button class="rtog" data-toggle="'+esc(k)+'" aria-label="'+(en?'Show the articles':'Afficher les articles')+'">'+MENU+'</button>'+
    '<div class="sum">'+(sum?'<p>'+esc(sum)+'</p>':'')+'</div><div class="gsub">'+subs+'</div></div>';
@@ -241,7 +236,7 @@ function rFeed(){
   var panel="";
   if(S.fo==="pays")panel='<div class="fpanel">'+COUNTRIES.map(function(c){return'<button class="chip'+(S.country===c[0]?' on':'')+'" data-c="'+c[0]+'">'+c[1]+'</button>'}).join("")+'</div>';
   if(S.fo==="cat")panel='<div class="fpanel">'+cats.map(function(c){return'<button class="chip'+(S.cat===c[0]?' on':'')+'" data-cat="'+c[0]+'">'+c[1]+'</button>'}).join("")+'</div>';
-  var h=fNewsBoxes()+'<h2 class="sec">Actualités</h2><p class="lede">Les informations collectées, de la plus récente à la plus ancienne. Cliquez sur un titre pour lire l\'article.</p>'+
+  var h='<h2 class="sec">Actualités</h2><p class="lede">Les informations collectées, de la plus récente à la plus ancienne. Cliquez sur un titre pour lire l\'article.</p>'+
    '<div class="toolbar frow"><button class="chip fb'+(S.fo==="pays"?' open':'')+(S.country!=="ALL"?' set':'')+'" data-fo="pays">Pays : '+esc(cn)+' <span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button><button class="chip fb'+(S.fo==="cat"?' open':'')+(S.cat!=="ALL"?' set':'')+'" data-fo="cat">Catégorie : '+esc(cl)+' <span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button><span class="sp"></span><a class="chip insl" href="#recherche" title="Percées scientifiques et recherche en IA">Recherche<span class="insa"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a><a class="chip insl" href="#acteurs/voix" title="'+nDup+' article(s) déjà dans Insiders, non répétés ici">Insiders<span class="insa"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a><button class="chip'+(S.top?' on':'')+'" data-top="1">Essentiel seulement</button></div>'+panel;
   if(!items.length)h+='<div class="empty">Aucune actualité pour ces filtres.</div>';
   var dayCount={};items.forEach(function(x){var d=dayKey(x.ts);dayCount[d]=(dayCount[d]||0)+1});var day="";
@@ -757,8 +752,6 @@ function aFiche(a){
   h+='<section class="tile">'+tHead('Parts de marché',en?'Against its competitors':'Face aux concurrents')+(a.markets&&a.markets.length?'<div class="cards3">'+a.markets.map(aMarketCard).join("")+'</div>':'<p class="empty">Aucune part de marché sourcée pour cet acteur.</p>')+'</section>';
   h+='<section class="tile">'+tHead('Clients principaux',en?'Who buys from it':'Qui lui achète')+aClients(a)+'</section>';
   h+='<section class="tile">'+tHead('Actualités',en?'Latest news':'Les dernières nouvelles')+aNews(a)+'</section>';
-  var fc=fById(a.id);
-  if(fc)h+='<section class="tile">'+tHead('Finance',en?'How the news leans':'De quel côté penche l\'actualité')+'<p class="fline">'+fToneChip(fc.tone)+' '+fCounts(fc.tone)+'</p><p class="small"><a href="#finance/'+esc(fc.id)+'">'+(en?'Bear, base and bull cases →':'Cas baissier, de base et haussier →')+'</a></p></section>';
   h+=aRivals(a);
   return h;
 }
@@ -824,7 +817,7 @@ function vList(){
   L.forEach(function(x){
     var n=x.n,d=dayKey(n.ts),k=vKey(n.url);
     if(d!==day){day=d;h+='<div class="day">'+esc(fmtDay(n.ts))+' <span>'+dc[d]+' '+(dc[d]>1?'déclarations':'déclaration')+'</span></div>'}
-    h+='<div class="vrow'+(S.open[k]?' open':'')+'"'+fAttr([n.url])+'><span class="time">'+esc(fmtTime(n.ts))+'</span><span class="vwho"><a href="#acteurs/voix/'+esc(x.p.id)+'" data-vp="'+esc(x.p.id)+'">'+esc(x.p.n)+'</a><span class="small">'+esc(x.p.role)+'</span></span>'+
+    h+='<div class="vrow'+(S.open[k]?' open':'')+'"'+'><span class="time">'+esc(fmtTime(n.ts))+'</span><span class="vwho"><a href="#acteurs/voix/'+esc(x.p.id)+'" data-vp="'+esc(x.p.id)+'">'+esc(x.p.n)+'</a><span class="small">'+esc(x.p.role)+'</span></span>'+
      '<a class="ttl" href="'+esc(link(n.url))+'" target="_blank" rel="noopener">'+ttl(n)+'</a><span class="rsrc">'+(n.kind==="video"?"Vidéo · ":"")+esc(n.source)+'</span>'+
      '<button class="rtog" data-toggle="'+esc(k)+'" aria-label="Afficher le détail">'+ARW+'</button>'+
      '<div class="sum"><div class="meta"><span class="cat">'+esc(catL[x.p.cat]||x.p.cat)+'</span>'+imp(vImp(n))+'<a href="'+esc(link(n.url))+'" target="_blank" rel="noopener">Lire sur '+esc(n.source)+' ↗</a></div></div></div>';
@@ -876,7 +869,7 @@ function fRing(t,big){
 function fLeg(t){var en=isEn();return'<ul class="leg">'+[["baissier",en?"Bearish":"Baissières"],["neutre",en?"Neutral":"Neutres"],["haussier",en?"Bullish":"Haussières"]].map(function(x){return'<li><i style="background:'+FCOL[x[0]]+'"></i><span>'+x[1]+'</span><b>'+t[x[0]]+'</b></li>'}).join("")+'</ul>'}
 function fDonTile(key,t,withGo){
   var en=isEn(),nm=key==="macro"?"Macro":(en?"AI sector":"Secteur de l’IA");
-  return'<section class="tile half hpf fdt hpm">'+tHead(nm,en?"Last 7 days":"7 derniers jours")+'<div class="hpbody fcring">'+fRing(t,true)+fLeg(t)+'</div>'+
+  return'<section class="tile half hpf fdt hpm">'+tHead(en?"Last 7 days":"7 derniers jours",nm)+'<div class="hpbody fcring">'+fRing(t,true)+fLeg(t)+'</div>'+
    (withGo?'<div class="hfoot"><button class="tlink" data-go="finance/secteur">'+(en?"Macro and sector details":"Détail macro et secteur")+' ›</button><button class="arw lg" data-go="finance/secteur" aria-label="'+esc(nm)+'">'+ARW+'</button></div>':'')+'</section>';
 }
 function fGenDuo(withGo){
@@ -887,19 +880,37 @@ function fTrend(up){return'<svg class="ftr '+(up?'up':'dn')+'" viewBox="0 0 24 2
 function fCol(href,cap,capCls,t,name,trend){
   return'<div class="fdon">'+(cap?'<span class="fcap '+capCls+'"><i></i>'+cap+'</span>':'<span class="fcap"></span>')+'<a class="fdl" href="'+esc(href)+'">'+fRing(t)+'<b class="fnm">'+esc(name)+(trend||"")+'</b></a>'+fLeg(t)+'</div>';
 }
-function fPick(kind){
-  var en=isEn(),bull=kind==="bull",r=fWk(kind),cap=bull?(en?"Most bullish news":"Le plus d’actualités haussières"):(en?"Most bearish news":"Le plus d’actualités baissières");
-  if(!r)return'<div class="fdon"><span class="fcap '+kind+'"><i></i>'+cap+'</span>'+fRing({haussier:0,neutre:0,baissier:0,n:0})+'<b class="fnm">—</b><p class="small mute">'+(en?"No standout company this week":"Aucune société ne ressort cette semaine")+'</p></div>';
-  return fCol("#finance/"+r.id,cap,kind,{haussier:r.bull,neutre:r.neu,baissier:r.bear,n:r.total},r.n,fTrend(bull));
+function fPickTile(kind){
+  var en=isEn(),bull=kind==="bull",r=fWk(kind),z={haussier:0,neutre:0,baissier:0,n:0},
+    ttl=bull?(en?"Most bullish company":"Société la plus en hausse"):(en?"Most bearish company":"Société la plus en baisse"),
+    sub=bull?(en?"Most bullish news":"Le plus d’actualités haussières"):(en?"Most bearish news":"Le plus d’actualités baissières");
+  var body=r?'<div class="fdons">'+fCol("#finance/"+r.id,"","",{haussier:r.bull,neutre:r.neu,baissier:r.bear,n:r.total},r.n,fTrend(bull))+'</div>':'<div class="fdons"><div class="fdon">'+fRing(z)+'<b class="fnm">—</b><p class="small mute">'+(en?"No standout company this week":"Aucune société ne ressort cette semaine")+'</p></div></div>';
+  var foot=r?'<div class="hfoot"><button class="tlink" data-go="finance/'+esc(r.id)+'">'+(en?"See the company":"Voir la société")+' ›</button><button class="arw lg" data-go="finance/'+esc(r.id)+'" aria-label="'+esc(r.n)+'">'+ARW+'</button></div>':'';
+  return'<section class="tile half hpf fdt hpinf">'+tHead(en?"Last 7 days · "+sub:"7 derniers jours · "+sub,ttl)+body+foot+'</section>';
 }
-function fNewsBoxes(){return S.fin?fHomeDuo():""}
-function fHomeDuo(){
-  var en=isEn(),F=S.fin;if(!F)return"";
-  var M=F.market||{},z={haussier:0,neutre:0,baissier:0,n:0},eb=en?"Finance · last 7 days":"Finance · 7 derniers jours";
-  var left='<section class="tile half hpf fdt hpinf">'+tHead(eb,en?"Companies that stand out":"Sociétés qui ressortent")+'<div class="fdons">'+fPick("bull")+fPick("bear")+'</div><div class="hfoot"><button class="tlink" data-go="finance">'+(en?"Full ranking":"Classement complet")+' ›</button><button class="arw lg" data-go="finance" aria-label="Finance">'+ARW+'</button></div></section>';
-  var right='<section class="tile half hpf fdt hpm">'+tHead(en?"Macro and sector":"Macro et secteur",en?"AI in general":"L’IA en général")+'<div class="fdons">'+fCol("#finance/secteur","","",M.secteur||z,en?"AI sector":"Secteur")+fCol("#finance/secteur","","",M.macro||z,"Macro")+'</div>'+
-   '<div class="hfoot"><button class="tlink" data-go="finance/secteur">'+(en?"See the details":"Voir le détail")+' ›</button><button class="arw lg" data-go="finance/secteur" aria-label="'+(en?"AI in general":"L’IA en général")+'">'+ARW+'</button></div></section>';
-  return'<div class="duo fonly">'+left+right+'</div>';
+/* principales actualités haussières / baissières des 7 derniers jours (sociétés, secteur, macro) */
+function fTopNews(stance,n){
+  var en=isEn(),F=S.fin,imp={},seen={},out=[];
+  (S.feed||[]).forEach(function(x){imp[x.id]=x.importance||0});
+  var add=function(l,who){if(l.stance!==stance||l.main===false||!l.title)return;var k=l.url||l.id;if(seen[k])return;seen[k]=1;out.push({l:l,who:who})};
+  ((F&&F.companies)||[]).forEach(function(c){(c.labels||[]).forEach(function(l){add(l,c.n)})});
+  ((F&&F.general)||[]).forEach(function(l){add(l,l.scope==="macro"?"Macro":(en?"AI sector":"Secteur"))});
+  var lim=Date.now()-7*864e5;
+  out=out.filter(function(x){return Date.parse(x.l.ts)>=lim});
+  out.sort(function(a,b){return (imp[b.l.id]||0)-(imp[a.l.id]||0)||b.l.ts.localeCompare(a.l.ts)});
+  return out.slice(0,n);
+}
+function fNewsCol(stance){
+  var en=isEn(),bull=stance==="haussier",L=fTopNews(stance,4);
+  return'<div class="fncol"><span class="fcap '+(bull?"bull":"bear")+'"><i></i>'+(bull?(en?"Bullish":"Haussières"):(en?"Bearish":"Baissières"))+'</span>'+(L.length?L.map(function(x){var l=x.l;
+    return'<a class="fnw" href="'+esc(link(l.url))+'" target="_blank" rel="noopener"><span class="fnk">'+esc(x.who)+'</span><span class="fnt">'+esc(tx(l,"title"))+'</span><span class="fns">'+esc(l.source||"")+' · '+esc(new Date(l.ts).toLocaleDateString(loc(),{day:"numeric",month:"short"}))+'</span></a>'}).join(""):'<p class="small mute">'+(en?"No labelled article this week.":"Aucun article libellé cette semaine.")+'</p>')+'</div>';
+}
+function fHome(){
+  var en=isEn(),F=S.fin;
+  var h='<section class="hero fhero"><span class="hdate">'+esc(fmtDay(F.generated_at||new Date().toISOString()))+'</span><h1>Finance</h1><p>'+(en?'Which way the AI news leans, in general and company by company. Last 7 days.':'De quel côté penche l’actualité de l’IA, en général et société par société. 7 derniers jours.')+'</p></section>';
+  h+=fGenDuo(true)+'<div class="duo">'+fPickTile("bear")+fPickTile("bull")+'</div>';
+  h+='<section class="tile fnews">'+tHead(en?"Last 7 days":"7 derniers jours",en?"Main bearish and bullish news":"Principales actualités baissières et haussières")+'<div class="fncols">'+fNewsCol("baissier")+fNewsCol("haussier")+'</div><div class="fctaw"><button class="btn fcta" data-go="finance/entreprises">'+(en?"Explore the news of listed companies":"Découvrir les actualités des entreprises cotées")+' ›</button></div></section>';
+  return h+fNote()+'<p class="small fupd">'+(en?'Updated ':'Mis à jour ')+esc(ago(F.generated_at))+'.</p>';
 }
 function fSum(a,b){var o={haussier:0,neutre:0,baissier:0};[a,b].forEach(function(t){if(t){o.haussier+=t.haussier;o.neutre+=t.neutre;o.baissier+=t.baissier}});return o}
 var FIN_MIN=3;
@@ -947,7 +958,7 @@ function fNote(){return'<p class="fnote">'+(isEn()?'Labels and scenarios are wri
 
 function fSector(){
   var en=isEn(),F=S.fin,gen=(F.general||[]).filter(function(l){return l.title});
-  var h='<a class="back" href="#finance">'+(en?'← All companies':'← Toutes les sociétés')+'</a><h2 class="sec">'+(en?'Macro and AI sector':'Macro et secteur de l’IA')+'</h2><p class="lede">'+(en?'How the general news leans, last 7 days. Articles about the same story count once.':'De quel côté penche l’actualité générale, 7 derniers jours. Les articles d’une même histoire ne comptent qu’une fois.')+'</p>'+fGenDuo(false);
+  var h='<a class="back" href="#finance">'+(en?'← Finance':'← Finance')+'</a><h2 class="sec">'+(en?'Macro and AI sector':'Macro et secteur de l’IA')+'</h2><p class="lede">'+(en?'How the general news leans, last 7 days. Articles about the same story count once.':'De quel côté penche l’actualité générale, 7 derniers jours. Les articles d’une même histoire ne comptent qu’une fois.')+'</p>'+fGenDuo(false);
   if((F.macro||[]).length)h+='<section class="tile">'+tHead('Macro',en?'Upcoming events and risks':'Rendez-vous et risques')+'<ul class="ffund">'+F.macro.map(function(m){return'<li>'+esc(m.text)+'</li>'}).join("")+'</ul></section>';
   h+='<section class="tile">'+tHead(en?'News':'Actualités',en?'Labelled articles':'Articles libellés')+(gen.length?'<div class="rows">'+gen.slice(0,40).map(fArt).join("")+'</div>':'<p class="empty">'+(en?'No labelled article yet.':'Aucun article libellé pour l’instant.')+'</p>')+'</section>'+fNote();
   return h;
@@ -956,9 +967,10 @@ function rFinance(){
   var el=$("v-finance");if(!el)return;var en=isEn(),F=S.fin,cos=(F&&F.companies)||[];
   if(!cos.length){el.innerHTML='<h2 class="sec">Finance</h2><p class="empty">'+(en?'No data yet: the first scenarios appear after the next full collection.':'Pas encore de données : les premiers scénarios apparaissent après la prochaine collecte complète.')+'</p>';return}
   if(S.fco==="secteur"){el.innerHTML=fSector();return}
-  var c=S.fco&&fById(S.fco);
+  if(!S.fco){el.innerHTML=fHome();return}
+  var c=S.fco!=="entreprises"&&fById(S.fco);
   if(c){
-    var h='<a class="back" href="#finance">'+(en?'← All companies':'← Toutes les sociétés')+'</a><h2 class="sec">'+esc(c.n)+'</h2><p class="lede">'+(en?'Last 30 days. Articles about the same story count once.':'30 derniers jours. Les articles d’une même histoire ne comptent qu’une fois.')+'</p><div class="hpbody fcring">'+fRing(c.tone,true)+fLeg(c.tone)+'</div>';
+    var h='<a class="back" href="#finance/entreprises">'+(en?'← Listed companies':'← Sociétés cotées')+'</a><h2 class="sec">'+esc(c.n)+'</h2><p class="lede">'+(en?'Last 30 days. Articles about the same story count once.':'30 derniers jours. Les articles d’une même histoire ne comptent qu’une fois.')+'</p><div class="hpbody fcring">'+fRing(c.tone,true)+fLeg(c.tone)+'</div>';
     if(c.cases)h+='<section class="tile">'+tHead(en?'Scenarios':'Scénarios',en?'Bear, base and bull cases':'Cas baissier, de base et haussier')+'<div class="fcases">'+fCase(c,"bear",en?'Bear':'Baissier')+fCase(c,"base",en?'Base':'De base')+fCase(c,"bull",en?'Bull':'Haussier')+'</div><p class="small">'+(en?'Written ':'Rédigé ')+esc(ago(c.cases.at))+'. '+(en?'Each point cites its source.':'Chaque point renvoie à sa source.')+'</p></section>';
     else h+='<section class="tile">'+tHead(en?'Scenarios':'Scénarios',en?'Not enough sourced material yet':'Pas encore assez de matière sourcée')+'<p class="empty">'+(en?'Scenarios are written once at least three recent articles about the company have been labelled.':'Les scénarios sont rédigés dès que trois articles récents sur la société ont été libellés.')+'</p></section>';
     h+=fTrendTile(c);
@@ -968,8 +980,8 @@ function rFinance(){
   }
   var fk=function(c){return c.tone.label==="peu d'articles"?-9:c.tone.net};var sorted=cos.slice().sort(function(a,b){return fk(b)-fk(a)||b.tone.n-a.tone.n});
   var main=sorted.filter(function(c){return c.tone.label!=="peu d'articles"}),rest=sorted.filter(function(c){return c.tone.label==="peu d'articles"}),rowOf=function(c){return fLayer(c.id,c.n,c.tone,[CLABEL[c.c]||c.c||"",fShift(c)].filter(Boolean).join(" · "))};
-  var h2='<h2 class="sec">Finance</h2><p class="lede">'+(en?'For each listed company in the AI chain: how the recent news leans, and three sourced scenarios (bear, base, bull) built from official filings, company news and the macro backdrop.':'Pour chaque société cotée de la chaîne de l\'IA : de quel côté penche l\'actualité récente, et trois scénarios sourcés (baissier, de base, haussier) bâtis sur les dépôts officiels, les nouvelles de la société et le contexte macro.')+'</p>'+
-   fGenDuo(true)+'<section class="lyall fl"><div class="lyh"><span class="lyk">'+(en?'Listed companies':'Sociétés cotées')+'</span><h3 class="lyt">'+(en?'Where the news leans.':'Où penche l’actualité.')+'</h3></div><div class="lstack">'+main.map(rowOf).join("")+'</div>'+(rest.length?'<details class="fmore"><summary>'+(en?'Not enough news yet':'Pas encore assez d’actualités')+' ('+rest.length+')</summary><div class="lstack">'+rest.map(rowOf).join("")+'</div></details>':'')+'<p class="small" style="text-align:center;margin-top:20px">'+(en?"Last 30 days. Articles about the same story count once.":"30 derniers jours. Les articles d’une même histoire ne comptent qu’une fois.")+'</p></section>';
+  var h2='<a class="back" href="#finance">← Finance</a><h2 class="sec">'+(en?'Listed companies':'Sociétés cotées')+'</h2><p class="lede">'+(en?'For each listed company in the AI chain: how the recent news leans, and three sourced scenarios (bear, base, bull) built from official filings, company news and the macro backdrop.':'Pour chaque société cotée de la chaîne de l\'IA : de quel côté penche l\'actualité récente, et trois scénarios sourcés (baissier, de base, haussier) bâtis sur les dépôts officiels, les nouvelles de la société et le contexte macro.')+'</p>'+
+   '<section class="lyall fl"><div class="lyh"><span class="lyk">'+(en?'Listed companies':'Sociétés cotées')+'</span><h3 class="lyt">'+(en?'Where the news leans.':'Où penche l’actualité.')+'</h3></div><div class="lstack">'+main.map(rowOf).join("")+'</div>'+(rest.length?'<details class="fmore"><summary>'+(en?'Not enough news yet':'Pas encore assez d’actualités')+' ('+rest.length+')</summary><div class="lstack">'+rest.map(rowOf).join("")+'</div></details>':'')+'<p class="small" style="text-align:center;margin-top:20px">'+(en?"Last 30 days. Articles about the same story count once.":"30 derniers jours. Les articles d’une même histoire ne comptent qu’une fois.")+'</p></section>';
   if((F.macro||[]).length)h2+='<section class="tile">'+tHead(en?'Macro':'Macro',en?'Backdrop used in every scenario':'Contexte utilisé dans tous les scénarios')+'<ul class="ffund">'+F.macro.map(function(m){return'<li>'+esc(m.text)+'</li>'}).join("")+'</ul></section>';
   el.innerHTML=h2+fNote()+'<p class="small">'+(en?'Updated ':'Mis à jour ')+esc(ago(F.generated_at))+'.</p>';
 }
@@ -1020,7 +1032,7 @@ function xHome(en){
   if(!pick.length)return'<section class="tile">'+tHead(en?'Insiders on X':'Insiders sur X',en?'What stands out on the platform':'Ce qui ressort sur la plateforme')+'<p class="empty">'+(en?'No standout post in the last 24 hours (collections run at 8 am and 8 pm, Riyadh time).':'Aucun post marquant ces dernières 24 h (collectes à 8 h et 20 h, heure de Riyad).')+'</p>'+cta("acteurs/voix/x",en?'See Insiders on X':'Voir Insiders sur X')+'</section>';
   return'<section class="tile">'+tHead(en?'Insiders on X':'Insiders sur X',en?'What stands out on the platform':'Ce qui ressort sur la plateforme')+'<div class="tgrid3">'+pick.map(function(it){
     var w=xWho(it);
-    return'<article class="tcard"'+fAttr([it.id])+'><span class="kick">'+esc(w.name)+'</span><h3>'+esc(xTitle(it))+'</h3><div class="tfoot"><span>'+esc((w.role?w.role+' · ':'')+ago(it.ts))+'</span>'+arrowA(link(it.url),en?'See the post on X':'Voir le post sur X',true)+'</div></article>';
+    return'<article class="tcard"'+'><span class="kick">'+esc(w.name)+'</span><h3>'+esc(xTitle(it))+'</h3><div class="tfoot"><span>'+esc((w.role?w.role+' · ':'')+ago(it.ts))+'</span>'+arrowA(link(it.url),en?'See the post on X':'Voir le post sur X',true)+'</div></article>';
   }).join("")+'</div>'+cta("acteurs/voix/x",en?'See Insiders on X':'Voir Insiders sur X')+'</section>';
 }
 /* Accueil : probabilités des prochains événements du calendrier (paris Polymarket), un anneau par événement */
@@ -1049,7 +1061,7 @@ function xRow(it){
   var pLabel=it.priority?'<span class="xb">'+esc(it.priority+" · "+(pNames[it.priority]||""))+'</span>':"";
   var relay=it.kind==="rumeur"?'<span class="xb">'+(en?'Unconfirmed':'Non confirmé')+'</span>':'';
   relay+=it.media>0?'<span class="xb">'+(en?'Picked up by '+it.media+' outlet'+(it.media>1?'s':''):'Repris par '+it.media+' média'+(it.media>1?'s':''))+'</span>':'<span class="xb">'+(en?'Not yet covered by the press':'Non relayé par la presse')+'</span>';
-  return '<div class="vrow'+(S.open[k]?' open':'')+'"'+fAttr([it.id])+'><span class="time">'+esc(fmtTime(it.ts))+'</span><span class="vwho"><a href="https://x.com/'+esc(it.handle)+'" target="_blank" rel="noopener">'+esc(w.name)+'</a><span class="small">'+esc(w.role||("@"+(it.handle||"?")))+'</span></span>'+
+  return '<div class="vrow'+(S.open[k]?' open':'')+'"'+'><span class="time">'+esc(fmtTime(it.ts))+'</span><span class="vwho"><a href="https://x.com/'+esc(it.handle)+'" target="_blank" rel="noopener">'+esc(w.name)+'</a><span class="small">'+esc(w.role||("@"+(it.handle||"?")))+'</span></span>'+
    '<a class="ttl" href="'+esc(link(it.url))+'" target="_blank" rel="noopener">'+esc(xTitle(it))+'</a><span class="rsrc">'+(it.pending?(en?'(unsorted)':'(non trié)'):'')+'</span>'+
    '<button class="rtog" data-toggle="'+esc(k)+'" aria-label="'+(en?'Show the post':'Afficher le post')+'">'+ARW+'</button>'+
    '<div class="sum"><div class="meta">'+imp(it.imp||1)+pLabel+'<span class="xb">'+esc(kd[en?1:0])+'</span>'+relay+'</div><blockquote class="xq">'+esc(body)+'</blockquote>'+
@@ -1080,9 +1092,9 @@ function renderAll(){
 function show(tab){
   var parts=String(tab||"").split("/");tab=parts[0];var toRace=tab==="usa-chine";if(toRace)tab="marche";
   if(TABS.indexOf(tab)<0)tab="une";
-  if(tab==="finance"){S.fco=parts[1]||null;fSet(true);if(S.fin)rFinance()}
+  if(tab==="finance"){S.fco=parts[1]||null;if(S.fin)rFinance()}
   if(tab==="acteurs"){S.actor=parts[1]||null;S.vsrc=(parts[1]==="voix"&&parts[2]==="x")?"x":"decl";S.arv=false;if(S.acteurs)rActeurs()}
-  S.tab=tab;if(typeof mSet==="function")mSet(false);if(typeof sClose==="function")sClose();
+  S.tab=tab;fApply();if(typeof mSet==="function")mSet(false);if(typeof sClose==="function")sClose();
   TABS.forEach(function(t){$("v-"+t).classList.toggle("on",t===tab)});
   [].forEach.call(document.querySelectorAll(".tab"),function(b){b.classList.toggle("on",b.getAttribute("data-tab")===tab)});
   window.scrollTo(0,0);
@@ -1221,7 +1233,7 @@ function sSug(){
 function sOpen(){var o=$("sov");o.hidden=false;document.body.style.overflow="hidden";var i=$("sq");i.value="";sRun("");i.focus()}
 function sClose(){var o=$("sov");if(o.hidden)return;o.hidden=true;document.body.style.overflow=""}
 document.addEventListener("click",function(e){
-  if(e.target.closest("#fbtn")){fSet(!S.fmode);return}
+  if(e.target.closest("#fbtn")){go("finance");return}
   if(e.target.closest("#mbtn")){var m=$("mnu");mSet(m.hidden);if(!m.hidden)sClose();return}
   if(e.target.closest("#sbtn")){mSet(false);sOpen();return}
   if(e.target.closest("[data-sclose]")){sClose();return}

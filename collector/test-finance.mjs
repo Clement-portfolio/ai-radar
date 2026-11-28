@@ -141,4 +141,9 @@ assert.deepEqual(tr.map((w) => w.n), [1, 1, 1, 1]); assert.equal(tr[0].haussier,
 // articles rattachés à la fiche société (alias : Google pour Alphabet) même sans le nom dans le texte
 const feedG = { items: [art("g1", 1, "Google suspend un datacenter", "Sur ordre des autorités.")] };
 assert.deepEqual(companyArticles({ id: "alphabet", n: "Alphabet", news: [{ id: "g1" }] }, feedG, now).map((x) => x.id), ["g1"]);
+// Anthropic (cotée depuis le 19/11/2026) est suivie même sans chiffres SEC ; une société inconnue sans chiffres reste exclue
+const feedA = { items: [art("an1", 1, "Anthropic lève des fonds", "Le titre ANT progresse.")] };
+const rA = await buildFinance({ acteurs: { actors: [{ id: "anthropic", n: "Anthropic", c: "US", news: [] }, { id: "privee", n: "Privee", c: "US" }] }, feed: feedA, outlook, prev: null, now, generateLabels: labelsFor(["haussier"]), generateCases: null });
+assert.deepEqual(rA.doc.companies.map((c) => c.id), ["anthropic"]);
+assert.equal(rA.doc.companies[0].labels.length, 1);
 console.log("test-finance : OK");

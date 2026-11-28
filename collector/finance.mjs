@@ -144,8 +144,11 @@ export function macroFacts(outlook, now = Date.now()) {
  * Le périmètre = les acteurs qui ont des chiffres SEC. Les libellés déjà posés ne sont jamais refaits ; les scénarios ne sont réécrits
  * que s'il y a au moins `minNew` nouveaux articles libellés (ou de nouveaux chiffres) depuis la dernière rédaction.
  */
+/** Sociétés cotées sans chiffres SEC exploitables pour l'instant (introduction récente : premier 10-Q pas encore déposé). */
+export const LISTED_NO_FIGURES = new Set(["anthropic"]);
+
 export async function buildFinance({ acteurs, feed, outlook, prev, now, generateLabels, generateCases, generateGeneral, generateInsiders, insiders: insiderPool, stories }) {
-  const R = FIN_RULES, storyOf = storyIndex(stories), actors = (acteurs?.actors || []).filter((a) => a.fin && (a.fin.quarter || a.fin.ttm));
+  const R = FIN_RULES, storyOf = storyIndex(stories), actors = (acteurs?.actors || []).filter((a) => (a.fin && (a.fin.quarter || a.fin.ttm)) || LISTED_NO_FIGURES.has(a.id));
   if (!actors.length) return { doc: prev || null, reason: "aucune société avec chiffres SEC", stats: {} };
   const prevBy = new Map((prev?.companies || []).map((c) => [c.id, c]));
   const cos = actors.map((a) => {
