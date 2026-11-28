@@ -7,7 +7,7 @@ import { foreignScript } from "./translate.mjs";
 import { unitsOk, normalizeFr, stripAmounts, UNITS_RULE } from "./units.mjs";
 import { nameRe } from "./acteurs.mjs";
 
-export const FIN_RULES = { days: 30, perCompany: 12, keepLabels: 40, labelBatch: 40, maxLabelCalls: 3, tries: 2, minLabeled: 3, minNew: 2, genDays: 7, keepGeneral: 700, fullGeneral: 80, maxGeneralCalls: 3, regenH: 20, maxCases: 6, whyMax: 140, pointMax: 170, pointsMax: 3, tone: 0.25, macro: 4 };
+export const FIN_RULES = { insiderDays: 7, keepInsiders: 500, maxInsiderCalls: 2, days: 30, perCompany: 12, keepLabels: 40, labelBatch: 40, maxLabelCalls: 3, tries: 2, minLabeled: 3, minNew: 2, genDays: 7, keepGeneral: 700, fullGeneral: 80, maxGeneralCalls: 3, regenH: 20, maxCases: 6, whyMax: 140, pointMax: 170, pointsMax: 3, tone: 0.25, macro: 4 };
 const STANCES = ["haussier", "neutre", "baissier"], SCOPES = ["societe", "secteur", "macro"];
 const clean = (s) => String(s || "").trim().replace(/\s+/g, " ");
 const DAY = 864e5, HOUR = 36e5;
@@ -29,6 +29,13 @@ Renvoie :
 - scope : « macro » si l'article parle de l'économie, des taux, du commerce, des droits de douane, des sanctions ou de la politique publique ; « secteur » s'il parle de l'industrie de l'IA ou de ses acteurs.
 - why : une phrase française de 140 caractères au plus qui dit pourquoi, en reprenant uniquement ce que disent le titre et le résumé.
 Règles : aucun chiffre, nom ou date absent du texte ; aucune prédiction ; en cas de doute, « neutre ». ${UNITS_RULE} Réponds uniquement par un tableau JSON, un objet par article, avec le même champ i.`;
+
+export const INSIDER_SYSTEM = `Tu classes des propos d'insiders de l'intelligence artificielle (posts sur X, déclarations de dirigeants, chercheurs, analystes) pour la page « Finance » d'un site sur l'infrastructure de l'IA. Pour chaque propos (i, auteur, texte), juge ce qu'il implique pour l'activité de la société ou de l'industrie dont il parle (demande, revenus, capacité, coûts, risques).
+Renvoie :
+- stance : « haussier » si le propos apporte un élément favorable, « baissier » s'il apporte un élément défavorable, « neutre » s'il ne change rien de clair, s'il est mitigé, s'il est une simple opinion sans fait, ou s'il ne parle pas de l'activité d'une société ou de l'industrie.
+- scope : « secteur » dans tous les cas (champ requis).
+- why : une phrase française de 140 caractères au plus, en reprenant uniquement ce que dit le texte.
+Règles : aucune prédiction ; en cas de doute, « neutre ». Réponds uniquement par un tableau JSON, un objet par propos, avec le même champ i.`;
 
 export const CASES_SYSTEM = `Tu rédiges, pour la page « Finance » d'un site sur l'infrastructure de l'intelligence artificielle, trois scénarios pour une société cotée : baissier, de base, haussier. Pour chaque société (i, nom, faits), les faits sont des éléments sourcés, chacun avec une référence (ref) : « f… » = chiffres officiels, « n… » = articles déjà classés, « m… » = contexte macro.
 Renvoie, pour chaque société, trois listes de 1 à 3 points chacune (bear, base, bull). Chaque point a :
@@ -120,7 +127,7 @@ export function macroFacts(outlook, now = Date.now()) {
  * Le périmètre = les acteurs qui ont des chiffres SEC. Les libellés déjà posés ne sont jamais refaits ; les scénarios ne sont réécrits
  * que s'il y a au moins `minNew` nouveaux articles libellés (ou de nouveaux chiffres) depuis la dernière rédaction.
  */
-export async function buildFinance({ acteurs, feed, outlook, prev, now, generateLabels, generateCases, generateGeneral, stories }) {
+export async function buildFinance({ acteurs, feed, outlook, prev, now, generateLabels, generateCases, generateGeneral, generateInsiders, insiders: insiderPool, stories }) {
   const R = FIN_RULES, storyOf = storyIndex(stories), actors = (acteurs?.actors || []).filter((a) => a.fin && (a.fin.quarter || a.fin.ttm));
   if (!actors.length) return { doc: prev || null, reason: "aucune société avec chiffres SEC", stats: {} };
   const prevBy = new Map((prev?.companies || []).map((c) => [c.id, c]));
@@ -187,6 +194,30 @@ export async function buildFinance({ acteurs, feed, outlook, prev, now, generate
   gen = gen.sort((a, b) => b.ts.localeCompare(a.ts)).slice(0, R.keepGeneral).map((l, k) => (k < R.fullGeneral || !l.title ? l : { id: l.id, ts: l.ts, stance: l.stance, scope: l.scope }));
   for (const k of Object.keys(gTries)) if (!gen.some((l) => l.id === k) && !gTodo.some((i) => i.id === k)) delete gTries[k];
 
+  // 1c) insiders (posts X, déclarations) : un simple libellé de ton par propos, affiché sur la page Insiders
+  let ins = (prev?.insiders || []).filter((l) => now - Date.parse(l.ts) <= R.insiderDays * DAY);
+  const iTries = { ...(prev?.insiders_tries || {}) }, iHave = new Set(ins.map((l) => l.id)); let iLabeled = 0, iCalls = 0;
+  const iTodo = (insiderPool || []).filter((i) => i && i.id && i.ts && now - Date.parse(i.ts) <= R.insiderDays * DAY && !iHave.has(i.id) && (iTries[i.id] || 0) < R.tries).sort((a, b) => b.ts.localeCompare(a.ts));
+  if (generateInsiders) {
+    for (let off = 0; off < iTodo.length && iCalls < R.maxInsiderCalls; off += R.labelBatch, iCalls++) {
+      const batch = iTodo.slice(off, off + R.labelBatch);
+      const inputs = batch.map((it, i) => ({ i, auteur: it.who || "", texte: String(it.text || "").slice(0, 300) }));
+      let res = null;
+      try { res = await generateInsiders(inputs); } catch { res = null; }
+      if (!Array.isArray(res)) break;
+      const seen = new Set();
+      for (const r of res) {
+        const it = batch[Number(r?.i)];
+        if (!it || seen.has(r.i)) continue;
+        seen.add(r.i); iTries[it.id] = (iTries[it.id] || 0) + 1;
+        if (!STANCES.includes(r.stance)) continue;
+        ins.push({ id: it.id, ts: it.ts, stance: r.stance }); iLabeled++;
+      }
+    }
+  }
+  ins = ins.sort((a, b) => b.ts.localeCompare(a.ts)).slice(0, R.keepInsiders);
+  for (const k of Object.keys(iTries)) if (!ins.some((l) => l.id === k) && !iTodo.some((i) => i.id === k)) delete iTries[k];
+
   // 2) scénarios : sociétés avec assez d'articles libellés et de la nouveauté, les plus anciennes d'abord
   const macro = macroFacts(outlook, now);
   const sigOf = (co) => JSON.stringify([co.fund.map((f) => f.text), co.labels.slice(0, 8).map((l) => l.id)]);
@@ -222,9 +253,9 @@ export async function buildFinance({ acteurs, feed, outlook, prev, now, generate
 
   const doc = { v: 1, generated_at: new Date(now).toISOString(), note: "Scénarios et libellés rédigés par IA à partir de sources citées ; ce ne sont ni des prévisions ni un conseil en investissement.", companies: cos.map((co) => ({ id: co.id, n: co.n, c: co.c, tone: tone(co.labels, now, storyOf), fund: co.fund, labels: co.labels, tries: co.tries, cases: co.cases })) };
   doc.macro = macro;
-  doc.general = gen; doc.general_tries = gTries;
+  doc.general = gen; doc.general_tries = gTries; doc.insiders = ins; doc.insiders_tries = iTries;
   doc.market = { all: tone(gen, now, storyOf, R.genDays), macro: tone(gen.filter((l) => l.scope === "macro"), now, storyOf, R.genDays), secteur: tone(gen.filter((l) => l.scope !== "macro"), now, storyOf, R.genDays) };
   doc.week = weekRanking({ companies: doc.companies, now, storyOf, days: R.genDays });
   const same = prev && JSON.stringify({ ...prev, generated_at: 0 }) === JSON.stringify({ ...doc, generated_at: 0 });
-  return { doc: same ? prev : doc, reason: `${cos.length} société(s) ; ${labeled} libellé(s) posé(s)${rejected ? `, ${rejected} rejeté(s)` : ""} ; ${written} scénario(s) rédigé(s) ; ${gLabeled} actualité(s) générale(s) libellée(s)${gRejected ? `, ${gRejected} rejetée(s)` : ""}`, stats: { labeled, rejected, written, todo: todo.length, due: due.length, gLabeled, gRejected, gTodo: gTodo.length } };
+  return { doc: same ? prev : doc, reason: `${cos.length} société(s) ; ${labeled} libellé(s) posé(s)${rejected ? `, ${rejected} rejeté(s)` : ""} ; ${written} scénario(s) rédigé(s) ; ${gLabeled} actualité(s) générale(s) libellée(s) ; ${iLabeled} propos d'insiders libellé(s)${gRejected ? `, ${gRejected} rejetée(s)` : ""}`, stats: { labeled, rejected, written, todo: todo.length, due: due.length, gLabeled, gRejected, gTodo: gTodo.length } };
 }

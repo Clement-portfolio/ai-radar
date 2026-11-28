@@ -115,4 +115,13 @@ const g2 = await buildFinance({ acteurs, feed: gfeed, outlook, prev: g1.doc, now
 assert.equal(gcalls, 0, "déjà libellées : aucun nouvel appel");
 const g3 = await buildFinance({ acteurs, feed: gfeed, outlook, prev: g1.doc, now, generateLabels: null, generateGeneral: null, generateCases: null, stories });
 assert.equal(g3.doc.general.length, 3, "sans IA : libellés conservés");
+
+// insiders (posts X, déclarations) : un ton par propos, stance invalide ignorée, pas de nouvel appel si déjà libellé
+const pool = [{ id: "x1", ts: new Date(now - 36e5).toISOString(), who: "A", text: "Supply is tight" }, { id: "x2", ts: new Date(now - 2 * 36e5).toISOString(), who: "B", text: "Demand fading" }, { id: "x3", ts: new Date(now - 3 * 36e5).toISOString(), who: "C", text: "ok" }, { id: "old", ts: new Date(now - 20 * 864e5).toISOString(), who: "D", text: "vieux" }];
+const st = { x1: "haussier", x2: "baissier", x3: "super" };
+const i1 = await buildFinance({ acteurs, feed: gfeed, outlook, prev: null, now, generateLabels: null, generateGeneral: null, generateCases: null, stories, insiders: pool, generateInsiders: async (inp) => inp.map((x) => ({ i: x.i, stance: st[pool[x.i].id], scope: "secteur", why: "x" })) });
+assert.deepEqual(i1.doc.insiders.map((l) => l.id + ":" + l.stance), ["x1:haussier", "x2:baissier"], "stance invalide et propos trop ancien écartés");
+let icalls = 0;
+const i2 = await buildFinance({ acteurs, feed: gfeed, outlook, prev: i1.doc, now: now + 36e5, generateLabels: null, generateGeneral: null, generateCases: null, stories, insiders: pool.slice(0, 2), generateInsiders: async () => { icalls++; return []; } });
+assert.equal(icalls, 0, "déjà libellés : aucun nouvel appel"); assert.equal(i2.doc.insiders.length, 2);
 console.log("test-finance : OK");

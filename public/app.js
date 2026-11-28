@@ -9,7 +9,7 @@ var S={xfo:false,xq:"",lang:"fr",feed:[],brief:null,sec:null,market:null,layers:
 try{S.fmode=localStorage.getItem("fmode")==="1"}catch(e){}
 function fApply(){if(document.body)document.body.classList.toggle("fin",!!S.fmode);var b=document.getElementById("fbtn");if(b)b.setAttribute("aria-pressed",S.fmode?"true":"false")}
 function fSet(on){S.fmode=!!on;try{localStorage.setItem("fmode",on?"1":"0")}catch(e){}fApply()}
-function fBuild(){if(S._fi===S.fin)return;S._fi=S.fin;var m={},add=function(l){var o=m[l.id]||(m[l.id]={h:0,b:0,n:0});if(l.stance==="haussier")o.h++;else if(l.stance==="baissier")o.b++;else o.n++};((S.fin&&S.fin.companies)||[]).forEach(function(c){(c.labels||[]).forEach(add)});((S.fin&&S.fin.general)||[]).forEach(add);S.fm=m}
+function fBuild(){if(S._fi===S.fin)return;S._fi=S.fin;var m={},add=function(l){var o=m[l.id]||(m[l.id]={h:0,b:0,n:0});if(l.stance==="haussier")o.h++;else if(l.stance==="baissier")o.b++;else o.n++};((S.fin&&S.fin.companies)||[]).forEach(function(c){(c.labels||[]).forEach(add)});((S.fin&&S.fin.general)||[]).forEach(add);((S.fin&&S.fin.insiders)||[]).forEach(add);S.fm=m}
 function fAttr(ids){fBuild();var h=0,b=0,n=0;(ids||[]).forEach(function(id){var o=S.fm[id];if(o){h+=o.h;b+=o.b;n+=o.n}});if(!(h+b+n))return"";return' data-s="'+(h>b?"bull":b>h?"bear":"neu")+'"'}
 try{var ql=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang");if(ql==="en"||ql==="fr")S.lang=ql}catch(e){}
 function isEn(){return S.lang==="en"}
@@ -224,13 +224,13 @@ function groupHTML(g,arts){
   var nm=Object.keys(media).length,head=tx(g,'head')||tx(lead,'title'),sum=tx(g,'summary')||(lead.pending?"":tx(lead,'summary'))||"";
   var badge=arts.length+(en?' articles':' articles')+' · '+nm+(en?' outlets':' médias');
   var MENU='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>';
-  var subs=arts.map(function(a){return'<div class="row gsubrow i'+(a.importance||1)+'"'+fAttr([a.id])+'><span class="time">'+esc(fmtTime(a.ts))+'</span>'+ctag(a.country)+
+  var subs=arts.map(function(a){return'<div class="gsr"'+fAttr([a.id])+'><span class="time">'+esc(fmtTime(a.ts))+'</span>'+ctag(a.country)+
    '<a class="ttl" href="'+esc(link(a.url))+'" target="_blank" rel="noopener">'+esc(tx(a,'title'))+'</a><span class="rsrc">'+esc(a.source)+cdot(a.confidence)+'</span>'+
    '<a class="rtog" href="'+esc(link(a.url))+'" target="_blank" rel="noopener" aria-label="'+(en?'Read the article':'Lire l\'article')+'">'+ARW+'</a></div>'}).join("");
   return '<div class="row grp i'+imax+open+'"'+fAttr(arts.map(function(a){return a.id}))+'><span class="time">'+esc(fmtTime(arts[0].ts))+'</span>'+ctag(lead.country)+
    '<button class="ttl gt" data-toggle="'+esc(k)+'">'+esc(head)+'</button><span class="rsrc gb">'+esc(badge)+'</span>'+
    '<button class="rtog" data-toggle="'+esc(k)+'" aria-label="'+(en?'Show the articles':'Afficher les articles')+'">'+MENU+'</button>'+
-   '<div class="sum">'+(sum?'<p>'+esc(sum)+'</p>':'')+'</div></div><div class="gsub">'+subs+'</div>';
+   '<div class="sum">'+(sum?'<p>'+esc(sum)+'</p>':'')+'</div><div class="gsub">'+subs+'</div></div>';
 }
 function rFeed(){
   var el=$("v-actualites");el.classList.toggle("essmode",!!S.top);
@@ -824,7 +824,7 @@ function vList(){
   L.forEach(function(x){
     var n=x.n,d=dayKey(n.ts),k=vKey(n.url);
     if(d!==day){day=d;h+='<div class="day">'+esc(fmtDay(n.ts))+' <span>'+dc[d]+' '+(dc[d]>1?'déclarations':'déclaration')+'</span></div>'}
-    h+='<div class="vrow'+(S.open[k]?' open':'')+'"><span class="time">'+esc(fmtTime(n.ts))+'</span><span class="vwho"><a href="#acteurs/voix/'+esc(x.p.id)+'" data-vp="'+esc(x.p.id)+'">'+esc(x.p.n)+'</a><span class="small">'+esc(x.p.role)+'</span></span>'+
+    h+='<div class="vrow'+(S.open[k]?' open':'')+'"'+fAttr([n.url])+'><span class="time">'+esc(fmtTime(n.ts))+'</span><span class="vwho"><a href="#acteurs/voix/'+esc(x.p.id)+'" data-vp="'+esc(x.p.id)+'">'+esc(x.p.n)+'</a><span class="small">'+esc(x.p.role)+'</span></span>'+
      '<a class="ttl" href="'+esc(link(n.url))+'" target="_blank" rel="noopener">'+ttl(n)+'</a><span class="rsrc">'+(n.kind==="video"?"Vidéo · ":"")+esc(n.source)+'</span>'+
      '<button class="rtog" data-toggle="'+esc(k)+'" aria-label="Afficher le détail">'+ARW+'</button>'+
      '<div class="sum"><div class="meta"><span class="cat">'+esc(catL[x.p.cat]||x.p.cat)+'</span>'+imp(vImp(n))+'<a href="'+esc(link(n.url))+'" target="_blank" rel="noopener">Lire sur '+esc(n.source)+' ↗</a></div></div></div>';
@@ -862,51 +862,41 @@ function fWk(kind){
   if(id===undefined&&W&&kind==="bear"){var c=R.filter(function(x){return x.bear>=1}).sort(function(a,b){return b.bear-a.bear||(a.bull-a.bear)-(b.bull-b.bear)||a.bull-b.bull})[0];id=c&&c.id}
   return id?R.filter(function(x){return x.id===id})[0]:null;
 }
-function fHomeTile(kind){
-  var en=isEn(),bull=kind==="bull",r=fWk(kind),eb=en?"Finance · last 7 days":"Finance · 7 derniers jours",
-    ttl=bull?(en?"Most bullish news":"Le plus d’actualités haussières"):(en?"Most bearish news":"Le plus d’actualités baissières");
-  if(!r)return'<section class="tile half hpf">'+tHead(eb,ttl)+'<p class="hpsub">'+(en?"No standout company this week: not enough labelled news.":"Aucune société ne ressort cette semaine : pas assez d’actualités libellées.")+'</p><div class="hfoot"><button class="tlink" data-go="finance">'+(en?"Company ranking":"Classement des sociétés")+' ›</button><button class="arw lg" data-go="finance" aria-label="Finance">'+ARW+'</button></div></section>';
-  var t=fToneOf({haussier:r.bull,neutre:r.neu,baissier:r.bear}),n=bull?r.bull:r.bear,
-    sub=en?fPl(n,bull?"bullish story":"bearish story",bull?"bullish stories":"bearish stories")+" out of "+r.total+". Articles about the same story count once.":fPl(n,bull?"histoire haussière":"histoire baissière",bull?"histoires haussières":"histoires baissières")+" sur "+r.total+". Les articles d’une même histoire ne comptent qu’une fois.",
-    L=((bull?r.top:r.topBear)||[]).slice(0,2),
-    rows=L.map(function(x){return'<a class="fhl" href="'+esc(link(x.url))+'" target="_blank" rel="noopener"><span>'+esc((en&&x.title_en)||x.title)+'</span><i>'+esc(x.source||"")+' ↗</i></a>'}).join("");
-  return'<section class="tile half hpf" data-s="'+(bull?"bull":"bear")+'">'+tHead(eb,ttl)+'<p class="fname">'+esc(r.n)+'</p><div class="fprog">'+fTbar(t)+'</div><p class="hpsub">'+esc(sub)+'</p><div class="fhls">'+rows+'</div>'+
-   '<div class="hfoot"><button class="tlink" data-go="finance/'+esc(r.id)+'">'+(en?"Bear, base and bull cases":"Cas baissier, de base et haussier")+' ›</button><button class="arw lg" data-go="finance/'+esc(r.id)+'" aria-label="'+esc(r.n)+'">'+ARW+'</button></div></section>';
+function fRing(t,big){
+  var en=isEn(),C=2*Math.PI*44,tot=t.n,out='<circle class="rt" cx="50" cy="50" r="44"/>',CAP=9,GAP=3,
+    segs=[["baissier",t.baissier],["neutre",t.neutre],["haussier",t.haussier]].filter(function(x){return x[1]>0}),a=0,nm={baissier:en?"bearish":"baissières",neutre:en?"neutral":"neutres",haussier:en?"bullish":"haussières"};
+  if(tot)segs.forEach(function(x){
+    var len=x[1]/tot*C,ti='<title>'+x[1]+' '+nm[x[0]]+'</title>';
+    if(segs.length===1)out+='<circle cx="50" cy="50" r="44" style="stroke:'+FCOL[x[0]]+'" transform="rotate(-90 50 50)">'+ti+'</circle>';
+    else out+='<circle cx="50" cy="50" r="44" style="stroke:'+FCOL[x[0]]+'" stroke-dasharray="'+Math.max(.01,len-CAP-GAP).toFixed(2)+' '+C.toFixed(2)+'" stroke-dashoffset="'+(-(a+(CAP+GAP)/2)).toFixed(2)+'" transform="rotate(-90 50 50)">'+ti+'</circle>';
+    a+=len;
+  });
+  return'<div class="hpring fring'+(big?' big':'')+'" role="img" aria-label="'+(en?"Bearish, neutral and bullish split":"Répartition baissier, neutre, haussier")+'"><svg viewBox="0 0 100 100" aria-hidden="true">'+out+'</svg><span class="rn"><b>'+tot+'</b></span></div>';
 }
-function fHomeDuo(){return'<div class="duo fonly">'+fHomeTile("bull")+fHomeTile("bear")+'</div>'}
 function fLeg(t){var en=isEn();return'<ul class="leg">'+[["baissier",en?"Bearish":"Baissières"],["neutre",en?"Neutral":"Neutres"],["haussier",en?"Bullish":"Haussières"]].map(function(x){return'<li><i style="background:'+FCOL[x[0]]+'"></i><span>'+x[1]+'</span><b>'+t[x[0]]+'</b></li>'}).join("")+'</ul>'}
-function fDonut(t,sm){
-  var en=isEn(),R=52,r=32,c=60,tot=t.n,out="";
-  if(!tot)out='<circle cx="60" cy="60" r="42" fill="none" stroke="var(--pill)" stroke-width="20"/>';
-  else{
-    var segs=[["baissier",t.baissier],["neutre",t.neutre],["haussier",t.haussier]].filter(function(x){return x[1]>0}),a0=-Math.PI/2;
-    if(segs.length===1)out='<circle cx="60" cy="60" r="42" fill="none" stroke="'+FCOL[segs[0][0]]+'" stroke-width="20"/>';
-    else segs.forEach(function(x){
-      var a1=a0+x[1]/tot*2*Math.PI,big=(a1-a0)>Math.PI?1:0,P=function(rad,a){return(c+rad*Math.cos(a)).toFixed(2)+" "+(c+rad*Math.sin(a)).toFixed(2)};
-      out+='<path d="M'+P(R,a0)+' A'+R+' '+R+' 0 '+big+' 1 '+P(R,a1)+' L'+P(r,a1)+' A'+r+' '+r+' 0 '+big+' 0 '+P(r,a0)+' Z" style="fill:'+FCOL[x[0]]+'" stroke="var(--bg)" stroke-width="1.5"><title>'+esc(x[0])+' : '+x[1]+'</title></path>';a0=a1;
-    });
-    out+='<text x="60" y="66" text-anchor="middle" class="dn">'+tot+'</text>';
-  }
-  return'<svg class="donut fd" viewBox="0 0 120 120" role="img" aria-label="'+(en?"Bearish, neutral and bullish split":"Répartition baissier, neutre, haussier")+'">'+out+'</svg>';
-}
 function fDonTile(key,t,withGo){
-  var en=isEn(),nm=key==="macro"?"Macro":(en?"AI sector":"Secteur de l’IA"),m=FTONE[t.label]||FTONE["peu d'articles"],
-    st=t.n?(en?fPl(t.n,"story","stories"):fPl(t.n,"histoire"))+" · "+(en?"last 7 days":"7 derniers jours"):(en?"No labelled article yet":"Pas encore d’article libellé"),
-    mk=t.n>=FIN_MIN?(t.label==="haussière"?"bull":t.label==="baissière"?"bear":"neu"):"";
-  return'<section class="tile half hpm hpf fdt"'+(mk?' data-s="'+mk+'"':'')+'>'+tHead(nm,m[isEn()?1:0])+'<p class="hpsub">'+esc(st)+'</p><div class="hpbody">'+fDonut(t)+fLeg(t)+'</div>'+
+  var en=isEn(),nm=key==="macro"?"Macro":(en?"AI sector":"Secteur de l’IA");
+  return'<section class="tile half hpf fdt hpm">'+tHead(nm,en?"Last 7 days":"7 derniers jours")+'<div class="hpbody fcring">'+fRing(t,true)+fLeg(t)+'</div>'+
    (withGo?'<div class="hfoot"><button class="tlink" data-go="finance/secteur">'+(en?"Macro and sector details":"Détail macro et secteur")+' ›</button><button class="arw lg" data-go="finance/secteur" aria-label="'+esc(nm)+'">'+ARW+'</button></div>':'')+'</section>';
 }
 function fGenDuo(withGo){
   var M=(S.fin&&S.fin.market)||{},z={haussier:0,neutre:0,baissier:0,n:0,net:0,label:"peu d'articles"};
   return'<div class="duo">'+fDonTile("secteur",M.secteur||z,withGo)+fDonTile("macro",M.macro||z,withGo)+'</div>';
 }
-function fNewsBoxes(){
-  var en=isEn(),F=S.fin,W=F&&F.week;if(!F)return"";
-  var R=((W&&W.ranking)||[]).slice(0,3),M=F.market||{},z={haussier:0,neutre:0,baissier:0,n:0,net:0,label:"peu d'articles"};
-  var rows=R.map(function(r){return fLayer(r.id,r.n,fToneOf({haussier:r.bull,neutre:r.neu,baissier:r.bear}),"")}).join("")||'<p class="hpsub">'+(en?"Not enough labelled news yet.":"Pas encore assez d’actualités libellées.")+'</p>';
-  var left='<section class="tile half hpinf hpf">'+tHead(en?"Finance · last 7 days":"Finance · 7 derniers jours",en?"Most bullish companies":"Sociétés les plus haussières")+'<div class="hpl">'+rows+'</div><div class="hfoot"><button class="tlink" data-go="finance">'+(en?"Full ranking":"Classement complet")+' ›</button><button class="arw lg" data-go="finance" aria-label="Finance">'+ARW+'</button></div></section>';
-  var one=function(k,nm,t){var m=FTONE[t.label]||FTONE["peu d'articles"];return'<div class="fdon">'+fDonut(t)+'<b>'+nm+'</b><span class="ftone '+m[2]+'">'+esc(m[en?1:0])+'</span></div>'};
-  var right='<section class="tile half hpm hpf">'+tHead(en?"Macro and sector":"Macro et secteur",en?"AI in general":"L’IA en général")+'<p class="hpsub">'+(en?"How the news leans, last 7 days. Articles about the same story count once.":"De quel côté penche l’actualité, 7 derniers jours. Les articles d’une même histoire ne comptent qu’une fois.")+'</p><div class="fdons">'+one("secteur",en?"AI sector":"Secteur",M.secteur||z)+one("macro","Macro",M.macro||z)+'</div>'+fLeg(fSum(M.secteur,M.macro))+
+function fPick(kind){
+  var en=isEn(),bull=kind==="bull",r=fWk(kind),lab=bull?(en?"Most bullish news":"Le plus d’actualités haussières"):(en?"Most bearish news":"Le plus d’actualités baissières");
+  var h='<div class="fsel"><span class="fsk '+kind+'"><i></i>'+lab+'</span>';
+  if(!r)return h+'<p class="hpsub">'+(en?"No standout company this week.":"Aucune société ne ressort cette semaine.")+'</p></div>';
+  var t=fToneOf({haussier:r.bull,neutre:r.neu,baissier:r.bear});
+  return h+fLayer(r.id,r.n,t,"",true)+'</div>';
+}
+function fNewsBoxes(){return S.fin?fHomeDuo():""}
+function fHomeDuo(){
+  var en=isEn(),F=S.fin;if(!F)return"";
+  var M=F.market||{},z={haussier:0,neutre:0,baissier:0,n:0},eb=en?"Finance · last 7 days":"Finance · 7 derniers jours";
+  var left='<section class="tile half hpf fdt hpinf">'+tHead(eb,en?"Companies that stand out":"Sociétés qui ressortent")+'<div class="hpl">'+fPick("bull")+fPick("bear")+'</div><div class="hfoot"><button class="tlink" data-go="finance">'+(en?"Full ranking":"Classement complet")+' ›</button><button class="arw lg" data-go="finance" aria-label="Finance">'+ARW+'</button></div></section>';
+  var one=function(nm,t){return'<div class="fdon">'+fRing(t)+'<b>'+nm+'</b></div>'};
+  var right='<section class="tile half hpf fdt hpm">'+tHead(en?"Macro and sector":"Macro et secteur",en?"AI in general":"L’IA en général")+'<div class="fdons">'+one(en?"AI sector":"Secteur",M.secteur||z)+one("Macro",M.macro||z)+'</div>'+fLeg(fSum(M.secteur,M.macro))+
    '<div class="hfoot"><button class="tlink" data-go="finance/secteur">'+(en?"See the details":"Voir le détail")+' ›</button><button class="arw lg" data-go="finance/secteur" aria-label="'+(en?"AI in general":"L’IA en général")+'">'+ARW+'</button></div></section>';
   return'<div class="duo fonly">'+left+right+'</div>';
 }
@@ -925,7 +915,7 @@ function fBar(t){
 }
 function fTbar(t){if(!t.n)return'<span class="tbar f3"></span>';var w=function(k){return(t[k]/t.n*100).toFixed(1)+'%'};return'<span class="tbar f3" aria-hidden="true"><i class="b" style="width:'+w("baissier")+'"></i><i class="n" style="width:'+w("neutre")+'"></i><i class="h" style="width:'+w("haussier")+'"></i></span>'}
 function fCnt(t){var en=isEn(),f=function(n,a,b){return n+' '+(en?a:(n>1?b[1]:b[0]))};if(!t.n)return en?'No labelled article':'Aucune actualité libellée';return f(t.baissier,'bearish',['baissière','baissières'])+' · '+f(t.neutre,'neutral',['neutre','neutres'])+' · '+f(t.haussier,'bullish',['haussière','haussières'])}
-function fLayer(id,name,t,sub){var m=FTONE[t.label]||FTONE["peu d'articles"];return'<div class="layer"><button class="lhead" data-go="finance/'+esc(id)+'" aria-label="'+esc(name)+'"><span class="lmain"><span class="lname">'+esc(name)+'</span><span class="lstat">'+esc((sub?sub+' · ':'')+fCnt(t))+'</span></span><span class="lm">'+fTbar(t)+'<span class="tlab '+m[2]+'">'+esc(m[isEn()?1:0])+'</span></span><span class="lgo">'+ARW+'</span></button></div>'}
+function fLayer(id,name,t,sub,nolab){var m=FTONE[t.label]||FTONE["peu d'articles"];return'<div class="layer"><button class="lhead" data-go="finance/'+esc(id)+'" aria-label="'+esc(name)+'"><span class="lmain"><span class="lname">'+esc(name)+'</span><span class="lstat">'+esc((sub?sub+' · ':'')+fCnt(t))+'</span></span><span class="lm">'+fTbar(t)+(nolab?'':'<span class="tlab '+m[2]+'">'+esc(m[isEn()?1:0])+'</span>')+'</span><span class="lgo">'+ARW+'</span></button></div>'}
 function fCounts(t){return'<span class="fcnt">'+esc(fCnt(t))+'</span>'}
 function fRef(c,ref){
   var f=(c.fund||[]).filter(function(x){return x.k===ref})[0];
@@ -939,8 +929,8 @@ function fCase(c,k,ttl){
   return'<div class="fcase '+k+'"><h4>'+esc(ttl)+'</h4><ul>'+pts.map(function(p){return'<li>'+esc(p.t)+' '+fRef(c,p.ref)+'</li>'}).join("")+'</ul></div>';
 }
 function fArt(l){
-  var st=FST[l.stance]||FST.neutre;
-  return'<div class="row fa"><span class="time">'+esc(new Date(l.ts).toLocaleDateString(loc(),{day:"numeric",month:"short"}))+'</span><span class="fst '+esc(l.stance)+'">'+esc(st[isEn()?1:0])+'</span><div class="rtxt"><a class="ttl" href="'+esc(link(l.url))+'" target="_blank" rel="noopener">'+esc(tx(l,"title"))+'</a><p class="rsm">'+esc(l.why)+'</p></div><span class="rsrc">'+esc(l.source||"")+'</span></div>';
+  var sm={haussier:"bull",baissier:"bear"}[l.stance]||"neu";
+  return'<div class="row fa" data-s="'+sm+'"><span class="time">'+esc(new Date(l.ts).toLocaleDateString(loc(),{day:"numeric",month:"short"}))+'</span><div class="rtxt"><a class="ttl" href="'+esc(link(l.url))+'" target="_blank" rel="noopener">'+esc(tx(l,"title"))+'</a><p class="rsm">'+esc(l.why)+'</p></div><span class="rsrc">'+esc(l.source||"")+'</span></div>';
 }
 function fNote(){return'<p class="fnote">'+(isEn()?'Labels and scenarios are written by AI from the cited sources. They describe what the news and the filings could imply; they are not forecasts, price targets or investment advice.':'Libellés et scénarios rédigés par IA à partir des sources citées. Ils décrivent ce que les actualités et les dépôts officiels pourraient impliquer ; ce ne sont ni des prévisions, ni des objectifs de cours, ni un conseil en investissement.')+'</p>'}
 
@@ -957,7 +947,7 @@ function rFinance(){
   if(S.fco==="secteur"){el.innerHTML=fSector();return}
   var c=S.fco&&fById(S.fco);
   if(c){
-    var h='<a class="back" href="#finance">'+(en?'← All companies':'← Toutes les sociétés')+'</a><h2 class="sec">'+esc(c.n)+'</h2><p class="lede">'+fToneChip(c.tone)+' '+fCounts(c.tone)+' · '+(en?'last 30 days':'30 derniers jours')+'</p><div class="fprog fprog-c">'+fTbar(c.tone)+'</div>';
+    var h='<a class="back" href="#finance">'+(en?'← All companies':'← Toutes les sociétés')+'</a><h2 class="sec">'+esc(c.n)+'</h2><p class="lede">'+(en?'Last 30 days. Articles about the same story count once.':'30 derniers jours. Les articles d’une même histoire ne comptent qu’une fois.')+'</p><div class="hpbody fcring">'+fRing(c.tone,true)+fLeg(c.tone)+'</div>';
     if(c.cases)h+='<section class="tile">'+tHead(en?'Scenarios':'Scénarios',en?'Bear, base and bull cases':'Cas baissier, de base et haussier')+'<div class="fcases">'+fCase(c,"bear",en?'Bear':'Baissier')+fCase(c,"base",en?'Base':'De base')+fCase(c,"bull",en?'Bull':'Haussier')+'</div><p class="small">'+(en?'Written ':'Rédigé ')+esc(ago(c.cases.at))+'. '+(en?'Each point cites its source.':'Chaque point renvoie à sa source.')+'</p></section>';
     else h+='<section class="tile">'+tHead(en?'Scenarios':'Scénarios',en?'Not enough sourced material yet':'Pas encore assez de matière sourcée')+'<p class="empty">'+(en?'Scenarios are written once at least three recent articles about the company have been labelled.':'Les scénarios sont rédigés dès que trois articles récents sur la société ont été libellés.')+'</p></section>';
     h+='<section class="tile">'+tHead(en?'Fundamentals':'Fondamentaux',en?'Official figures':'Chiffres officiels')+((c.fund||[]).length?'<ul class="ffund">'+c.fund.map(function(f){return'<li>'+esc(f.text)+' '+(f.url?'<a class="fref" href="'+esc(link(f.url))+'" target="_blank" rel="noopener">'+esc(f.src||"SEC")+' ↗</a>':'')+'</li>'}).join("")+'</ul>':'<p class="empty">'+(en?'Not available':'Non disponible')+'</p>')+'<p class="small"><a href="#acteurs/'+esc(c.id)+'">'+(en?'Full company profile →':'Fiche complète de la société →')+'</a></p></section>';
@@ -1017,7 +1007,7 @@ function xHome(en){
   if(!pick.length)return'<section class="tile">'+tHead(en?'Insiders on X':'Insiders sur X',en?'What stands out on the platform':'Ce qui ressort sur la plateforme')+'<p class="empty">'+(en?'No standout post in the last 24 hours (collections run at 8 am and 8 pm, Riyadh time).':'Aucun post marquant ces dernières 24 h (collectes à 8 h et 20 h, heure de Riyad).')+'</p>'+cta("acteurs/voix/x",en?'See Insiders on X':'Voir Insiders sur X')+'</section>';
   return'<section class="tile">'+tHead(en?'Insiders on X':'Insiders sur X',en?'What stands out on the platform':'Ce qui ressort sur la plateforme')+'<div class="tgrid3">'+pick.map(function(it){
     var w=xWho(it);
-    return'<article class="tcard"><span class="kick">'+esc(w.name)+'</span><h3>'+esc(xTitle(it))+'</h3><div class="tfoot"><span>'+esc((w.role?w.role+' · ':'')+ago(it.ts))+'</span>'+arrowA(link(it.url),en?'See the post on X':'Voir le post sur X',true)+'</div></article>';
+    return'<article class="tcard"'+fAttr([it.id])+'><span class="kick">'+esc(w.name)+'</span><h3>'+esc(xTitle(it))+'</h3><div class="tfoot"><span>'+esc((w.role?w.role+' · ':'')+ago(it.ts))+'</span>'+arrowA(link(it.url),en?'See the post on X':'Voir le post sur X',true)+'</div></article>';
   }).join("")+'</div>'+cta("acteurs/voix/x",en?'See Insiders on X':'Voir Insiders sur X')+'</section>';
 }
 /* Accueil : probabilités des prochains événements du calendrier (paris Polymarket), un anneau par événement */
@@ -1046,7 +1036,7 @@ function xRow(it){
   var pLabel=it.priority?'<span class="xb">'+esc(it.priority+" · "+(pNames[it.priority]||""))+'</span>':"";
   var relay=it.kind==="rumeur"?'<span class="xb">'+(en?'Unconfirmed':'Non confirmé')+'</span>':'';
   relay+=it.media>0?'<span class="xb">'+(en?'Picked up by '+it.media+' outlet'+(it.media>1?'s':''):'Repris par '+it.media+' média'+(it.media>1?'s':''))+'</span>':'<span class="xb">'+(en?'Not yet covered by the press':'Non relayé par la presse')+'</span>';
-  return '<div class="vrow'+(S.open[k]?' open':'')+'"><span class="time">'+esc(fmtTime(it.ts))+'</span><span class="vwho"><a href="https://x.com/'+esc(it.handle)+'" target="_blank" rel="noopener">'+esc(w.name)+'</a><span class="small">'+esc(w.role||("@"+(it.handle||"?")))+'</span></span>'+
+  return '<div class="vrow'+(S.open[k]?' open':'')+'"'+fAttr([it.id])+'><span class="time">'+esc(fmtTime(it.ts))+'</span><span class="vwho"><a href="https://x.com/'+esc(it.handle)+'" target="_blank" rel="noopener">'+esc(w.name)+'</a><span class="small">'+esc(w.role||("@"+(it.handle||"?")))+'</span></span>'+
    '<a class="ttl" href="'+esc(link(it.url))+'" target="_blank" rel="noopener">'+esc(xTitle(it))+'</a><span class="rsrc">'+(it.pending?(en?'(unsorted)':'(non trié)'):'')+'</span>'+
    '<button class="rtog" data-toggle="'+esc(k)+'" aria-label="'+(en?'Show the post':'Afficher le post')+'">'+ARW+'</button>'+
    '<div class="sum"><div class="meta">'+imp(it.imp||1)+pLabel+'<span class="xb">'+esc(kd[en?1:0])+'</span>'+relay+'</div><blockquote class="xq">'+esc(body)+'</blockquote>'+
