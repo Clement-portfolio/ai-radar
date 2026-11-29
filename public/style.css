@@ -1271,12 +1271,12 @@ body.fin .gsr[data-s="neu"]{box-shadow:inset 3px 0 0 #B0B0B5;padding-left:14px;m
 
 /* ----- Mode Finance : bouton, bandes de sentiment, encadrés de tête ----- */
 .fsign{font:600 17px var(--ui);font-style:normal;line-height:1}
-body.fin [data-s="bull"]{box-shadow:inset 0 0 0 2px var(--pos)}
-body.fin [data-s="bear"]{box-shadow:inset 0 0 0 2px var(--neg)}
-body.fin [data-s="neu"]{box-shadow:inset 0 0 0 2px #B0B0B5}
-body.fin .row[data-s="bull"]:hover{box-shadow:inset 0 0 0 2px var(--pos),0 8px 24px rgba(0,0,0,.06)}
-body.fin .row[data-s="bear"]:hover{box-shadow:inset 0 0 0 2px var(--neg),0 8px 24px rgba(0,0,0,.06)}
-body.fin .row[data-s="neu"]:hover{box-shadow:inset 0 0 0 2px #B0B0B5,0 8px 24px rgba(0,0,0,.06)}
+body.fin [data-s="bull"]{box-shadow:inset 0 0 0 1px var(--pos)}
+body.fin [data-s="bear"]{box-shadow:inset 0 0 0 1px var(--neg)}
+body.fin [data-s="neu"]{box-shadow:inset 0 0 0 1px #B0B0B5}
+body.fin .row[data-s="bull"]:hover{box-shadow:inset 0 0 0 1px var(--pos),0 8px 24px rgba(0,0,0,.06)}
+body.fin .row[data-s="bear"]:hover{box-shadow:inset 0 0 0 1px var(--neg),0 8px 24px rgba(0,0,0,.06)}
+body.fin .row[data-s="neu"]:hover{box-shadow:inset 0 0 0 1px #B0B0B5,0 8px 24px rgba(0,0,0,.06)}
 .tbar.f3{display:flex}
 .tbar.f3 i{border-radius:0;height:10px}.tbar.f3 i.b{background:var(--neg)}.tbar.f3 i.n{background:#C7C7CC}.tbar.f3 i.h{background:var(--pos)}
 .tlab.bull{color:var(--pos)}.tlab.bear{color:var(--neg)}
@@ -1383,7 +1383,7 @@ body.fin #v-finance>.hpbody{--pos:#3DDC84;--neg:#FF8A8A}
 @media(max-width:800px){.fmks{grid-template-columns:1fr;gap:36px}.frk span{margin-left:28px;width:100%}}
 
 /* accueil Finance : actualités haussières / baissières (modèle des encadrés de l'accueil) */
-.tcard.fs.bull{box-shadow:inset 0 0 0 2px var(--pos)}.tcard.fs.bear{box-shadow:inset 0 0 0 2px var(--neg)}
+.tcard.fs.bull{box-shadow:inset 0 0 0 1px var(--pos)}.tcard.fs.bear{box-shadow:inset 0 0 0 1px var(--neg)}
 .fnews3 .tcard h3{font-size:20px}
 /* « Essentiel seulement » : encadrés noirs, contour de la couleur du libellé conservé */
 .rows.fess .row{background:#000}
@@ -1418,9 +1418,9 @@ body.fin .lyall .fmore summary{padding:20px 0 12px}
 .fwho{display:block;margin:0 0 2px;font-size:12.5px;font-weight:600;color:var(--mute)}
 
 /* fiche unique : couleurs de libellé aussi hors mode Finance ; texte de tête en mode Finance */
-.row[data-s="bull"]{box-shadow:inset 0 0 0 2px var(--pos)}
-.row[data-s="bear"]{box-shadow:inset 0 0 0 2px var(--neg)}
-.row[data-s="neu"]{box-shadow:inset 0 0 0 2px #B0B0B5}
+.row[data-s="bull"]{box-shadow:inset 0 0 0 1px var(--pos)}
+.row[data-s="bear"]{box-shadow:inset 0 0 0 1px var(--neg)}
+.row[data-s="neu"]{box-shadow:inset 0 0 0 1px #B0B0B5}
 .fcring.in{margin:0 auto;justify-content:center}
 body.fin #v-finance>.adesc{color:rgba(255,255,255,.82);margin-left:auto;margin-right:auto;text-align:center}
 body.fin #v-finance>.apile a{color:#fff}
