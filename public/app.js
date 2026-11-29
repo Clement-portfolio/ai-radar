@@ -918,7 +918,7 @@ function fMarketTile(){
   return'<section class="tile fmarket">'+tHead(en?"Rolling 7 days":"7 jours glissants",en?"Market":"Marché")+
     '<div class="fmks">'+fMk(en?"AI sector":"Secteur de l’IA",en?"Sector news":"Actualités du secteur",M.secteur||FZ,"#finance/secteur")+fMk("Macro",en?"Macro news":"Actualités macro",M.macro||FZ,"#finance/secteur")+
     fMk(top?top.n:"—",en?"Most bullish news":"Le plus d’actualités haussières",top?fRk(top):FZ,top?"#finance/"+top.id:"")+'</div>'+
-    cta("finance/entreprises",en?"See where the news leans":"Voir où penche l’actu")+'</section>';
+    cta("finance/secteur",en?"See macro and sector":"Voir macro et secteur")+'</section>';
 }
 function fBearTile(){
   var en=isEn(),x=fCoTop(false);
@@ -974,7 +974,7 @@ function fNewsTile(stance){
       meta=N.length>1?N.length+(en?' articles · ':' articles · ')+nm+(en?(nm>1?' outlets':' outlet'):' média'+(nm>1?'s':'')):(l.source||"");
       return'<article class="tcard fs '+cls+'"><span class="kick">'+esc(x.who.join(" · "))+'</span><h3>'+esc(tx(l,"title"))+'</h3>'+(l.why?'<p>'+esc(l.why)+'</p>':'')+
         '<div class="tfoot"><span>'+esc(meta)+' · '+esc(new Date(x.g.ts).toLocaleDateString(loc(),{day:"numeric",month:"short"}))+'</span>'+arrowA(link(l.url),en?"Read":"Lire l’article",true)+'</div></article>'}).join("")+'</div>':'<p class="empty">'+(en?"No labelled article this week.":"Aucun article libellé cette semaine.")+'</p>')+
-    cta("finance/entreprises",en?"Explore the news of listed companies":"Découvrir les actualités des entreprises cotées")+'</section>';
+    cta("finance/actualites/"+stance,bull?(en?"All bullish stories":"Toutes les actualités haussières"):(en?"All bearish stories":"Toutes les actualités baissières"))+'</section>';
 }
 function fHome(){
   var en=isEn(),F=S.fin;
@@ -1029,7 +1029,7 @@ function fArtTile(list,max){
 }
 function fArt(l){
   var sm={haussier:"bull",baissier:"bear"}[l.stance]||"neu";
-  return'<div class="row fa" data-s="'+sm+'"><span class="time">'+esc(new Date(l.ts).toLocaleDateString(loc(),{day:"numeric",month:"short"}))+'</span><div class="rtxt"><a class="ttl" href="'+esc(link(l.url))+'" target="_blank" rel="noopener">'+esc(tx(l,"title"))+'</a><p class="rsm">'+esc(l.why)+'</p></div><span class="rsrc">'+esc(l.source||"")+'</span></div>';
+  return'<div class="row fa" data-s="'+sm+'"><span class="time">'+esc(new Date(l.ts).toLocaleDateString(loc(),{day:"numeric",month:"short"}))+'</span><div class="rtxt">'+(l.who?'<span class="fwho">'+esc(l.who)+'</span>':'')+'<a class="ttl" href="'+esc(link(l.url))+'" target="_blank" rel="noopener">'+esc(tx(l,"title"))+'</a><p class="rsm">'+esc(l.why)+'</p></div><span class="rsrc">'+esc(l.source||"")+'</span></div>';
 }
 function fShift(c){var T=c.trend;if(!T||T.length<2)return"";var a=T[T.length-1],b=T[T.length-2];if(a.n<2||b.n<2)return"";var d=(a.haussier-a.baissier)/a.n-(b.haussier-b.baissier)/b.n;return d>=.3?(isEn()?"▲ improving this week":"▲ en amélioration cette semaine"):d<=-.3?(isEn()?"▼ weakening this week":"▼ en dégradation cette semaine"):""}
 function fTrendTile(c){
@@ -1065,6 +1065,15 @@ function fRisks(){
   if(oth.length)h+='<div class="fbox"><h4 class="fsub">'+(en?'Other risks flagged':'Autres risques signalés')+'</h4><ul class="ffund">'+oth.map(function(m){return'<li>'+esc(m.text.replace(/^Risque : /,""))+'</li>'}).join("")+'</ul></div>';
   return h+'<p class="fsrc">'+(en?'Articles are picked by keywords from the collected news; the explanation of each risk is general background.':'Les articles sont repérés par mots-clés dans l’actualité collectée ; l’explication de chaque risque est un rappel général.')+'</p></section>';
 }
+/* toutes les actualités libellées (sociétés, secteur, macro), avec filtres */
+function fAllNews(){
+  var en=isEn(),F=S.fin,seen={},all=[];
+  var add=function(l,who){if(!l.title||seen[l.id])return;seen[l.id]=1;var o={};for(var k in l)o[k]=l[k];o.who=who;all.push(o)};
+  ((F&&F.companies)||[]).forEach(function(c){(c.labels||[]).forEach(function(l){add(l,c.n)})});
+  ((F&&F.general)||[]).forEach(function(l){add(l,l.scope==="macro"?"Macro":(en?"AI sector":"Secteur de l’IA"))});
+  all.sort(function(a,b){return b.ts.localeCompare(a.ts)});
+  return'<a class="back" href="#finance">← Finance</a><h2 class="sec">'+(en?'Labelled news':'Actualités libellées')+'</h2><p class="lede">'+(en?'Every bullish, neutral or bearish story about listed companies, the AI sector and the macro backdrop, last 30 days.':'Toutes les actualités haussières, neutres ou baissières sur les sociétés cotées, le secteur de l’IA et la macro, 30 derniers jours.')+'</p>'+fArtTile(all,80)+fNote();
+}
 function fSector(){
   var en=isEn(),F=S.fin,gen=(F.general||[]).filter(function(l){return l.title});
   return'<a class="back" href="#finance">← Finance</a><h2 class="sec">'+(en?'Macro and AI sector':'Macro et secteur de l’IA')+'</h2><p class="lede">'+(en?'How the general news leans, last 30 days.':'De quel côté penche l’actualité générale, 30 derniers jours.')+'</p>'+fGenDuo(false)+fRisks()+fArtTile(gen,40)+fNote();
@@ -1073,6 +1082,7 @@ function rFinance(){
   var el=$("v-finance");if(!el)return;var en=isEn(),F=S.fin,cos=(F&&F.companies)||[];
   if(!cos.length){el.innerHTML='<h2 class="sec">Finance</h2><p class="empty">'+(en?'No data yet: the first scenarios appear after the next full collection.':'Pas encore de données : les premiers scénarios apparaissent après la prochaine collecte complète.')+'</p>';return}
   if(S.fco==="secteur"){el.innerHTML=fSector();return}
+  if(S.fco==="actualites"){el.innerHTML=fAllNews();return}
   if(!S.fco){el.innerHTML=fHome();return}
   var c=S.fco!=="entreprises"&&fById(S.fco);
   if(c){
@@ -1198,7 +1208,7 @@ function renderAll(){
 function show(tab){
   var parts=String(tab||"").split("/");tab=parts[0];var toRace=tab==="usa-chine";if(toRace)tab="marche";
   if(TABS.indexOf(tab)<0)tab="une";
-  if(tab==="finance"){S.fco=parts[1]||null;if(S.fin)rFinance()}
+  if(tab==="finance"){S.fco=parts[1]||null;if(S.fco==="actualites")S.ff=parts[2]==="haussier"?{bull:1}:parts[2]==="baissier"?{bear:1}:(S.ff||{});if(S.fin)rFinance()}
   if(tab==="acteurs"){S.actor=parts[1]||null;S.vsrc=(parts[1]==="voix"&&parts[2]==="x")?"x":"decl";S.arv=false;if(S.acteurs)rActeurs()}
   if(tab!=="finance")S.fback=location.hash||"#une";
   S.tab=tab;fApply();if(typeof mSet==="function")mSet(false);if(typeof sClose==="function")sClose();
