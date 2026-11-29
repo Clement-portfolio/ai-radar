@@ -1063,7 +1063,7 @@ function fRisks(){
 }
 function fSector(){
   var en=isEn(),F=S.fin,gen=(F.general||[]).filter(function(l){return l.title});
-  return'<a class="back" href="#finance">← Finance</a><h2 class="sec">'+(en?'Macro and AI sector':'Macro et secteur de l’IA')+'</h2><p class="lede">'+(en?'How the general news leans, last 30 days. Articles about the same story count once.':'De quel côté penche l’actualité générale, 30 derniers jours. Les articles d’une même histoire ne comptent qu’une fois.')+'</p>'+fGenDuo(false)+fRisks()+fArtTile(gen,40)+fNote();
+  return'<a class="back" href="#finance">← Finance</a><h2 class="sec">'+(en?'Macro and AI sector':'Macro et secteur de l’IA')+'</h2><p class="lede">'+(en?'How the general news leans, last 30 days.':'De quel côté penche l’actualité générale, 30 derniers jours.')+'</p>'+fGenDuo(false)+fRisks()+fArtTile(gen,40)+fNote();
 }
 function rFinance(){
   var el=$("v-finance");if(!el)return;var en=isEn(),F=S.fin,cos=(F&&F.companies)||[];
@@ -1072,7 +1072,7 @@ function rFinance(){
   if(!S.fco){el.innerHTML=fHome();return}
   var c=S.fco!=="entreprises"&&fById(S.fco);
   if(c){
-    var h='<a class="back" href="#finance/entreprises">'+(en?'← Listed companies':'← Sociétés cotées')+'</a><h2 class="sec">'+esc(c.n)+'</h2><p class="lede">'+(en?'Last 30 days. Articles about the same story count once.':'30 derniers jours. Les articles d’une même histoire ne comptent qu’une fois.')+'</p><div class="hpbody fcring">'+fRing(c.tone,true)+fLeg(c.tone)+'</div>';
+    var h='<a class="back" href="#finance/entreprises">'+(en?'← Listed companies':'← Sociétés cotées')+'</a><h2 class="sec">'+esc(c.n)+'</h2><p class="lede">'+(en?'Last 30 days.':'30 derniers jours.')+'</p><div class="hpbody fcring">'+fRing(c.tone,true)+fLeg(c.tone)+'</div>';
     if(c.cases)h+='<section class="tile">'+tHead(en?'Scenarios':'Scénarios',en?'Bear, base and bull cases':'Cas baissier, de base et haussier')+'<div class="fcases">'+fCase(c,"bear",en?'Bear':'Baissier')+fCase(c,"base",en?'Base':'De base')+fCase(c,"bull",en?'Bull':'Haussier')+'</div><p class="small">'+(en?'Written ':'Rédigé ')+esc(ago(c.cases.at))+'. '+(en?'Each point cites its source.':'Chaque point renvoie à sa source.')+'</p></section>';
     else h+='<section class="tile">'+tHead(en?'Scenarios':'Scénarios',en?'Not enough sourced material yet':'Pas encore assez de matière sourcée')+'<p class="empty">'+(en?'Scenarios are written once at least three recent articles about the company have been labelled.':'Les scénarios sont rédigés dès que trois articles récents sur la société ont été libellés.')+'</p></section>';
     h+=fTrendTile(c);
@@ -1083,7 +1083,7 @@ function rFinance(){
   var fk=function(c){return c.tone.label==="peu d'articles"?-9:c.tone.net};var sorted=cos.slice().sort(function(a,b){return fk(b)-fk(a)||b.tone.n-a.tone.n});
   var main=sorted.filter(function(c){return c.tone.label!=="peu d'articles"}),rest=sorted.filter(function(c){return c.tone.label==="peu d'articles"}),rowOf=function(c){return fLayer(c.id,c.n,c.tone,[CLABEL[c.c]||c.c||"",fShift(c)].filter(Boolean).join(" · "))};
   var h2='<a class="back" href="#finance">← Finance</a><h2 class="sec">'+(en?'Listed companies':'Sociétés cotées')+'</h2><p class="lede">'+(en?'For each listed company in the AI chain: how the recent news leans, and three sourced scenarios (bear, base, bull) built from official filings, company news and the macro backdrop.':'Pour chaque société cotée de la chaîne de l\'IA : de quel côté penche l\'actualité récente, et trois scénarios sourcés (baissier, de base, haussier) bâtis sur les dépôts officiels, les nouvelles de la société et le contexte macro.')+'</p>'+
-   '<section class="lyall fl"><div class="lyh"><span class="lyk">'+(en?'Listed companies':'Sociétés cotées')+'</span><h3 class="lyt">'+(en?'Where the news leans.':'Où penche l’actualité.')+'</h3></div><div class="lstack">'+main.map(rowOf).join("")+'</div>'+(rest.length?'<details class="fmore"><summary>'+(en?'Not enough news yet':'Pas encore assez d’actualités')+' ('+rest.length+')</summary><div class="lstack">'+rest.map(rowOf).join("")+'</div></details>':'')+'<p class="small" style="text-align:center;margin-top:20px">'+(en?"Last 30 days. Articles about the same story count once.":"30 derniers jours. Les articles d’une même histoire ne comptent qu’une fois.")+'</p></section>';
+   '<section class="lyall fl"><div class="lyh"><span class="lyk">'+(en?'Listed companies':'Sociétés cotées')+'</span><h3 class="lyt">'+(en?'Where the news leans.':'Où penche l’actualité.')+'</h3></div><div class="lstack">'+main.map(rowOf).join("")+'</div>'+(rest.length?'<details class="fmore"><summary>'+(en?'Not enough news yet':'Pas encore assez d’actualités')+' ('+rest.length+')</summary><div class="lstack">'+rest.map(rowOf).join("")+'</div></details>':'')+'<p class="small" style="text-align:center;margin-top:20px">'+(en?"Last 30 days.":"30 derniers jours.")+'</p></section>';
   if((F.macro||[]).length)h2+='<section class="tile">'+tHead(en?'Macro':'Macro',en?'Backdrop used in every scenario':'Contexte utilisé dans tous les scénarios')+'<ul class="ffund">'+F.macro.map(function(m){return'<li>'+esc(m.text)+'</li>'}).join("")+'</ul></section>';
   el.innerHTML=h2+fNote()+'<p class="small">'+(en?'Updated ':'Mis à jour ')+esc(ago(F.generated_at))+'.</p>';
 }
