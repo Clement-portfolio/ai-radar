@@ -1346,11 +1346,6 @@ body.fin #v-finance>.hero p,body.fin #v-finance>.lede,body.fin #v-finance>.fnote
 body.fin #v-finance .fupd{text-align:center;margin-top:8px}
 .fhero p{max-width:760px}
 /* grande tuile : principales actualités */
-.fnw{display:flex;flex-direction:column;gap:3px;padding:14px 0;border-top:1px solid var(--hair);color:var(--ink);text-decoration:none}
-.fnw:hover .fnt{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.fnk{font-size:12.5px;font-weight:600;color:var(--mute)}
-.fnt{font:600 17px/1.3 var(--display);letter-spacing:-.01em}
-.fns{font-size:13px;color:var(--mute)}
 body.fin .tile,body.fin .lyall{color:var(--ink)}
 body.fin footer,body.fin footer a,body.fin footer .small{color:rgba(255,255,255,.6)}
 body.fin .lyall{margin-bottom:24px}
@@ -1364,16 +1359,8 @@ body.fin #v-finance>.hpbody{--pos:#3DDC84;--neg:#FF8A8A}
 /* rendez-vous et risques */
 .fsub{margin:22px 0 10px;font:600 13px var(--ui);letter-spacing:.02em;text-transform:uppercase;color:var(--mute)}
 .fsub:first-of-type{margin-top:6px}
-.frisks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.frisk{background:var(--fill);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:4px;min-width:0}
-.frh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.frh b{font:600 17px/1.25 var(--display);letter-spacing:-.01em}
-.frh span{font-size:12.5px;color:var(--mute);white-space:nowrap}
-.frw{margin:2px 0 8px;font-size:14px;line-height:1.5;color:var(--ink2)}
-.frisk .fnw{padding:11px 0}
-.frisk .fnt{font-size:15px}
+.frw{margin:0 0 16px;font-size:15px;line-height:1.5;color:var(--ink2);max-width:760px}
 .fsrc{margin:18px 0 0;font-size:12.5px;line-height:1.5;color:var(--mute)}
-@media(max-width:800px){.frisks{grid-template-columns:1fr}}
 
 /* accueil Finance : encadré Marché + classements */
 .fmks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
@@ -1403,3 +1390,26 @@ body.fin #v-finance>.hpbody{--pos:#3DDC84;--neg:#FF8A8A}
 .rows.fess .row.fa .ttl{color:#fff}
 .rows.fess .row.fa .rsm,.rows.fess .row.fa .time,.rows.fess .row.fa .rsrc{color:#A1A1A6}
 .frank .tcta{margin-top:auto}
+
+/* Finance : encadrés gris sur fond noir, encadrés intérieurs blancs */
+body.fin .tile,body.fin .lyall{background:var(--fill)}
+body.fin .tcard,body.fin .fcase,body.fin .row.fa,body.fin .fbox{background:#fff}
+body.fin .arw,body.fin .lgo{background:var(--pill)}
+body.fin .layer.open .lgo{background:var(--ink)}
+body.fin .fffil{background:#fff}
+body.fin .fmk{background:#fff;border-radius:24px;padding:28px 20px 24px}
+.fbox{padding:24px 28px;border-radius:var(--r-l,24px)}
+.fbox .fsub{margin:0 0 12px}
+.frr{gap:12px}.frr>.thead{margin-bottom:16px}
+.frr .fsrc{margin:12px 0 0}
+.frr .details{margin:0;padding:0 32px}
+.frr .details[open]{padding-bottom:28px}
+.frr .details>summary{font-size:22px;min-height:84px}
+.frr .rows .row.fa{background:var(--fill)}
+body.fin .frks{gap:10px}
+body.fin .frk{background:#fff;border:0;border-radius:18px;padding:16px 22px}
+body.fin .lyall .layer{background:#fff;border:0;border-radius:24px;margin-bottom:10px;padding:0 28px}
+body.fin .lyall .layer:last-child{margin-bottom:0}
+body.fin .lyall .lhead{padding:20px 0}
+body.fin .lyall .fmore summary{padding:20px 0 12px}
+@media(min-width:721px){.lyall.fl .lhead{grid-template-columns:minmax(0,1fr) minmax(360px,50%) 44px}}
