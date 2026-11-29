@@ -882,9 +882,30 @@ function fCol(href,cap,capCls,t,name,trend){
 }
 /* accueil Finance : encadré Marché (secteur, macro, société la plus haussière), actualités, puis classements — tout sur 7 jours */
 var FZ={haussier:0,neutre:0,baissier:0,n:0,net:0,label:"peu d'articles"};
+/* 7 jours glissants, calculés dans la page à partir des libellés ; une histoire (stories.json) compte une seule fois */
+function fSmap(){
+  if(S._smapSrc!==S.stories){var m={};((S.stories&&S.stories.stories)||[]).forEach(function(st){(st.ids||[]).forEach(function(i){m[i]=st.id})});S._smap=m;S._smapSrc=S.stories}
+  return S._smap;
+}
+function fWin(labels){var lim=Date.now()-7*864e5;return(labels||[]).filter(function(l){return Date.parse(l.ts)>=lim})}
+function fGroup(labels){
+  var m=fSmap(),g={},ord=[];
+  labels.forEach(function(l){
+    var k=m[l.id]||l.id,o=g[k];
+    if(!o){o=g[k]={key:k,ts:l.ts,h:0,b:0,labels:[]};ord.push(o)}
+    if(l.stance==="haussier")o.h++;else if(l.stance==="baissier")o.b++;
+    if(l.ts>o.ts)o.ts=l.ts;o.labels.push(l);
+  });
+  ord.forEach(function(o){o.stance=o.h>o.b&&o.h*2>=o.labels.length?"haussier":o.b>o.h&&o.b*2>=o.labels.length?"baissier":"neutre"});
+  return ord;
+}
+function fTally(labels){var G=fGroup(fWin(labels)),t={haussier:0,neutre:0,baissier:0,n:G.length};G.forEach(function(x){t[x.stance]++});return t}
+function fRanking(){
+  return((S.fin&&S.fin.companies)||[]).map(function(c){var t=fTally(c.labels);return{id:c.id,n:c.n,bull:t.haussier,bear:t.baissier,neu:t.neutre,total:t.n}}).filter(function(x){return x.total>0});
+}
 function fRk(x){return{haussier:x.bull,neutre:x.neu||0,baissier:x.bear,n:x.total}}
 function fCoTop(bull){
-  var R=((S.fin&&S.fin.week&&S.fin.week.ranking)||[]).filter(function(x){return bull?x.bull>=1:x.bear>=1});
+  var R=fRanking().filter(function(x){return bull?x.bull>=1:x.bear>=1});
   R.sort(function(a,b){return bull?(b.bull-a.bull||(b.bull-b.bear)-(a.bull-a.bear)||b.total-a.total):(b.bear-a.bear||(a.bull-a.bear)-(b.bull-b.bear)||b.total-a.total)});
   return R[0]||null;
 }
@@ -892,45 +913,67 @@ function fMk(nm,sub,t,href){
   return'<div class="fmk"><h3>'+(href?'<a href="'+esc(href)+'">'+esc(nm)+'</a>':esc(nm))+'</h3>'+(sub?'<p class="fsb">'+esc(sub)+'</p>':'')+'<div class="fmr">'+fRing(t,true)+'</div>'+fLeg(t)+'</div>';
 }
 function fMarketTile(){
-  var en=isEn(),M=(S.fin&&(S.fin.marketWeek||S.fin.market))||{},top=fCoTop(true);
-  return'<section class="tile fmarket">'+tHead(en?"Last 7 days":"7 derniers jours",en?"Market":"Marché")+
+  var en=isEn(),gen=(S.fin&&S.fin.general)||[],top=fCoTop(true),
+    M={macro:fTally(gen.filter(function(l){return l.scope==="macro"})),secteur:fTally(gen.filter(function(l){return l.scope!=="macro"}))};
+  return'<section class="tile fmarket">'+tHead(en?"Rolling 7 days":"7 jours glissants",en?"Market":"Marché")+
     '<div class="fmks">'+fMk(en?"AI sector":"Secteur de l’IA",en?"Sector news":"Actualités du secteur",M.secteur||FZ)+fMk("Macro",en?"Macro news":"Actualités macro",M.macro||FZ)+
     fMk(top?top.n:"—",en?"Most bullish news":"Le plus d’actualités haussières",top?fRk(top):FZ,top?"#finance/"+top.id:"")+'</div>'+
     cta("finance/secteur",en?"See where the news leans":"Voir où penche l’actu")+'</section>';
 }
 function fBearTile(){
   var en=isEn(),x=fCoTop(false);
-  return'<section class="tile half hpf fdt hpm frank">'+tHead(en?"Last 7 days":"7 derniers jours",en?"Most bearish news":"Le plus d’actualités baissières")+
+  return'<section class="tile half hpf fdt hpm frank">'+tHead(en?"Rolling 7 days":"7 jours glissants",en?"Most bearish news":"Le plus d’actualités baissières")+
     (x?'<div class="fmks one">'+fMk(x.n,"",fRk(x),"#finance/"+x.id)+'</div>':'<p class="small mute">'+(en?"No company stands out this week":"Aucune société ne ressort cette semaine")+'</p>')+'</section>';
 }
 function fRankTile(){
-  var en=isEn(),R=((S.fin&&S.fin.week&&S.fin.week.ranking)||[]).filter(function(x){return x.bull>x.bear});
+  var en=isEn(),R=fRanking().filter(function(x){return x.bull>x.bear});
   R.sort(function(a,b){return b.bull-a.bull||(b.bull-b.bear)-(a.bull-a.bear)||b.total-a.total});
   var pl=function(n,a,b){return n+' '+(en?a:(n>1?b[1]:b[0]))};
   var rows=R.slice(0,3).map(function(x){
     var txt=pl(x.bear,'bearish',['baissière','baissières'])+' · '+pl(x.bull,'bullish',['haussière','haussières']);
     return'<a class="frk" href="#finance/'+esc(x.id)+'"><svg class="tri up" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2 13 12H1z"/></svg><b>'+esc(x.n)+'</b><span>'+txt+'</span></a>'}).join("");
-  return'<section class="tile half hpf fdt hpm frank">'+tHead(en?"Last 7 days":"7 derniers jours",en?"Ranking of the most bullish":"Classement des plus haussiers")+
+  return'<section class="tile half hpf fdt hpm frank">'+tHead(en?"Rolling 7 days":"7 jours glissants",en?"Ranking of the most bullish":"Classement des plus haussiers")+
     '<div class="frks">'+(rows||'<p class="small mute">'+(en?"No company stands out this week":"Aucune société ne ressort cette semaine")+'</p>')+'</div></section>';
 }
-/* principales actualités haussières / baissières des 7 derniers jours (sociétés, secteur, macro) */
+/* principales actualités haussières / baissières sur 7 jours glissants : une histoire = une carte, une carte par société ou thème tant que possible */
 function fTopNews(stance,n){
-  var en=isEn(),F=S.fin,imp={},seen={},out=[];
+  var en=isEn(),F=S.fin,imp={},cand={};
   (S.feed||[]).forEach(function(x){imp[x.id]=x.importance||0});
-  var add=function(l,who){if(l.stance!==stance||l.main===false||!l.title)return;var k=l.url||l.id,k2=(l.title||"").toLowerCase().replace(/\W+/g," ").trim();if(seen[k]||seen[k2])return;seen[k]=seen[k2]=1;out.push({l:l,who:who})};
-  ((F&&F.companies)||[]).forEach(function(c){(c.labels||[]).forEach(function(l){add(l,c.n)})});
-  ((F&&F.general)||[]).forEach(function(l){add(l,l.scope==="macro"?"Macro":(en?"AI sector":"Secteur"))});
-  var lim=Date.now()-7*864e5;
-  out=out.filter(function(x){return Date.parse(x.l.ts)>=lim});
-  out.sort(function(a,b){return (imp[b.l.id]||0)-(imp[a.l.id]||0)||b.l.ts.localeCompare(a.l.ts)});
-  return out.slice(0,n);
+  var take=function(labels,who){
+    fGroup(fWin(labels).filter(function(l){return l.main!==false&&l.title})).forEach(function(g){
+      if(g.stance!==stance)return;
+      var L=g.labels.filter(function(l){return l.stance===stance}).sort(function(a,b){return (imp[b.id]||0)-(imp[a.id]||0)||b.ts.localeCompare(a.ts)}),lead=L[0]||g.labels[0],c=cand[g.key];
+      if(c){if(c.who.indexOf(who)<0&&c.who.length<2)c.who.push(who);return}
+      cand[g.key]={g:g,l:lead,who:[who],imp:Math.max.apply(null,g.labels.map(function(l){return imp[l.id]||0}))};
+    });
+  };
+  ((F&&F.companies)||[]).forEach(function(c){take(c.labels||[],c.n)});
+  var gen=(F&&F.general)||[];
+  take(gen.filter(function(l){return l.scope==="macro"}),"Macro");take(gen.filter(function(l){return l.scope!=="macro"}),en?"AI sector":"Secteur");
+  var all=Object.keys(cand).map(function(k){return cand[k]}),seenT={};
+  all=all.filter(function(c){var k=(c.l.title||"").toLowerCase().replace(/\W+/g," ").trim();if(seenT[k])return false;seenT[k]=1;return true});
+  all.sort(function(a,b){return b.imp-a.imp||b.g.ts.localeCompare(a.g.ts)});
+  /* histoires proches non rapprochées par stories.json : au moins 4 mots longs en commun (titre + explication) */
+  var wd=function(c){var o={};(c.l.title+" "+(c.l.why||"")).toLowerCase().replace(/[^a-zà-ÿ0-9]+/g," ").split(" ").forEach(function(w){if(w.length>=6)o[w]=1});return o};
+  var merged=[];
+  all.forEach(function(c){
+    var w=wd(c),m=merged.filter(function(k){var n=0;for(var x in w)if(k.w[x])n++;return n>=4})[0];
+    if(m){m.g={key:m.g.key,ts:m.g.ts>c.g.ts?m.g.ts:c.g.ts,labels:m.g.labels.concat(c.g.labels)};c.who.forEach(function(x){if(m.who.indexOf(x)<0&&m.who.length<2)m.who.push(x)});for(var x in w)m.w[x]=1}
+    else{c.w=w;merged.push(c)}
+  });
+  all=merged;
+  var out=[],used={};
+  all.forEach(function(c){if(out.length<n&&!used[c.who[0]]){used[c.who[0]]=1;out.push(c)}});
+  all.forEach(function(c){if(out.length<n&&out.indexOf(c)<0)out.push(c)});
+  return out;
 }
 function fNewsTile(stance){
   var en=isEn(),bull=stance==="haussier",L=fTopNews(stance,3),cls=bull?"bull":"bear";
-  return'<section class="tile fnews3">'+tHead(en?"Last 7 days":"7 derniers jours",bull?(en?"The three main bullish stories":"Les trois principales actualités haussières"):(en?"The three main bearish stories":"Les trois principales actualités baissières"))+
-    (L.length?'<div class="tgrid3">'+L.map(function(x){var l=x.l;
-      return'<article class="tcard fs '+cls+'"><span class="kick">'+esc(x.who)+'</span><h3>'+esc(tx(l,"title"))+'</h3>'+(l.why?'<p>'+esc(l.why)+'</p>':'')+
-        '<div class="tfoot"><span>'+esc(l.source||"")+' · '+esc(new Date(l.ts).toLocaleDateString(loc(),{day:"numeric",month:"short"}))+'</span>'+arrowA(link(l.url),en?"Read":"Lire l’article",true)+'</div></article>'}).join("")+'</div>':'<p class="empty">'+(en?"No labelled article this week.":"Aucun article libellé cette semaine.")+'</p>')+
+  return'<section class="tile fnews3">'+tHead(en?"Rolling 7 days":"7 jours glissants",bull?(en?"The three main bullish stories":"Les trois principales actualités haussières"):(en?"The three main bearish stories":"Les trois principales actualités baissières"))+
+    (L.length?'<div class="tgrid3">'+L.map(function(x){var l=x.l,N=x.g.labels,med={};N.forEach(function(a){med[a.source]=1});var nm=Object.keys(med).length,
+      meta=N.length>1?N.length+(en?' articles · ':' articles · ')+nm+(en?(nm>1?' outlets':' outlet'):' média'+(nm>1?'s':'')):(l.source||"");
+      return'<article class="tcard fs '+cls+'"><span class="kick">'+esc(x.who.join(" · "))+'</span><h3>'+esc(tx(l,"title"))+'</h3>'+(l.why?'<p>'+esc(l.why)+'</p>':'')+
+        '<div class="tfoot"><span>'+esc(meta)+' · '+esc(new Date(x.g.ts).toLocaleDateString(loc(),{day:"numeric",month:"short"}))+'</span>'+arrowA(link(l.url),en?"Read":"Lire l’article",true)+'</div></article>'}).join("")+'</div>':'<p class="empty">'+(en?"No labelled article this week.":"Aucun article libellé cette semaine.")+'</p>')+
     cta("finance/entreprises",en?"Explore the news of listed companies":"Découvrir les actualités des entreprises cotées")+'</section>';
 }
 function fHome(){
