@@ -1045,10 +1045,18 @@ function fArtTile(list,max){
     '<div class="toolbar frow fffil">'+chip("bull",en?"Bullish":"Haussier")+chip("bear",en?"Bearish":"Baissier")+'<span class="sp"></span>'+chip("ess",en?"Key stories only":"Essentiel seulement")+'</div>'+
     (L.length?'<div class="rows'+(f.ess?' fess':'')+'">'+L.slice(0,max||40).map(fArt).join("")+'</div>':'<p class="empty">'+(list.length?(en?'No article matches these filters.':'Aucun article ne correspond à ces filtres.'):(en?'No labelled article yet.':'Aucun article libellé pour l’instant.'))+'</p>')+'</section>';
 }
-function fArt(l){
-  var sm={haussier:"bull",baissier:"bear"}[l.stance]||"neu";
-  return'<div class="row fa" data-s="'+sm+'"><span class="time">'+esc(new Date(l.ts).toLocaleDateString(loc(),{day:"numeric",month:"short"}))+'</span><div class="rtxt">'+(l.who?'<span class="fwho">'+esc(l.who)+'</span>':'')+'<a class="ttl" href="'+esc(link(l.url))+'" target="_blank" rel="noopener">'+esc(tx(l,"title"))+'</a><p class="rsm">'+esc(l.why)+'</p></div><span class="rsrc">'+esc(l.source||"")+'</span></div>';
+/* article libellé : même ligne que partout (rowHTML), avec le contour vert / gris / rouge du libellé */
+function fFeedIt(id){var m=S._fm;if(!m||S._fmSrc!==S.feed){m={};(S.feed||[]).forEach(function(x){m[x.id]=x});S._fm=m;S._fmSrc=S.feed}return m[id]||null}
+function fRow(l,sm){
+  var it=fFeedIt(l.id),o={};
+  if(it){for(var k in it)o[k]=it[k];if(l.why){o.why=l.why;o.why_en=l.why_en}}
+  else{o={id:l.id,ts:l.ts,country:"",title:l.title,title_en:l.title_en,url:l.url,source:l.source||"",confidence:"moyenne",importance:1,why:l.why,why_en:l.why_en,category:"",pending:false}}
+  var h=rowHTML(o);
+  if(l.who||!it)h=h.replace(/<span class="tag [^"]*">[^<]*<\/span>/,'<span class="tag">'+esc(l.who||"")+'</span>');
+  if(sm)h=h.replace('<div class="row ','<div data-s="'+sm+'" class="row ');
+  return h;
 }
+function fArt(l){return fRow(l,{haussier:"bull",baissier:"bear"}[l.stance]||"neu")}
 function fShift(c){var T=c.trend;if(!T||T.length<2)return"";var a=T[T.length-1],b=T[T.length-2];if(a.n<2||b.n<2)return"";var d=(a.haussier-a.baissier)/a.n-(b.haussier-b.baissier)/b.n;return d>=.3?(isEn()?"▲ improving this week":"▲ en amélioration cette semaine"):d<=-.3?(isEn()?"▼ weakening this week":"▼ en dégradation cette semaine"):""}
 function fTrendTile(c){
   var T=c.trend||[],mx=0;T.forEach(function(w){if(w.n>mx)mx=w.n});if(mx<2)return"";
@@ -1069,9 +1077,7 @@ var RT={
  "financement":["Financement de l’IA et valorisations","AI financing and valuations","Les investissements géants dans l’IA sont en partie financés par la dette. Un retournement des marchés ou un crédit plus cher pourrait ralentir les chantiers et faire chuter les valeurs.","The huge AI investments are partly debt-funded. A market reversal or costlier credit could slow construction and hit share prices."],
  "taux":["Taux, inflation et dollar","Rates, inflation and the dollar","Des taux élevés renchérissent le financement des data centers et pèsent sur les valorisations des valeurs technologiques.","High rates make data-center financing costlier and weigh on tech valuations."]
 };
-function fRiskRow(x){
-  return'<div class="row fa"><span class="time">'+esc(new Date(x.ts).toLocaleDateString(loc(),{day:"numeric",month:"short"}))+'</span><div class="rtxt"><a class="ttl" href="'+esc(link(x.url))+'" target="_blank" rel="noopener">'+esc(tx(x,"title"))+'</a></div><span class="rsrc">'+esc(x.source||"")+'</span></div>';
-}
+function fRiskRow(x){return fRow(x,"")}
 function fRisks(){
   var en=isEn(),F=S.fin,R=F.risks||[],M=F.macro||[],ev=M.filter(function(m){return m.text.indexOf("Risque :")!==0}),oth=M.filter(function(m){return m.text.indexOf("Risque :")===0});
   var h='<section class="tile frr">'+tHead('Macro',en?'Events and risks':'Rendez-vous et risques');

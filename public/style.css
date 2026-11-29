@@ -1386,14 +1386,15 @@ body.fin #v-finance>.hpbody{--pos:#3DDC84;--neg:#FF8A8A}
 .tcard.fs.bull{box-shadow:inset 0 0 0 2px var(--pos)}.tcard.fs.bear{box-shadow:inset 0 0 0 2px var(--neg)}
 .fnews3 .tcard h3{font-size:20px}
 /* « Essentiel seulement » : encadrés noirs, contour de la couleur du libellé conservé */
-.rows.fess .row.fa{background:#000}
-.rows.fess .row.fa .ttl{color:#fff}
-.rows.fess .row.fa .rsm,.rows.fess .row.fa .time,.rows.fess .row.fa .rsrc{color:#A1A1A6}
+.rows.fess .row{background:#000}
+.rows.fess .row .ttl,.rows.fess .row .tag{color:#fff}
+.rows.fess .row .rwhy,.rows.fess .row .time,.rows.fess .row .rsrc{color:#A1A1A6}
+.rows.fess .row .rtog{background:#2C2C2E;color:#fff}
 .frank .tcta{margin-top:auto}
 
 /* Finance : encadrés gris sur fond noir, encadrés intérieurs blancs */
 body.fin .tile,body.fin .lyall{background:var(--fill)}
-body.fin .tcard,body.fin .fcase,body.fin .row.fa,body.fin .fbox{background:#fff}
+body.fin .tcard,body.fin .fcase,body.fin .fbox{background:#fff}
 body.fin .arw,body.fin .lgo{background:var(--pill)}
 body.fin .layer.open .lgo{background:var(--ink)}
 body.fin .fffil{background:#fff}
@@ -1405,7 +1406,8 @@ body.fin .fmk{background:#fff;border-radius:24px;padding:28px 20px 24px}
 .frr .details{margin:0;padding:0 32px}
 .frr .details[open]{padding-bottom:28px}
 .frr .details>summary{font-size:22px;min-height:84px}
-.frr .rows .row.fa{background:var(--fill)}
+.frr .rows .row{background:var(--fill)}
+.frr .rows .row .rtog{background:#fff}
 body.fin .frks{gap:10px}
 body.fin .frk{background:#fff;border:0;border-radius:18px;padding:16px 22px}
 body.fin .lyall .layer{background:#fff;border:0;border-radius:24px;margin-bottom:10px;padding:0 28px}
@@ -1416,11 +1418,12 @@ body.fin .lyall .fmore summary{padding:20px 0 12px}
 .fwho{display:block;margin:0 0 2px;font-size:12.5px;font-weight:600;color:var(--mute)}
 
 /* fiche unique : couleurs de libellé aussi hors mode Finance ; texte de tête en mode Finance */
-.row.fa[data-s="bull"]{box-shadow:inset 0 0 0 2px var(--pos)}
-.row.fa[data-s="bear"]{box-shadow:inset 0 0 0 2px var(--neg)}
-.row.fa[data-s="neu"]{box-shadow:inset 0 0 0 2px #B0B0B5}
+.row[data-s="bull"]{box-shadow:inset 0 0 0 2px var(--pos)}
+.row[data-s="bear"]{box-shadow:inset 0 0 0 2px var(--neg)}
+.row[data-s="neu"]{box-shadow:inset 0 0 0 2px #B0B0B5}
 .fcring.in{margin:0 auto;justify-content:center}
 body.fin #v-finance>.adesc{color:rgba(255,255,255,.82);margin-left:auto;margin-right:auto;text-align:center}
 body.fin #v-finance>.apile a{color:#fff}
 body.fin #v-finance>.achips{justify-content:center}
 body.fin #v-finance>.lede a{color:#9CC8FF}
+.rows.fess .row .meta,.rows.fess .row .meta span,.rows.fess .row .meta .cat{color:#A1A1A6}.rows.fess .row .meta a{color:#6CB0FF}
