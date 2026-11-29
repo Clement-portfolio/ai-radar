@@ -739,10 +739,21 @@ function aRivals(a){
   }).join("");
   return'<div class="rivals"><button class="chip rvbtn'+(S.arv?' on':'')+'" data-arv="1">'+(S.arv?'Masquer les concurrents':'Découvrir les concurrents')+'</button>'+(S.arv?'<div class="rvbody">'+body+'</div>':'')+'</div>';
 }
-function aFiche(a){
+/* fiche unique d'une société : profil (chiffres, parts de marché, clients) et, si elle est cotée, où penche l'actualité (scénarios, évolution, articles libellés) */
+function fCoBlocks(c){
+  var en=isEn(),h='<section class="tile">'+tHead(en?'Last 30 days':'30 derniers jours',en?'Where the news leans':'Où penche l’actualité')+'<div class="hpbody fcring in">'+fRing(c.tone,true)+fLeg(c.tone)+'</div></section>';
+  if(c.cases)h+='<section class="tile">'+tHead(en?'Scenarios':'Scénarios',en?'Bear, base and bull cases':'Cas baissier, de base et haussier')+'<div class="fcases">'+fCase(c,"bear",en?'Bear':'Baissier')+fCase(c,"base",en?'Base':'De base')+fCase(c,"bull",en?'Bull':'Haussier')+'</div><p class="small">'+(en?'Written ':'Rédigé ')+esc(ago(c.cases.at))+'. '+(en?'Each point cites its source.':'Chaque point renvoie à sa source.')+'</p></section>';
+  else h+='<section class="tile">'+tHead(en?'Scenarios':'Scénarios',en?'Not enough sourced material yet':'Pas encore assez de matière sourcée')+'<p class="empty">'+(en?'Scenarios are written once at least three recent articles about the company have been labelled.':'Les scénarios sont rédigés dès que trois articles récents sur la société ont été libellés.')+'</p></section>';
+  return h+fTrendTile(c)+fArtTile(c.labels||[]);
+}
+function fCoOnly(c){
+  var en=isEn();
+  return'<a class="back" href="#finance/entreprises">'+(en?'← Listed companies':'← Sociétés cotées')+'</a><h2 class="sec">'+esc(c.n)+'</h2><p class="lede">'+(en?'Last 30 days.':'30 derniers jours.')+'</p>'+fCoBlocks(c)+fNote();
+}
+function coFiche(a,c,from){
   var en=isEn();
   var blocks=a.roles.map(function(r){return r.block}).filter(function(x,i,l){return l.indexOf(x)===i});
-  var h='<a class="back" href="#acteurs">← Tous les acteurs</a><h2 class="sec">'+esc(a.n)+'</h2>'+
+  var h=(from==="finance"?'<a class="back" href="#finance/entreprises">'+(en?'← Listed companies':'← Sociétés cotées')+'</a>':'<a class="back" href="#acteurs">← Tous les acteurs</a>')+'<h2 class="sec">'+esc(a.n)+'</h2>'+
    '<p class="lede">'+esc(a.pays)+(a.rank?' · '+esc(a.rank.text)+' <span class="small">('+aLink(a.rank.u,a.rank.src)+(a.rank.as_of?', '+esc(a.rank.as_of):'')+')</span>':'')+'</p>'+
    '<div class="achips">'+blocks.map(function(b){return'<span class="chip">'+esc(b)+'</span>'}).join("")+'</div>'+
    (a.desc?'<p class="adesc">'+esc(a.desc)+'</p>':'');
@@ -751,10 +762,17 @@ function aFiche(a){
   h+='<section class="tile">'+tHead('Chiffres clés',en?a.n+' in numbers':'Les chiffres de '+a.n)+'<div class="cards3">'+aFinCards(a)+'</div></section>';
   h+='<section class="tile">'+tHead('Parts de marché',en?'Against its competitors':'Face aux concurrents')+(a.markets&&a.markets.length?'<div class="cards3">'+a.markets.map(aMarketCard).join("")+'</div>':'<p class="empty">Aucune part de marché sourcée pour cet acteur.</p>')+'</section>';
   h+='<section class="tile">'+tHead('Clients principaux',en?'Who buys from it':'Qui lui achète')+aClients(a)+'</section>';
-  h+='<section class="tile">'+tHead('Actualités',en?'Latest news':'Les dernières nouvelles')+aNews(a)+'</section>';
+  var an=a;
+  if(c){
+    h+=fCoBlocks(c);
+    var seen={};(c.labels||[]).forEach(function(l){seen[l.url]=1});
+    an=Object.assign({},a,{news:(a.news||[]).filter(function(n){return!seen[n.url]})});
+  }
+  if(!c||(an.news&&an.news.length))h+='<section class="tile">'+tHead('Actualités',c?(en?'Other recent news':'Autres nouvelles récentes'):(en?'Latest news':'Les dernières nouvelles'))+aNews(an)+'</section>';
   h+=aRivals(a);
-  return h;
+  return h+(c?fNote():'');
 }
+function aFiche(a){return coFiche(a,fById(a.id),"acteurs")}
 function aTabs(on){
   return'<span class="atabs"><a class="chip'+(on==="co"?' on':'')+'" href="#acteurs">Entreprises</a><a class="chip'+(on==="vx"?' on':'')+'" href="#acteurs/voix">Insiders</a></span><span class="fsep"></span>';
 }
@@ -1085,15 +1103,7 @@ function rFinance(){
   if(S.fco==="actualites"){el.innerHTML=fAllNews();return}
   if(!S.fco){el.innerHTML=fHome();return}
   var c=S.fco!=="entreprises"&&fById(S.fco);
-  if(c){
-    var h='<a class="back" href="#finance/entreprises">'+(en?'← Listed companies':'← Sociétés cotées')+'</a><h2 class="sec">'+esc(c.n)+'</h2><p class="lede">'+(en?'Last 30 days.':'30 derniers jours.')+'</p><div class="hpbody fcring">'+fRing(c.tone,true)+fLeg(c.tone)+'</div>';
-    if(c.cases)h+='<section class="tile">'+tHead(en?'Scenarios':'Scénarios',en?'Bear, base and bull cases':'Cas baissier, de base et haussier')+'<div class="fcases">'+fCase(c,"bear",en?'Bear':'Baissier')+fCase(c,"base",en?'Base':'De base')+fCase(c,"bull",en?'Bull':'Haussier')+'</div><p class="small">'+(en?'Written ':'Rédigé ')+esc(ago(c.cases.at))+'. '+(en?'Each point cites its source.':'Chaque point renvoie à sa source.')+'</p></section>';
-    else h+='<section class="tile">'+tHead(en?'Scenarios':'Scénarios',en?'Not enough sourced material yet':'Pas encore assez de matière sourcée')+'<p class="empty">'+(en?'Scenarios are written once at least three recent articles about the company have been labelled.':'Les scénarios sont rédigés dès que trois articles récents sur la société ont été libellés.')+'</p></section>';
-    h+=fTrendTile(c);
-    h+='<section class="tile">'+tHead(en?'Fundamentals':'Fondamentaux',en?'Official figures':'Chiffres officiels')+((c.fund||[]).length?'<ul class="ffund">'+c.fund.map(function(f){return'<li>'+esc(f.text)+' '+(f.url?'<a class="fref" href="'+esc(link(f.url))+'" target="_blank" rel="noopener">'+esc(f.src||"SEC")+' ↗</a>':'')+'</li>'}).join("")+'</ul>':'<p class="empty">'+(en?'Not available':'Non disponible')+'</p>')+'<p class="small"><a href="#acteurs/'+esc(c.id)+'">'+(en?'Full company profile →':'Fiche complète de la société →')+'</a></p></section>';
-    h+=fArtTile(c.labels||[]);
-    el.innerHTML=h;return;
-  }
+  if(c){var ac=aById(c.id);el.innerHTML=ac?coFiche(ac,c,"finance"):fCoOnly(c);return}
   var fk=function(c){return c.tone.label==="peu d'articles"?-9:c.tone.net};var sorted=cos.slice().sort(function(a,b){return fk(b)-fk(a)||b.tone.n-a.tone.n});
   var main=sorted.filter(function(c){return c.tone.label!=="peu d'articles"}),rest=sorted.filter(function(c){return c.tone.label==="peu d'articles"}),rowOf=function(c){return fLayer(c.id,c.n,c.tone,[CLABEL[c.c]||c.c||"",fShift(c)].filter(Boolean).join(" · "))};
   var h2='<a class="back" href="#finance">← Finance</a><h2 class="sec">'+(en?'Listed companies':'Sociétés cotées')+'</h2><p class="lede">'+(en?'For each listed company in the AI chain: how the recent news leans, and three sourced scenarios (bear, base, bull) built from official filings, company news and the macro backdrop.':'Pour chaque société cotée de la chaîne de l\'IA : de quel côté penche l\'actualité récente, et trois scénarios sourcés (baissier, de base, haussier) bâtis sur les dépôts officiels, les nouvelles de la société et le contexte macro.')+'</p>'+
@@ -1243,11 +1253,11 @@ document.addEventListener("click",function(e){
   var ag=e.target.closest("[data-ag]");if(ag&&!ag.hasAttribute("data-go")){S.ag=ag.getAttribute("data-ag");S.ab="ALL";rActeurs();return}
   var afo=e.target.closest("[data-afo]");if(afo){S.afo=!S.afo;rActeurs();return}
   var ab=e.target.closest("[data-ab]");if(ab){S.ab=ab.getAttribute("data-ab");S.afo=false;rActeurs();return}
-  if(e.target.closest("[data-arv]")){S.arv=!S.arv;rActeurs();return}
+  if(e.target.closest("[data-arv]")){S.arv=!S.arv;if(S.tab==="finance")rFinance();else rActeurs();return}
   var t=e.target.closest("[data-tab],[data-fo],[data-c],[data-cat],[data-top],[data-ls],[data-toggle],[data-go],[data-more],[data-ff]");if(!t)return;if(t.getAttribute("data-tab")==="acteurs"){S.ag="infra";S.ab="ALL"}
   if(t.hasAttribute("data-tab"))return go(t.getAttribute("data-tab"));
   if(t.hasAttribute("data-go")){if(t.getAttribute("data-ag")){S.ag=t.getAttribute("data-ag");S.ab="ALL"}if(t.getAttribute("data-part"))chainSelect(t.getAttribute("data-part"));return go(t.getAttribute("data-go"))}
-  if(t.hasAttribute("data-ff")){var ffk=t.getAttribute("data-ff");S.ff=S.ff||{};S.ff[ffk]=!S.ff[ffk];rFinance();return}
+  if(t.hasAttribute("data-ff")){var ffk=t.getAttribute("data-ff");S.ff=S.ff||{};S.ff[ffk]=!S.ff[ffk];if(S.tab==="finance")rFinance();else rActeurs();return}
   if(t.hasAttribute("data-more")){S.limit+=120;rFeed();return}
   if(t.hasAttribute("data-fo")){var f=t.getAttribute("data-fo");S.fo=S.fo===f?null:f;rFeed();return}
   if(t.hasAttribute("data-c")){S.country=t.getAttribute("data-c");S.limit=120;S.fo=null;renderAll();return}

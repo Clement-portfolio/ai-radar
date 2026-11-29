@@ -1414,3 +1414,13 @@ body.fin .lyall .lhead{padding:20px 0}
 body.fin .lyall .fmore summary{padding:20px 0 12px}
 @media(min-width:721px){.lyall.fl .lhead{grid-template-columns:minmax(0,1fr) minmax(360px,50%) 44px}}
 .fwho{display:block;margin:0 0 2px;font-size:12.5px;font-weight:600;color:var(--mute)}
+
+/* fiche unique : couleurs de libellé aussi hors mode Finance ; texte de tête en mode Finance */
+.row.fa[data-s="bull"]{box-shadow:inset 0 0 0 2px var(--pos)}
+.row.fa[data-s="bear"]{box-shadow:inset 0 0 0 2px var(--neg)}
+.row.fa[data-s="neu"]{box-shadow:inset 0 0 0 2px #B0B0B5}
+.fcring.in{margin:0 auto;justify-content:center}
+body.fin #v-finance>.adesc{color:rgba(255,255,255,.82);margin-left:auto;margin-right:auto;text-align:center}
+body.fin #v-finance>.apile a{color:#fff}
+body.fin #v-finance>.achips{justify-content:center}
+body.fin #v-finance>.lede a{color:#9CC8FF}
