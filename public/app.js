@@ -923,7 +923,7 @@ function fMarketTile(){
 function fBearTile(){
   var en=isEn(),x=fCoTop(false);
   return'<section class="tile half hpf fdt hpm frank">'+tHead(en?"Rolling 7 days":"7 jours glissants",en?"Most bearish news":"Le plus d’actualités baissières")+
-    (x?'<div class="fmks one">'+fMk(x.n,"",fRk(x),"#finance/"+x.id)+'</div>':'<p class="small mute">'+(en?"No company stands out this week":"Aucune société ne ressort cette semaine")+'</p>')+'</section>';
+    (x?'<div class="fmks one">'+fMk(x.n,"",fRk(x),"#finance/"+x.id)+'</div>'+cta("finance/"+x.id,(en?"See ":"Consulter ")+x.n):'<p class="small mute">'+(en?"No company stands out this week":"Aucune société ne ressort cette semaine")+'</p>')+'</section>';
 }
 function fRankTile(){
   var en=isEn(),R=fRanking().filter(function(x){return x.bull>x.bear});
@@ -933,7 +933,7 @@ function fRankTile(){
     var txt=pl(x.bear,'bearish',['baissière','baissières'])+' · '+pl(x.bull,'bullish',['haussière','haussières']);
     return'<a class="frk" href="#finance/'+esc(x.id)+'"><svg class="tri up" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2 13 12H1z"/></svg><b>'+esc(x.n)+'</b><span>'+txt+'</span></a>'}).join("");
   return'<section class="tile half hpf fdt hpm frank">'+tHead(en?"Rolling 7 days":"7 jours glissants",en?"Ranking of the most bullish":"Classement des plus haussiers")+
-    '<div class="frks">'+(rows||'<p class="small mute">'+(en?"No company stands out this week":"Aucune société ne ressort cette semaine")+'</p>')+'</div></section>';
+    '<div class="frks">'+(rows||'<p class="small mute">'+(en?"No company stands out this week":"Aucune société ne ressort cette semaine")+'</p>')+'</div>'+cta("finance/entreprises",en?"See the ranking":"Consulter le classement")+'</section>';
 }
 /* principales actualités haussières / baissières sur 7 jours glissants : une histoire = une carte, une carte par société ou thème tant que possible */
 function fTopNews(stance,n){
