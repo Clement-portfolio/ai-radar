@@ -1081,7 +1081,9 @@ function fRiskRow(x){return fRow(x,"")}
 function fRisks(){
   var en=isEn(),F=S.fin,R=F.risks||[],M=F.macro||[],ev=M.filter(function(m){return m.text.indexOf("Risque :")!==0}),oth=M.filter(function(m){return m.text.indexOf("Risque :")===0});
   var h='<section class="tile frr">'+tHead('Macro',en?'Events and risks':'Rendez-vous et risques');
-  if(ev.length)h+='<div class="fbox"><h4 class="fsub">'+(en?'Upcoming events':'Rendez-vous à venir')+'</h4><ul class="ffund">'+ev.map(function(m){return'<li>'+esc(m.text)+'</li>'}).join("")+'</ul></div>';
+  if(ev.length)h+='<h4 class="fsub fev">'+(en?'Upcoming events':'Rendez-vous à venir')+'</h4><div class="tgrid3">'+ev.slice(0,3).map(function(m){
+    var k=m.text.indexOf(" : "),kind=k>0?m.text.slice(0,k):"",rest=k>0?m.text.slice(k+3):m.text,d=rest.indexOf(" — "),ttl=d>0?rest.slice(0,d):rest,det=d>0?rest.slice(d+3):"";
+    return'<article class="tcard"><span class="kick">'+esc(kind)+'</span><h3>'+esc(ttl)+'</h3>'+(det?'<p>'+esc(det)+'</p>':'')+'</article>'}).join("")+'</div>';
   R.forEach(function(r){var t=RT[r.k];if(!t)return;
     h+='<details class="details sec2 fdet"><summary><span>'+esc(en?t[1]:t[0])+'</span><em>'+r.n+(en?' articles, last 30 days':' articles, 30 derniers jours')+'</em></summary><p class="frw">'+esc(en?t[3]:t[2])+'</p>'+
       (r.items.length?'<div class="rows">'+r.items.map(fRiskRow).join("")+'</div>':'<p class="small mute">'+(en?'No article this month.':'Aucun article ce mois-ci.')+'</p>')+'</details>';
@@ -1114,7 +1116,7 @@ function rFinance(){
   var main=sorted.filter(function(c){return c.tone.label!=="peu d'articles"}),rest=sorted.filter(function(c){return c.tone.label==="peu d'articles"}),rowOf=function(c){return fLayer(c.id,c.n,c.tone,[CLABEL[c.c]||c.c||"",fShift(c)].filter(Boolean).join(" · "))};
   var h2='<a class="back" href="#finance">← Finance</a><h2 class="sec">'+(en?'Listed companies':'Sociétés cotées')+'</h2><p class="lede">'+(en?'For each listed company in the AI chain: how the recent news leans, and three sourced scenarios (bear, base, bull) built from official filings, company news and the macro backdrop.':'Pour chaque société cotée de la chaîne de l\'IA : de quel côté penche l\'actualité récente, et trois scénarios sourcés (baissier, de base, haussier) bâtis sur les dépôts officiels, les nouvelles de la société et le contexte macro.')+'</p>'+
    '<section class="lyall fl"><div class="lyh"><span class="lyk">'+(en?'Listed companies':'Sociétés cotées')+'</span><h3 class="lyt">'+(en?'Where the news leans':'Où penche l’actualité')+'</h3></div><div class="lstack">'+main.map(rowOf).join("")+'</div>'+(rest.length?'<details class="fmore"><summary>'+(en?'Not enough news yet':'Pas encore assez d’actualités')+' ('+rest.length+')</summary><div class="lstack">'+rest.map(rowOf).join("")+'</div></details>':'')+'<p class="small" style="text-align:center;margin-top:20px">'+(en?"Last 30 days.":"30 derniers jours.")+'</p></section>';
-  if((F.macro||[]).length)h2+='<section class="tile">'+tHead(en?'Macro':'Macro',en?'Backdrop used in every scenario':'Contexte utilisé dans tous les scénarios')+'<div class="fbox"><ul class="ffund">'+F.macro.map(function(m){return'<li>'+esc(m.text)+'</li>'}).join("")+'</ul></div></section>';
+  if((F.macro||[]).length)h2+='<section class="tile">'+tHead(en?'Macro':'Macro',en?'Backdrop used in every scenario':'Contexte utilisé dans tous les scénarios')+'<div class="fbox"><ul class="ffund">'+F.macro.slice(0,3).map(function(m){return'<li>'+esc(m.text)+'</li>'}).join("")+'</ul></div></section>';
   el.innerHTML=h2+fNote()+'<p class="small">'+(en?'Updated ':'Mis à jour ')+esc(ago(F.generated_at))+'.</p>';
 }
 

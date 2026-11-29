@@ -883,7 +883,7 @@ h1.page,h2.sec{font-size:clamp(36px,4.6vw,56px);letter-spacing:-.04em}
 #v-recherche .rsrcs{margin:24px 0 10px;border:0;border-radius:32px;background:#fff}
 #v-recherche .rsrcs summary{display:flex;align-items:center;justify-content:space-between;list-style:none;min-height:68px;padding:0 24px;font:600 19px var(--display);letter-spacing:-.01em;color:var(--ink);cursor:pointer}
 #v-recherche .rsrcs summary::-webkit-details-marker{display:none}
-#v-recherche .rsrcs summary::after{content:"+";display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--pill,#F0F0F3);font:400 22px var(--ui);transition:transform .3s var(--ease)}
+#v-recherche .rsrcs summary::after{content:"";flex:none;width:36px;height:36px;border-radius:50%;background:linear-gradient(currentColor,currentColor) center/14px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 14px no-repeat,var(--pill,#F0F0F3);color:var(--ink);transition:transform .3s var(--ease)}
 #v-recherche .rsrcs[open] summary::after{transform:rotate(45deg)}
 #v-recherche .rsrcs ul{padding:0 24px 24px;font-size:14px}
 #v-recherche .rsrcs li{padding:3px 0}
@@ -1009,8 +1009,8 @@ h1.page,h2.sec{font-size:clamp(36px,4.6vw,56px);letter-spacing:-.04em}
 .details>summary::before{content:none!important;display:none!important}
 .details>summary>span{flex:0 1 auto}
 .details>summary>em{flex:1 1 auto;min-width:0;margin-right:auto;font:400 15px/1.35 var(--body);letter-spacing:0;color:var(--mute)}
-.details>summary::after{content:"+";flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--pill,#F0F0F3);color:var(--ink);font:400 22px/1 var(--body);transition:transform .3s var(--ease),background .2s}
-.details>summary:hover::after{background:#E5E5EA}
+.details>summary::after{content:"";flex:none;width:36px;height:36px;border-radius:50%;background:linear-gradient(currentColor,currentColor) center/14px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 14px no-repeat,var(--pill,#F0F0F3);color:var(--ink);transition:transform .3s var(--ease),background-color .2s}
+.details>summary:hover::after{background:linear-gradient(currentColor,currentColor) center/14px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 14px no-repeat,#E5E5EA}
 .details[open]>summary::after{transform:rotate(45deg)}
 .details[open]{padding-bottom:40px}
 .details.sec2>summary{font-size:24px;min-height:84px}
@@ -1429,3 +1429,5 @@ body.fin #v-finance>.lede a{color:#9CC8FF}
 .rows.fess .row .meta,.rows.fess .row .meta span,.rows.fess .row .meta .cat{color:#A1A1A6}.rows.fess .row .meta a{color:#6CB0FF}
 /* Finance : bouton retour centré, juste au-dessus du titre */
 #v-finance .back{display:flex;width:fit-content;margin:0 auto 14px}
+.fsub.fev{margin:0 0 4px;text-align:left}
+.frr .tgrid3 .tcard{gap:10px}.frr .tgrid3 .tcard h3{font-size:19px}
