@@ -1365,10 +1365,9 @@ body.fin #v-finance>.small{text-align:center}
 body.fin #v-finance>.hpbody{--pos:#3DDC84;--neg:#FF8A8A}
 .fh2{display:flex;align-items:center;justify-content:center;gap:10px}.fh2 .ftr{width:26px;height:26px}
 
-/* filtres des articles libellés */
-.ffil{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
-.ffl{display:flex;gap:8px;flex-wrap:wrap}
-.ffil .chip.fb{border-radius:999px;font-family:var(--ui);font-size:13px;padding:7px 14px;cursor:pointer}
+/* filtres des articles libellés : barre identique à Actualités (.toolbar.frow) */
+.fffil{margin:0 0 var(--sp,16px)}
+.fffil .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
 /* rendez-vous et risques */
 .fsub{margin:22px 0 10px;font:600 13px var(--ui);letter-spacing:.02em;text-transform:uppercase;color:var(--mute)}
 .fsub:first-of-type{margin-top:6px}
@@ -1382,3 +1381,4 @@ body.fin #v-finance>.hpbody{--pos:#3DDC84;--neg:#FF8A8A}
 .frisk .fnt{font-size:15px}
 .fsrc{margin:18px 0 0;font-size:12.5px;line-height:1.5;color:var(--mute)}
 @media(max-width:800px){.frisks{grid-template-columns:1fr}}
+body.fin .fffil{background:#fff}

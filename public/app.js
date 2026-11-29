@@ -955,8 +955,8 @@ function fFilt(list){
 function fArtTile(list,max){
   var en=isEn(),f=S.ff||{},L=fFilt(list),
     chip=function(k,t){return'<button class="chip fb'+(f[k]?' on':'')+'" data-ff="'+k+'" aria-pressed="'+(f[k]?'true':'false')+'">'+t+'</button>'};
-  return'<section class="tile">'+tHead(en?'News':'Actualités',en?'Labelled articles':'Articles libellés')+
-    '<div class="ffil"><div class="ffl">'+chip("bull",en?"Bullish":"Haussier")+chip("bear",en?"Bearish":"Baissier")+'</div>'+chip("ess",en?"Key stories only":"Essentiels seulement")+'</div>'+
+  return'<div class="toolbar frow fffil">'+chip("bull",en?"Bullish":"Haussier")+chip("bear",en?"Bearish":"Baissier")+'<span class="sp"></span>'+chip("ess",en?"Key stories only":"Essentiel seulement")+'</div>'+
+    '<section class="tile">'+tHead(en?'News':'Actualités',en?'Labelled articles':'Articles libellés')+
     (L.length?'<div class="rows">'+L.slice(0,max||40).map(fArt).join("")+'</div>':'<p class="empty">'+(list.length?(en?'No article matches these filters.':'Aucun article ne correspond à ces filtres.'):(en?'No labelled article yet.':'Aucun article libellé pour l’instant.'))+'</p>')+'</section>';
 }
 function fArt(l){
