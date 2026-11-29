@@ -1382,3 +1382,21 @@ body.fin #v-finance>.hpbody{--pos:#3DDC84;--neg:#FF8A8A}
 .fsrc{margin:18px 0 0;font-size:12.5px;line-height:1.5;color:var(--mute)}
 @media(max-width:800px){.frisks{grid-template-columns:1fr}}
 body.fin .fffil{background:#fff}
+
+/* accueil Finance : encadré Marché + classements */
+.fmks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin:6px 0 22px}
+.fmk h3{margin:0 0 14px;text-align:center;font:600 20px var(--display);letter-spacing:-.01em}
+.fmk .hpbody{justify-content:center}
+.btn.fcta.blue{background:#0071E3}
+.btn.fcta.blue:hover{background:#0062C3}
+.frks{display:flex;flex-direction:column;margin-top:6px}
+.frk{display:flex;align-items:center;gap:12px;padding:15px 0;border-top:1px solid var(--hair);color:var(--ink);text-decoration:none;flex-wrap:wrap}
+.frk:first-child{border-top:0}
+.frk:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.frk b{font:600 19px var(--display);letter-spacing:-.01em}
+.frk span{margin-left:auto;font-size:13.5px;color:var(--mute);white-space:nowrap}
+.tri{width:16px;height:16px;flex:none}
+.tri.up{fill:#1C9C4A}
+.tri.dn{fill:#E0242B;transform:rotate(180deg)}
+@media(max-width:800px){.fmks{grid-template-columns:1fr;gap:28px}.frk span{margin-left:28px;width:100%}}
+.fmk .hpbody{min-height:0;height:auto}.fmks{margin-bottom:8px}

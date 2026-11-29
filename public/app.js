@@ -880,15 +880,23 @@ function fTrend(up){return'<svg class="ftr '+(up?'up':'dn')+'" viewBox="0 0 24 2
 function fCol(href,cap,capCls,t,name,trend){
   return'<div class="fdon">'+(cap?'<span class="fcap '+capCls+'"><i></i>'+cap+'</span>':'<span class="fcap"></span>')+'<a class="fdl" href="'+esc(href)+'">'+fRing(t)+'<b class="fnm">'+esc(name)+(trend||"")+'</b></a>'+fLeg(t)+'</div>';
 }
-function fPickTile(kind){
-  var en=isEn(),bull=kind==="bull",r=fWk(kind),z={haussier:0,neutre:0,baissier:0,n:0},
-    sub=bull?(en?"Most bullish news":"Le plus d’actualités haussières"):(en?"Most bearish news":"Le plus d’actualités baissières"),
-    eb=(en?"Last 7 days · ":"7 derniers jours · ")+sub;
-  var t=r?{haussier:r.bull,neutre:r.neu,baissier:r.bear,n:r.total}:z;
-  var head='<div class="thead"><span class="eb">'+esc(eb)+'</span><h2 class="fh2">'+(r?esc(r.n)+fTrend(bull):'—')+'</h2></div>';
-  var body='<div class="hpbody fcring">'+fRing(t,true)+fLeg(t)+'</div>'+(r?'':'<p class="small mute">'+(en?"No standout company this week":"Aucune société ne ressort cette semaine")+'</p>');
-  var foot=r?'<div class="hfoot"><button class="tlink" data-go="finance/'+esc(r.id)+'">'+(en?"See the company":"Voir la société")+' ›</button><button class="arw lg" data-go="finance/'+esc(r.id)+'" aria-label="'+esc(r.n)+'">'+ARW+'</button></div>':'';
-  return'<section class="tile half hpf fdt hpm">'+head+body+foot+'</section>';
+/* accueil Finance : un seul encadré pour Secteur et Macro, puis les 3 sociétés les plus marquées de chaque côté */
+function fMarketTile(){
+  var en=isEn(),M=(S.fin&&S.fin.market)||{},z={haussier:0,neutre:0,baissier:0,n:0,net:0,label:"peu d'articles"},
+    col=function(nm,t){return'<div class="fmk"><h3>'+esc(nm)+'</h3><div class="hpbody fcring">'+fRing(t,true)+fLeg(t)+'</div></div>'};
+  return'<section class="tile fmarket">'+tHead(en?"Last 30 days":"30 derniers jours",en?"AI sector and macro":"Secteur de l’IA et macro")+
+    '<div class="fmks">'+col(en?"AI sector":"Secteur de l’IA",M.secteur||z)+col("Macro",M.macro||z)+'</div>'+
+    '<div class="fctaw"><button class="btn fcta blue" data-go="finance/secteur">'+(en?"See where the news leans":"Voir où penche l’actu")+' ›</button></div></section>';
+}
+function fRankTile(kind){
+  var en=isEn(),bull=kind==="bull",R=((S.fin&&S.fin.week&&S.fin.week.ranking)||[]).filter(function(x){return bull?x.bull>x.bear:x.bear>x.bull});
+  R.sort(function(a,b){return bull?(b.bull-a.bull||(b.bull-b.bear)-(a.bull-a.bear)||b.total-a.total):(b.bear-a.bear||(a.bull-a.bear)-(b.bull-b.bear)||b.total-a.total)});
+  var pl=function(n,a,b){return n+' '+(en?a[1]:(n>1?b[1]:b[0]))};
+  var rows=R.slice(0,3).map(function(x){
+    var txt=pl(x.bear,['bearish','bearish'],['baissière','baissières'])+' · '+pl(x.bull,['bullish','bullish'],['haussière','haussières']);
+    return'<a class="frk" href="#finance/'+esc(x.id)+'"><svg class="tri '+(bull?'up':'dn')+'" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2 13 12H1z"/></svg><b>'+esc(x.n)+'</b><span>'+txt+'</span></a>'}).join("");
+  return'<section class="tile half hpf fdt hpm frank">'+tHead(en?"Last 7 days":"7 derniers jours",bull?(en?"Most bullish":"Les plus en hausse"):(en?"Most bearish":"Les plus en baisse"))+
+    '<div class="frks">'+(rows||'<p class="small mute">'+(en?"No company stands out this week":"Aucune société ne ressort cette semaine")+'</p>')+'</div></section>';
 }
 /* principales actualités haussières / baissières des 7 derniers jours (sociétés, secteur, macro) */
 function fTopNews(stance,n){
@@ -910,7 +918,7 @@ function fNewsCol(stance){
 function fHome(){
   var en=isEn(),F=S.fin;
   var h='<section class="hero fhero"><span class="hdate">'+esc(fmtDay(F.generated_at||new Date().toISOString()))+'</span><h1>Finance</h1><p>'+(en?'Which way the AI news leans, in general and company by company.':'De quel côté penche l’actualité de l’IA, en général et société par société.')+'</p></section>';
-  h+=fGenDuo(true)+'<div class="duo">'+fPickTile("bear")+fPickTile("bull")+'</div>';
+  h+=fMarketTile()+'<div class="duo">'+fRankTile("bear")+fRankTile("bull")+'</div>';
   h+='<section class="tile fnews">'+tHead(en?"Last 7 days":"7 derniers jours",en?"Main bearish and bullish news":"Principales actualités baissières et haussières")+'<div class="fncols">'+fNewsCol("baissier")+fNewsCol("haussier")+'</div><div class="fctaw"><button class="btn fcta" data-go="finance/entreprises">'+(en?"Explore the news of listed companies":"Découvrir les actualités des entreprises cotées")+' ›</button></div></section>';
   return h+fNote()+'<p class="small fupd">'+(en?'Updated ':'Mis à jour ')+esc(ago(F.generated_at))+'.</p>';
 }
