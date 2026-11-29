@@ -1355,12 +1355,10 @@ body.fin #v-finance .fupd{text-align:center;margin-top:8px}
 .fnt{font:600 17px/1.3 var(--display);letter-spacing:-.01em}
 .fns{font-size:13px;color:var(--mute)}
 .fctaw{display:flex;justify-content:center;margin-top:4px}
-.btn.fcta{background:#fff;color:#000;border:0;border-radius:999px;min-height:52px;padding:0 28px;font:500 17px var(--ui);cursor:pointer}
-.btn.fcta:hover{background:#E5E5EA}
+.btn.fcta{background:#000;color:#fff;border:0;border-radius:999px;min-height:52px;padding:0 28px;font:500 17px var(--ui);cursor:pointer}
+.btn.fcta:hover{background:#2C2C2E}
 @media(max-width:800px){.fncols{grid-template-columns:1fr;gap:28px}.btn.fcta{width:100%;padding:12px 20px;line-height:1.3}}
-body.fin .tile,body.fin .lyall{--card:#1C1C1E;--ink:#fff;--ink2:#D1D1D6;--mute:#A1A1A6;--hair:rgba(255,255,255,.16);--fill:#2C2C2E;--fill2:#2C2C2E;--pill:#3A3A3C;--pos:#3DDC84;--neg:#FF6B6B;--accent-ink:#6CB0FF;--accent:#6CB0FF;background:#1C1C1E;color:#fff}
-body.fin .fmore summary{color:#6CB0FF}
-body.fin .arw,body.fin .arw.lg{background:#2C2C2E;color:#fff}
+body.fin .tile,body.fin .lyall{color:var(--ink)}
 body.fin footer,body.fin footer a,body.fin footer .small{color:rgba(255,255,255,.6)}
 body.fin .lyall{margin-bottom:24px}
 body.fin #v-finance>.small{text-align:center}
@@ -1371,7 +1369,6 @@ body.fin #v-finance>.hpbody{--pos:#3DDC84;--neg:#FF8A8A}
 .ffil{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
 .ffl{display:flex;gap:8px;flex-wrap:wrap}
 .ffil .chip.fb{border-radius:999px;font-family:var(--ui);font-size:13px;padding:7px 14px;cursor:pointer}
-body.fin .chip.on{background:#fff;border-color:#fff;color:#000}
 /* rendez-vous et risques */
 .fsub{margin:22px 0 10px;font:600 13px var(--ui);letter-spacing:.02em;text-transform:uppercase;color:var(--mute)}
 .fsub:first-of-type{margin-top:6px}
