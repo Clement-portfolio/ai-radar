@@ -1346,18 +1346,11 @@ body.fin #v-finance>.hero p,body.fin #v-finance>.lede,body.fin #v-finance>.fnote
 body.fin #v-finance .fupd{text-align:center;margin-top:8px}
 .fhero p{max-width:760px}
 /* grande tuile : principales actualités */
-.fncols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
-.fncol{display:flex;flex-direction:column;gap:6px;min-width:0}
-.fncol .fcap{justify-content:flex-start;min-height:0;margin-bottom:6px;font-size:14px}
 .fnw{display:flex;flex-direction:column;gap:3px;padding:14px 0;border-top:1px solid var(--hair);color:var(--ink);text-decoration:none}
 .fnw:hover .fnt{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .fnk{font-size:12.5px;font-weight:600;color:var(--mute)}
 .fnt{font:600 17px/1.3 var(--display);letter-spacing:-.01em}
 .fns{font-size:13px;color:var(--mute)}
-.fctaw{display:flex;justify-content:center;margin-top:4px}
-.btn.fcta{background:#000;color:#fff;border:0;border-radius:999px;min-height:52px;padding:0 28px;font:500 17px var(--ui);cursor:pointer}
-.btn.fcta:hover{background:#2C2C2E}
-@media(max-width:800px){.fncols{grid-template-columns:1fr;gap:28px}.btn.fcta{width:100%;padding:12px 20px;line-height:1.3}}
 body.fin .tile,body.fin .lyall{color:var(--ink)}
 body.fin footer,body.fin footer a,body.fin footer .small{color:rgba(255,255,255,.6)}
 body.fin .lyall{margin-bottom:24px}
@@ -1366,7 +1359,7 @@ body.fin #v-finance>.hpbody{--pos:#3DDC84;--neg:#FF8A8A}
 .fh2{display:flex;align-items:center;justify-content:center;gap:10px}.fh2 .ftr{width:26px;height:26px}
 
 /* filtres des articles libellés : barre identique à Actualités (.toolbar.frow) */
-.fffil{margin:0 0 var(--sp,16px)}
+.fffil{margin:0;position:static}
 .fffil .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
 /* rendez-vous et risques */
 .fsub{margin:22px 0 10px;font:600 13px var(--ui);letter-spacing:.02em;text-transform:uppercase;color:var(--mute)}
@@ -1381,14 +1374,16 @@ body.fin #v-finance>.hpbody{--pos:#3DDC84;--neg:#FF8A8A}
 .frisk .fnt{font-size:15px}
 .fsrc{margin:18px 0 0;font-size:12.5px;line-height:1.5;color:var(--mute)}
 @media(max-width:800px){.frisks{grid-template-columns:1fr}}
-body.fin .fffil{background:#fff}
 
 /* accueil Finance : encadré Marché + classements */
-.fmks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin:6px 0 22px}
-.fmk h3{margin:0 0 14px;text-align:center;font:600 20px var(--display);letter-spacing:-.01em}
-.fmk .hpbody{justify-content:center}
-.btn.fcta.blue{background:#0071E3}
-.btn.fcta.blue:hover{background:#0062C3}
+.fmks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.fmks.one{grid-template-columns:1fr}
+.fmk{display:flex;flex-direction:column;align-items:center;min-width:0}
+.fmk h3{margin:0;text-align:center;font:600 22px/1.2 var(--display);letter-spacing:-.01em}
+.fmk h3 a{color:inherit;text-decoration:none}.fmk h3 a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.fmk .fsb{margin:4px 0 0;text-align:center;font-size:14px;color:var(--mute)}
+.fmr{margin:18px 0 6px}
+.fmk .leg{width:100%;max-width:240px;margin-top:10px;font-size:15px}.fmk .leg li{padding:4px 0}.fmk .leg b{font-family:var(--ui);font-size:14px;font-weight:500}
 .frks{display:flex;flex-direction:column;margin-top:6px}
 .frk{display:flex;align-items:center;gap:12px;padding:15px 0;border-top:1px solid var(--hair);color:var(--ink);text-decoration:none;flex-wrap:wrap}
 .frk:first-child{border-top:0}
@@ -1398,5 +1393,12 @@ body.fin .fffil{background:#fff}
 .tri{width:16px;height:16px;flex:none}
 .tri.up{fill:#1C9C4A}
 .tri.dn{fill:#E0242B;transform:rotate(180deg)}
-@media(max-width:800px){.fmks{grid-template-columns:1fr;gap:28px}.frk span{margin-left:28px;width:100%}}
-.fmk .hpbody{min-height:0;height:auto}.fmks{margin-bottom:8px}
+@media(max-width:800px){.fmks{grid-template-columns:1fr;gap:36px}.frk span{margin-left:28px;width:100%}}
+
+/* accueil Finance : actualités haussières / baissières (modèle des encadrés de l'accueil) */
+.tcard.fs.bull{box-shadow:inset 0 3px 0 var(--pos)}.tcard.fs.bear{box-shadow:inset 0 3px 0 var(--neg)}
+.fnews3 .tcard h3{font-size:20px}
+/* « Essentiel seulement » : encadrés noirs, contour de la couleur du libellé conservé */
+.rows.fess .row.fa{background:#000}
+.rows.fess .row.fa .ttl{color:#fff}
+.rows.fess .row.fa .rsm,.rows.fess .row.fa .time,.rows.fess .row.fa .rsrc{color:#A1A1A6}

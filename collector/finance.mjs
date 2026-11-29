@@ -298,6 +298,7 @@ export async function buildFinance({ acteurs, feed, outlook, prev, now, generate
   doc.macro = macro;
   doc.general = gen; doc.general_tries = gTries; doc.insiders = ins; doc.insiders_tries = iTries;
   doc.market = { all: tone(gen, now, storyOf, R.marketDays), macro: tone(gen.filter((l) => l.scope === "macro"), now, storyOf, R.marketDays), secteur: tone(gen.filter((l) => l.scope !== "macro"), now, storyOf, R.marketDays) };
+  doc.marketWeek = { all: tone(gen, now, storyOf, R.genDays), macro: tone(gen.filter((l) => l.scope === "macro"), now, storyOf, R.genDays), secteur: tone(gen.filter((l) => l.scope !== "macro"), now, storyOf, R.genDays) };
   doc.risks = macroRisks(feed, now);
   doc.week = weekRanking({ companies: doc.companies, now, storyOf, days: R.genDays });
   const same = prev && JSON.stringify({ ...prev, generated_at: 0 }) === JSON.stringify({ ...doc, generated_at: 0 });
