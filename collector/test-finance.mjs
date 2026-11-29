@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { buildFinance, fundamentals, tone, companyArticles, macroFacts, FIN_RULES, storyIndex, groupLabels, weekRanking, weekTrend, LV } from "./finance.mjs";
+import { macroRisks, buildFinance, fundamentals, tone, companyArticles, macroFacts, FIN_RULES, storyIndex, groupLabels, weekRanking, weekTrend, LV } from "./finance.mjs";
 
 const now = Date.parse("2026-11-28T12:00:00Z"), iso = (d) => new Date(now - d * 864e5).toISOString();
 const fin = { quarter: { end: "2026-09-30", value: 127577000000, qoq: 6.5, yoy: 24.7, url: "https://sec.example/q", src: "SEC (10-Q)" }, ttm: { value: 471098000000, end: "2026-09-30" }, capex: { value: 159804000000, end: "2026-09-30", form: "10-Q", url: "https://sec.example/c" } };
@@ -146,4 +146,16 @@ const feedA = { items: [art("an1", 1, "Anthropic lève des fonds", "Le titre ANT
 const rA = await buildFinance({ acteurs: { actors: [{ id: "anthropic", n: "Anthropic", c: "US", news: [] }, { id: "privee", n: "Privee", c: "US" }] }, feed: feedA, outlook, prev: null, now, generateLabels: labelsFor(["haussier"]), generateCases: null });
 assert.deepEqual(rA.doc.companies.map((c) => c.id), ["anthropic"]);
 assert.equal(rA.doc.companies[0].labels.length, 1);
+// risques structurels : repérage par thème sur 30 jours, importance d'abord, articles trop anciens ignorés
+{
+  const mk = (id, days, title, imp = 2) => ({ id, ts: new Date(now - days * 864e5).toISOString(), title, summary: "", importance: imp, url: "https://x/" + id, source: "S" });
+  const R = macroRisks({ items: [mk("a", 1, "Les démocrates reprennent la Chambre des représentants", 2), mk("b", 2, "TSMC alerte sur le détroit de Taïwan", 3), mk("c", 3, "Moratoire sur les data centers dans un comté", 1), mk("d", 40, "Taiwan strait crisis", 3), mk("e", 4, "Météo sans rapport", 3)] }, now);
+  const by = Object.fromEntries(R.map((r) => [r.k, r]));
+  assert.equal(R.length, 6);
+  assert.deepEqual(by["us-politique"].items.map((i) => i.id), ["a"]);
+  assert.deepEqual(by["taiwan"].items.map((i) => i.id), ["b"]);
+  assert.equal(by["taiwan"].n, 1);
+  assert.deepEqual(by["datacenters"].items.map((i) => i.id), ["c"]);
+  assert.equal(by["taux"].n, 0);
+}
 console.log("test-finance : OK");

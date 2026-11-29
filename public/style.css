@@ -1330,15 +1330,15 @@ body.fin .row[data-s="neu"]:hover{box-shadow:inset 0 0 0 2px #B0B0B5,0 8px 24px 
 .fmore[open] summary::after{transform:rotate(90deg)}
 
 /* ----- Finance : page unique à fond bleu ----- */
-body.fin{--bg:#0A47C2;--fin-ink:#fff;background:#0A47C2;color:#fff}
-body.fin .top{background:rgba(10,71,194,.78);border-bottom-color:rgba(255,255,255,.2)}
+body.fin{--bg:#000;--fin-ink:#fff;background:#000;color:#fff}
+body.fin .top{background:rgba(0,0,0,.82);border-bottom-color:rgba(255,255,255,.16)}
 body.fin .logo,body.fin button.logo{color:#fff}
-body.fin .logo span,body.fin button.logo span{color:#BCD2FF}
+body.fin .logo span,body.fin button.logo span{color:#6CB0FF}
 body.fin .hbtn{color:#fff}
 body.fin .hbtn:hover{background:rgba(255,255,255,.14)}
 body.fin #mbtn,body.fin #fbtn{color:var(--ink)}
-body.fin #mbtn[aria-expanded="true"]{background:#fff;color:#0A47C2}
-body.fin #fbtn[aria-pressed="true"],body.fin #fbtn[aria-pressed="true"]:hover{background:#000;color:#fff;box-shadow:none}
+body.fin #mbtn[aria-expanded="true"]{background:#fff;color:#000}
+body.fin #fbtn[aria-pressed="true"],body.fin #fbtn[aria-pressed="true"]:hover{background:#000;color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.55)}
 body.fin #v-finance>.hero h1,body.fin #v-finance>.hero p,body.fin #v-finance>.hero .hdate,
 body.fin #v-finance>.sec,body.fin #v-finance>.lede,body.fin #v-finance>.fnote,
 body.fin #v-finance>.small{color:#fff}
@@ -1358,11 +1358,30 @@ body.fin #v-finance .fupd{text-align:center;margin-top:8px}
 .btn.fcta{background:#fff;color:#000;border:0;border-radius:999px;min-height:52px;padding:0 28px;font:500 17px var(--ui);cursor:pointer}
 .btn.fcta:hover{background:#E5E5EA}
 @media(max-width:800px){.fncols{grid-template-columns:1fr;gap:28px}.btn.fcta{width:100%;padding:12px 20px;line-height:1.3}}
-body.fin .tile,body.fin .lyall{--card:#000;--ink:#fff;--ink2:#D1D1D6;--mute:#A1A1A6;--hair:rgba(255,255,255,.16);--fill:#1C1C1E;--fill2:#1C1C1E;--pill:#2C2C2E;--pos:#3DDC84;--neg:#FF6B6B;--accent-ink:#6CB0FF;--accent:#6CB0FF;background:#000;color:#fff}
+body.fin .tile,body.fin .lyall{--card:#1C1C1E;--ink:#fff;--ink2:#D1D1D6;--mute:#A1A1A6;--hair:rgba(255,255,255,.16);--fill:#2C2C2E;--fill2:#2C2C2E;--pill:#3A3A3C;--pos:#3DDC84;--neg:#FF6B6B;--accent-ink:#6CB0FF;--accent:#6CB0FF;background:#1C1C1E;color:#fff}
 body.fin .fmore summary{color:#6CB0FF}
-body.fin .arw,body.fin .arw.lg{background:#1C1C1E;color:#fff}
-body.fin footer,body.fin footer a,body.fin footer .small{color:rgba(255,255,255,.75)}
+body.fin .arw,body.fin .arw.lg{background:#2C2C2E;color:#fff}
+body.fin footer,body.fin footer a,body.fin footer .small{color:rgba(255,255,255,.6)}
 body.fin .lyall{margin-bottom:24px}
 body.fin #v-finance>.small{text-align:center}
 body.fin #v-finance>.hpbody{--pos:#3DDC84;--neg:#FF8A8A}
 .fh2{display:flex;align-items:center;justify-content:center;gap:10px}.fh2 .ftr{width:26px;height:26px}
+
+/* filtres des articles libellés */
+.ffil{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.ffl{display:flex;gap:8px;flex-wrap:wrap}
+.ffil .chip.fb{border-radius:999px;font-family:var(--ui);font-size:13px;padding:7px 14px;cursor:pointer}
+body.fin .chip.on{background:#fff;border-color:#fff;color:#000}
+/* rendez-vous et risques */
+.fsub{margin:22px 0 10px;font:600 13px var(--ui);letter-spacing:.02em;text-transform:uppercase;color:var(--mute)}
+.fsub:first-of-type{margin-top:6px}
+.frisks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.frisk{background:var(--fill);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.frh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.frh b{font:600 17px/1.25 var(--display);letter-spacing:-.01em}
+.frh span{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.frw{margin:2px 0 8px;font-size:14px;line-height:1.5;color:var(--ink2)}
+.frisk .fnw{padding:11px 0}
+.frisk .fnt{font-size:15px}
+.fsrc{margin:18px 0 0;font-size:12.5px;line-height:1.5;color:var(--mute)}
+@media(max-width:800px){.frisks{grid-template-columns:1fr}}

@@ -869,7 +869,7 @@ function fRing(t,big){
 function fLeg(t){var en=isEn();return'<ul class="leg">'+[["baissier",en?"Bearish":"Baissières"],["neutre",en?"Neutral":"Neutres"],["haussier",en?"Bullish":"Haussières"]].map(function(x){return'<li><i style="background:'+FCOL[x[0]]+'"></i><span>'+x[1]+'</span><b>'+t[x[0]]+'</b></li>'}).join("")+'</ul>'}
 function fDonTile(key,t,withGo){
   var en=isEn(),nm=key==="macro"?"Macro":(en?"AI sector":"Secteur de l’IA");
-  return'<section class="tile half hpf fdt hpm">'+tHead(en?"Last 7 days":"7 derniers jours",nm)+'<div class="hpbody fcring">'+fRing(t,true)+fLeg(t)+'</div>'+
+  return'<section class="tile half hpf fdt hpm">'+tHead(en?"Last 30 days":"30 derniers jours",nm)+'<div class="hpbody fcring">'+fRing(t,true)+fLeg(t)+'</div>'+
    (withGo?'<div class="hfoot"><button class="tlink" data-go="finance/secteur">'+(en?"Macro and sector details":"Détail macro et secteur")+' ›</button><button class="arw lg" data-go="finance/secteur" aria-label="'+esc(nm)+'">'+ARW+'</button></div>':'')+'</section>';
 }
 function fGenDuo(withGo){
@@ -942,6 +942,23 @@ function fCase(c,k,ttl){
   var pts=(c.cases&&c.cases[k])||[];
   return'<div class="fcase '+k+'"><h4>'+esc(ttl)+'</h4><ul>'+pts.map(function(p){return'<li>'+esc(p.t)+' '+fRef(c,p.ref)+'</li>'}).join("")+'</ul></div>';
 }
+/* filtre des articles libellés : Haussier / Baissier à gauche, Essentiels seulement à droite */
+function fFilt(list){
+  var f=S.ff||{},imp={};
+  if(f.ess)(S.feed||[]).forEach(function(x){imp[x.id]=x.importance||0});
+  return list.filter(function(l){
+    if((f.bull||f.bear)&&!((f.bull&&l.stance==="haussier")||(f.bear&&l.stance==="baissier")))return false;
+    if(f.ess&&!(imp[l.id]>=3))return false;
+    return true;
+  });
+}
+function fArtTile(list,max){
+  var en=isEn(),f=S.ff||{},L=fFilt(list),
+    chip=function(k,t){return'<button class="chip fb'+(f[k]?' on':'')+'" data-ff="'+k+'" aria-pressed="'+(f[k]?'true':'false')+'">'+t+'</button>'};
+  return'<section class="tile">'+tHead(en?'News':'Actualités',en?'Labelled articles':'Articles libellés')+
+    '<div class="ffil"><div class="ffl">'+chip("bull",en?"Bullish":"Haussier")+chip("bear",en?"Bearish":"Baissier")+'</div>'+chip("ess",en?"Key stories only":"Essentiels seulement")+'</div>'+
+    (L.length?'<div class="rows">'+L.slice(0,max||40).map(fArt).join("")+'</div>':'<p class="empty">'+(list.length?(en?'No article matches these filters.':'Aucun article ne correspond à ces filtres.'):(en?'No labelled article yet.':'Aucun article libellé pour l’instant.'))+'</p>')+'</section>';
+}
 function fArt(l){
   var sm={haussier:"bull",baissier:"bear"}[l.stance]||"neu";
   return'<div class="row fa" data-s="'+sm+'"><span class="time">'+esc(new Date(l.ts).toLocaleDateString(loc(),{day:"numeric",month:"short"}))+'</span><div class="rtxt"><a class="ttl" href="'+esc(link(l.url))+'" target="_blank" rel="noopener">'+esc(tx(l,"title"))+'</a><p class="rsm">'+esc(l.why)+'</p></div><span class="rsrc">'+esc(l.source||"")+'</span></div>';
@@ -958,12 +975,27 @@ function fTrendTile(c){
 }
 function fNote(){return'<p class="fnote">'+(isEn()?'Labels and scenarios are written by AI from the cited sources. They describe what the news and the filings could imply; they are not forecasts, price targets or investment advice.':'Libellés et scénarios rédigés par IA à partir des sources citées. Ils décrivent ce que les actualités et les dépôts officiels pourraient impliquer ; ce ne sont ni des prévisions, ni des objectifs de cours, ni un conseil en investissement.')+'</p>'}
 
+var RT={
+ "us-politique":["Politique américaine : élections et Congrès","US politics: elections and Congress","Les élections de mi-mandat et la majorité au Congrès pèsent sur la régulation de l’IA, les budgets, l’énergie et les règles applicables aux data centers.","The midterm elections and the majority in Congress shape AI regulation, budgets, energy and the rules that apply to data centers."],
+ "datacenters":["Data centers : énergie, permis, opposition locale","Data centers: power, permits, local opposition","Les data centers dépendent de l’électricité disponible, des permis et de l’acceptation locale. Un moratoire, une hausse des factures d’électricité ou une taxe peuvent retarder des projets entiers.","Data centers depend on available power, permits and local acceptance. A moratorium, higher power bills or a new tax can delay whole projects."],
+ "taiwan":["Chine et Taïwan","China and Taiwan","TSMC produit à Taïwan une grande part des puces d’IA avancées et assure leur assemblage avancé (packaging). Des pressions militaires ou un blocus du détroit paralyseraient l’offre mondiale.","TSMC makes a large share of advanced AI chips in Taiwan and does their advanced packaging. Military pressure or a blockade of the strait would freeze global supply."],
+ "export-chine":["Contrôles à l’export et droits de douane","Export controls and tariffs","Les restrictions américaines sur les puces et les équipements, et les représailles chinoises (terres rares, droits de douane), peuvent fermer des marchés ou renchérir la chaîne.","US limits on chips and equipment, and Chinese retaliation (rare earths, tariffs), can close markets or raise costs along the chain."],
+ "financement":["Financement de l’IA et valorisations","AI financing and valuations","Les investissements géants dans l’IA sont en partie financés par la dette. Un retournement des marchés ou un crédit plus cher pourrait ralentir les chantiers et faire chuter les valeurs.","The huge AI investments are partly debt-funded. A market reversal or costlier credit could slow construction and hit share prices."],
+ "taux":["Taux, inflation et dollar","Rates, inflation and the dollar","Des taux élevés renchérissent le financement des data centers et pèsent sur les valorisations des valeurs technologiques.","High rates make data-center financing costlier and weigh on tech valuations."]
+};
+function fRisks(){
+  var en=isEn(),F=S.fin,R=F.risks||[],M=F.macro||[],ev=M.filter(function(m){return m.text.indexOf("Risque :")!==0}),oth=M.filter(function(m){return m.text.indexOf("Risque :")===0});
+  var h='<section class="tile">'+tHead('Macro',en?'Events and risks':'Rendez-vous et risques');
+  if(ev.length)h+='<h4 class="fsub">'+(en?'Upcoming events':'Rendez-vous à venir')+'</h4><ul class="ffund">'+ev.map(function(m){return'<li>'+esc(m.text)+'</li>'}).join("")+'</ul>';
+  if(R.length)h+='<h4 class="fsub">'+(en?'Structural risks, last 30 days':'Risques structurels, 30 derniers jours')+'</h4><div class="frisks">'+R.map(function(r){var t=RT[r.k];if(!t)return"";
+    return'<div class="frisk"><div class="frh"><b>'+esc(en?t[1]:t[0])+'</b><span>'+r.n+(en?' articles':' articles')+'</span></div><p class="frw">'+esc(en?t[3]:t[2])+'</p>'+
+      (r.items.length?r.items.map(function(x){return'<a class="fnw" href="'+esc(link(x.url))+'" target="_blank" rel="noopener"><span class="fnt">'+esc(tx(x,"title"))+'</span><span class="fns">'+esc(x.source||"")+' · '+esc(new Date(x.ts).toLocaleDateString(loc(),{day:"numeric",month:"short"}))+'</span></a>'}).join(""):'<p class="small mute">'+(en?'No article this month.':'Aucun article ce mois-ci.')+'</p>')+'</div>'}).join("")+'</div>';
+  if(oth.length)h+='<h4 class="fsub">'+(en?'Other risks flagged':'Autres risques signalés')+'</h4><ul class="ffund">'+oth.map(function(m){return'<li>'+esc(m.text.replace(/^Risque : /,""))+'</li>'}).join("")+'</ul>';
+  return h+'<p class="fsrc">'+(en?'Articles are picked by keywords from the collected news; the explanation of each risk is general background.':'Les articles sont repérés par mots-clés dans l’actualité collectée ; l’explication de chaque risque est un rappel général.')+'</p></section>';
+}
 function fSector(){
   var en=isEn(),F=S.fin,gen=(F.general||[]).filter(function(l){return l.title});
-  var h='<a class="back" href="#finance">'+(en?'← Finance':'← Finance')+'</a><h2 class="sec">'+(en?'Macro and AI sector':'Macro et secteur de l’IA')+'</h2><p class="lede">'+(en?'How the general news leans, last 7 days. Articles about the same story count once.':'De quel côté penche l’actualité générale, 7 derniers jours. Les articles d’une même histoire ne comptent qu’une fois.')+'</p>'+fGenDuo(false);
-  if((F.macro||[]).length)h+='<section class="tile">'+tHead('Macro',en?'Upcoming events and risks':'Rendez-vous et risques')+'<ul class="ffund">'+F.macro.map(function(m){return'<li>'+esc(m.text)+'</li>'}).join("")+'</ul></section>';
-  h+='<section class="tile">'+tHead(en?'News':'Actualités',en?'Labelled articles':'Articles libellés')+(gen.length?'<div class="rows">'+gen.slice(0,40).map(fArt).join("")+'</div>':'<p class="empty">'+(en?'No labelled article yet.':'Aucun article libellé pour l’instant.')+'</p>')+'</section>'+fNote();
-  return h;
+  return'<a class="back" href="#finance">← Finance</a><h2 class="sec">'+(en?'Macro and AI sector':'Macro et secteur de l’IA')+'</h2><p class="lede">'+(en?'How the general news leans, last 30 days. Articles about the same story count once.':'De quel côté penche l’actualité générale, 30 derniers jours. Les articles d’une même histoire ne comptent qu’une fois.')+'</p>'+fGenDuo(false)+fRisks()+fArtTile(gen,40)+fNote();
 }
 function rFinance(){
   var el=$("v-finance");if(!el)return;var en=isEn(),F=S.fin,cos=(F&&F.companies)||[];
@@ -977,7 +1009,7 @@ function rFinance(){
     else h+='<section class="tile">'+tHead(en?'Scenarios':'Scénarios',en?'Not enough sourced material yet':'Pas encore assez de matière sourcée')+'<p class="empty">'+(en?'Scenarios are written once at least three recent articles about the company have been labelled.':'Les scénarios sont rédigés dès que trois articles récents sur la société ont été libellés.')+'</p></section>';
     h+=fTrendTile(c);
     h+='<section class="tile">'+tHead(en?'Fundamentals':'Fondamentaux',en?'Official figures':'Chiffres officiels')+((c.fund||[]).length?'<ul class="ffund">'+c.fund.map(function(f){return'<li>'+esc(f.text)+' '+(f.url?'<a class="fref" href="'+esc(link(f.url))+'" target="_blank" rel="noopener">'+esc(f.src||"SEC")+' ↗</a>':'')+'</li>'}).join("")+'</ul>':'<p class="empty">'+(en?'Not available':'Non disponible')+'</p>')+'<p class="small"><a href="#acteurs/'+esc(c.id)+'">'+(en?'Full company profile →':'Fiche complète de la société →')+'</a></p></section>';
-    h+='<section class="tile">'+tHead(en?'News':'Actualités',en?'Labelled articles':'Articles libellés')+((c.labels||[]).length?'<div class="rows">'+c.labels.map(fArt).join("")+'</div>':'<p class="empty">'+(en?'No labelled article yet.':'Aucun article libellé pour l\'instant.')+'</p>')+'</section>'+fNote();
+    h+=fArtTile(c.labels||[]);
     el.innerHTML=h;return;
   }
   var fk=function(c){return c.tone.label==="peu d'articles"?-9:c.tone.net};var sorted=cos.slice().sort(function(a,b){return fk(b)-fk(a)||b.tone.n-a.tone.n});
@@ -1130,9 +1162,10 @@ document.addEventListener("click",function(e){
   var afo=e.target.closest("[data-afo]");if(afo){S.afo=!S.afo;rActeurs();return}
   var ab=e.target.closest("[data-ab]");if(ab){S.ab=ab.getAttribute("data-ab");S.afo=false;rActeurs();return}
   if(e.target.closest("[data-arv]")){S.arv=!S.arv;rActeurs();return}
-  var t=e.target.closest("[data-tab],[data-fo],[data-c],[data-cat],[data-top],[data-ls],[data-toggle],[data-go],[data-more]");if(!t)return;if(t.getAttribute("data-tab")==="acteurs"){S.ag="infra";S.ab="ALL"}
+  var t=e.target.closest("[data-tab],[data-fo],[data-c],[data-cat],[data-top],[data-ls],[data-toggle],[data-go],[data-more],[data-ff]");if(!t)return;if(t.getAttribute("data-tab")==="acteurs"){S.ag="infra";S.ab="ALL"}
   if(t.hasAttribute("data-tab"))return go(t.getAttribute("data-tab"));
   if(t.hasAttribute("data-go")){if(t.getAttribute("data-ag")){S.ag=t.getAttribute("data-ag");S.ab="ALL"}if(t.getAttribute("data-part"))chainSelect(t.getAttribute("data-part"));return go(t.getAttribute("data-go"))}
+  if(t.hasAttribute("data-ff")){var ffk=t.getAttribute("data-ff");S.ff=S.ff||{};S.ff[ffk]=!S.ff[ffk];rFinance();return}
   if(t.hasAttribute("data-more")){S.limit+=120;rFeed();return}
   if(t.hasAttribute("data-fo")){var f=t.getAttribute("data-fo");S.fo=S.fo===f?null:f;rFeed();return}
   if(t.hasAttribute("data-c")){S.country=t.getAttribute("data-c");S.limit=120;S.fo=null;renderAll();return}

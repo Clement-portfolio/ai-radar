@@ -7,7 +7,7 @@ import { foreignScript } from "./translate.mjs";
 import { unitsOk, normalizeFr, stripAmounts, UNITS_RULE } from "./units.mjs";
 import { nameRe } from "./acteurs.mjs";
 
-export const FIN_RULES = { insiderDays: 7, keepInsiders: 500, maxInsiderCalls: 2, days: 30, perCompany: 12, keepLabels: 40, labelBatch: 40, maxLabelCalls: 3, tries: 2, minLabeled: 3, minNew: 2, genDays: 7, keepGeneral: 700, fullGeneral: 80, maxGeneralCalls: 3, regenH: 20, maxCases: 6, whyMax: 140, pointMax: 170, pointsMax: 3, tone: 0.25, macro: 4 };
+export const FIN_RULES = { insiderDays: 7, keepInsiders: 500, maxInsiderCalls: 2, days: 30, perCompany: 12, keepLabels: 40, labelBatch: 40, maxLabelCalls: 3, tries: 2, minLabeled: 3, minNew: 2, genDays: 7, marketDays: 30, keepGeneral: 700, fullGeneral: 80, maxGeneralCalls: 3, regenH: 20, maxCases: 6, whyMax: 140, pointMax: 170, pointsMax: 3, tone: 0.25, macro: 4 };
 const STANCES = ["haussier", "neutre", "baissier"], SCOPES = ["societe", "secteur", "macro"];
 const clean = (s) => String(s || "").trim().replace(/\s+/g, " ");
 const DAY = 864e5, HOUR = 36e5;
@@ -140,6 +140,26 @@ export function macroFacts(outlook, now = Date.now()) {
 }
 
 /**
+ * Risques structurels qui pèsent sur l'IA cotée. Les thèmes sont fixes (le texte est côté site) ; pour chacun, on retient les articles
+ * des 30 derniers jours qui en parlent (aucune IA : simple repérage de mots), les plus importants d'abord.
+ */
+export const RISK_THEMES = [
+  { k: "us-politique", all: [/midterm|mi-mandat|d[ée]mocrates?\b|democrats?\b|republicans?\b|r[ée]publicains?|congr[eè]s\b|congress|s[ée]nat\b|senate|house of representatives|chambre des repr[ée]sentants/i] },
+  { k: "datacenters", all: [/data ?cent(?:er|re)s?|centres? de donn[ée]es/i, /moratoire|moratorium|permis|permit|zoning|opposition|riverains|communaut|r[ée]seau [ée]lectrique|power grid|[ée]lectricit[ée]|electricity|[ée]nergie|energy|factures?|\bbills?\b|nucl[ée]aire|nuclear|gigawatts?|\bGW\b|p[ée]nurie|shortage|taxe|tax|subvention/i] },
+  { k: "taiwan", all: [/ta[iï]w[aà]n|d[ée]troit de ta|\bTSMC\b|packaging avanc|advanced packaging|CoWoS/i, /chine|china|chinois|chinese|\bPLA\b|militaire|military|blocus|blockade|invasion|tensions?|d[ée]troit|strait|s[ée]isme|earthquake|pression|coercion|exercices?|drills?/i] },
+  { k: "export-chine", all: [/export controls?|contr[oô]les? (?:[àa] l.)?export|restrictions? (?:[àa] l.)?export|droits de douane|tariffs?|section 232|entity list|guerre commerciale|trade war|rare earths?|terres rares/i] },
+  { k: "financement", all: [/bulle|bubble|effondrement|krach|\bcrash|dette|\bdebt\b|cr[ée]dit priv[ée]|private credit|crise de financement|funding crunch|surévalu|overvalu/i] },
+  { k: "taux", all: [/\bFed\b|FOMC|taux d.int[ée]r[êe]t|interest rates?|treasury yields?|rendements? (?:des )?bons du tr[ée]sor|inflation|r[ée]cession|recession/i] },
+];
+export function macroRisks(feed, now = Date.now()) {
+  const items = (feed?.items || []).filter((i) => now - Date.parse(i.ts) <= FIN_RULES.marketDays * DAY);
+  return RISK_THEMES.map((t) => {
+    const hit = items.filter((i) => { const txt = `${i.title} ${i.summary || ""}`; return t.all.every((r) => r.test(txt)); }).sort((a, b) => (b.importance || 1) - (a.importance || 1) || b.ts.localeCompare(a.ts));
+    return { k: t.k, n: hit.length, items: hit.slice(0, 3).map((i) => ({ id: i.id, ts: i.ts, title: i.title, title_en: i.title_en, url: i.url, source: i.source })) };
+  });
+}
+
+/**
  * buildFinance({ acteurs, feed, outlook, prev, now, generateLabels, generateCases }) → { doc, reason, stats }
  * Le périmètre = les acteurs qui ont des chiffres SEC. Les libellés déjà posés ne sont jamais refaits ; les scénarios ne sont réécrits
  * que s'il y a au moins `minNew` nouveaux articles libellés (ou de nouveaux chiffres) depuis la dernière rédaction.
@@ -191,9 +211,9 @@ export async function buildFinance({ acteurs, feed, outlook, prev, now, generate
 
   // 1b) actualités générales (secteur de l'IA, macro) : importance ≥ 2, qui ne nomment aucune société suivie
   const compIds = new Set(cos.flatMap((co) => co._arts.map((x) => x.id)));
-  let gen = (prev?.general || []).filter((l) => now - Date.parse(l.ts) <= R.genDays * DAY);
+  let gen = (prev?.general || []).filter((l) => now - Date.parse(l.ts) <= R.marketDays * DAY);
   const gTries = { ...(prev?.general_tries || {}) }, gHave = new Set(gen.filter((l) => l.lv >= LV).map((l) => l.id)); let gLabeled = 0, gRejected = 0, gCalls = 0;
-  const gTodo = (feed?.items || []).filter((i) => (i.importance || 1) >= 2 && now - Date.parse(i.ts) <= R.genDays * DAY && !compIds.has(i.id) && !gHave.has(i.id) && (gTries[i.id] || 0) < R.tries).sort((a, b) => b.ts.localeCompare(a.ts));
+  const gTodo = (feed?.items || []).filter((i) => (i.importance || 1) >= 2 && now - Date.parse(i.ts) <= R.marketDays * DAY && !compIds.has(i.id) && !gHave.has(i.id) && (gTries[i.id] || 0) < R.tries).sort((a, b) => b.ts.localeCompare(a.ts));
   if (generateGeneral) {
     for (let off = 0; off < gTodo.length && gCalls < R.maxGeneralCalls; off += R.labelBatch, gCalls++) {
       const batch = gTodo.slice(off, off + R.labelBatch);
@@ -277,7 +297,8 @@ export async function buildFinance({ acteurs, feed, outlook, prev, now, generate
   const doc = { v: 1, generated_at: new Date(now).toISOString(), note: "Scénarios et libellés rédigés par IA à partir de sources citées ; ce ne sont ni des prévisions ni un conseil en investissement.", companies: cos.map((co) => ({ id: co.id, n: co.n, c: co.c, tone: tone(co.labels, now, storyOf), trend: weekTrend(co.labels, now, storyOf), fund: co.fund, labels: co.labels, tries: co.tries, cases: co.cases })) };
   doc.macro = macro;
   doc.general = gen; doc.general_tries = gTries; doc.insiders = ins; doc.insiders_tries = iTries;
-  doc.market = { all: tone(gen, now, storyOf, R.genDays), macro: tone(gen.filter((l) => l.scope === "macro"), now, storyOf, R.genDays), secteur: tone(gen.filter((l) => l.scope !== "macro"), now, storyOf, R.genDays) };
+  doc.market = { all: tone(gen, now, storyOf, R.marketDays), macro: tone(gen.filter((l) => l.scope === "macro"), now, storyOf, R.marketDays), secteur: tone(gen.filter((l) => l.scope !== "macro"), now, storyOf, R.marketDays) };
+  doc.risks = macroRisks(feed, now);
   doc.week = weekRanking({ companies: doc.companies, now, storyOf, days: R.genDays });
   const same = prev && JSON.stringify({ ...prev, generated_at: 0 }) === JSON.stringify({ ...doc, generated_at: 0 });
   return { doc: same ? prev : doc, reason: `${cos.length} société(s) ; ${labeled} libellé(s) posé(s)${rejected ? `, ${rejected} rejeté(s)` : ""} ; ${written} scénario(s) rédigé(s) ; ${gLabeled} actualité(s) générale(s) libellée(s) ; ${iLabeled} propos d'insiders libellé(s)${gRejected ? `, ${gRejected} rejetée(s)` : ""}`, stats: { labeled, rejected, written, todo: todo.length, due: due.length, gLabeled, gRejected, gTodo: gTodo.length } };
