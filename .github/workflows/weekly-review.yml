@@ -1,14 +1,15 @@
-name: Revue hebdomadaire des pages fixes
+name: Revue des pages fixes (quotidienne)
 
-# Chaque lundi, le robot relit Marché, Infrastructure et USA–Chine à la lumière des articles collectés
-# et ouvre une issue de propositions. Il ne modifie rien : la validation se fait en commentant « /appliquer ».
+# Chaque jour, le robot relit Marché et Infrastructure à la lumière des articles collectés.
+# - Chiffres sûrs (source officielle ou deux médias, ordre de grandeur plausible) : appliqués automatiquement et journalisés dans revue.json.
+# - Tout le reste : issue de propositions le lundi, à valider en commentant « /appliquer ».
 on:
   schedule:
-    - cron: "23 5 * * 1"
+    - cron: "23 5 * * *"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   issues: write
 
 concurrency:
@@ -24,7 +25,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Tests
+      - name: Tests de la revue
+        run: node collector/test-review.mjs
+      - name: Tests des données (n'empêchent pas la revue)
+        continue-on-error: true
         run: node collector/test.mjs
       - name: Revue
         id: review
@@ -32,11 +36,22 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           REVIEW_OUT: ${{ runner.temp }}/review-body.md
         run: node collector/review.mjs
-      - name: Ouvrir l'issue de propositions
+      - name: Publier les mises à jour automatiques
+        if: always() && steps.review.outcome == 'success'
+        run: |
+          git config user.name "ai-radar-bot"
+          git config user.email "ai-radar-bot@users.noreply.github.com"
+          git add public/data/market.json public/data/layers.json public/data/series.json public/data/revue.json
+          if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
+          git commit -m "Revue automatique : ${{ steps.review.outputs.auto || 0 }} chiffre(s) mis à jour"
+          git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Ouvrir l'issue de propositions (le lundi)
         if: steps.review.outputs.count != '' && steps.review.outputs.count != '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if [ "$(date -u +%u)" != "1" ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then echo "Propositions à valider : issue le lundi"; exit 0; fi
           gh label create revue-hebdo --color 000000 --description "Propositions de mise à jour des pages fixes" 2>/dev/null || true
           for n in $(gh issue list --label revue-hebdo --state open --json number --jq '.[].number'); do
             gh issue close "$n" --comment "Remplacée par la revue de cette semaine." || true

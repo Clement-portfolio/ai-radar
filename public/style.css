@@ -1439,3 +1439,9 @@ body.fin #v-finance>.lede a{color:#9CC8FF}
 #v-marche .etage .panel{background:transparent;padding:0;margin-top:22px}
 #v-marche .etage .panel h3.sub2{font-size:clamp(20px,2vw,26px);margin-bottom:8px}
 #v-marche .etage .panel .lede{text-align:left;margin:0 0 10px}
+#v-marche .mkl0{max-width:760px;margin:0 auto 10px;text-align:center}
+#v-marche .mkl1{text-align:center;font-size:13px;color:var(--mute);margin:0 0 14px}
+#v-marche .mkl{list-style:none;margin:0 auto;padding:0;max-width:820px}
+#v-marche .mkl li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) auto auto;gap:6px 16px;align-items:baseline;padding:10px 0;border-top:1px solid var(--hair);font-size:14px}
+#v-marche .mkl li em{font-style:normal;color:var(--mute);font-size:12px}
+@media(max-width:700px){#v-marche .mkl li{grid-template-columns:1fr auto}}

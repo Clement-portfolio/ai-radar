@@ -119,3 +119,31 @@ assert.deepEqual(modes, ["page", "page", "points"]); assert.ok(rv.proposals.leng
 const stxt = fs.readFileSync(new URL("../public/data/series.json", import.meta.url), "utf8");
 assert.equal(fmtSeries(JSON.parse(stxt)), stxt, "series.json : format préservé");
 console.log("Tests revue : OK");
+
+// ── mise à jour automatique : garde-fous
+import { autoOk, applyAuto } from "./review.mjs";
+{
+  const ev2 = [{ title: "a", source: "Reuters", url: "https://reuters.example/a", ts: "2026-11-15T10:00:00Z" }, { title: "b", source: "CNBC", url: "https://cnbc.example/b", ts: "2026-11-15T11:00:00Z" }];
+  const ev1 = [ev2[0]], evSec = [{ title: "10-Q", source: "SEC", url: "https://www.sec.gov/x", ts: "2026-11-15T10:00:00Z" }];
+  const P = (k, changes, evidence) => ({ k, label: "L " + k, changes, reason: "r", evidence });
+  const f = mkFiles();
+  const rev = [{ field: "num", old: 70, new: 80 }, { field: "value", old: "≈ 70", new: "≈ 80" }];
+  assert.equal(autoOk(P("revenue:0", rev, ev2), f), true, "deux médias distincts : automatique");
+  assert.equal(autoOk(P("revenue:0", rev, evSec), f), true, "source officielle : automatique");
+  assert.equal(autoOk(P("revenue:0", rev, ev1), f), false, "un seul média : à valider");
+  assert.equal(autoOk(P("revenue:0", [{ field: "num", old: 70, new: 700 }], ev2), f), false, "ordre de grandeur invraisemblable (×10)");
+  assert.equal(autoOk(P("revenue:0", [{ field: "num", old: 70, new: 20 }], ev2), f), false, "baisse de plus de moitié : à valider");
+  assert.equal(autoOk(P("actors:0", [{ field: "note", old: "x", new: "y" }], ev2), f), false, "description : jamais automatique");
+  assert.equal(autoOk(P("layers:0", [{ field: "key_stat", old: "a", new: "b" }], ev2), f), false, "couche : jamais automatique");
+  assert.equal(autoOk(P("revenue:0", [{ field: "note", old: "Run-rate proche de 70 Md$", new: "Run-rate proche de 80 Md$ " + "x".repeat(120) }], ev2), f), false, "texte qui s'allonge trop");
+  // application + journal
+  const files = mkFiles(), props = [P("revenue:0", rev, ev2), P("actors:0", [{ field: "note", old: files.market.actors[0].note, new: "Autre" }], ev2)];
+  const r = applyAuto({ files, proposals: props, prevLog: { applied: [{ ts: "old", label: "ancien" }] }, now: new Date("2026-11-30T05:30:00Z") });
+  assert.equal(files.market.revenue[0].num, 80); assert.equal(files.market.as_of, "30 nov. 2026");
+  assert.equal(r.applied.length, 1); assert.equal(r.manual.length, 1); assert.deepEqual(r.touched, ["market"]);
+  assert.equal(r.log.applied.length, 2); assert.equal(r.log.applied[0].label, "L revenue:0"); assert.equal(r.log.pending, 1); assert.equal(r.log.last_run, "2026-11-30T05:30:00.000Z");
+  // une valeur déjà modifiée entre-temps n'est pas écrasée
+  const f2 = mkFiles(); f2.market.revenue[0].num = 75;
+  assert.equal(applyAuto({ files: f2, proposals: [P("revenue:0", rev, ev2)] }).applied.length, 0);
+  console.log("test-review auto OK");
+}

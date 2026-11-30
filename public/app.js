@@ -38,7 +38,7 @@ function srcLinks(a){return (a||[]).map(function(s){return'<a href="'+esc(link(s
 function getJSON(p){return fetch(p+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(p+" "+r.status);return r.json()})}
 
 function loadData(){
-  return Promise.all([getJSON("data/feed.json"),getJSON("data/market.json"),getJSON("data/layers.json"),getJSON("data/status.json"),getJSON("data/brief.json").catch(function(){return null}),getJSON("data/sec.json").catch(function(){return null}),getJSON("data/shares.json").catch(function(){return null}),getJSON("data/series.json").catch(function(){return null}),getJSON("data/focus.json").catch(function(){return null}),getJSON("data/en.json").catch(function(){return {}}),getJSON("data/indicators.json").catch(function(){return null}),getJSON("data/outlook.json").catch(function(){return null}),getJSON("data/chiffres.json").catch(function(){return null}),getJSON("data/acteurs.json").catch(function(){return null}),getJSON("data/voix.json").catch(function(){return null}),getJSON("data/recherche.json").catch(function(){return null}),getJSON("data/chain.json").catch(function(){return null}),getJSON("data/x.json").catch(function(){return null}),getJSON("data/fast-feed.json").catch(function(){return {items:[]}}),getJSON("data/voix-fast.json").catch(function(){return null}),getJSON("data/stories.json").catch(function(){return null}),getJSON("data/resume.json").catch(function(){return null}),getJSON("data/finance.json").catch(function(){return null})]).then(function(r){
+  return Promise.all([getJSON("data/feed.json"),getJSON("data/market.json"),getJSON("data/layers.json"),getJSON("data/status.json"),getJSON("data/brief.json").catch(function(){return null}),getJSON("data/sec.json").catch(function(){return null}),getJSON("data/shares.json").catch(function(){return null}),getJSON("data/series.json").catch(function(){return null}),getJSON("data/focus.json").catch(function(){return null}),getJSON("data/en.json").catch(function(){return {}}),getJSON("data/indicators.json").catch(function(){return null}),getJSON("data/outlook.json").catch(function(){return null}),getJSON("data/chiffres.json").catch(function(){return null}),getJSON("data/acteurs.json").catch(function(){return null}),getJSON("data/voix.json").catch(function(){return null}),getJSON("data/recherche.json").catch(function(){return null}),getJSON("data/chain.json").catch(function(){return null}),getJSON("data/x.json").catch(function(){return null}),getJSON("data/fast-feed.json").catch(function(){return {items:[]}}),getJSON("data/voix-fast.json").catch(function(){return null}),getJSON("data/stories.json").catch(function(){return null}),getJSON("data/resume.json").catch(function(){return null}),getJSON("data/finance.json").catch(function(){return null}),getJSON("data/revue.json").catch(function(){return null})]).then(function(r){
     var merged=new Map();(r[18].items||[]).forEach(function(x){merged.set(x.id||x.url,x)});(r[0].items||[]).forEach(function(x){merged.set(x.id||x.url,x)});S.feed=Array.from(merged.values()).sort(function(a,b){return b.ts.localeCompare(a.ts)});
     S.market=r[1];S.layers=r[2];S.status=r[3];S.brief=r[4];S.sec=r[5];S.shares=r[6];S.series=r[7];S.focus=r[8];S.ind=r[10];S.outlook=r[11];S.figs=r[12];S.acteurs=r[13];
     var voix=r[14]||{people:[]},fastVoix=r[19]||{people:[]},people=new Map((voix.people||[]).map(function(p){return[p.id,p]}));
@@ -50,7 +50,7 @@ function loadData(){
       p.items=Array.from(items.values()).sort(function(a,b){return b.ts.localeCompare(a.ts)}).slice(0,8);
     });
     voix.people=Array.from(people.values());voix.fast_generated_at=fastVoix.generated_at||null;
-    S.voix=voix;S.rech=r[15];S.chain=r[16];S.x=r[17]||null;S.stories=r[20]||null;S.resume=r[21]||null;S.fin=r[22]||null;if(window.I18N)I18N.extra(r[9]);
+    S.voix=voix;S.rech=r[15];S.chain=r[16];S.x=r[17]||null;S.stories=r[20]||null;S.resume=r[21]||null;S.fin=r[22]||null;S.revue=r[23]||null;if(window.I18N)I18N.extra(r[9]);
   });
 }
 function setStatus(kind,txt,title){
@@ -275,7 +275,7 @@ function rMarket(){
   }
   el.innerHTML='<h2 class="sec">Marché</h2><p class="lede">'+(en?'Who spends, who earns, who leads. Sourced figures: the date and source appear under each number.':'Qui dépense, qui gagne de l\'argent, qui compte. Chiffres sourcés ; la date et la source figurent sous chaque donnée.')+'</p>'+
    '<section class="tile">'+tHead(en?'Key figures':'Chiffres clés',en?'The market at a glance':'L’essentiel du marché')+'<div class="tnums n'+m.tiles.length+'">'+m.tiles.map(function(t){return'<div class="tnum"><span class="v">'+esc(t.value)+'</span><span class="l">'+esc(t.label)+'</span><span class="s">'+esc(t.sub)+'</span><span class="s"><a href="'+esc(link(t.u))+'" target="_blank" rel="noopener">'+esc(t.src)+'</a></span></div>'}).join("")+'</div></section>'+
-   ETAGES.map(mkTile).join("");
+   ETAGES.map(mkTile).join("")+mkSuivi();
 }
 
 
@@ -468,6 +468,15 @@ function mkHeads(n){
 function mkTile(e,i){
   var hs=mkHeads(e[0]);
   return'<section class="tile">'+tHead(e[1],e[2].replace(/\.$/,""))+(hs.length?'<div class="tnums n'+hs.length+'">'+hs.map(function(h){return'<div class="tnum"><span class="v">'+esc(h.v)+'</span><span class="l">'+esc(h.l)+'</span><span class="s">'+esc(h.s)+'</span></div>'}).join("")+'</div>':'')+cta("marche/"+e[3],mkCta(i))+'</section>';
+}
+function mkSuivi(){
+  var R=S.revue,en=isEn();
+  var ap=((R&&R.applied)||[]).slice(0,5);
+  var h='<section class="tile">'+tHead(en?'Tracking':'Suivi',en?'Automatic updates':'Mises à jour automatiques');
+  h+='<p class="lede mkl0">'+(en?'Hand-entered figures are re-read every day against collected articles. A change is applied by itself only if the source is official or confirmed by two outlets, and the order of magnitude stays plausible; anything else waits for review.':'Les chiffres saisis sont relus chaque jour à partir des articles collectés. Un changement n’est appliqué seul que si la source est officielle ou confirmée par deux médias et que l’ordre de grandeur reste plausible ; le reste attend une validation.')+'</p>';
+  h+='<p class="mkl1">'+(R&&R.last_run?(en?'Last automatic check: ':'Dernière relecture automatique : ')+esc(ago(R.last_run)):(en?'No automatic check recorded yet.':'Aucune relecture automatique enregistrée.'))+(S.market&&S.market.as_of?' · '+(en?'page last edited ':'page mise à jour le ')+esc(S.market.as_of):'')+(R&&R.pending?' · '+R.pending+(en?' proposal(s) awaiting review':' proposition(s) à valider'):'')+'</p>';
+  h+=ap.length?'<ul class="mkl">'+ap.map(function(x){var c=(x.changes||[])[0]||{};return'<li><b>'+esc(String(x.label||"").replace(/^[^›]*›\s*/,""))+'</b><span>'+esc(String(c.old==null?"–":c.old))+' → '+esc(String(c.new))+'</span><a href="'+esc(link(x.url))+'" target="_blank" rel="noopener">'+esc(x.source)+' ↗</a><em>'+esc(ago(x.ts))+'</em></li>'}).join("")+'</ul>':'<p class="mkl1">'+(en?'No automatic change yet.':'Aucune modification automatique pour l’instant.')+'</p>';
+  return h+'</section>';
 }
 function etagePage(e,det){
   var d=etageData(e[0]),pies=d.pies,cur=d.cur,st=d.st;

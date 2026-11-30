@@ -3,6 +3,7 @@
 // publiées dans une issue GitHub. Clément valide en commentant « /appliquer 1 3 » ou « /appliquer tout ».
 import fs from "node:fs/promises"; import path from "node:path"; import { fileURLToPath } from "node:url";
 import { digitsOf, hasNumberWords } from "./brief.mjs";
+import { fmtSeries } from "./evolution.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.join(HERE, "..", "public", "data");
@@ -90,7 +91,7 @@ export function flatten(files) {
 }
 
 /** Articles récents, importants, jamais ceux qui n'ont pas été classés par l'IA. */
-export function pickArticles(feed, now, days = 10, cap = 120) {
+export function pickArticles(feed, now, days = 14, cap = 120) {
   return feed.filter((a) => !a.pending && a.importance >= 2 && now - Date.parse(a.ts) < days * 86400000)
     .sort((a, b) => (b.importance - a.importance) || b.ts.localeCompare(a.ts)).slice(0, cap)
     .map((a, n) => ({ i: n + 1, id: a.id, title: a.title, summary: a.summary || "", source: a.source, url: a.url, ts: a.ts }));
@@ -216,6 +217,37 @@ export async function review({ files, feed, generate, now = Date.now(), log = ()
   return { proposals: proposals.slice(0, 15), failed };
 }
 
+/* ---------- mise à jour automatique (garde-fous) ---------- */
+// Les propositions validées (nombres présents dans les articles cités, même sujet, même grandeur) sont appliquées d'elles-mêmes
+// seulement si, en plus : (1) la source est fiable (document officiel / site de l'entreprise) ou deux médias distincts la confirment,
+// (2) le type d'élément est un chiffre (jamais un jugement : tension, avance, description), (3) l'ordre de grandeur reste plausible.
+// Tout le reste va dans l'issue de propositions, que Clément valide à la main.
+export const AUTO_KINDS = new Set(["tiles", "capex_us", "capex_cn", "revenue"]);
+const PRIMARY = /(^|\.)(sec\.gov|openai\.com|anthropic\.com|nvidia\.com|microsoft\.com|blog\.google|abc\.xyz|aboutamazon\.com|meta\.com|tsmc\.com|oracle\.com)$|^(ir|investor|investors|newsroom)\./i;
+const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+export function autoOk(p, files) {
+  const ev = p.evidence || [];
+  if (!(new Set(ev.map((e) => e.source)).size >= 2 || ev.some((e) => PRIMARY.test(hostOf(e.url))))) return false;
+  if (p.point) return true; // nouveau point de courbe : déjà borné par validatePoints (date, ordre de grandeur, chiffres dans l'article)
+  const [kind, i] = String(p.k).split(":"); if (!AUTO_KINDS.has(kind)) return false;
+  const def = KINDS[kind], item = files[def.file]?.[def.path]?.[+i]; if (!item) return false;
+  return p.changes.every((c) => {
+    if (def.numeric.includes(c.field)) { const o = Number(item[c.field]), n = Number(c.new); return o > 0 && n > 0 && n / o >= 0.5 && n / o <= 2; }
+    return String(c.new).length <= String(item[c.field] ?? "").length * 1.6 + 40;
+  });
+}
+
+/** Applique les propositions sûres, renvoie celles qui restent à valider et le journal public (public/data/revue.json). */
+export function applyAuto({ files, proposals, prevLog, now = new Date(), failed = 0 }) {
+  const auto = proposals.filter((p) => autoOk(p, files)), manual = proposals.filter((p) => !autoOk(p, files));
+  const res = auto.length ? applyProposals(files, auto, null, now) : { applied: [], skipped: [], touched: [] };
+  const done = auto.filter((_, idx) => res.applied.includes(idx + 1));
+  const ts = now.toISOString();
+  const entries = done.map((p) => ({ ts, label: p.label, changes: p.changes.map((c) => ({ field: c.field, old: c.old ?? null, new: c.new })), source: p.evidence[0].source, url: p.evidence[0].url }));
+  const log = { v: 1, last_run: ts, applied: [...entries, ...(prevLog?.applied || [])].slice(0, 30), pending: manual.length, failed };
+  return { applied: done, manual, touched: res.touched, log };
+}
+
 /* ---------- exécution (GitHub Actions) ---------- */
 if (import.meta.url === `file://${process.argv[1]}`) {
   const { makeClassifier } = await import("./collect.mjs");
@@ -229,7 +261,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const generate = async (input) => (clf.state.fatal ? null : input.mode === "points" ? clf.call({ items: input.items, articles: input.articles }, { system: POINT_SYSTEM, schema: POINT_SCHEMA }) : clf.call(input, { system: REVIEW_SYSTEM, schema: REVIEW_SCHEMA }));
   const r = await review({ files, feed, generate, log: console.log });
   console.log(`Propositions retenues : ${r.proposals.length}${r.failed ? ` (${r.failed} appel(s) IA en échec)` : ""}${r.note ? " · " + r.note : ""}`);
+  const prevLog = await read("revue.json").catch(() => null);
+  const { applied, manual, touched, log } = applyAuto({ files, proposals: r.proposals, prevLog, failed: r.failed || 0 });
+  for (const f of touched) { const fp = path.join(DATA, f + ".json"), orig = await fs.readFile(fp, "utf8"); await fs.writeFile(fp, f === "series" ? fmtSeries(files.series) : fmt(files[f], /\}\]\}\s*$/.test(orig))); }
+  if (r.note && !r.proposals.length) log.last_run = prevLog?.last_run || log.last_run; // trop peu d'articles : pas de relecture réelle
+  await fs.writeFile(path.join(DATA, "revue.json"), JSON.stringify(log, null, 1));
+  console.log(`Appliqué automatiquement : ${applied.length} · à valider à la main : ${manual.length}`);
   const out = process.env.REVIEW_OUT || "/tmp/review-body.md";
-  if (r.proposals.length) await fs.writeFile(out, renderIssue(r.proposals, new Date().toISOString().slice(0, 10)));
-  if (process.env.GITHUB_OUTPUT) await fs.appendFile(process.env.GITHUB_OUTPUT, `count=${r.proposals.length}\nbody=${out}\n`);
+  if (manual.length) await fs.writeFile(out, renderIssue(manual, new Date().toISOString().slice(0, 10)));
+  if (process.env.GITHUB_OUTPUT) await fs.appendFile(process.env.GITHUB_OUTPUT, `count=${manual.length}\nauto=${applied.length}\nbody=${out}\n`);
 }
