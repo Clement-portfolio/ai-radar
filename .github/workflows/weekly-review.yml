@@ -27,9 +27,6 @@ jobs:
           node-version: 22
       - name: Tests de la revue
         run: node collector/test-review.mjs
-      - name: Tests des données (n'empêchent pas la revue)
-        continue-on-error: true
-        run: node collector/test.mjs
       - name: Revue
         id: review
         env:
@@ -57,3 +54,7 @@ jobs:
             gh issue close "$n" --comment "Remplacée par la revue de cette semaine." || true
           done
           gh issue create --label revue-hebdo --title "Revue hebdomadaire des pages fixes — $(date -u +%Y-%m-%d)" --body-file "${{ steps.review.outputs.body }}"
+      - name: Tests des données (après la revue, informatifs)
+        if: always()
+        continue-on-error: true
+        run: node collector/test.mjs
