@@ -193,3 +193,17 @@ assert.ok(silentAccounts(cfg, { stats: { sama: { read: 3 } } }).length === handl
   }
 }
 console.log("test-x : OK");
+
+// rattrapage : relance seulement si le créneau de 05 h / 17 h UTC est passé depuis plus de 90 min sans run
+import { lastSlot, needsCatchUp } from "./x-rattrapage.mjs";
+{
+  const at = (s) => Date.parse(s);
+  assert.equal(lastSlot(at("2026-11-30T15:30:00Z")), at("2026-11-30T05:00:00Z"));
+  assert.equal(lastSlot(at("2026-11-30T03:00:00Z")), at("2026-11-29T17:00:00Z"));
+  const prev = { createdAt: "2026-11-29T17:35:30Z", status: "completed" };
+  assert.equal(needsCatchUp(at("2026-11-30T15:30:00Z"), prev), true, "créneau de 05 h sauté");
+  assert.equal(needsCatchUp(at("2026-11-30T06:00:00Z"), prev), false, "moins de 90 min : on attend GitHub");
+  assert.equal(needsCatchUp(at("2026-11-30T15:30:00Z"), { createdAt: "2026-11-30T05:49:00Z", status: "completed" }), false, "créneau couvert");
+  assert.equal(needsCatchUp(at("2026-11-30T15:30:00Z"), { createdAt: "2026-11-29T17:35:30Z", status: "in_progress" }), false, "déjà en cours");
+  console.log("test-x rattrapage OK");
+}

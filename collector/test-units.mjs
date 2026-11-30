@@ -53,3 +53,10 @@ assert.equal(it[2].title_fr.includes("1 400 milliards"), true);
 assert.equal(it[3].title_fr, undefined, "montant omis : refusé");
 assert.equal(out.changed, 2);
 console.log("test-units OK");
+
+// pourcentages : « 24 % », jamais « 24 pour cent »
+import { fixPct } from "./units.mjs";
+assert.equal(fixPct("baisse de 24 pour cent de l'accès"), "baisse de 24 % de l'accès");
+assert.equal(fixPct("hausse de 1,5 pour cent et 3 pourcents"), "hausse de 1,5 % et 3 %");
+assert.equal(fixPct("1,27 point de pourcentage"), "1,27 point de pourcentage");
+assert.equal(normalizeFr("cut by 24%", "réduit de 24 pour cent"), "réduit de 24 %");

@@ -26,6 +26,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write # relancer les Insiders sur X si GitHub a sauté son créneau
 
 jobs:
   tests:
@@ -72,3 +73,8 @@ jobs:
           git commit -m "Flux rapides — actualités et insiders presse"
           git pull --rebase -X theirs origin main
           git push origin HEAD:main
+      - name: Rattrapage Insiders sur X (créneau de 08 h / 20 h sauté par GitHub)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node collector/x-rattrapage.mjs

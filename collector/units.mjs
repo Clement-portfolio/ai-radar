@@ -83,7 +83,10 @@ export function normalizeFr(src, out) {
   const hits = scan(o, "fr").filter((a) => /^(billion|trillion)/i.test(a.word) && known.has(Math.round(a.value / 1e6)));
   let res = o;
   for (const a of hits.sort((x, y) => y.start - x.start)) res = res.slice(0, a.start) + fmtFr(Math.round(a.value / 1e6)) + res.slice(a.end);
-  return res;
+  return fixPct(res);
 }
 
-export const UNITS_RULE = "Ordres de grandeur : en anglais « trillion » (tn, T) = 1 000 milliards ; « billion » (bn, B) = 1 milliard. En français n'écris JAMAIS « billion » ni « trillion » (ambigus) : écris toujours en milliards (« $1.5tn » devient « 1 500 milliards de dollars » ; « $2bn » devient « 2 milliards de dollars » ; « $300m » devient « 300 millions de dollars »).";
+/** Règle du site : « 24 % », jamais « 24 pour cent » (« 24 pourcents » aussi) ; « point de pourcentage » n'est pas touché. */
+export const fixPct = (s) => String(s).replace(/(\d)[\s\u00a0\u202f]*(?:pour[\s\u00a0\u202f-]?cents?|pourcents?)(?![\p{L}])/giu, "$1 %");
+
+export const UNITS_RULE = "Ordres de grandeur : en anglais « trillion » (tn, T) = 1 000 milliards ; « billion » (bn, B) = 1 milliard. En français n'écris JAMAIS « billion » ni « trillion » (ambigus) : écris toujours en milliards (« $1.5tn » devient « 1 500 milliards de dollars » ; « $2bn » devient « 2 milliards de dollars » ; « $300m » devient « 300 millions de dollars »). Pourcentages : écris toujours « 24 % » (chiffre, espace, signe %), jamais « 24 pour cent ».";
