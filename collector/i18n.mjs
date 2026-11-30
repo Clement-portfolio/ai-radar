@@ -1,4 +1,4 @@
-// What's Going On? — traduction anglaise des textes des pages de données (marché, couches, USA–Chine, courbes).
+// What's Going On? — traduction anglaise des textes des pages de données (marché, couches, courbes).
 // Produit public/data/en.json : { "texte français exact": "English text" }. Aucune dépendance.
 import { digitsOf } from "./brief.mjs";
 import { foreignScript } from "./translate.mjs";

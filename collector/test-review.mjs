@@ -9,7 +9,6 @@ const mkFiles = () => ({
     capex_us: [{ name: "Amazon", low: 220, high: 220, as_of: "30 oct. 2026", note: "Guidance maintenue", source: "HL", url: "https://hl.example/x" }], capex_cn: [],
     revenue: [{ name: "OpenAI", country: "US", num: 70, value: "≈ 70", as_of: "29 sept. 2026", confidence: "moyenne", note: "Run-rate proche de 70 Md$", source: "Axios", url: "https://axios.example/a" }], actors: [{ name: "Nvidia", country: "US", role: "Puces", note: "Plus de 60 %", src: "AJ", u: "https://aj.example/n" }] },
   layers: { as_of: "9 nov. 2026", layers: [{ id: "apps", name: "Applications", tension: 4, key_stat: "Run-rate cumulé ≈ 105 Md$", note: "Note", sources: [{ t: "S", u: "https://s.example/1" }] }] },
-  race: { as_of: "9 nov. 2026", rows: [{ id: "energie", layer: "Énergie", lead: -2, us: "≈ 60 GW", cn: "≈ 540 GW", note: "N", sources: [] }] },
 });
 const feed = [
   { id: "a1", title: "OpenAI run-rate reaches 80 billion dollars", summary: "OpenAI annualized revenue hit $80B, up from 70B", source: "Reuters", url: "https://reuters.example/oa", ts: "2026-11-15T10:00:00Z", importance: 3 },
@@ -20,7 +19,7 @@ const feed = [
 ];
 const now = Date.parse("2026-11-16T12:00:00Z");
 const files = mkFiles(), items = flatten(files);
-assert.deepEqual(items.map((x) => x.k), ["tiles:0", "capex_us:0", "revenue:0", "actors:0", "layers:0", "race:0"]);
+assert.deepEqual(items.map((x) => x.k), ["tiles:0", "capex_us:0", "revenue:0", "actors:0", "layers:0"]);
 const arts = pickArticles(feed, now);
 assert.deepEqual(arts.map((a) => a.id), ["a1", "a2"], "récents, importants, classés par IA seulement");
 
@@ -69,10 +68,10 @@ assert.deepEqual(parseCommand("/appliquer 1 3"), [1, 3]); assert.equal(parseComm
 const many = Array.from({ length: 12 }, (_, i) => ({ ...feed[0], id: "m" + i, title: "OpenAI run-rate reaches 80 billion dollars " + i }));
 let calls = 0;
 const out = await review({ files, feed: [...many, feed[1]], now, generate: async () => (++calls === 2 ? null : good) });
-assert.equal(calls, 3); assert.equal(out.failed, 1); assert.ok(out.proposals.length >= 1 && out.proposals.length <= 15);
+assert.equal(calls, 2); assert.equal(out.failed, 1); assert.ok(out.proposals.length >= 1 && out.proposals.length <= 15);
 assert.deepEqual((await review({ files, feed: [feed[0]], now, generate: async () => good })).proposals, [], "trop peu d'articles : aucune proposition");
 // mise en forme identique à celle des fichiers saisis à la main (différences Git minimales)
-for (const f of ["market", "layers", "race"]) {
+for (const f of ["market", "layers"]) {
   const txt = fs.readFileSync(new URL(`../public/data/${f}.json`, import.meta.url), "utf8");
   assert.equal(fmt(JSON.parse(txt), /\}\]\}\s*$/.test(txt)), txt, f + ".json : format préservé");
 }
@@ -115,7 +114,7 @@ const fs2 = { ...mkFiles(), series: mkSeries() }; fs2.series.curves[0].series[0]
 r = applyProposals(fs2, pl, [1]); assert.deepEqual(r.applied, []); assert.match(r.skipped[0].why, /plus récent/);
 // revue complète : le groupe « séries » fait un appel de plus, en mode « points »
 const modes = []; const rv = await review({ files: { ...files, series: mkSeries() }, feed: [...many, feed[1]], now, generate: async (inp) => { modes.push(inp.mode || "page"); return inp.mode === "points" ? [] : good; } });
-assert.deepEqual(modes, ["page", "page", "page", "points"]); assert.ok(rv.proposals.length >= 1);
+assert.deepEqual(modes, ["page", "page", "points"]); assert.ok(rv.proposals.length >= 1);
 // mise en forme de series.json : identique à celle écrite par le collecteur
 const stxt = fs.readFileSync(new URL("../public/data/series.json", import.meta.url), "utf8");
 assert.equal(fmtSeries(JSON.parse(stxt)), stxt, "series.json : format préservé");

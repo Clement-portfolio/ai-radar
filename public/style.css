@@ -1431,3 +1431,11 @@ body.fin #v-finance>.lede a{color:#9CC8FF}
 #v-finance .back{display:flex;width:fit-content;margin:0 auto 14px}
 .fsub.fev{margin:0 0 4px;text-align:left}
 .frr .tgrid3 .tcard{gap:10px}.frr .tgrid3 .tcard h3{font-size:19px}
+
+/* Marché : sous-pages par étage, bouton retour au même format que Finance */
+#v-marche .back{display:flex;align-items:center;justify-content:center;width:fit-content;height:36px;padding:0 16px;margin:0 auto 14px;border-radius:999px;background:#fff;font-size:14px;color:var(--ink);text-decoration:none}
+#v-marche .back:hover{background:#EDEDF0}
+#v-marche>.etage{margin-top:0}
+#v-marche .etage .panel{background:transparent;padding:0;margin-top:22px}
+#v-marche .etage .panel h3.sub2{font-size:clamp(20px,2vw,26px);margin-bottom:8px}
+#v-marche .etage .panel .lede{text-align:left;margin:0 0 10px}

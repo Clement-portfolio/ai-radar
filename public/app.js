@@ -4,7 +4,7 @@ var COUNTRIES=[["ALL","Tous"],["US","États-Unis"],["CN","Chine"],["EU","Europe"
 var CLABEL={US:"États-Unis",CN:"Chine",EU:"Europe",GULF:"Golfe",OTHER:"Autres",UK:"Royaume-Uni"};
 var CATS={modeles:"LLMs",puces:"Puces",energie:"Énergie",capex:"Finance",politique:"Politique",regul:"Régulation",adoption:"Adoption",recherche:"Recherche"};
 var TABS=["une","actualites","recherche","marche","finance","infrastructure","acteurs","carte","methode"];
-var S={xfo:false,xq:"",lang:"fr",feed:[],brief:null,sec:null,market:null,layers:null,race:null,status:null,country:"ALL",cat:"ALL",top:false,tab:"une",layerSort:"tension",open:{},limit:120,run:null,fo:null,focus:null,figs:null,acteurs:null,voix:null,vc:"ALL",vv:"flux",vfo:null,vq:"",ve:false,vlimit:80,actor:null,aq:"",ab:"ALL",afo:false,arv:false,rech:null,rd:"ALL",rk:"ALL",rtop:false,rfo:null,rlimit:100,vsrc:"decl",xk:"ALL",xnr:false,xlimit:100};
+var S={xfo:false,xq:"",lang:"fr",feed:[],brief:null,sec:null,market:null,layers:null,status:null,country:"ALL",cat:"ALL",top:false,tab:"une",layerSort:"tension",open:{},limit:120,run:null,fo:null,focus:null,figs:null,acteurs:null,voix:null,vc:"ALL",vv:"flux",vfo:null,vq:"",ve:false,vlimit:80,actor:null,aq:"",ab:"ALL",afo:false,arv:false,rech:null,rd:"ALL",rk:"ALL",rtop:false,rfo:null,rlimit:100,vsrc:"decl",xk:"ALL",xnr:false,xlimit:100};
 
 function fApply(){var on=S.tab==="finance";if(document.body)document.body.classList.toggle("fin",on);var b=document.getElementById("fbtn");if(b)b.setAttribute("aria-pressed",on?"true":"false")}
 try{var ql=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang");if(ql==="en"||ql==="fr")S.lang=ql}catch(e){}
@@ -38,10 +38,10 @@ function srcLinks(a){return (a||[]).map(function(s){return'<a href="'+esc(link(s
 function getJSON(p){return fetch(p+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(p+" "+r.status);return r.json()})}
 
 function loadData(){
-  return Promise.all([getJSON("data/feed.json"),getJSON("data/market.json"),getJSON("data/layers.json"),getJSON("data/race.json"),getJSON("data/status.json"),getJSON("data/brief.json").catch(function(){return null}),getJSON("data/sec.json").catch(function(){return null}),getJSON("data/shares.json").catch(function(){return null}),getJSON("data/series.json").catch(function(){return null}),getJSON("data/focus.json").catch(function(){return null}),getJSON("data/en.json").catch(function(){return {}}),getJSON("data/indicators.json").catch(function(){return null}),getJSON("data/outlook.json").catch(function(){return null}),getJSON("data/chiffres.json").catch(function(){return null}),getJSON("data/acteurs.json").catch(function(){return null}),getJSON("data/voix.json").catch(function(){return null}),getJSON("data/recherche.json").catch(function(){return null}),getJSON("data/chain.json").catch(function(){return null}),getJSON("data/x.json").catch(function(){return null}),getJSON("data/fast-feed.json").catch(function(){return {items:[]}}),getJSON("data/voix-fast.json").catch(function(){return null}),getJSON("data/stories.json").catch(function(){return null}),getJSON("data/resume.json").catch(function(){return null}),getJSON("data/finance.json").catch(function(){return null})]).then(function(r){
-    var merged=new Map();(r[19].items||[]).forEach(function(x){merged.set(x.id||x.url,x)});(r[0].items||[]).forEach(function(x){merged.set(x.id||x.url,x)});S.feed=Array.from(merged.values()).sort(function(a,b){return b.ts.localeCompare(a.ts)});
-    S.market=r[1];S.layers=r[2];S.race=r[3];S.status=r[4];S.brief=r[5];S.sec=r[6];S.shares=r[7];S.series=r[8];S.focus=r[9];S.ind=r[11];S.outlook=r[12];S.figs=r[13];S.acteurs=r[14];
-    var voix=r[15]||{people:[]},fastVoix=r[20]||{people:[]},people=new Map((voix.people||[]).map(function(p){return[p.id,p]}));
+  return Promise.all([getJSON("data/feed.json"),getJSON("data/market.json"),getJSON("data/layers.json"),getJSON("data/status.json"),getJSON("data/brief.json").catch(function(){return null}),getJSON("data/sec.json").catch(function(){return null}),getJSON("data/shares.json").catch(function(){return null}),getJSON("data/series.json").catch(function(){return null}),getJSON("data/focus.json").catch(function(){return null}),getJSON("data/en.json").catch(function(){return {}}),getJSON("data/indicators.json").catch(function(){return null}),getJSON("data/outlook.json").catch(function(){return null}),getJSON("data/chiffres.json").catch(function(){return null}),getJSON("data/acteurs.json").catch(function(){return null}),getJSON("data/voix.json").catch(function(){return null}),getJSON("data/recherche.json").catch(function(){return null}),getJSON("data/chain.json").catch(function(){return null}),getJSON("data/x.json").catch(function(){return null}),getJSON("data/fast-feed.json").catch(function(){return {items:[]}}),getJSON("data/voix-fast.json").catch(function(){return null}),getJSON("data/stories.json").catch(function(){return null}),getJSON("data/resume.json").catch(function(){return null}),getJSON("data/finance.json").catch(function(){return null})]).then(function(r){
+    var merged=new Map();(r[18].items||[]).forEach(function(x){merged.set(x.id||x.url,x)});(r[0].items||[]).forEach(function(x){merged.set(x.id||x.url,x)});S.feed=Array.from(merged.values()).sort(function(a,b){return b.ts.localeCompare(a.ts)});
+    S.market=r[1];S.layers=r[2];S.status=r[3];S.brief=r[4];S.sec=r[5];S.shares=r[6];S.series=r[7];S.focus=r[8];S.ind=r[10];S.outlook=r[11];S.figs=r[12];S.acteurs=r[13];
+    var voix=r[14]||{people:[]},fastVoix=r[19]||{people:[]},people=new Map((voix.people||[]).map(function(p){return[p.id,p]}));
     (fastVoix.people||[]).forEach(function(fp){
       var p=people.get(fp.id);
       if(!p){p={id:fp.id,cat:fp.cat,w:fp.w,n:fp.n,role:fp.role,co:fp.co,actor:fp.actor,alerts:[],items:[]};people.set(fp.id,p)}
@@ -50,7 +50,7 @@ function loadData(){
       p.items=Array.from(items.values()).sort(function(a,b){return b.ts.localeCompare(a.ts)}).slice(0,8);
     });
     voix.people=Array.from(people.values());voix.fast_generated_at=fastVoix.generated_at||null;
-    S.voix=voix;S.rech=r[16];S.chain=r[17];S.x=r[18]||null;S.stories=r[21]||null;S.resume=r[22]||null;S.fin=r[23]||null;if(window.I18N)I18N.extra(r[10]);
+    S.voix=voix;S.rech=r[15];S.chain=r[16];S.x=r[17]||null;S.stories=r[20]||null;S.resume=r[21]||null;S.fin=r[22]||null;if(window.I18N)I18N.extra(r[9]);
   });
 }
 function setStatus(kind,txt,title){
@@ -268,10 +268,14 @@ function rMarket(){
    '<div class="two"><div class="panel"><span class="kicker">Qui gagne</span><h3>Revenus de l\'IA</h3><div class="sub">Run-rate annualisé, en milliards de dollars.</div>'+rv+'</div>'+
    '<div class="note"><b>À lire avant de comparer.</b> '+esc(m.caveat)+'</div></div>'+
    secPanel();
-  el.innerHTML='<h2 class="sec">Marché</h2><p class="lede">Qui dépense, qui gagne de l\'argent, qui compte. Chiffres sourcés ; la date et la source figurent sous chaque donnée.</p>'+
-   '<section class="tile">'+tHead(isEn()?'Key figures':'Chiffres clés',isEn()?'The market at a glance':'L’essentiel du marché')+'<div class="tnums n'+m.tiles.length+'">'+m.tiles.map(function(t){return'<div class="tnum"><span class="v">'+esc(t.value)+'</span><span class="l">'+esc(t.label)+'</span><span class="s">'+esc(t.sub)+'</span><span class="s"><a href="'+esc(link(t.u))+'" target="_blank" rel="noopener">'+esc(t.src)+'</a></span></div>'}).join("")+'</div></section>'+
-   sommaire()+etages()+
-   '<details class="details sec2" id="m-details"><summary><span>Détails</span><em>Capex annoncé, revenus, dépôts SEC</em></summary>'+det+'</details>';
+  var en=isEn(),cur=null;ETAGES.forEach(function(x){if(x[3]===S.mk)cur=x});
+  if(cur){
+    el.innerHTML='<a class="back" href="#marche">'+(en?'← Market':'← Marché')+'</a><h2 class="sec">'+esc(cur[1])+'</h2><p class="lede">'+esc(cur[2])+'</p>'+sommaire(cur[3])+etagePage(cur,cur[0]===4?det:"");
+    return;
+  }
+  el.innerHTML='<h2 class="sec">Marché</h2><p class="lede">'+(en?'Who spends, who earns, who leads. Sourced figures: the date and source appear under each number.':'Qui dépense, qui gagne de l\'argent, qui compte. Chiffres sourcés ; la date et la source figurent sous chaque donnée.')+'</p>'+
+   '<section class="tile">'+tHead(en?'Key figures':'Chiffres clés',en?'The market at a glance':'L’essentiel du marché')+'<div class="tnums n'+m.tiles.length+'">'+m.tiles.map(function(t){return'<div class="tnum"><span class="v">'+esc(t.value)+'</span><span class="l">'+esc(t.label)+'</span><span class="s">'+esc(t.sub)+'</span><span class="s"><a href="'+esc(link(t.u))+'" target="_blank" rel="noopener">'+esc(t.src)+'</a></span></div>'}).join("")+'</div></section>'+
+   ETAGES.map(mkTile).join("");
 }
 
 
@@ -302,19 +306,16 @@ function shareCard(c){
    '<details class="why"><summary>Limites</summary><div class="sc">'+esc(c.caveat)+'</div></details></div>';
 }
 var ETAGES=[
-  [1,"Compute","Qui construit et possède la puissance de calcul ?"],
-  [2,"Modèles","Qui fabrique les meilleurs modèles, à quel écart, et à quel prix ?"],
-  [3,"Adoption","Qui utilise l\'IA : grand public, entreprises, volume d\'usage ?"],
-  [4,"Financement et revenus","Combien est investi, qui le finance, et quels revenus en sortent ?"],
-  [5,"Perspectives et risques","Ce qui est prévu, ce qui arrive et les risques."]
+  [1,"Compute","Qui construit et possède la puissance de calcul ?","compute"],
+  [2,"Modèles","Qui fabrique les meilleurs modèles, à quel écart, et à quel prix ?","modeles"],
+  [3,"Adoption","Qui utilise l\'IA : grand public, entreprises, volume d\'usage ?","adoption"],
+  [4,"Financement et revenus","Combien est investi, qui le finance, et quels revenus en sortent ?","financement"],
+  [5,"Perspectives et risques","Ce qui est prévu, ce qui arrive et les risques.","perspectives"]
 ];
-function sommaire(){
-  var pills=[["m-e1","Compute"],["m-e2","Modèles"],["m-e3","Adoption"],["m-e4","Financement"],["m-e5","Perspectives"],["m-cal","Calendrier"],["m-race","USA–Chine"],["m-details","Détails"]];
-  return'<nav class="toolbar frow mnav" aria-label="Sommaire du marché">'+pills.map(function(p,i){return'<button type="button" class="chip'+(i===0?' on':'')+'" data-jump="'+p[0]+'">'+esc(p[1])+'</button>'}).join("")+'</nav>';
-}
-function sommaireOld(){
-  return'<nav class="toc" aria-label="Sommaire du marché"><span class="kicker">Sommaire</span><ol>'+ETAGES.map(function(e){return'<li><a href="#" data-jump="m-e'+e[0]+'"><b>'+e[0]+'</b> '+esc(e[1])+'<span>'+esc(e[2])+'</span></a></li>'}).join("")+
-   '<li><a href="#" data-jump="m-cal"><b>+</b> Calendrier<span>Six prochains mois, probabilité de chaque événement</span></a></li><li><a href="#" data-jump="m-race"><b>+</b> USA–Chine<span>Qui est devant, couche par couche</span></a></li><li><a href="#" data-jump="m-details"><b>+</b> Détails<span>Capex annoncé, revenus, dépôts SEC</span></a></li></ol></nav>';
+var MK_SHORT=["Compute","Modèles","Adoption","Financement","Perspectives"];
+function mkCta(i){var en=isEn();return en?["See compute","See models","See adoption","See financing","See outlook and risks"][i]:["Voir le compute","Voir les modèles","Voir l’adoption","Voir le financement","Voir perspectives et risques"][i]}
+function sommaire(cur){
+  return'<nav class="toolbar frow mnav" aria-label="Sommaire du marché">'+ETAGES.map(function(e,i){return'<button type="button" class="chip'+(e[3]===cur?' on':'')+'" data-go="marche/'+e[3]+'">'+esc(MK_SHORT[i])+'</button>'}).join("")+'</nav>';
 }
 function capexPie(){
   var d=S.sec;if(!d||!d.companies)return null;
@@ -450,26 +451,35 @@ function outlookHTML(){
   if(rk)h+='<div class="sgroup">Trois indicateurs de risque <em>'+esc(o.risks_note)+'</em></div><div class="cards3">'+rk+'</div>';
   var cat=(o.catalysts||[]).filter(function(c){return c.date>=new Date(Date.now()-2*86400000).toISOString().slice(0,10)});
   if(cat.length)h+='<details class="details sec2" id="m-cal"><summary><span>Calendrier des six prochains mois</span><em>événements datés, avec la probabilité de chacun</em></summary>'+timeline(cat,today)+'<p class="small mute" style="margin:8px 0 0">'+esc(o.catalysts_note)+'</p></details>';
-  h+='<details class="details sec2" id="m-race"><summary><span>USA–Chine</span><em>qui est devant, couche par couche</em></summary>'+raceHtml()+'</details>';
   return h;
 }
-function etages(){
-  return ETAGES.map(function(e){
-    var pies=piesFor(function(c){return c.etage===e[0]}),cur=((S.series&&S.series.curves)||[]).filter(function(c){return c.etage===e[0]}).sort(function(a,b){return(a.rank||9)-(b.rank||9)}),
-        st=((S.ind&&S.ind.stats)||[]).filter(function(c){return c.etage===e[0]}).sort(function(a,b){return(a.rank||9)-(b.rank||9)});
-    var h='<section class="etage" id="m-e'+e[0]+'">'+tHead(e[1],e[2].replace(/\.$/,""));
-    if(e[0]===5&&S.outlook&&S.outlook.rule)h+='<div class="note"><b>Règle.</b> '+esc(S.outlook.rule)+'</div>';
-    if(pies.length)h+='<div class="sgroup">Qui domine <em>parts de marché, chaque camembert est une mesure différente</em></div><div class="cards3">'+pies.map(shareCard).join("")+'</div>';
-    if(st.length)h+='<div class="sgroup">Chiffres clés <em>une mesure par carte, datée et sourcée</em></div><div class="cards3">'+st.map(statCard).join("")+'</div>';
-    if(cur.length)h+='<div class="sgroup">Comment ça évolue <em>courbes dans le temps</em></div><div class="cards3">'+cur.map(curveCard).join("")+'</div>';
-    if(!pies.length&&!st.length&&!cur.length&&e[0]!==5)h+='<div class="empty small">Données en cours de collecte.</div>';
-    if(e[0]===5)h+=outlookHTML();
-    return h+'</section>';
-  }).join("");
+function etageData(n){
+  var rk=function(a,b){return(a.rank||9)-(b.rank||9)};
+  return{pies:piesFor(function(c){return c.etage===n}),cur:((S.series&&S.series.curves)||[]).filter(function(c){return c.etage===n}).sort(rk),st:((S.ind&&S.ind.stats)||[]).filter(function(c){return c.etage===n}).sort(rk)};
 }
-function sharesRace(){
-  var cs=piesFor(function(c){return c.tab==="usachine"});
-  return cs.length?'<hr class="rule thick" style="margin-top:34px"><span class="kicker">Qui domine</span><h3 class="sub2" style="margin-top:2px">Parts de marché : où est le compute, qui fabrique</h3><div class="cards3">'+cs.map(shareCard).join("")+'</div>':"";
+function mkHeads(n){
+  var d=etageData(n),out=[],en=isEn();
+  if(n===5&&S.outlook)(S.outlook.risks||[]).forEach(function(r){var v=String(r.value||""),rest="";if(r.id==="nvidia"){var q=nvidiaShare();if(!q)return;v="≈ "+fmtPct(Math.round(q.pct))}var m=v.match(/^[≈><~\s]*\d[\d\s.,]*\s?(?:%|Md\$|T\$|M\$|\$)?/);if(m&&m[0].length<v.length){rest=v.slice(m[0].length).trim();v=m[0].trim()}out.push({v:v,l:r.title,s:(rest?rest+" · ":"")+(r.as_of||"")})});
+  d.pies.slice(0,3).forEach(function(c){var t=(c.segments||[]).filter(function(x){return!/^(autres?|other)/i.test(x.label||"")}).sort(function(a,b){return b.pct-a.pct})[0];if(t)out.push({v:pctTxt(t.pct),l:c.title,s:t.label+(en?' leads':' en tête')})});
+  d.st.forEach(function(c){out.push({v:c.value,l:c.title,s:c.as_of||""})});
+  d.cur.forEach(function(c){var x=(c.series||[])[0];if(!x||!x.points||!x.points.length)return;var p=x.points.slice().sort(function(a,b){return ms(a.d)-ms(b.d)}).pop();out.push({v:fmtVal(c,p.v),l:c.title,s:x.name+" · "+fmtD(p.d)})});
+  return out.slice(0,3);
+}
+function mkTile(e,i){
+  var hs=mkHeads(e[0]);
+  return'<section class="tile">'+tHead(e[1],e[2].replace(/\.$/,""))+(hs.length?'<div class="tnums n'+hs.length+'">'+hs.map(function(h){return'<div class="tnum"><span class="v">'+esc(h.v)+'</span><span class="l">'+esc(h.l)+'</span><span class="s">'+esc(h.s)+'</span></div>'}).join("")+'</div>':'')+cta("marche/"+e[3],mkCta(i))+'</section>';
+}
+function etagePage(e,det){
+  var d=etageData(e[0]),pies=d.pies,cur=d.cur,st=d.st;
+  var h='<section class="etage">';
+  if(e[0]===5&&S.outlook&&S.outlook.rule)h+='<div class="note"><b>Règle.</b> '+esc(S.outlook.rule)+'</div>';
+  if(pies.length)h+='<div class="sgroup">Qui domine <em>parts de marché, chaque camembert est une mesure différente</em></div><div class="cards3">'+pies.map(shareCard).join("")+'</div>';
+  if(st.length)h+='<div class="sgroup">Chiffres clés <em>une mesure par carte, datée et sourcée</em></div><div class="cards3">'+st.map(statCard).join("")+'</div>';
+  if(cur.length)h+='<div class="sgroup">Comment ça évolue <em>courbes dans le temps</em></div><div class="cards3">'+cur.map(curveCard).join("")+'</div>';
+  if(!pies.length&&!st.length&&!cur.length&&e[0]!==5)h+='<div class="empty small">Données en cours de collecte.</div>';
+  if(e[0]===5)h+=outlookHTML();
+  if(det)h+='<div class="sgroup">Capex annoncé, revenus et dépôts SEC <em>détail par société</em></div>'+det;
+  return h+'</section>';
 }
 function fmtD(iso){return new Date(String(iso).slice(0,10)+"T00:00:00Z").toLocaleDateString(loc(),{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})}
 function mdUsd(v){return (v/1e9).toFixed(1).replace(".",",")+" Md$"}
@@ -607,25 +617,6 @@ function trendTxt(r){
   if(r.trend>0)return r.lead>=0?"↗ les États-Unis creusent l'écart":"↗ les États-Unis rattrapent";
   return r.lead<=0?"↘ la Chine creuse l'écart":"↘ la Chine rattrape";
 }
-function raceRows(compact){
-  var rows=S.race.rows.slice().sort(function(a,b){return b.lead-a.lead});
-  var h='<div class="'+(compact?'compact':'')+'">';
-  if(!compact)h+='<div class="axis"><span>Couche</span><div class="ends"><span>← Avance Chine</span><span>Avance USA →</span></div><span>Tendance</span><span></span></div>';
-  rows.forEach(function(r){
-    var open=(!compact&&S.open["r"+r.id])?" open":"";
-    h+='<div class="rrow'+open+'"><'+(compact?'div':'button')+' class="rhead" '+(compact?'':'data-toggle="r'+esc(r.id)+'"')+'><span class="rlayer">'+esc(r.layer)+'</span>'+bar(r.lead)+(compact?'':'<span class="trend">'+esc(trendTxt(r))+'</span><span class="chev">›</span>')+'</'+(compact?'div':'button')+'>';
-    if(!compact)h+='<div class="rbody"><div class="cmp"><div><h6 class="c-US">États-Unis</h6><p>'+esc(r.us)+'</p></div><div><h6 class="c-CN">Chine</h6><p>'+esc(r.cn)+'</p></div></div><p class="nt">'+esc(r.note)+'</p><div class="meta">'+conf(r.confidence)+'</div><div class="srcs" style="margin-top:8px">'+srcLinks(r.sources)+'</div></div>';
-    h+='</div>';
-  });
-  return h+'</div>';
-}
-function raceHtml(){
-  var rows=S.race.rows,us=rows.filter(function(r){return r.lead>0}).length,cn=rows.filter(function(r){return r.lead<0}).length,eq=rows.length-us-cn;
-  return'<p class="lede">'+esc(S.race.summary)+'</p>'+
-   '<div class="score"><div><div class="n us">'+us+'</div><div class="lb">couches : avance USA</div></div><div><div class="n cn">'+cn+'</div><div class="lb">couches : avance Chine</div></div>'+(eq?'<div><div class="n" style="color:var(--mute)">'+eq+'</div><div class="lb">à égalité</div></div>':'')+'</div>'+
-   raceRows(false)+'<div class="note"><b>Méthode.</b> '+esc(S.race.method)+'</div>'+sharesRace();
-}
-
 function health(){
   var lr=S.status&&S.status.last_run;if(!lr||!lr.sources)return"";
   var ok=lr.sources.filter(function(x){return x.ok}),ko=lr.sources.filter(function(x){return!x.ok});
@@ -642,12 +633,11 @@ function rMethod(){
   var seen={},list=[];
   function add(t,u){if(u&&!seen[u]){seen[u]=1;list.push([t,u])}}
   S.layers.layers.forEach(function(l){l.sources.forEach(function(s){add(s.t,s.u)})});
-  S.race.rows.forEach(function(r){r.sources.forEach(function(s){add(s.t,s.u)})});
   S.feed.forEach(function(f){add(f.source,f.url)});
   list.sort(function(a,b){return a[0].localeCompare(b[0])});
   $("v-methode").innerHTML='<h2 class="sec">Méthode et sources</h2><p class="lede">Ce que ce site fait, ce qu\'il ne fait pas, et d\'où viennent les chiffres.</p>'+
    '<div class="method"><div><span class="kicker">Fonctionnement</span><ol class="steps"><li><b>Collecte</b><span>Un flux léger vérifie les principales sources RSS toutes les cinq minutes. Un second passage complet, toutes les trois heures, collecte les sources complémentaires et enrichit les articles. Seuls les domaines d\'une liste de confiance sont retenus.</span></li><li><b>Classement</b><span>Chaque article reçoit un pays, un thème, une importance de 1 à 3, une couche de la pile et un résumé en français. Sans IA disponible, le titre d\'origine est publié tel quel.</span></li><li><b>Le briefing et les chiffres clés</b><span>Briefing : 3 actualités distinctes (jamais deux fois le même dossier), choisies par importance, fraîcheur, source primaire et nombre de médias qui couvrent le sujet. Chacune a un titre et 2 à 4 puces, qui apportent chacune un détail, un contexte ou une explication, jamais une reformulation du titre. Chiffres clés : 3 chiffres lus dans les articles collectés, dont au moins un des dernières 24 h s\'il y en a et au moins un de la semaine ; sans chiffre du jour, 3 chiffres de la semaine, puis du mois s\'il en manque. Une IA rédige à partir de ces seuls articles ; un texte dont un chiffre ne figure pas dans ses sources est écarté. Mise à jour chaque jour.</span></li><li><b>Publication</b><span>Les données sont enregistrées dans le dépôt GitHub puis affichées ici. À chaque ouverture, et via « Actualiser », le site affiche immédiatement les dernières données publiées ; il ne lance aucune collecte.</span></li></ol></div>'+
-   '<div><span class="kicker">Lire avec prudence</span><ol class="steps"><li><b>Sources</b><span>Source primaire : document officiel (SEC, registre fédéral, communiqué, blog d\'une entreprise). Presse : média figurant sur une liste de confiance. Les newsletters, blogs personnels et sites de recopie sont écartés.</span></li><li><b>Estimations</b><span>Les scores USA–Chine et les tensions des couches sont des estimations éditoriales, pas des mesures.</span></li><li><b>Run-rates</b><span>Les revenus des laboratoires privés ne sont pas audités et ne sont pas calculés de la même façon.</span></li><li><b>Chiffres de la SEC</b><span>Capex et revenus des cinq géants américains sont relus automatiquement dans les dépôts officiels. Au-delà de 30 jours sans relecture, une alerte s\'affiche. Le reste de la page Marché reste saisi à la main.</span></li><li><b>Revue hebdomadaire</b><span>Chaque lundi, le robot relit les pages saisies à la main à la lumière des articles collectés et propose des mises à jour sourcées. Rien ne change sans validation du propriétaire du site.</span></li><li><b>Parts de marché</b><span>Le HBM (Counterpoint), les fonderies (TrendForce), les propriétaires du compute et les concepteurs de puces (Epoch AI) sont relus automatiquement à la source. Si la page ou le fichier change et que la lecture échoue, l\'ancien chiffre reste affiché avec sa date et une alerte apparaît. Les autres camemberts sont mis à jour à la main.</span></li><li><b>Évolution</b><span>Les courbes marquées « auto » (capex des géants à la SEC, compute vendu et records d\'entraînement chez Epoch AI, parts HBM chez Counterpoint, adoption en entreprise au Census Bureau) sont relues à chaque collecte, avec les mêmes garde-fous. Les courbes « semi-auto » (utilisateurs, trafic web, revenu annualisé) n\'ont pas de source lisible par un robot : la revue du lundi propose de nouveaux points avec leur source, et rien n\'est ajouté sans validation. Chaque point est daté et sourcé.</span></li></ol></div></div>'+
+   '<div><span class="kicker">Lire avec prudence</span><ol class="steps"><li><b>Sources</b><span>Source primaire : document officiel (SEC, registre fédéral, communiqué, blog d\'une entreprise). Presse : média figurant sur une liste de confiance. Les newsletters, blogs personnels et sites de recopie sont écartés.</span></li><li><b>Estimations</b><span>Les tensions des couches sont des estimations éditoriales, pas des mesures.</span></li><li><b>Run-rates</b><span>Les revenus des laboratoires privés ne sont pas audités et ne sont pas calculés de la même façon.</span></li><li><b>Chiffres de la SEC</b><span>Capex et revenus des cinq géants américains sont relus automatiquement dans les dépôts officiels. Au-delà de 30 jours sans relecture, une alerte s\'affiche. Le reste de la page Marché reste saisi à la main.</span></li><li><b>Revue hebdomadaire</b><span>Chaque lundi, le robot relit les pages saisies à la main à la lumière des articles collectés et propose des mises à jour sourcées. Rien ne change sans validation du propriétaire du site.</span></li><li><b>Parts de marché</b><span>Le HBM (Counterpoint), les fonderies (TrendForce), les propriétaires du compute et les concepteurs de puces (Epoch AI) sont relus automatiquement à la source. Si la page ou le fichier change et que la lecture échoue, l\'ancien chiffre reste affiché avec sa date et une alerte apparaît. Les autres camemberts sont mis à jour à la main.</span></li><li><b>Évolution</b><span>Les courbes marquées « auto » (capex des géants à la SEC, compute vendu et records d\'entraînement chez Epoch AI, parts HBM chez Counterpoint, adoption en entreprise au Census Bureau) sont relues à chaque collecte, avec les mêmes garde-fous. Les courbes « semi-auto » (utilisateurs, trafic web, revenu annualisé) n\'ont pas de source lisible par un robot : la revue du lundi propose de nouveaux points avec leur source, et rien n\'est ajouté sans validation. Chaque point est daté et sourcé.</span></li></ol></div></div>'+
    health()+
    '<hr class="rule thick" style="margin-top:34px"><span class="kicker">Sources citées ('+list.length+')</span><div class="src-list">'+list.map(function(s){return'<a href="'+esc(link(s[1]))+'" target="_blank" rel="noopener">'+esc(s[0])+' ↗</a>'}).join("")+'</div>';
 }
@@ -1224,8 +1214,9 @@ function renderAll(){
   rUne();rFeed();rResearch();rMarket();rFinance();rInfra();rCarte();rActeurs();rMethod();
 }
 function show(tab){
-  var parts=String(tab||"").split("/");tab=parts[0];var toRace=tab==="usa-chine";if(toRace)tab="marche";
+  var parts=String(tab||"").split("/");tab=parts[0];if(tab==="usa-chine")tab="marche";
   if(TABS.indexOf(tab)<0)tab="une";
+  if(tab==="marche"){var mk=parts[1]||null;if(mk==="calendrier")mk="perspectives";S.mk=ETAGES.some(function(x){return x[3]===mk})?mk:null;if(S.market)rMarket();if(parts[1]==="calendrier"){var mcl=$("m-cal");if(mcl){mcl.open=true;setTimeout(function(){mcl.scrollIntoView({block:"start"})},0)}}}
   if(tab==="finance"){S.fco=parts[1]||null;if(S.fco==="actualites")S.ff=parts[2]==="haussier"?{bull:1}:parts[2]==="baissier"?{bear:1}:(S.ff||{});if(S.fin)rFinance()}
   if(tab==="acteurs"){S.actor=parts[1]||null;S.vsrc=(parts[1]==="voix"&&parts[2]==="x")?"x":"decl";S.arv=false;if(S.acteurs)rActeurs()}
   if(tab!=="finance")S.fback=location.hash||"#une";
@@ -1234,8 +1225,6 @@ function show(tab){
   [].forEach.call(document.querySelectorAll(".tab"),function(b){b.classList.toggle("on",b.getAttribute("data-tab")===tab)});
   window.scrollTo(0,0);
   if(tab==="infrastructure"&&parts[1]){S.open["l"+parts[1]]=true;if(S.layers)rInfra();var dl=$("infra-list");dl=dl&&dl.closest("details");if(dl)dl.open=true;var lye=$("ly-"+parts[1]);if(lye)lye.scrollIntoView({block:"start"})}
-  if(tab==="marche"&&parts[1]==="calendrier"){var mcl=$("m-cal");if(mcl){mcl.open=true;mcl.scrollIntoView({block:"start"})}}
-  if(toRace){var rc=$("m-race");if(rc){rc.open=true;rc.scrollIntoView({block:"start"})}}
   if(tab==="acteurs"&&parts[1]==="voix"&&!parts[2]&&S.vv!=="flux"){S.vv="flux";rActeurs()}
   if(tab==="acteurs"&&parts[1]==="voix"&&parts[2]&&parts[2]!=="x"){S.vc="ALL";S.vv="pers";S.vq="";S.ve=false;S.vfo=null;rActeurs();var pe=document.getElementById("vp-"+parts[2]);if(pe)pe.scrollIntoView({block:"start"})}
 }
@@ -1362,7 +1351,7 @@ function sSug(){
   var c=[[en?'Today’s essentials':'Les essentiels du jour',ess+(en?' key stories':' histoires essentielles'),'#actualites','ess'],
     top?[tx(top,'name')+(en?': tension ':' : tension ')+top.tension+'/10',top.key_stat||'','#infrastructure/'+top.id]:null,
     [en?'Data center map':'Carte des datacenters',en?'Where compute is built':'Où se construit la puissance de calcul','#carte'],
-    [en?'Next six months':'Calendrier des 6 prochains mois',en?'Dated events and their odds':'Événements datés et leur probabilité','#marche']].filter(Boolean);
+    [en?'Next six months':'Calendrier des 6 prochains mois',en?'Dated events and their odds':'Événements datés et leur probabilité','#marche/calendrier']].filter(Boolean);
   var q=["Nvidia","HBM","Stargate","DeepSeek","TSMC"];
   return'<div class="ssug">'+c.map(function(x){return'<a class="scard" href="'+x[2]+'" data-sr="'+x[2]+'"'+(x[3]?' data-ess="1"':'')+'><span><b>'+esc(x[0])+'</b><i>'+esc(x[1])+'</i></span><em>'+ARW+'</em></a>'}).join("")+'</div><p class="sfreq">'+(en?'Popular searches: ':'Recherches fréquentes : ')+q.map(function(w){return'<button type="button" data-sq="'+w+'">'+w+'</button>'}).join(" · ")+'</p>';
 }

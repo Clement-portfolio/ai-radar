@@ -13,7 +13,7 @@ const m = body.match(/<!--radar-proposals:([A-Za-z0-9+/=]+)-->/);
 if (!m) await fail("Cette issue ne contient pas de propositions du robot.");
 const proposals = dec(m[1]);
 const files = {};
-for (const f of ["market", "layers", "race"]) files[f] = JSON.parse(await fs.readFile(path.join(DATA, f + ".json"), "utf8"));
+for (const f of ["market", "layers"]) files[f] = JSON.parse(await fs.readFile(path.join(DATA, f + ".json"), "utf8"));
 try { files.series = JSON.parse(await fs.readFile(path.join(DATA, "series.json"), "utf8")); } catch { files.series = null; }
 const pick = cmd === "all" ? null : cmd;
 if (pick && pick.some((n) => n < 1 || n > proposals.length)) await fail(`Numéro inexistant : cette revue contient ${proposals.length} proposition(s).`);

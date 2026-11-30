@@ -4,7 +4,7 @@ const D = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "public"
 const read = (f) => fs.readFileSync(path.join(D, f + ".json"), "utf8");
 const WEAK = ["fourweekmba.com", "besthub.dev", "news.ycombinator.com", "badgoodbetter.substack.com"];
 let fails = 0; const ko = (m) => { fails++; console.error("  ✗ " + m); };
-for (const f of ["market", "layers", "race", "series", "shares", "indicators", "outlook", "chain"]) {
+for (const f of ["market", "layers", "series", "shares", "indicators", "outlook", "chain"]) {
   const t = read(f);
   for (const w of WEAK) if (t.toLowerCase().includes(w)) ko(`${f}.json cite une source faible : ${w}`);
 }

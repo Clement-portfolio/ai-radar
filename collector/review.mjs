@@ -1,4 +1,4 @@
-// Revue hebdomadaire des pages saisies à la main (Marché, Infrastructure, USA–Chine).
+// Revue hebdomadaire des pages saisies à la main (Marché, Infrastructure).
 // Le robot ne modifie RIEN : il propose, à partir des seuls articles déjà collectés, des mises à jour sourcées,
 // publiées dans une issue GitHub. Clément valide en commentant « /appliquer 1 3 » ou « /appliquer tout ».
 import fs from "node:fs/promises"; import path from "node:path"; import { fileURLToPath } from "node:url";
@@ -16,9 +16,8 @@ export const KINDS = {
   revenue: { file: "market", path: "revenue", fields: ["value", "num", "note"], numeric: ["num"], src: ["source", "url"], asOf: "as_of", title: "Marché › Revenus", name: (x) => x.name },
   actors: { file: "market", path: "actors", fields: ["note"], numeric: [], src: ["src", "u"], title: "Marché › Acteurs", name: (x) => x.name },
   layers: { file: "layers", path: "layers", fields: ["key_stat", "note"], numeric: [], sources: true, title: "Infrastructure", name: (x) => x.name },
-  race: { file: "race", path: "rows", fields: ["us", "cn", "note"], numeric: [], sources: true, title: "USA–Chine", name: (x) => x.layer },
 };
-const GROUPS = { market: ["tiles", "capex_us", "capex_cn", "revenue", "actors"], layers: ["layers"], race: ["race"] };
+const GROUPS = { market: ["tiles", "capex_us", "capex_cn", "revenue", "actors"], layers: ["layers"] };
 
 export const REVIEW_SYSTEM = `Tu relis des pages d'un radar sur l'IA et son économie, saisies à la main. On te donne (1) des éléments {k, name, fields} avec leur valeur actuelle, (2) des articles récents numérotés {i, title, summary, source, ts}.
 Propose une mise à jour d'un élément UNIQUEMENT si un article apporte un chiffre ou un fait plus récent, plus précis ou contradictoire pour CE MÊME élément.
@@ -137,7 +136,7 @@ const frDate = (d) => new Date(d).toLocaleDateString("fr-FR", { day: "numeric", 
 
 /**
  * Applique les propositions retenues. Une proposition dont la valeur actuelle a changé depuis (autre mise à jour) est ignorée.
- * Renvoie { applied:[n], skipped:[{n,why}] } ; `files` ({market, layers, race}) est modifié en place.
+ * Renvoie { applied:[n], skipped:[{n,why}] } ; `files` ({market, layers}) est modifié en place.
  */
 export function applyProposals(files, proposals, pick, today = new Date()) {
   const applied = [], skipped = [], touched = new Set();
@@ -221,7 +220,7 @@ export async function review({ files, feed, generate, now = Date.now(), log = ()
 if (import.meta.url === `file://${process.argv[1]}`) {
   const { makeClassifier } = await import("./collect.mjs");
   const read = async (f) => JSON.parse(await fs.readFile(path.join(DATA, f), "utf8"));
-  const files = { market: await read("market.json"), layers: await read("layers.json"), race: await read("race.json"), series: await read("series.json").catch(() => null) };
+  const files = { market: await read("market.json"), layers: await read("layers.json"), series: await read("series.json").catch(() => null) };
   const feed = (await read("feed.json")).items;
   const state = await read("state.json").catch(() => ({}));
   if (!process.env.GEMINI_API_KEY) { console.log("GEMINI_API_KEY absente : revue annulée"); process.exit(0); }

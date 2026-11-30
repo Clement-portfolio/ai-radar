@@ -73,7 +73,7 @@ var D={"Ce que disent les dirigeants, cofondateurs, chercheurs, responsables pub
 "Critique (8 à 10)":"Critical (8 to 10)","Élevé (6 à 7)":"High (6 to 7)","Modéré ou faible (0 à 5)":"Moderate or low (0 to 5)","Critique":"Critical","Élevé":"High","Modéré":"Moderate","Faible":"Low",
 "Classement":"Ranking","couches : avance USA":"layers: US ahead","couches : avance Chine":"layers: China ahead","Avance USA →":"US ahead →","← Avance Chine":"← China ahead",
 "→ écart stable":"→ gap stable","↗ les États-Unis creusent l'écart":"↗ the US is widening the gap","↘ la Chine creuse l'écart":"↘ China is widening the gap","↘ la Chine rattrape":"↘ China is catching up","↗ les États-Unis rattrapent":"↗ the US is catching up","à égalité":"level",
-"Les scores USA–Chine et les tensions des couches sont des estimations éditoriales, pas des mesures.":"The US–China scores and the layer tightness scores are editorial estimates, not measurements.",
+"Les tensions des couches sont des estimations éditoriales, pas des mesures.":"The layer tightness scores are editorial estimates, not measurements.",
 "Méthode et sources":"Method and sources","Méthode.":"Method.","Ce que ce site fait, ce qu'il ne fait pas, et d'où viennent les chiffres.":"What this site does, what it does not do, and where the figures come from.",
 "Fonctionnement":"How it works","Collecte":"Collection","Lire avec prudence":"Read with caution","Limites":"Limits","Limites et points sourcés":"Limits and sourced points","et points sourcés":"and sourced points","Revue hebdomadaire":"Weekly review",
 "Un agent récupère toutes les trois heures les flux de médias et de sources officielles, dans le monde. Seuls les domaines d'une liste de confiance sont retenus.":"An agent collects media feeds and official sources worldwide every three hours. Only domains on a trusted list are kept.",
@@ -215,7 +215,7 @@ window.I18N={
     lang=l==="en"?"en":"fr";
     document.documentElement.lang=lang;
     document.title=lang==="en"?"What's Going On? — the state of AI, live":"What's Going On? — l'état de l'IA, en continu";
-    var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute("content",lang==="en"?"The daily briefing, AI news by country, the market, infrastructure and the US–China race.":"Le briefing du jour, les actualités de l'IA par pays, le marché, l'infrastructure et la course États-Unis–Chine.");
+    var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute("content",lang==="en"?"The daily briefing, AI news by country, the market, infrastructure and the datacenter map.":"Le briefing du jour, les actualités de l'IA par pays, le marché, l'infrastructure et la carte des datacenters.");
     walk(document.body);
   }
 };

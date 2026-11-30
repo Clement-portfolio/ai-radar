@@ -1,11 +1,11 @@
 # What's Going On? (dépôt : ai-radar)
 
-Site de veille sur l'IA : actualités classées par pays, état du marché, infrastructure, course USA–Chine.
+Site de veille sur l'IA : actualités classées par pays, état du marché, infrastructure.
 
 ## Fonctionnement
 - **Agent de collecte** (`collector/`, GitHub Actions toutes les 3 h) : lit ~44 flux RSS, Google News (11 éditions), GDELT, NewsData.io, Hacker News, Hugging Face, arXiv, SEC EDGAR et le Federal Register ; dédoublonne ; Gemini classe (pays, thème, importance, couche) et résume en français ; les données sont enregistrées dans `public/data/`.
 - **Site** (`server.js` + `public/`, hébergé sur Render) : sert le site et lit les dernières données directement sur GitHub (cache de 2 min). Ouvrir le site ou cliquer sur « Actualiser » ne lance aucune collecte : elle tourne uniquement sur GitHub Actions.
-- `public/data/market.json`, `layers.json`, `race.json` : état du marché, couches et course USA–Chine. Rédigés à la main avec sources, **pas mis à jour automatiquement**.
+- `public/data/market.json`, `layers.json` : état du marché et couches. Rédigés à la main avec sources ; relus chaque lundi par le robot (voir `collector/review.mjs`).
 
 ## Configuration
 | Où | Nom | Rôle |
