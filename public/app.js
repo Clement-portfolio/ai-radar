@@ -895,7 +895,7 @@ function vList(){
       h+='<div class="vperson" id="vp-'+esc(p.id)+'"><div class="ahead"><h3 class="vname">'+esc(p.n)+'</h3><span class="small">'+esc(p.role)+(co?' · <a href="#acteurs/'+esc(co.id)+'">Fiche '+esc(co.n)+'</a>':'')+'</span></div>';
       if(p.alerts&&p.alerts.length)h+='<div class="valert small">Changement de poste possible, signalé par la presse : <a href="'+esc(link(p.alerts[0].url))+'" target="_blank" rel="noopener">'+esc(p.alerts[0].title)+' ↗</a></div>';
       h+=by[p.id].map(function(n){
-        return'<div class="anews"><span class="small">'+esc(new Date(n.ts).toLocaleDateString(loc(),{day:"numeric",month:"short"}))+'</span><a href="'+esc(link(n.url))+'" target="_blank" rel="noopener">'+ttl(n)+'</a><span class="small">'+fLabMini(fLabOf(n))+(n.kind==="video"?"Vidéo · ":"")+esc(n.source)+'</span></div>';
+        return'<div class="anews"><span class="small">'+esc(new Date(n.ts).toLocaleDateString(loc(),{day:"numeric",month:"short"}))+'</span><a href="'+esc(link(n.url))+'" target="_blank" rel="noopener">'+ttl(n)+'</a><span class="small">'+(n.kind==="video"?"Vidéo · ":"")+esc(n.source)+'</span></div>';
       }).join("")+'</div>';
     });
     if(!ve&&!S.vq.trim()&&vc==="ALL"){
@@ -913,7 +913,7 @@ function vList(){
     if(d!==day){day=d;h+='<div class="day">'+esc(fmtDay(n.ts))+' <span>'+dc[d]+' '+(dc[d]>1?'déclarations':'déclaration')+'</span></div>'}
     h+='<div class="vrow'+(S.open[k]?' open':'')+'"'+fSAttr(fLabOf(n))+'><span class="time">'+esc(fmtTime(n.ts))+'</span><span class="vwho"><a href="#acteurs/voix/'+esc(x.p.id)+'" data-vp="'+esc(x.p.id)+'">'+esc(x.p.n)+'</a><span class="small">'+esc(x.p.role)+'</span></span>'+
      '<a class="ttl" href="'+esc(link(n.url))+'" target="_blank" rel="noopener">'+ttl(n)+'</a><span class="rsrc">'+(n.kind==="video"?"Vidéo · ":"")+esc(n.source)+'</span>'+
-     '<button class="rtog" data-toggle="'+esc(k)+'" aria-label="Afficher le détail">'+ARW+'</button>'+fLabLine(fLabOf(n))+
+     '<button class="rtog" data-toggle="'+esc(k)+'" aria-label="Afficher le détail">'+ARW+'</button>'+
      '<div class="sum"><div class="meta"><span class="cat">'+esc(catL[x.p.cat]||x.p.cat)+'</span>'+imp(vImp(n))+'<a href="'+esc(link(n.url))+'" target="_blank" rel="noopener">Lire sur '+esc(n.source)+' ↗</a></div></div></div>';
   });
   if(total>L.length)h+='<div style="text-align:center;padding:24px 0"><button class="btn" data-vmore="1">Voir '+Math.min(80,total-L.length)+' déclarations de plus ('+(total-L.length)+' restantes)</button></div>';
