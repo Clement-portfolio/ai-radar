@@ -1615,3 +1615,7 @@ body.fin .rvbox:hover{background:#3A3A3C}
 /* pas d'encadré autour du bloc : seulement le titre centré au-dessus des encadrés */
 .cards3>.share.rvcard{background:transparent;padding:0;border:0;border-radius:0}
 .cards3.rvcols1,.cards3.rvcols2,.cards3.rvcols3,.cards3[class*="rvcols"]{row-gap:32px}
+/* survol d'un choix (accueil, infrastructure, finance) : flèche blanche sur rond noir */
+.lhead:hover .lgo,.lyall .lhead:hover .lgo,.hpl .lhead:hover .lgo,body.fin .lhead:hover .lgo{background:#000;color:#fff}
+/* concurrents : le survol ne grise que l'encadré, pas tout le bloc */
+.cards3>.share.rvcard:hover,.cards3>.share.rvcard:has(a[href]):hover{background:transparent!important}
