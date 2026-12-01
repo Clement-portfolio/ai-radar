@@ -1603,10 +1603,15 @@ body.fin .tile .frow.fffil .chip.fsd:not(.on) .tri.dn{fill:var(--neg)}
 @media(max-width:820px){.rvcols2,.rvcols3{grid-template-columns:minmax(0,1fr)}}
 .rvcard{display:flex;flex-direction:column;gap:10px}
 .rvcard h4{font:600 20px var(--display);letter-spacing:-.015em;text-transform:none;color:var(--ink);text-align:center;margin:0 0 6px}
-.rvbox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:12px 18px;border-radius:16px;background:var(--card);text-align:center;text-decoration:none;color:var(--ink)}
+.rvbox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:12px 18px;border-radius:16px;background:var(--fill);text-align:center;text-decoration:none;color:var(--ink);transition:background .15s}
 .rvbox .rvn{font:600 24px/1.15 var(--display);letter-spacing:-.02em}
 .rvbox .rvp{font-size:14px;color:var(--mute)}
 
 /* fiche : barre de filtre plus proche du premier article, comme sur les autres pages */
 #v-acteurs .tile .frow.fffil,.tile .frow.fffil{margin-bottom:-14px}
 .cards3>.share.rvcard{display:flex;flex-direction:column;gap:10px;grid-row:auto;row-gap:10px}
+.rvbox:hover{background:#E3E3E8}
+body.fin .rvbox:hover{background:#3A3A3C}
+/* pas d'encadré autour du bloc : seulement le titre centré au-dessus des encadrés */
+.cards3>.share.rvcard{background:transparent;padding:0;border:0;border-radius:0}
+.cards3.rvcols1,.cards3.rvcols2,.cards3.rvcols3,.cards3[class*="rvcols"]{row-gap:32px}
