@@ -470,7 +470,7 @@ function notesHtml(f,pie,ch,rv,ti){
 function evRows(a){return a.map(function(f){return'<div class="ev"><div class="v">'+esc(f.v)+'</div><div>'+esc(f.l)+'<div class="src">'+esc(f.as_of)+' · <a href="'+esc(f.u)+'" target="_blank" rel="noopener">'+esc(f.src)+' ↗</a></div></div></div>'}).join("")}
 /* ---------- actualités du composant (watchlist, hors trading) : data/watch.json ; même forme que le fil Actualités ---------- */
 var NSHOW=6,nwOpen={};
-var CLABEL={US:"États-Unis",CN:"Chine",EU:"Europe",GULF:"Golfe",OTHER:"Autres",UK:"Royaume-Uni"};
+var CLABEL={US:"États-Unis",CN:"Chine",EU:"Europe",GULF:"Golfe",JP:"Japon",KR:"Corée du Sud",TW:"Taïwan",IN:"Inde",OTHER:"Autres",UK:"Royaume-Uni"};
 var CATS={modeles:"Modèles",puces:"Puces",energie:"Énergie",capex:"Finance",politique:"Politique",regul:"Régulation",adoption:"Adoption",recherche:"Recherche"};
 var CONFL={haute:"Source primaire",moyenne:"Presse",faible:"Non vérifié"};
 function tx(fr,en){return LANG==="en"?en:fr}

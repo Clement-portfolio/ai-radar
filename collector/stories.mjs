@@ -1,6 +1,7 @@
 // What's Going On? — « Actualités regroupées » : les articles qui traitent de la même actualité forment une histoire,
 // avec UN titre et UN résumé (IA, validés) et la liste de leurs articles. Le regroupement est mécanique (mots des titres, même
 // logique que « La une ») ; l'IA n'écrit que le titre et le résumé des groupes de 2 articles ou plus. Aucune dépendance.
+import { stripAttribution } from "./attrib.mjs";
 import { tokens, shared, sim } from "./focus.mjs";
 import { digitsOf } from "./brief.mjs";
 import { foreignScript } from "./translate.mjs";
@@ -62,7 +63,7 @@ export function buildStories({ items, prev, now }) {
 }
 
 export const STORY_SYSTEM = `Tu rédiges, pour un site d'actualité sur l'intelligence artificielle, UN titre et UN résumé pour chaque groupe d'articles qui traitent de la même actualité. Pour chaque groupe (i, articles = titres, médias et résumés), renvoie :
-- head : un titre français factuel et neutre, 110 caractères au plus, qui dit ce qui s'est passé (qui, quoi). Aucune formule accrocheuse.
+- head : un titre français factuel et neutre, 110 caractères au plus, qui dit ce qui s'est passé (qui, quoi). Aucune formule accrocheuse. Ne cite JAMAIS un média ou une source (pas de « selon Bloomberg », « d'après Reuters », « (WSJ) ») : le groupe réunit plusieurs médias, le titre dit le fait, pas qui le rapporte.
 - summary : 1 à 2 phrases en français, 260 caractères au plus, avec l'essentiel et un détail utile, sans répéter le titre.
 - head_en, summary_en : les mêmes en anglais.
 Règles : n'utilise que les informations des articles fournis ; aucun chiffre, nom ou date absent des textes ; écris les nombres en chiffres. ${UNITS_RULE} Si les articles ne parlent pas tous du même événement, décris seulement ce qu'ils ont en commun. Réponds uniquement par un tableau JSON, un objet par groupe, avec le même champ i.`;
@@ -92,10 +93,10 @@ export async function summarizeStories({ stories, byId, generate }) {
     const all = inp.articles.map((a) => `${a.title} ${a.summary}`).join(" ");
     const pool = new Set(digitsOf(stripAmounts(all)));
     const ok = (t, lang) => digitsOf(stripAmounts(t)).every((d) => pool.has(d)) && unitsOk(all, t, lang, false);
-    const head = clean(r.head), sum = clean(r.summary);
+    const head = stripAttribution(clean(r.head)), sum = clean(r.summary);
     if (!head || !sum || head.length > R.headMax || sum.length > R.sumMax || foreignScript(head) || foreignScript(sum) || !ok(head, "fr") || !ok(sum, "fr")) continue;
     s.head = normalizeFr(all, head); s.summary = normalizeFr(all, sum); s.sn = s.n;
-    const he = clean(r.head_en), se = clean(r.summary_en);
+    const he = stripAttribution(clean(r.head_en)), se = clean(r.summary_en);
     if (he && se && he.length <= R.headMax + 20 && se.length <= R.sumMax + 40 && !foreignScript(he) && !foreignScript(se) && ok(he, "en") && ok(se, "en")) { s.head_en = he; s.summary_en = se; } else { delete s.head_en; delete s.summary_en; }
     n++;
   }

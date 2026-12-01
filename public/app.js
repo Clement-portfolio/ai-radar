@@ -1,7 +1,31 @@
 (function(){
 "use strict";
-var COUNTRIES=[["ALL","Tous"],["US","États-Unis"],["CN","Chine"],["EU","Europe"],["GULF","Golfe"],["OTHER","Autres"]];
-var CLABEL={US:"États-Unis",CN:"Chine",EU:"Europe",GULF:"Golfe",OTHER:"Autres",UK:"Royaume-Uni"};
+/*ATTRIB-START*/
+function stripAttribution(t){
+  if(!t)return t;
+  var O="(?:Bloomberg(?: Law| News)?|Reuters|WSJ|Wall Street Journal|The Wall Street Journal|Financial Times|FT|CNBC|The Information|TechCrunch|Les Echos|Les Échos|Le Monde|Le Figaro|La Tribune|Digitimes|Nikkei(?: Asia)?|Axios|The Verge|Wired|Politico|AP|AFP|Associated Press|Fortune|Business Insider|Barron's|The Economist|Semafor|Forbes|CNN|BBC|NYT|New York Times|The New York Times|Washington Post|The Washington Post|SCMP|South China Morning Post|Yonhap|Caixin|MarketWatch|The Guardian|Handelsblatt|TrendForce|SemiAnalysis|Tom's Hardware|Ars Technica|VentureBeat|Gizmodo|Engadget|Mashable|Sifted|The Register|ZDNet|Korea Herald|Korea Times|Korea JoongAng Daily|Chosun|Economic Times|Mint|Moneycontrol|TheElec|DealStreetAsia|Techmeme|Fast Company|Time|Newsweek|Euronews|Der Spiegel|Reuters Breakingviews|The Times|Telegraph|The Telegraph|Sky News|Al Arabiya|Al Jazeera)";
+  var V="(?:selon|d'après|d’après|according to|per|via|rapporte|rapportent|révèle|révèlent|affirme|affirment|indique|indiquent|annonce|écrit|écrivent|says|reports|reported by|reported)";
+  var L="(?:le |la |l'|l’|les |the )?";
+  var END="(?=$|[\\s,.;:)\\]])";
+  var s=String(t).trim(),p;
+  for(var k=0;k<4;k++){
+    p=s;
+    s=s.replace(new RegExp("^\\s*"+V+"\\s+"+L+O+END+"\\s*[,:–—-]?\\s*","i"),"");
+    s=s.replace(new RegExp("^\\s*"+L+O+"\\s+"+V+"\\s+(?:que |qu'|qu’|that )?","i"),"");
+    s=s.replace(new RegExp("^\\s*"+O+"\\s*[:|]\\s*","i"),"");
+    s=s.replace(new RegExp("\\s*[,–—-]\\s*"+V+"\\s+"+L+O+END+"\\s*(?=[,.;:])","i"),"");
+    s=s.replace(new RegExp("\\s*[,–—-]?\\s*"+V+"\\s+"+L+O+"\\s*(?:[.!]\\s*)?$","i"),"");
+    s=s.replace(new RegExp("\\s*[(\\[]\\s*"+L+O+"\\s*[)\\]]\\s*$","i"),"");
+    s=s.replace(new RegExp("\\s+[–—|-]\\s+"+L+O+"\\s*$","i"),"");
+    s=s.replace(/\s+([,.;:])/g,"$1").replace(/\s{2,}/g," ").trim();
+    if(s===p)break;
+  }
+  s=s.replace(/^[,;:–—-]\s*/,"");
+  return s?s.charAt(0).toUpperCase()+s.slice(1):t;
+}
+/*ATTRIB-END*/
+var COUNTRIES=[["ALL","Tous"],["US","États-Unis"],["CN","Chine"],["EU","Europe"],["GULF","Golfe"],["JP","Japon"],["KR","Corée du Sud"],["TW","Taïwan"],["IN","Inde"],["OTHER","Autres"]];
+var CLABEL={US:"États-Unis",CN:"Chine",EU:"Europe",GULF:"Golfe",JP:"Japon",KR:"Corée du Sud",TW:"Taïwan",IN:"Inde",OTHER:"Autres",UK:"Royaume-Uni"};
 var CATS={modeles:"LLMs",puces:"Puces",energie:"Énergie",capex:"Finance",politique:"Politique",regul:"Régulation",adoption:"Adoption",recherche:"Recherche"};
 var TABS=["une","actualites","recherche","marche","finance","infrastructure","acteurs","carte","methode"];
 var S={xfo:false,xq:"",lang:"fr",feed:[],brief:null,sec:null,market:null,layers:null,status:null,country:"ALL",cat:"ALL",top:false,tab:"une",layerSort:"tension",open:{},limit:120,run:null,fo:null,focus:null,figs:null,acteurs:null,voix:null,vc:"ALL",vv:"flux",vfo:null,vq:"",ve:false,vlimit:80,actor:null,aq:"",ab:"ALL",afo:false,arv:false,rech:null,rd:"ALL",rk:"ALL",rtop:false,rfo:null,rlimit:100,vsrc:"decl",xk:"ALL",xnr:false,xlimit:100};
@@ -121,7 +145,7 @@ function rUne(){
   if(rtx&&Date.now()-Date.parse(RS.generated_at)<30*36e5)h+='<section class="tile resume">'+tHead(en?'Summary':'Résumé du jour',en?'The essentials, in one paragraph':'L’essentiel, en un paragraphe')+'<p class="rtext">'+esc(rtx)+'</p><span class="rmeta">'+(en?'Written by AI from today’s stories · updated ':'Rédigé par IA à partir des actualités du jour · mis à jour ')+esc(ago(RS.generated_at))+'</span></section>';
   h+='<section class="tile">'+tHead(en?'Top stories':'La une',en?'The three stories of the day':'Les trois histoires du jour')+'<div class="tgrid3">'+st.map(function(x,i){
     var s=x.s,lead=x.arts[0],ok=en&&s.head_en&&s.bullets_en&&s.bullets_en.length===(s.bullets||[]).length;
-    var head=ok?s.head_en:s.head,bl=(ok?s.bullets_en:s.bullets)||[];
+    var head=stripAttribution(ok?s.head_en:s.head),bl=(ok?s.bullets_en:s.bullets)||[];
     return'<article class="tcard"'+'><span class="kick">'+esc(CLABEL[lead.country]||lead.country)+' · '+esc(CATS[lead.category]||lead.category)+'</span><h3>'+esc(head)+'</h3>'+(bl[0]?'<p>'+esc(bl[0])+'</p>':'')+
      '<div class="tfoot"><span>'+esc(x.arts.slice(0,3).map(function(a){return a.source}).join(", "))+' · '+esc(ago(s.ts||lead.ts))+'</span>'+arrowA(link(lead.url),en?'Read':'Lire l’histoire',true)+'</div></article>';
   }).join("")+'</div>'+cta("actualites",en?'All news':'Toutes les actualités')+'</section>';
@@ -216,7 +240,7 @@ function groupFeed(items){
 function groupHTML(g,arts){
   var en=isEn(),k='g'+g.id,open=S.open[k]?' open':'',media={},imax=1,lead=arts[0];
   arts.forEach(function(a){media[a.source]=1;if((a.importance||1)>imax)imax=a.importance||1;if((a.importance||1)>(lead.importance||1))lead=a});
-  var nm=Object.keys(media).length,head=tx(g,'head')||tx(lead,'title'),sum=tx(g,'summary')||(lead.pending?"":tx(lead,'summary'))||"";
+  var nm=Object.keys(media).length,head=stripAttribution(tx(g,'head')||tx(lead,'title')),sum=tx(g,'summary')||(lead.pending?"":tx(lead,'summary'))||"";
   var badge=arts.length+(en?' articles':' articles')+' · '+nm+(en?' outlets':' médias');
   var MENU='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>';
   var subs=arts.map(function(a){return'<div class="gsr"'+'><span class="time">'+esc(fmtTime(a.ts))+'</span>'+ctag(a.country)+
@@ -989,7 +1013,7 @@ function fNewsTile(stance){
   return'<section class="tile fnews3">'+tHead(en?"Rolling 7 days":"7 jours glissants",bull?(en?"The three main bullish stories":"Les trois principales actualités haussières"):(en?"The three main bearish stories":"Les trois principales actualités baissières"))+
     (L.length?'<div class="tgrid3">'+L.map(function(x){var l=x.l,N=x.g.labels,med={};N.forEach(function(a){med[a.source]=1});var nm=Object.keys(med).length,
       meta=N.length>1?N.length+(en?' articles · ':' articles · ')+nm+(en?(nm>1?' outlets':' outlet'):' média'+(nm>1?'s':'')):(l.source||"");
-      return'<article class="tcard fs '+cls+'"><span class="kick">'+esc(x.who.join(" · "))+'</span><h3>'+esc(tx(l,"title"))+'</h3>'+(l.why?'<p>'+esc(l.why)+'</p>':'')+
+      return'<article class="tcard fs '+cls+'"><span class="kick">'+esc(x.who.join(" · "))+'</span><h3>'+esc(N.length>1?stripAttribution(tx(l,"title")):tx(l,"title"))+'</h3>'+(l.why?'<p>'+esc(l.why)+'</p>':'')+
         '<div class="tfoot"><span>'+esc(meta)+' · '+esc(new Date(x.g.ts).toLocaleDateString(loc(),{day:"numeric",month:"short"}))+'</span>'+arrowA(link(l.url),en?"Read":"Lire l’article",true)+'</div></article>'}).join("")+'</div>':'<p class="empty">'+(en?"No labelled article this week.":"Aucun article libellé cette semaine.")+'</p>')+
     cta("finance/actualites/"+stance,bull?(en?"All bullish stories":"Toutes les actualités haussières"):(en?"All bearish stories":"Toutes les actualités baissières"))+'</section>';
 }

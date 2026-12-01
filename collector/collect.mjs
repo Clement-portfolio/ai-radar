@@ -28,7 +28,7 @@ import { compileWatchlist, watchJobs, watchCandidateOk, buildWatch } from "./wat
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
 
-const COUNTRIES = ["US", "CN", "EU", "GULF", "OTHER"];
+import { COUNTRIES, paysRule, refineCountry } from "./pays.mjs";
 const CATEGORIES = ["modeles", "puces", "energie", "capex", "politique", "regul", "adoption", "recherche"];
 const LAYERS = ["Applications", "Modèles", "Datacenters", "Puces", "Mémoire HBM", "Fonderie", "Énergie", "Financement", "Régulation", "Recherche", "Autre"];
 const CONF = { primary: "haute", press: "moyenne" };
@@ -334,7 +334,7 @@ Règles :
 - summary_en : le même résumé, traduit en anglais (chaîne vide si summary_fr est vide).
 - why_fr : pour importance 2 ou 3 seulement (sinon chaîne vide) : UNE phrase en français, 200 caractères maximum, qui explique pourquoi c'est important (l'enjeu, ce que cela change), UNIQUEMENT à partir du titre et de l'extrait. N'ajoute aucun chiffre, date ou nom absent du texte, aucune prédiction.
 - why_en : la même phrase traduite en anglais (chaîne vide si why_fr est vide).
-- country : pays de l'acteur principal dont parle l'information (pas le pays du média). US, CN, EU (Europe, Royaume-Uni inclus), GULF (Arabie saoudite, Émirats, Qatar...), OTHER (Taïwan, Corée, Japon, Inde, reste du monde).
+- country : pays de l'acteur principal dont parle l'information (pas le pays du média). US, CN, EU (Europe, Royaume-Uni inclus), GULF (Arabie saoudite, Émirats, Qatar...), JP (Japon), KR (Corée du Sud), TW (Taïwan), IN (Inde), OTHER (tout le reste : Singapour, Asie du Sud-Est, Israël, Canada, Australie, Amérique latine, Afrique...). Choisis le pays de l'entreprise ou du gouvernement dont parle l'article : TSMC, Foxconn et MediaTek = TW ; Samsung, SK hynix et Naver = KR ; Rapidus, SoftBank, Sony et Toyota = JP ; Reliance, Tata et Sarvam = IN. Une information sur une entreprise américaine qui cite seulement un fabricant asiatique reste US.
 - category : modeles (modèles, labos, produits), puces (GPU, ASIC, mémoire, fonderie, export), energie (électricité, réseau, refroidissement), capex = rubrique « Finance » (investissements, levées de fonds, résultats, valorisations, bourse), politique (décisions, nominations, déclarations, conflits ou polémiques de l'administration américaine, du Congrès ou d'autres gouvernements et de leurs responsables quand ils touchent l'IA ou ses dirigeants), regul (lois, règles, procès, contrôles à l'export), adoption (usages, revenus, déploiements), recherche (articles scientifiques).
 - importance : 3 = événement majeur (nouveau modèle de pointe, résultats ou investissement supérieur à 1 Md$, décision réglementaire ou restriction à l'export majeure, crise politique ou décision de la Maison Blanche touchant un grand acteur de l'IA, forte chute ou envolée boursière du secteur, pénurie ou goulot structurel) ; 2 = notable ; 1 = mineur ou redondant.
 - layer : Applications, Modèles, Datacenters, Puces, Mémoire HBM, Fonderie, Énergie, Financement, Régulation, Recherche ou Autre.
@@ -432,7 +432,7 @@ export function ruleClassify(c) {
     if (/\.(cn|hk)$/.test(d) || /scmp|caixin|xinhua|chinadaily|globaltimes|cgtn|yicai|36kr|technode|pandaily|kr-asia|sixthtone|thepaper|chinatalk/.test(d) || /DeepSeek|Qwen|Alibaba|Baidu|Huawei|Tencent|Moonshot|Kimi|ByteDance|SMIC|China|Chinese|Beijing/i.test(t)) country = "CN";
     else if (GULF_DOM.test(d) || /Humain|G42|Saudi|\bUAE\b|Emirates|Abu Dhabi|Qatar|Gulf/i.test(t)) country = "GULF";
     else if (/\.(fr|de|uk|eu|it|es|nl)$/.test(d) || /euractiv|euronews|sifted|handelsblatt|lemonde|lesechos/.test(d) || /Mistral|ASML|European|\bEU\b|Brussels|Europe|\bUK\b|Britain/i.test(t)) country = "EU";
-    else if (/\.(jp|kr|tw|in|sg)$/.test(d) || /nikkei|koreaherald|straitstimes|channelnewsasia|taipei|focustaiwan|digitimes|hindu|livemint/.test(d) || /Japan|Korea|Taiwan|India|Singapore|TSMC|Samsung|SK hynix/i.test(t)) country = "OTHER";
+    else if ((country = paysRule(t, d))) { /* JP, KR, TW, IN ou OTHER (Singapour) */ }
     else country = "US";
   }
   const category = c.research ? "recherche"
@@ -577,7 +577,7 @@ export async function run(opts = {}) {
         }
         if (y) y.k++;
         const conf = c.conf || ((c.tier === "primary" || domainIn(c.domain, Q.primaryDomains || [])) ? "haute" : "moyenne");
-        const country = COUNTRIES.includes(r.country) ? r.country : (c.hint && COUNTRIES.includes(c.hint) ? c.hint : "OTHER");
+        const country = refineCountry(COUNTRIES.includes(r.country) ? r.country : (c.hint && COUNTRIES.includes(c.hint) ? c.hint : "OTHER"), `${r.title_fr || c.title} ${r.summary_fr || ""} ${c.title}`);
         added.push({
           id: c.id, ts: c.ts, title: (r.title_fr || c.title).trim(), orig: c.title.slice(0, 200), summary: (r.summary_fr || "").trim().slice(0, 300),
           country, category: CATEGORIES.includes(r.category) ? r.category : (c.research ? "recherche" : "adoption"),

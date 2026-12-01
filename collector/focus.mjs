@@ -1,6 +1,7 @@
 // What's Going On? — « Briefing du jour » : 3 actualités DISTINCTES (pas deux fois le même dossier), chacune avec un titre,
 // 2 à 4 puces qui apportent chacune du détail, du contexte ou une explication (jamais une reformulation du titre) et ses sources.
 // Règles ancrées en dur dans FOCUS_RULES et vérifiées à chaque génération. Aucune dépendance.
+import { stripAttribution } from "./attrib.mjs";
 import { hasNumberWords, digitsOf } from "./brief.mjs";
 import { foreignScript } from "./translate.mjs";
 
@@ -82,7 +83,7 @@ export function relatedFor(story, items, now, max = 3) {
 export const FOCUS_SYSTEM = `Tu rédiges le « Briefing du jour » d'un site d'actualité sur l'intelligence artificielle et son économie, pour un lecteur non spécialiste qui lit vite. On te donne jusqu'à 6 histoires numérotées (i) ; chacune regroupe des articles récents sur le même sujet (articles : a, title, summary, why = pourquoi c'est important, déjà rédigé, source, date) et parfois des articles plus anciens (background : j).
 ÉTAPE 1. Classe les histoires de la plus importante à la moins importante et renvoie les 5 meilleures (toutes s'il y en a moins), qui racontent des événements DIFFÉRENTS. Deux histoires du même dossier comptent pour une seule (par exemple une mesure et la réaction à cette mesure, ou la même affaire vue sous deux angles) : n'en garde qu'une et ignore l'autre. Le site n'en publiera que 3, les premières qui sont valides : les suivantes servent de réserve.
 ÉTAPE 2. Pour chaque histoire renvoyée, renvoie, en français :
-- head : le titre, une phrase d'actualité claire, 110 caractères maximum, sans point final. C'est lui, et lui seul, qui dit l'événement.
+- head : le titre, une phrase d'actualité claire, 110 caractères maximum, sans point final. C'est lui, et lui seul, qui dit l'événement. Ne cite JAMAIS un média ou une source (pas de « selon Bloomberg », « d'après Reuters »).
 - bullets : de 2 à 4 puces. Chaque puce apporte une information NOUVELLE, que ni le titre ni les autres puces ne donnent, et appartient à l'un de ces trois types (champ kind) :
   • "detail" : un fait précis de l'événement qui n'est pas dans le titre (chiffre, montant, date, nom, lieu, condition, calendrier).
   • "contexte" : ce qui s'est passé avant, d'après UNIQUEMENT le background (indique les numéros j utilisés dans ctx). Sans background, pas de puce de ce type.
@@ -140,7 +141,7 @@ export function validateStories(arr, inputs, diag = []) {
     const own = inp.articles.map((a) => `${a.title} ${a.summary} ${a.why || ""}`).join(" ");
     const pool = new Set(digitsOf(own + " " + bg.map((b) => `${b.title} ${b.summary}`).join(" ")));
     const okText = (x) => !hasNumberWords(x) && !foreignScript(x) && digitsOf(x).every((d) => pool.has(d));
-    const head = clean(r.head);
+    const head = stripAttribution(clean(r.head));
     if (!head || head.length > LIM.head || FILLER.test(head) || !okText(head)) { diag.push(`histoire ${inp.i} : titre vide, trop long, creux ou non conforme`); continue; }
     let seenTok = tokens(head), seenAn = anchors(head);
     const kept = [];
@@ -161,7 +162,7 @@ export function validateStories(arr, inputs, diag = []) {
       seenTok = new Set([...seenTok, ...tokens(text)]); seenAn = new Set([...seenAn, ...anchors(text)]);
     }
     if (kept.length < minBullets) { diag.push(`histoire ${inp.i} : moins de ${minBullets} puces utiles`); continue; }
-    const he = clean(r.head_en);
+    const he = stripAttribution(clean(r.head_en));
     const enOk = !!he && he.length <= LIM.head + 20 && !foreignScript(he) && digitsOf(he).every((d) => pool.has(d)) && kept.every((b) => b.en && b.en.length <= LIM.b + 40 && !foreignScript(b.en) && digitsOf(b.en).every((d) => pool.has(d)));
     out.push({ i: inp.i, head, bullets: kept.map((b) => b.text), kinds: kept.map((b) => b.kind), ctx: [...new Set(kept.flatMap((b) => b.ctx))], head_en: enOk ? he : null, bullets_en: enOk ? kept.map((b) => b.en) : null });
   }

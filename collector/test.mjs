@@ -133,6 +133,8 @@ await import("./test-chainauto.mjs");
 await import("./test-recherche.mjs");
 await import("./test-x.mjs");
 await import("./test-stories.mjs");
+await import("./test-attrib.mjs");
+await import("./test-pays.mjs");
 await import("./test-resume.mjs");
 await import("./test-finance.mjs");
 console.log("TOUS LES TESTS PASSENT");
