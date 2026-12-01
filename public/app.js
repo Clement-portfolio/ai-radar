@@ -812,14 +812,15 @@ function aFinCards(a){
   h+=kp?'<div class="share stat1"><h4>Mesure clé du métier</h4><div class="bigv">'+esc(kp.v)+'</div><div class="sm2">'+esc(kp.l)+'</div><div class="sf">'+aLink(kp.u,kp.src)+'</div><div class="fr"><span class="small">'+esc(kp.as_of)+'</span></div></div>':none("Mesure clé du métier","Aucun chiffre propre au métier sourcé pour l'instant.");
   return h;
 }
+function aBox(inner){return'<div class="cards3"><div class="share stat1 rwide">'+inner+'</div></div>'}
 function aClients(a){
-  if(!a.clients||!a.clients.length)return'<p class="small">Aucune source fiable collectée pour l\'instant.</p>';
+  if(!a.clients||!a.clients.length)return aBox('<div class="bigv mutev">Non disponible</div><div class="sm2">Aucune source fiable collectée pour l\'instant.</div>');
   var li=a.clients.map(function(c,i){return'<li><span class="cn">'+(a.clients_ranked?'<b>'+(i+1)+'</b> ':'')+esc(c.n)+'</span>'+(c.v?'<span class="cv">'+esc(c.v)+'</span>':'')+(c.note?'<span class="small cnote">'+esc(c.note)+'</span>':'')+'<span class="small csrc">'+aLink(c.u,c.src)+'</span></li>'}).join("");
-  return'<ul class="clist">'+li+'</ul>'+(a.clients_note?'<p class="small">'+esc(a.clients_note)+'</p>':!a.clients_ranked?'<p class="small">Ordre non publié par la société ou par la source.</p>':'');
+  return aBox('<ul class="clist">'+li+'</ul>'+(a.clients_note?'<div class="sm2 cnote2">'+esc(a.clients_note)+'</div>':!a.clients_ranked?'<div class="sm2 cnote2">Ordre non publié par la société ou par la source.</div>':''));
 }
 function aNews(a){
-  if(!a.news||!a.news.length)return'<p class="small">Aucune actualité récente dans le fil.</p>';
-  return a.news.map(function(n){return'<div class="anews"><span class="small">'+esc(new Date(n.ts).toLocaleDateString(loc(),{day:"numeric",month:"short"}))+'</span><a href="'+esc(link(n.url))+'" target="_blank" rel="noopener">'+esc(isEn()&&n.title_en?n.title_en:n.title)+'</a><span class="small">'+esc(n.source)+'</span></div>'}).join("");
+  if(!a.news||!a.news.length)return aBox('<div class="bigv mutev">Aucune</div><div class="sm2">Aucune actualité récente dans le fil.</div>');
+  return aBox(a.news.map(function(n){return'<div class="anews"><span class="small">'+esc(new Date(n.ts).toLocaleDateString(loc(),{day:"numeric",month:"short"}))+'</span><a href="'+esc(link(n.url))+'" target="_blank" rel="noopener">'+esc(isEn()&&n.title_en?n.title_en:n.title)+'</a><span class="small">'+esc(n.source)+'</span></div>'}).join(""));
 }
 function aRivals(a){
   if(!a.rivals||!a.rivals.length)return"";
@@ -832,13 +833,11 @@ function aRivals(a){
 /* fiche unique d'une société : profil (chiffres, parts de marché, clients) et, si elle est cotée, où penche l'actualité (scénarios, évolution, articles libellés) */
 function fCoBlocks(c){
   var en=isEn(),h='<section class="tile">'+tHead(en?'Last 30 days':'30 derniers jours',en?'Where the news leans':'Où penche l’actualité')+'<div class="hpbody fcring in">'+fRing(c.tone,true)+fLeg(c.tone)+'</div></section>';
-  if(c.cases)h+='<section class="tile">'+tHead(en?'Scenarios':'Scénarios',en?'Bear, base and bull cases':'Cas baissier, de base et haussier')+'<div class="fcases">'+fCase(c,"bear",en?'Bear':'Baissier')+fCase(c,"base",en?'Base':'De base')+fCase(c,"bull",en?'Bull':'Haussier')+'</div><p class="small">'+(en?'Written ':'Rédigé ')+esc(ago(c.cases.at))+'. '+(en?'Each point cites its source.':'Chaque point renvoie à sa source.')+'</p></section>';
-  else h+='<section class="tile">'+tHead(en?'Scenarios':'Scénarios',en?'Not enough sourced material yet':'Pas encore assez de matière sourcée')+'<p class="empty">'+(en?'Scenarios are written once at least three recent articles about the company have been labelled.':'Les scénarios sont rédigés dès que trois articles récents sur la société ont été libellés.')+'</p></section>';
-  return h+fTrendTile(c)+fArtTile(c.labels||[]);
+  return h+fTrendTile(c)+fArtTile(c.labels||[],0,true);
 }
 function fCoOnly(c){
   var en=isEn();
-  return'<a class="back" href="#finance/entreprises">'+(en?'← Companies':'← Entreprises')+'</a><h2 class="sec">'+esc(c.n)+'</h2><p class="lede">'+(en?'Last 30 days.':'30 derniers jours.')+'</p>'+fCoBlocks(c)+fNote();
+  return'<a class="back" href="#finance/entreprises">'+(en?'← Companies':'← Entreprises')+'</a><h2 class="sec">'+esc(c.n)+'</h2><p class="lede">'+(en?'Last 30 days.':'30 derniers jours.')+'</p>'+fCoBlocks(c);
 }
 /* position affichée sous le nom : seulement si l'acteur est dans le top 3 (n° 1 à 3, 1er à 3e, seul fabricant) */
 function top3(a){var t=a&&a.rank&&a.rank.text;return!!t&&/^(n°\s*[123]\b|[123](er|e|ème)\b|seul)/i.test(String(t).trim())}
@@ -847,21 +846,25 @@ function aRevenue(a,en){
   var sg=a.fin&&a.fin.segment,sub="Ses revenus dans l'infrastructure IA";
   var h='<section class="tile">'+tHead("Chiffre d'affaires",sg?(sg.whole?"Les revenus de "+a.n+" : chiffre d'affaires total":"Les revenus de "+a.n+" dans l'infrastructure IA"):sub);
   if(!sg)return h+'<p class="empty">Non disponible : aucune source de revenus trouvée pour cette société.</p></section>';
-  var fm=function(v){var t=(!sg.cur||sg.cur==="USD")?aMd(v):aMc(v,sg.cur);return (sg.approx?"≈ ":"")+t};
+  /* tout en dollars : les montants en devise locale sont convertis au taux du jour de clôture (collector/fx.mjs) */
+  var fm=function(v,k){if(sg.fx&&k>0)return"≈ "+aMd(k);var t=(!sg.cur||sg.cur==="USD")?aMd(v):aMc(v,sg.cur);return(sg.approx?"≈ ":"")+t};
+  var rt=function(r){return r.toLocaleString(loc(),{maximumFractionDigits:r>=100?0:r>=10?2:3})};
+  var fxl=sg.fx?'Converti en $ au taux du '+fmtD(sg.fx.date)+' : 1 $ = '+rt(sg.fx.rate)+' '+sg.fx.cur:'';
   var when=sg.end?'Période close le '+fmtD(sg.end):(sg.filed?'Publié le '+fmtD(sg.filed):''),
-    src=sg.url?'<div class="sf">'+aLink(sg.url,sg.src||"Source")+'</div>'+(when?'<div class="fr"><span class="small">'+esc(when)+'</span></div>':''):'';
-  var note=sg.note?'<p class="small rnote">'+esc(sg.note)+'</p>':'';
+    mk=function(fx){return(sg.url?'<div class="sf">'+aLink(sg.url,sg.src||"Source")+'</div>':'')+((when||fx)?'<div class="fr"><span class="small">'+esc([when,fx].filter(Boolean).join(' · '))+'</span></div>':'')},
+    src=mk(fxl),src0=mk("");
+  var note=sg.note?'<div class="share stat1 rwide"><h4>À noter</h4><div class="sm2">'+esc(sg.note)+'</div></div>':'';
   if(sg.na)return h+'<div class="cards3"><div class="share stat1"><h4>Sans objet</h4><div class="bigv mutev">—</div><div class="sm2">'+esc(sg.na)+'</div>'+src+'</div></div></section>';
-  if(!(sg.value>0)&&!sg.ann)return h+'<div class="cards3"><div class="share stat1"><h4>Revenus de l\'activité IA</h4><div class="bigv mutev">Non publié</div><div class="sm2">'+esc(sg.nodata||"Chiffre non publié par la société.")+'</div>'+src+'</div></div>'+note+'</section>';
+  if(!(sg.value>0)&&!sg.ann)return h+'<div class="cards3"><div class="share stat1"><h4>Revenus de l\'activité IA</h4><div class="bigv mutev">Non publié</div><div class="sm2">'+esc(sg.nodata||"Chiffre non publié par la société.")+'</div>'+src+'</div>'+note+'</div></section>';
   var per=sg.per==="semestre"?"semestre":"trimestre",mult=sg.mult||4;
   var nd=function(t,why){return'<div class="share stat1"><h4>'+t+'</h4><div class="bigv mutev">Non publié</div><div class="sm2">'+esc(why)+'</div></div>'};
   var sm=sg.whole?"Chiffre d'affaires total":sg.label;
-  var c1=sg.value>0?'<div class="share stat1"><h4>Dernier '+per+'</h4><div class="bigv">'+esc(fm(sg.value))+'</div><div class="sm2">'+esc(sm)+'</div>'+src+'</div>':nd("Dernier trimestre",sg.nodata||"Chiffre non publié par la société.");
-  var c2=sg.ann?'<div class="share stat1"><h4>Annualisé</h4><div class="bigv">'+esc(fm(sg.ann.value))+'</div><div class="sm2">'+esc(sg.ann.label)+'</div>'+src+'</div>':
-    sg.value>0?'<div class="share stat1"><h4>Annualisé</h4><div class="bigv">'+esc(fm(sg.value*mult))+'</div><div class="sm2">Dernier '+per+' × '+mult+' : un rythme annuel, pas une prévision</div>'+src+'</div>':nd("Annualisé",sg.nodata||"Chiffre non publié par la société.");
-  var c3=sg.yoy!=null?'<div class="share stat1"><h4>Croissance sur un an</h4><div class="bigv '+(sg.yoy>=0?'posv':'negv')+'">'+esc(aSigned(sg.yoy))+'</div><div class="sm2">Par rapport à la même période de l\'an dernier'+(sg.qoq!=null?' · '+esc(aSigned(sg.qoq))+' sur le '+per+' précédent':'')+'</div>'+src+'</div>':
+  var c1=sg.value>0?'<div class="share stat1"><h4>Dernier '+per+'</h4><div class="bigv">'+esc(fm(sg.value,sg.usd))+'</div><div class="sm2">'+esc(sm)+'</div>'+src+'</div>':nd("Dernier trimestre",sg.nodata||"Chiffre non publié par la société.");
+  var c2=sg.ann?'<div class="share stat1"><h4>Annualisé</h4><div class="bigv">'+esc(fm(sg.ann.value,sg.annUsd))+'</div><div class="sm2">'+esc(sg.ann.label)+'</div>'+src+'</div>':
+    sg.value>0?'<div class="share stat1"><h4>Annualisé</h4><div class="bigv">'+esc(fm(sg.value*mult,sg.usd*mult))+'</div><div class="sm2">Dernier '+per+' × '+mult+' : un rythme annuel, pas une prévision</div>'+src+'</div>':nd("Annualisé",sg.nodata||"Chiffre non publié par la société.");
+  var c3=sg.yoy!=null?'<div class="share stat1"><h4>Croissance sur un an</h4><div class="bigv '+(sg.yoy>=0?'posv':'negv')+'">'+esc(aSigned(sg.yoy))+'</div><div class="sm2">Par rapport à la même période de l\'an dernier'+(sg.qoq!=null?' · '+esc(aSigned(sg.qoq))+' sur le '+per+' précédent':'')+'</div>'+src0+'</div>':
     nd("Croissance sur un an",sg.value>0?(sg.qoq!=null?"Variation sur un an non publiée ; "+aSigned(sg.qoq)+" sur le "+per+" précédent.":"Variation non publiée."):(sg.nodata||"Variation non publiée."));
-  return h+'<div class="cards3">'+c1+c2+c3+'</div>'+note+'</section>';
+  return h+'<div class="cards3">'+c1+c2+c3+note+'</div></section>';
 }
 function coFiche(a,c,from){
   var en=isEn();
@@ -869,11 +872,8 @@ function coFiche(a,c,from){
   var h=(from==="finance"?'<a class="back" href="#finance/entreprises">'+(en?'← Companies':'← Entreprises')+'</a>':'<a class="back" href="#acteurs">← Tous les acteurs</a>')+'<h2 class="sec">'+esc(a.n)+'</h2>'+
    '<p class="lede">'+esc(AGN[aGroup(a)][en?1:0])+' · '+esc(a.pays)+(top3(a)?' · '+esc(a.rank.text)+(a.rank.u||a.rank.as_of?' <span class="small rdt">('+(a.rank.as_of?esc(a.rank.as_of)+' ':'')+(a.rank.u?'<a class="rlk" href="'+esc(link(a.rank.u))+'" target="_blank" rel="noopener" aria-label="'+esc(a.rank.src||'Source')+'">↗</a>':'')+')</span>':''):'')+'</p>'+
    '<div class="achips">'+blocks.map(function(b){return'<span class="chip">'+esc(b)+'</span>'}).join("")+'</div>';
-  var ly=layersOf(a);
-  if(ly.length)h+='<p class="small apile">Dans la pile : '+ly.map(function(l){return'<a href="#infrastructure/'+esc(l.id)+'">'+esc(l.name)+'</a>'}).join(" · ")+'</p>';
   h+=aRevenue(a,en);
-  h+='<section class="tile">'+tHead('Position',en?'Against its competitors':'Face aux concurrents')+(a.markets&&a.markets.length?'<div class="cards3">'+a.markets.map(aMarketCard).join("")+'</div>':'<p class="empty">Aucune part de marché sourcée pour cet acteur.</p>')+'</section>';
-  h+='<section class="tile">'+tHead('Chiffres clés',en?a.n+' in numbers':'Les chiffres de '+a.n)+'<div class="cards3">'+aFinCards(a)+'</div></section>';
+  h+='<section class="tile">'+tHead('Position',en?'Against its competitors':'Face aux concurrents')+(a.markets&&a.markets.length?'<div class="cards3">'+a.markets.map(aMarketCard).join("")+'</div>':aBox('<div class="bigv mutev">Non disponible</div><div class="sm2">Aucune part de marché sourcée pour cet acteur.</div>'))+'</section>';
   h+='<section class="tile">'+tHead('Clients principaux',en?'Who buys from it':'Qui lui achète')+aClients(a)+'</section>';
   var an=a;
   if(c){
@@ -881,11 +881,9 @@ function coFiche(a,c,from){
     var seen={};(c.labels||[]).forEach(function(l){seen[l.url]=1});
     an=Object.assign({},a,{news:(a.news||[]).filter(function(n){return!seen[n.url]})});
   }
-  else h+='<section class="tile">'+tHead(en?'Scenarios':'Scénarios',en?'Bear, base and bull cases':'Cas baissier, de base et haussier')+'<p class="empty">Non disponible : les scénarios ne sont pas encore rédigés pour cette entreprise.</p></section>';
   if(!c||(an.news&&an.news.length))h+='<section class="tile">'+tHead('Actualités',c?(en?'Other recent news':'Autres nouvelles récentes'):(en?'Latest news':'Les dernières nouvelles'))+aNews(an)+'</section>';
   h+=aRivals(a);
-  if(from!=="finance"&&S.acteurs&&S.acteurs.generated_at)h+='<p class="small fupd">Fiche mise à jour '+esc(ago(S.acteurs.generated_at))+' ; chaque donnée porte sa date et sa source.</p>';
-  return h+(c?fNote():'');
+  return h;
 }
 function aFiche(a){return coFiche(a,fById(a.id),"acteurs")}
 function aTabs(on){
@@ -1186,25 +1184,25 @@ function fFilt(list){
     return true;
   });
 }
-function fArtTile(list,max){
+function fArtTile(list,max,nolab){
   var en=isEn(),f=S.ff||{},L=fFilt(list),
-    chip=function(k,t){return'<button class="chip fb'+(f[k]?' on':'')+'" data-ff="'+k+'" aria-pressed="'+(f[k]?'true':'false')+'">'+t+'</button>'};
+    chip=function(k,t){var tri=k==="bull"||k==="bear";return'<button class="chip fb'+(tri?' fsd':'')+(f[k]?' on':'')+'" data-ff="'+k+'" aria-pressed="'+(f[k]?'true':'false')+'">'+(tri?fTri(k==="bull"):'')+t+'</button>'};
   return'<section class="tile">'+tHead(en?'News':'Actualités',en?'Labelled articles':'Articles libellés')+
-    '<div class="toolbar frow fffil">'+chip("bull",en?"Bullish":"Haussier")+chip("bear",en?"Bearish":"Baissier")+'<span class="sp"></span>'+chip("ess",en?"Key stories only":"Essentiel seulement")+'</div>'+
-    (L.length?'<div class="rows'+(f.ess?' fess':'')+'">'+L.slice(0,max||40).map(fArt).join("")+'</div>':'<p class="empty">'+(list.length?(en?'No article matches these filters.':'Aucun article ne correspond à ces filtres.'):(en?'No labelled article yet.':'Aucun article libellé pour l’instant.'))+'</p>')+'</section>';
+    '<div class="frow fffil">'+chip("bull",en?"Bullish":"Haussier")+chip("bear",en?"Bearish":"Baissier")+chip("ess",en?"Key stories only":"Essentiel seulement")+'</div>'+
+    (L.length?'<div class="rows'+(f.ess?' fess':'')+'">'+L.slice(0,max||40).map(function(l){return fArt(l,nolab)}).join("")+'</div>':'<div class="cards3"><div class="share stat1 rwide"><div class="sm2">'+(list.length?(en?'No article matches these filters.':'Aucun article ne correspond à ces filtres.'):(en?'No labelled article yet.':'Aucun article libellé pour l’instant.'))+'</div></div></div>')+'</section>';
 }
 /* article libellé : même ligne que partout (rowHTML), avec le contour vert / gris / rouge du libellé */
 function fFeedIt(id){var m=S._fm;if(!m||S._fmSrc!==S.feed){m={};(S.feed||[]).forEach(function(x){m[x.id]=x});S._fm=m;S._fmSrc=S.feed}return m[id]||null}
-function fRow(l,sm){
+function fRow(l,sm,nolab){
   var it=fFeedIt(l.id),o={};
   if(it){for(var k in it)o[k]=it[k];if(l.why){o.why=l.why;o.why_en=l.why_en}}
   else{o={id:l.id,ts:l.ts,country:"",title:l.title,title_en:l.title_en,url:l.url,source:l.source||"",confidence:"moyenne",importance:1,why:l.why,why_en:l.why_en,category:"",pending:false}}
-  var h=rowHTML(o);
+  var h=rowHTML(o,!!nolab);
   if(l.who||!it)h=h.replace(/<span class="tag [^"]*">[^<]*<\/span>/,'<span class="tag">'+esc(l.who||"")+'</span>');
   if(sm)h=h.replace('<div class="row ','<div data-s="'+sm+'" class="row ');
   return h;
 }
-function fArt(l){return fRow(l,{haussier:"bull",baissier:"bear"}[l.stance]||"neu")}
+function fArt(l,nolab){return fRow(l,{haussier:"bull",baissier:"bear"}[l.stance]||"neu",nolab)}
 function fShift(c){var T=c.trend;if(!T||T.length<2)return"";var a=T[T.length-1],b=T[T.length-2];if(a.n<2||b.n<2)return"";var d=(a.haussier-a.baissier)/a.n-(b.haussier-b.baissier)/b.n;return d>=.3?(isEn()?"▲ improving this week":"▲ en amélioration cette semaine"):d<=-.3?(isEn()?"▼ weakening this week":"▼ en dégradation cette semaine"):""}
 function fTrendTile(c){
   var T=c.trend||[],mx=0;T.forEach(function(w){if(w.n>mx)mx=w.n});if(mx<2)return"";
@@ -1262,7 +1260,7 @@ function rFinance(){
   if(c){var ac=aById(c.id);el.innerHTML=ac?coFiche(ac,c,"finance"):fCoOnly(c);return}
   var fk=function(c){return c.tone.label==="peu d'articles"?-9:c.tone.net};var sorted=cos.slice().sort(function(a,b){return fk(b)-fk(a)||b.tone.n-a.tone.n});
   var main=sorted.filter(function(c){return c.tone.label!=="peu d'articles"}),rest=sorted.filter(function(c){return c.tone.label==="peu d'articles"}),rowOf=function(c){return fLayer(c.id,c.n,c.tone,[CLABEL[c.c]||c.c||"",fShift(c)].filter(Boolean).join(" · "))};
-  var h2='<a class="back" href="#finance">← Finance</a><h2 class="sec">'+(en?'Companies':'Entreprises')+'</h2><p class="lede">'+(en?'For each company in the AI chain: how the recent news leans, and three sourced scenarios (bear, base, bull) built from filings where they exist, company news and the macro backdrop.':'Pour chaque entreprise de la chaîne de l\'IA : de quel côté penche l\'actualité récente, et trois scénarios sourcés (baissier, de base, haussier) bâtis sur les dépôts officiels quand il y en a, les nouvelles de la société et le contexte macro.')+'</p>'+
+  var h2='<a class="back" href="#finance">← Finance</a><h2 class="sec">'+(en?'Companies':'Entreprises')+'</h2><p class="lede">'+(en?'For each company in the AI chain: how the recent news leans.':'Pour chaque entreprise de la chaîne de l\'IA : de quel côté penche l\'actualité récente.')+'</p>'+
    '<section class="lyall fl"><div class="lyh"><span class="lyk">'+(en?'Companies':'Entreprises')+'</span><h3 class="lyt">'+(en?'Where the news leans':'Où penche l’actualité')+'</h3></div><div class="lstack">'+main.map(rowOf).join("")+'</div>'+(rest.length?'<details class="fmore"><summary>'+(en?'Not enough news yet':'Pas encore assez d’actualités')+' ('+rest.length+')</summary><div class="lstack">'+rest.map(rowOf).join("")+'</div></details>':'')+'<p class="small" style="text-align:center;margin-top:20px">'+(en?"Last 30 days.":"30 derniers jours.")+'</p></section>';
   if((F.macro||[]).length)h2+='<section class="tile">'+tHead(en?'Macro':'Macro',en?'Backdrop used in every scenario':'Contexte utilisé dans tous les scénarios')+'<div class="fbox"><ul class="ffund">'+F.macro.slice(0,3).map(function(m){return'<li>'+esc(m.text)+'</li>'}).join("")+'</ul></div></section>';
   el.innerHTML=h2+fNote()+'<p class="small">'+(en?'Updated ':'Mis à jour ')+esc(ago(F.generated_at))+'.</p>';

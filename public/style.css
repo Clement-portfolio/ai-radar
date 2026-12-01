@@ -1557,3 +1557,35 @@ body.fin #v-recherche.essmode .row.rr .rsrc,body.fin #v-recherche.essmode .row.r
 
 .rnote{margin:12px 2px 0;color:var(--mute,#6e6e73);line-height:1.45}
 body.fin .rnote{color:#98989d}
+
+/* ===== Fiche entreprise : tout dans des encadrés, mise en page centrée ===== */
+.rwide{grid-column:1/-1}
+.share .fr,.stat1 .fr{line-height:1.4}
+.share .fr .small{line-height:1.4}
+.share.rwide .sm2{margin-top:6px}
+.share.rwide .bigv{margin:4px 0 6px}
+.share.rwide h4{margin-bottom:4px}
+#v-acteurs .share .clist .cn{text-align:left}
+#v-acteurs .clist li:first-child{padding-top:0}
+#v-acteurs h2.sec+.lede{text-align:center;text-wrap:balance;margin-left:auto;margin-right:auto}
+.achips{margin-left:auto;margin-right:auto}
+/* concurrents : noms centrés dans leurs pastilles, sans soulignement */
+#v-acteurs .rivals a.chip{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;min-height:40px;padding:0 20px;line-height:1.2}
+#v-acteurs .rivals .rv{display:flex;flex-direction:column;align-items:center}
+#v-acteurs .rivals .rv .small{text-align:center}
+/* filtre des articles libellés : même barre que les autres filtres, centrée, dans l'encadré */
+.tile .frow.fffil{position:static;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;width:100%;margin:0 0 20px;padding:10px;border-radius:var(--r-bar,30px);background:var(--fill);border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.fin .tile .frow.fffil{background:var(--fill)}
+.tile .frow.fffil .chip{margin:0}
+.tile .frow.fffil .chip{background:#fff}
+body.fin .tile .frow.fffil .chip{background:var(--pill)}
+.tile .frow.fffil .chip.on{background:var(--ink);color:#fff}
+body.fin .tile .frow.fffil .chip.on{background:#fff;color:#000}
+/* lignes de source / de note dans les cartes : interligne serré (le bloc parent fixait un interligne trop grand) */
+.share .fr,.stat1 .fr{font-size:12px;line-height:1.4}
+#v-acteurs .share .fr,#v-acteurs .stat1 .fr{font-size:13px;line-height:1.4}
+.share .fr .small{font-size:inherit;line-height:inherit}
+body.fin .tile .frow.fffil .chip.fsd:not(.on) .tri.up{fill:var(--pos)}
+body.fin .tile .frow.fffil .chip.fsd:not(.on) .tri.dn{fill:var(--neg)}
+.tile .frow.fffil+.rows{margin-top:0}
+.tile .frow.fffil{margin-bottom:12px}

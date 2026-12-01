@@ -17,6 +17,7 @@ import { collectResults } from "./resultats.mjs";
 import { collectSec, SEC_ACTORS } from "./sec.mjs";
 import { buildActeurs } from "./acteurs.mjs";
 import { collectSegments } from "./segments.mjs";
+import { collectFx } from "./fx.mjs";
 import { buildFinance, LABEL_SYSTEM, LABEL_SCHEMA, GENERAL_SYSTEM, GENERAL_SCHEMA, INSIDER_SYSTEM, INSIDER_SCHEMA, CASES_SYSTEM, CASES_SCHEMA } from "./finance.mjs";
 import { collectVoix, translateVoix, hotVoix, annotateVoix, VOIX_SYSTEM, VOIX_SCHEMA } from "./voix.mjs";
 import { collectShares } from "./shares.mjs";
@@ -697,7 +698,16 @@ export async function run(opts = {}) {
   try { seg = await collectSegments({ http, ua: env.SEC_USER_AGENT, now: nowMs, prev: segPrev, log, ...(opts.sleep ? { pause: 0 } : {}) }); }
   catch (e) { seg.reason = String(e.message || e).slice(0, 120); }
   log("Revenus par activité : " + seg.reason);
-  try { if (chainRes.chain) acteurs = buildActeurs({ chain: chainRes.chain, feed: { items: keep }, sec: secAct.doc, segments: seg.doc, releases: (resSrc.doc && resSrc.doc.items) || [], fiches: JSON.parse(await fs.readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "acteurs-fiches.json"), "utf8")).actors, revenus: JSON.parse(await fs.readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "revenus-editorial.json"), "utf8")), now: nowMs }); }
+  // Taux de change du jour de clôture des revenus en devise locale ; ne bloque jamais la collecte
+  const revEd = JSON.parse(await fs.readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "revenus-editorial.json"), "utf8"));
+  const fxPrev = await readJson("fx.json", null);
+  let fxRes = { doc: fxPrev, reason: "erreur" };
+  try {
+    const ends = [...Object.values((seg.doc && seg.doc.items) || {}), ...Object.values(revEd.items || {})].filter((x) => x && x.cur && x.cur !== "USD").map((x) => x.end || x.filed);
+    fxRes = await collectFx({ http, dates: ends, prev: fxPrev, log });
+  } catch (e) { fxRes.reason = String(e.message || e).slice(0, 120); }
+  log("Taux de change : " + fxRes.reason);
+  try { if (chainRes.chain) acteurs = buildActeurs({ chain: chainRes.chain, feed: { items: keep }, sec: secAct.doc, segments: seg.doc, releases: (resSrc.doc && resSrc.doc.items) || [], fiches: JSON.parse(await fs.readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "acteurs-fiches.json"), "utf8")).actors, revenus: revEd, fx: fxRes.doc, now: nowMs }); }
   catch (e) { log("Fiches acteurs : " + String(e.message || e).slice(0, 120)); }
   log(`Fiches acteurs : ${acteurs ? acteurs.actors.length : 0} fiche(s)`);
   // Voix : ce que disent les dirigeants (presse et vidéos), titres traduits ; ne bloque jamais la collecte
@@ -791,6 +801,7 @@ export async function run(opts = {}) {
     if (chainRes.changes.length) await fs.writeFile(path.join(dataDir, "chain.json"), JSON.stringify(chainRes.chain, null, 1));
     if (enRes.changed) await fs.writeFile(path.join(dataDir, "en.json"), JSON.stringify(enRes.dict, null, 1));
     if (secRes.doc) await fs.writeFile(path.join(dataDir, "sec.json"), JSON.stringify(secRes.doc, null, 1));
+    if (fxRes.doc && JSON.stringify(fxRes.doc) !== JSON.stringify(fxPrev || {})) await fs.writeFile(path.join(dataDir, "fx.json"), JSON.stringify(fxRes.doc, null, 1));
     if (seg.doc && JSON.stringify({ ...seg.doc, updated_at: 0 }) !== JSON.stringify({ ...(segPrev || {}), updated_at: 0 })) await fs.writeFile(path.join(dataDir, "segments.json"), JSON.stringify(seg.doc, null, 1));
     if (secAct.doc && JSON.stringify(secAct.doc) !== JSON.stringify(secActPrev)) await fs.writeFile(path.join(dataDir, "sec-acteurs.json"), JSON.stringify(secAct.doc, null, 1));
     if (voix.doc && JSON.stringify({ ...voix.doc, generated_at: 0 }) !== JSON.stringify({ ...(voixPrev || {}), generated_at: 0 })) await fs.writeFile(path.join(dataDir, "voix.json"), JSON.stringify(voix.doc, null, 1));

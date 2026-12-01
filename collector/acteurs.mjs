@@ -2,6 +2,7 @@
 // Rien n'est estimé : un champ sans source reste vide et n'est pas affiché (clients principaux : aucune source collectée à ce jour).
 import crypto from "node:crypto";
 import { WHOLE } from "./segments.mjs";
+import { toUsd, fxCode } from "./fx.mjs";
 
 export const ACTEURS_RULES = { news: 5, newsDays: 45, minImportance: 1, maxNameLen: 40 };
 
@@ -78,7 +79,7 @@ export function parseRelease(text) {
 
 const fmtPct = (x) => (Math.round(x * 10) / 10).toString().replace(".", ",");
 
-export function buildActeurs({ chain, feed, sec, releases = [], fiches = {}, segments = null, revenus = null, now = Date.now() }) {
+export function buildActeurs({ chain, feed, sec, releases = [], fiches = {}, segments = null, revenus = null, fx = null, now = Date.now() }) {
   const by = new Map();
   const get = (a) => {
     const id = slug(a.name);
@@ -178,6 +179,11 @@ export function buildActeurs({ chain, feed, sec, releases = [], fiches = {}, seg
     else if (WHOLE.includes(o.n) && fin.quarter) fin.segment = { label: "Chiffre d'affaires total", whole: true, value: fin.quarter.value, yoy: fin.quarter.yoy, qoq: fin.quarter.qoq, end: fin.quarter.end, filed: fin.quarter.filed, url: fin.quarter.url, src: fin.quarter.src };
     // Repli : revenus saisis à la main depuis des sources citées (sociétés étrangères, non cotées, lignes que le communiqué SEC ne détaille pas)
     if (!fin.segment && revenus?.items?.[o.n]) { const { ...ed } = revenus.items[o.n]; fin.segment = { ...ed, editorial: true }; }
+    // Conversion en dollars (taux du jour de clôture) : le chiffre d'origine reste affiché dans la note de la carte
+    if (fin.segment && fin.segment.cur && fxCode(fin.segment.cur) !== "USD") {
+      const sg = fin.segment, day = sg.end || sg.filed || null, c = toUsd(sg.value, sg.cur, day, fx), ca = sg.ann ? toUsd(sg.ann.value, sg.cur, day, fx) : null, r = c || ca;
+      if (r) { sg.fx = { cur: fxCode(sg.cur), rate: r.rate, date: r.date }; if (c) sg.usd = Math.round(c.usd); if (ca) sg.annUsd = Math.round(ca.usd); }
+    }
     if (!fin.backlog) { const b = o.backlog[0]; if (b) fin.backlog = { text: b.v, label: b.l, as_of: b.as_of, src: b.src, url: b.u, kind: "press" }; }
     if (Object.keys(fin).length) o.fin = fin;
   }
