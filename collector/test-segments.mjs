@@ -24,6 +24,17 @@ assert.deepEqual(PARSERS.Microsoft("• Microsoft Cloud revenue was $63.9 billio
 const sx = PARSERS.SpaceX("Advertising revenues $538 $367 $454 SI solutions & infrastructure revenues 7,022 2,194 359 SI revenues $7,560 $2,561 $813 Less: Cost of revenue");
 assert.equal(sx.value, 7560e6); assert.equal(sx.yoy, 829.9); assert.equal(sx.qoq, 195.2);
 assert.equal(PARSERS.Marvell("Marvell to acquire Lumentum"), null);
+
+// cumul 12 mois : quatre trimestres consécutifs et cohérents, sinon rien
+import { cumul12 } from "./segments.mjs";
+const q = (end, value, qoq = null) => ({ end, value, qoq });
+assert.equal(cumul12([q("2026-09-30", 40, 33.3), q("2026-06-30", 30, 20), q("2026-03-31", 25, 25), q("2025-12-31", 20)]).value, 115);
+assert.equal(cumul12([q("2026-09-30", 40), q("2026-06-30", 30), q("2026-03-31", 25)]), null, "trois trimestres : pas de cumul");
+assert.equal(cumul12([q("2026-09-30", 40), q("2026-03-31", 25), q("2025-12-31", 20), q("2025-09-30", 18)]), null, "trimestre manquant : pas de cumul");
+assert.equal(cumul12([q("2026-09-30", 40, 10), q("2026-06-30", 30), q("2026-03-31", 25), q("2025-12-31", 20)]), null, "variation incohérente : pas de cumul");
+assert.deepEqual(PARSERS["Intel Foundry"]("Intel Foundry 5.8 billion up 31% All other"), { value: 5.8e9, qoq: null, yoy: 31 });
+assert.equal(PARSERS.Broadcom("Q2 semiconductor revenue from AI of $10.8 billion grew 143% year-over-year, above our forecast").value, 10.8e9);
+assert.equal(PARSERS.AMD("Data Center segment revenue in the quarter was a record $5.4 billion, up 39% year-over-year").value, 5.4e9);
 assert.ok(WHOLE.includes("Arista") && !WHOLE.includes("Nvidia"));
 
 // collecte : un communiqué déjà lu n'est pas relu ; un échec garde la valeur précédente

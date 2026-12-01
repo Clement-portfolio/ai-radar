@@ -175,14 +175,18 @@ export function buildActeurs({ chain, feed, sec, releases = [], fiches = {}, seg
     }
     // Revenu dans le secteur de l'acteur (infrastructure IA) : activité lue dans son communiqué ; sinon chiffre d'affaires total si toute son activité est dans ce secteur
     const sg = segments?.items?.[o.n];
-    if (sg && sg.value > 0) { const { checked_at, ...keep } = sg; fin.segment = keep; }
+    if (sg && sg.value > 0) { const { checked_at, hist, ...keep } = sg; fin.segment = keep; }
     else if (WHOLE.includes(o.n) && fin.quarter) fin.segment = { label: "Chiffre d'affaires total", whole: true, value: fin.quarter.value, yoy: fin.quarter.yoy, qoq: fin.quarter.qoq, end: fin.quarter.end, filed: fin.quarter.filed, url: fin.quarter.url, src: fin.quarter.src };
     // Repli : revenus saisis à la main depuis des sources citées (sociétés étrangères, non cotées, lignes que le communiqué SEC ne détaille pas)
     if (!fin.segment && revenus?.items?.[o.n]) { const { ...ed } = revenus.items[o.n]; fin.segment = { ...ed, editorial: true }; }
+    // Annualisé = somme des quatre derniers trimestres : pour un chiffre d'affaires total, c'est le cumul 12 mois déjà lu à la SEC
+    if (fin.segment && fin.segment.whole && !fin.segment.t12 && fin.ttm && fin.ttm.value > 0 && (!fin.segment.cur || fin.segment.cur === "USD"))
+      fin.segment.t12 = { value: fin.ttm.value, end: fin.ttm.end, label: "Somme des quatre derniers trimestres", url: fin.quarter?.url || null, src: fin.quarter?.src || "SEC (10-Q)" };
     // Conversion en dollars (taux du jour de clôture) : le chiffre d'origine reste affiché dans la note de la carte
     if (fin.segment && fin.segment.cur && fxCode(fin.segment.cur) !== "USD") {
       const sg = fin.segment, day = sg.end || sg.filed || null, c = toUsd(sg.value, sg.cur, day, fx), ca = sg.ann ? toUsd(sg.ann.value, sg.cur, day, fx) : null, r = c || ca;
-      if (r) { sg.fx = { cur: fxCode(sg.cur), rate: r.rate, date: r.date }; if (c) sg.usd = Math.round(c.usd); if (ca) sg.annUsd = Math.round(ca.usd); }
+      const ct = sg.t12 ? toUsd(sg.t12.value, sg.cur, sg.t12.end || day, fx) : null;
+      if (r || ct) { sg.fx = { cur: fxCode(sg.cur), rate: (r || ct).rate, date: (r || ct).date }; if (c) sg.usd = Math.round(c.usd); if (ca) sg.annUsd = Math.round(ca.usd); if (ct) sg.t12Usd = Math.round(ct.usd); }
     }
     if (!fin.backlog) { const b = o.backlog[0]; if (b) fin.backlog = { text: b.v, label: b.l, as_of: b.as_of, src: b.src, url: b.u, kind: "press" }; }
     if (Object.keys(fin).length) o.fin = fin;

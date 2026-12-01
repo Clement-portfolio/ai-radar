@@ -12,7 +12,9 @@ const pct = (a, b) => (b > 0 ? Math.round((a / b - 1) * 1000) / 10 : null);
 
 /** Fin de trimestre écrite dans le communiqué (« quarter ended October 25, 2026 »), sinon null. */
 export function quarterEnd(text) {
-  const m = String(text).match(/(?:quarter|period|months|year)(?: and full year of fiscal \d{4}, which)? ended ([A-Z][a-z]+ \d{1,2}, \d{4})/);
+  const t0 = String(text);
+  const m = t0.match(/(?:quarter|period|months|year)(?: and full year of fiscal \d{4}, which| of fiscal year \d{4},)? ended ([A-Z][a-z]+ \d{1,2}, \d{4})/i)
+    || t0.match(/\b([A-Z][a-z]{2,8} \d{1,2}, \d{4}) Intel Products\b/); // tableau des segments d'Intel : « Mar 28, 2026 Intel Products CCG … »
   if (!m) return null;
   const t = Date.parse(m[1] + " UTC");
   return Number.isFinite(t) ? new Date(t).toISOString().slice(0, 10) : null;
@@ -27,7 +29,7 @@ export const PARSERS = {
     return m ? { value: money(m[1], m[2]), qoq: null, yoy: +m[3] } : null;
   },
   AMD(t) {
-    const m = t.match(/Data Center segment revenue was (?:a record )?\$\s?([\d.,]+)\s*(billion|million),? (up|down) (\d+(?:\.\d+)?)% year-over-year/i);
+    const m = t.match(/Data Center segment revenue (?:in the quarter )?was (?:a record )?\$\s?([\d.,]+)\s*(billion|million),? (up|down) (\d+(?:\.\d+)?)% year-over-year/i);
     return m ? { value: money(m[1], m[2]), qoq: null, yoy: (m[3].toLowerCase() === "down" ? -1 : 1) * +m[4] } : null;
   },
   Alphabet(t) {
@@ -40,7 +42,10 @@ export const PARSERS = {
   },
   Broadcom(t) {
     const m = t.match(/AI semiconductor revenue of \$\s?([\d.,]+)\s*(billion|million) grew (\d+(?:\.\d+)?)% year-over-year(?:, and (\d+(?:\.\d+)?)% quarter-over-quarter)?/i);
-    return m ? { value: money(m[1], m[2]), qoq: m[4] != null ? +m[4] : null, yoy: +m[3] } : null;
+    if (m) return { value: money(m[1], m[2]), qoq: m[4] != null ? +m[4] : null, yoy: +m[3] };
+    // communiqués d'autres trimestres : « Q2 semiconductor revenue from AI of $10.8 billion grew 143% year-over-year »
+    const n = t.match(/Q\d (?:AI semiconductor revenue|semiconductor revenue from AI|AI revenue) of \$\s?([\d.,]+)\s*(billion|million) grew (\d+(?:\.\d+)?)% year-over-year/i);
+    return n ? { value: money(n[1], n[2]), qoq: null, yoy: +n[3] } : null;
   },
   /** Micron publie deux unités tournées vers les centres de données (cloud, entreprises) : on les additionne, colonnes « trimestre / précédent / an passé », en millions. */
   Micron(t) {
@@ -55,7 +60,7 @@ export const PARSERS = {
   },
   /** Segment Foundry d'Intel : « Intel Foundry 6.7 up 58% » (milliards, tableau de synthèse du communiqué). */
   "Intel Foundry"(t) {
-    const m = t.match(/Intel Foundry\s+([\d.]+)\s+(up|down)\s+(\d+)%/i);
+    const m = t.match(/Intel Foundry\s+([\d.]+)(?:\s+billion)?\s+(up|down)\s+(\d+)%/i);
     return m ? { value: Math.round(parseFloat(m[1]) * 1e9), qoq: null, yoy: (m[2].toLowerCase() === "down" ? -1 : 1) * +m[3] } : null;
   },
   /** Marvell : ligne « Data center » du tableau des revenus par marché (millions : trimestre, précédent, an passé, % an, % trimestre). */
@@ -92,13 +97,25 @@ export const SEGMENTS = [
 ];
 
 /** Sociétés dont l'activité est presque entièrement dans leur secteur : le chiffre d'affaires total sert de mesure (déjà collecté dans sec-acteurs.json). */
+/* Cumul des quatre derniers trimestres : quatre communiqués consécutifs (écart de 2 à 4 mois), dont chaque variation d'un trimestre à l'autre cadre avec la précédente */
+export function cumul12(entries) {
+  const e = entries.filter((x) => x.end && x.value > 0).sort((a, b) => (a.end < b.end ? 1 : -1)).slice(0, 4);
+  if (e.length < 4) return null;
+  for (let k = 0; k < 3; k++) {
+    const gap = (Date.parse(e[k].end) - Date.parse(e[k + 1].end)) / DAY;
+    if (!(gap >= 60 && gap <= 125)) return null;
+    if (e[k].qoq != null && Math.abs(e[k + 1].value - e[k].value / (1 + e[k].qoq / 100)) / e[k + 1].value > 0.04) return null;
+  }
+  return { value: e.reduce((t, x) => t + x.value, 0), end: e[0].end, from: e[3].end, label: "Somme des quatre derniers trimestres" };
+}
+
 export const WHOLE = ["Arista", "Astera Labs", "Credo", "Lumentum", "Coherent", "CoreWeave", "Vertiv", "GE Vernova", "Constellation Energy", "Vistra"];
 
 /**
  * Lit, pour chaque entreprise configurée, le dernier communiqué de résultats (8-K 2.02) et en extrait le revenu de son activité IA.
  * `http(url, opts)` renvoie le texte (ou le JSON avec opts.json). Un échec garde la valeur précédente. Un communiqué déjà lu n'est pas relu.
  */
-export async function collectSegments({ http, ua, now = Date.now(), prev = null, companies = SEGMENTS, lookbackDays = 140, maxAgeH = 20, pause = 300, log = () => {} }) {
+export async function collectSegments({ http, ua, now = Date.now(), prev = null, companies = SEGMENTS, lookbackDays = 470, maxAgeH = 20, pause = 300, log = () => {} }) {
   const doc = { v: 1, updated_at: new Date(now).toISOString(), items: { ...(prev?.items || {}) } };
   if (!ua) return { doc: prev || doc, changed: 0, failed: 0, reason: "SEC_USER_AGENT absente" };
   const hdr = { "user-agent": ua };
@@ -110,27 +127,34 @@ export async function collectSegments({ http, ua, now = Date.now(), prev = null,
       const j = await http(`https://data.sec.gov/submissions/CIK${String(c.cik).padStart(10, "0")}.json`, { json: true, headers: { ...hdr, accept: "application/json" } });
       const r = j.filings?.recent || {};
       const hits = [];
-      for (let i = 0; i < (r.form || []).length && hits.length < 4; i++) {
+      for (let i = 0; i < (r.form || []).length && hits.length < 6; i++) {
         if (r.form[i] !== "8-K" || !String(r.items?.[i] || "").split(",").map((x) => x.trim()).includes("2.02")) continue;
         const day = Date.parse(r.filingDate[i] + "T12:00:00Z");
         if (day >= now - lookbackDays * DAY && day <= now + DAY) hits.push(i);
       }
       if (!hits.length) { if (old) old.checked_at = new Date(now).toISOString(); continue; }
-      if (old?.acc && hits.some((i) => String(r.accessionNumber[i]) === old.acc) && String(r.accessionNumber[hits[0]]) === old.acc) { old.checked_at = new Date(now).toISOString(); continue; }
-      let hit = -1, acc = "", dir = "", link = "", text = "", p = null;
+      if (old?.acc && old.hist?.length && String(r.accessionNumber[hits[0]]) === old.acc) { old.checked_at = new Date(now).toISOString(); continue; }
+      // un communiqué par trimestre : ceux déjà lus sont repris tels quels, seuls les nouveaux sont téléchargés
+      const entries = [];
       for (const i of hits) {
-        acc = String(r.accessionNumber[i]);
-        dir = `https://www.sec.gov/Archives/edgar/data/${+c.cik}/${acc.replace(/-/g, "")}/`;
-        link = exhibitLink(await http(dir + r.primaryDocument[i], { headers: hdr }), r.primaryDocument[i]);
-        if (!link) continue;
-        text = htmlText(await http(dir + link, { headers: hdr, timeout: 30000 }));
-        p = PARSERS[c.name]?.(text);
-        if (p && p.value > 0) { hit = i; break; }
-        await sleep(pause);
+        const acc = String(r.accessionNumber[i]);
+        let e = (old?.hist || []).find((h) => h.acc === acc);
+        if (!e) {
+          const dir = `https://www.sec.gov/Archives/edgar/data/${+c.cik}/${acc.replace(/-/g, "")}/`;
+          const link = exhibitLink(await http(dir + r.primaryDocument[i], { headers: hdr }), r.primaryDocument[i]);
+          if (link) {
+            const text = htmlText(await http(dir + link, { headers: hdr, timeout: 30000 }));
+            const p = PARSERS[c.name]?.(text);
+            if (p && p.value > 0) e = { acc, end: quarterEnd(text), value: p.value, yoy: p.yoy ?? null, qoq: p.qoq ?? null, filed: r.filingDate[i], url: dir + link };
+          }
+          await sleep(pause);
+        }
+        if (e && !entries.some((x) => x.end && x.end === e.end)) entries.push(e);
       }
-      if (hit < 0) { failed++; log(`Segments ${c.name} : phrase attendue introuvable dans le communiqué`); if (old) old.checked_at = new Date(now).toISOString(); continue; }
-      const filed = r.filingDate[hit];
-      doc.items[c.name] = { label: c.label, value: p.value, yoy: p.yoy ?? null, qoq: p.qoq ?? null, end: quarterEnd(text), filed, acc, url: dir + link, src: "Communiqué de résultats (SEC)", checked_at: new Date(now).toISOString() };
+      if (!entries.length) { failed++; log(`Segments ${c.name} : phrase attendue introuvable dans le communiqué`); if (old) old.checked_at = new Date(now).toISOString(); continue; }
+      const head = entries[0], t12 = cumul12(entries);
+      if (!t12 && entries.length >= 4) log(`Segments ${c.name} : cumul 12 mois non retenu (trimestres non consécutifs ou incohérents)`);
+      doc.items[c.name] = { label: c.label, value: head.value, yoy: head.yoy, qoq: head.qoq, end: head.end, filed: head.filed, acc: head.acc, url: head.url, src: "Communiqué de résultats (SEC)", ...(t12 ? { t12: { ...t12, url: head.url, src: "Communiqués de résultats (SEC)" } } : {}), hist: entries, checked_at: new Date(now).toISOString() };
       changed++;
       await sleep(pause);
     } catch (e) { failed++; log(`Segments ${c.name} : ${String(e.message || e).slice(0, 100)}`); }

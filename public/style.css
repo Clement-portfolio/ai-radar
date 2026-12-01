@@ -1589,3 +1589,22 @@ body.fin .tile .frow.fffil .chip.fsd:not(.on) .tri.up{fill:var(--pos)}
 body.fin .tile .frow.fffil .chip.fsd:not(.on) .tri.dn{fill:var(--neg)}
 .tile .frow.fffil+.rows{margin-top:0}
 .tile .frow.fffil{margin-bottom:12px}
+
+/* Filtres : Haussier / Baissier à gauche, Essentiel seulement à droite */
+.tile .frow.fffil{justify-content:flex-start}
+.tile .frow.fffil .sp{flex:1 1 0;min-width:0}
+@media(max-width:620px){.tile .frow.fffil .sp{display:block;flex:1 1 100%;height:0}.tile .frow.fffil [data-ff="ess"]{margin-left:auto}}
+@media(max-width:620px){.toolbar.frow [data-top],.toolbar.frow #vess,.toolbar.frow [data-xnr]{margin-left:auto}}
+
+/* Concurrents : un encadré par marché, noms en grand */
+.rvcols1{grid-template-columns:minmax(0,1fr)}
+.rvcols2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rvcols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:820px){.rvcols2,.rvcols3{grid-template-columns:minmax(0,1fr)}}
+.rvcard{display:flex;flex-direction:column}
+.rvcard h4{font:600 13px var(--ui,inherit);letter-spacing:.02em;text-transform:none;color:var(--mute);margin:0}
+.rvcard .rvsub{font-size:14px;color:var(--ink2);margin:2px 0 8px}
+.rvrow{display:flex;flex-direction:column;gap:2px;padding:14px 0;border-top:1px solid var(--hair)}
+.rvrow:first-of-type{border-top:0;padding-top:6px}
+.rvrow .rvn{font:600 26px/1.15 var(--display);letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.rvrow .rvp{font-size:14px;color:var(--mute)}
