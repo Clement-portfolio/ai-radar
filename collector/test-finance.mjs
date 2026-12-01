@@ -31,7 +31,9 @@ const genCases = (pts) => async (inputs) => { calls++; return inputs.map((x) => 
 const goodPts = { bear: { t: "De nouvelles restrictions à l'export pourraient peser sur les ventes.", ref: "n2" }, base: { t: "Les revenus du trimestre progressent de 24,7 % sur un an.", ref: "f1" }, bull: { t: "La demande dépasse l'offre, ce qui pourrait soutenir l'activité.", ref: "n1" } };
 
 let r = await buildFinance({ acteurs, feed, outlook, prev: null, now, generateLabels: labelsFor(["haussier", "baissier", "neutre", "haussier"]), generateCases: genCases(goodPts) });
-assert.equal(r.doc.companies.length, 1, "seulement les sociétés avec chiffres");
+assert.equal(r.doc.companies.length, 2, "tout le périmètre Acteurs, avec ou sans chiffres SEC");
+assert.equal(r.doc.companies.find((c) => c.id === "sans-chiffres").labels.length, 0, "société sans article : aucun libellé inventé");
+assert.deepEqual(companyArticles({ id: "tsmc", n: "TSMC" }, { items: [art("t1", 1, "Taiwan Semiconductor investit 22 Md$ dans une usine", "Arizona")] }, now).map((x) => x.id), ["t1"], "alias TERMS : Taiwan Semiconductor = TSMC");
 let co = r.doc.companies[0];
 assert.equal(co.labels.length, 4); assert.equal(r.stats.labeled, 4); assert.ok(co.cases, "scénarios rédigés");
 assert.equal(co.tone.n, 4); assert.equal(co.tone.haussier, 2); assert.equal(co.tone.baissier, 1);
@@ -141,11 +143,12 @@ assert.deepEqual(tr.map((w) => w.n), [1, 1, 1, 1]); assert.equal(tr[0].haussier,
 // articles rattachés à la fiche société (alias : Google pour Alphabet) même sans le nom dans le texte
 const feedG = { items: [art("g1", 1, "Google suspend un datacenter", "Sur ordre des autorités.")] };
 assert.deepEqual(companyArticles({ id: "alphabet", n: "Alphabet", news: [{ id: "g1" }] }, feedG, now).map((x) => x.id), ["g1"]);
-// Anthropic (cotée depuis le 19/11/2026) est suivie même sans chiffres SEC ; une société inconnue sans chiffres reste exclue
+// toute société de la liste Acteurs est suivie, avec ou sans chiffres SEC (Anthropic, société non cotée comme « Privee »)
 const feedA = { items: [art("an1", 1, "Anthropic lève des fonds", "Le titre ANT progresse.")] };
 const rA = await buildFinance({ acteurs: { actors: [{ id: "anthropic", n: "Anthropic", c: "US", news: [] }, { id: "privee", n: "Privee", c: "US" }] }, feed: feedA, outlook, prev: null, now, generateLabels: labelsFor(["haussier"]), generateCases: null });
-assert.deepEqual(rA.doc.companies.map((c) => c.id), ["anthropic"]);
+assert.deepEqual(rA.doc.companies.map((c) => c.id), ["anthropic", "privee"]);
 assert.equal(rA.doc.companies[0].labels.length, 1);
+assert.equal(rA.doc.companies[1].labels.length, 0);
 // risques structurels : repérage par thème sur 30 jours, importance d'abord, articles trop anciens ignorés
 {
   const mk = (id, days, title, imp = 2) => ({ id, ts: new Date(now - days * 864e5).toISOString(), title, summary: "", importance: imp, url: "https://x/" + id, source: "S" });

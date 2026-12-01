@@ -19,7 +19,7 @@ for (const g of doc.groups) {
 assert.equal(watchJobs(W).length, doc.groups.reduce((a, g) => a + g.q.length, 0));
 // entreprises demandées explicitement
 const has = (g, n) => doc.groups.find((x) => x.id === g).cos.some((c) => c.n === n);
-for (const [g, n] of [["smr", "Oklo"], ["smr", "X-energy"], ["cooling", "Vertiv"], ["models", "OpenAI"], ["models", "Anthropic"], ["models", "Google DeepMind"], ["models", "DeepSeek"], ["models", "Moonshot AI"], ["foundry", "ASML"], ["optics", "Coherent"]]) assert.ok(has(g, n), `${n} absent de ${g}`);
+for (const [g, n] of [["smr", "Oklo"], ["smr", "X-Energy"], ["cooling", "Vertiv"], ["models", "OpenAI"], ["models", "Anthropic"], ["models", "Google DeepMind"], ["models", "DeepSeek"], ["models", "Moonshot AI"], ["foundry", "ASML"], ["optics", "Coherent"]]) assert.ok(has(g, n), `${n} absent de ${g}`);
 
 // étiquetage
 const tag = (t) => tagText(t, W, t);

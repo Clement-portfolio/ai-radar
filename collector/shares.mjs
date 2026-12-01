@@ -30,7 +30,7 @@ export function parseHbmHistory(html) {
   if (!t) throw new Error("tableau HBM introuvable (la page a changé ?)");
   const cols = t.header.map((h, i) => ({ i, m: String(h).match(/^Q([1-4])\s*(\d{4})$/i) })).filter((c) => c.m).slice(-5);
   if (cols.length < 3) throw new Error("moins de trois trimestres lisibles dans le tableau HBM");
-  const names = { "sk hynix": "SK hynix", samsung: "Samsung", micron: "Micron" };
+  const names = { "sk hynix": "SK Hynix", samsung: "Samsung", micron: "Micron" };
   const series = need.map((n) => ({ name: names[n], points: [] }));
   for (const c of cols) {
     const d = new Date(quarterEnd(keyOf(+c.m[1], +c.m[2]))).toISOString().slice(0, 10);

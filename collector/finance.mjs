@@ -5,9 +5,9 @@
 import { digitsOf } from "./brief.mjs";
 import { foreignScript } from "./translate.mjs";
 import { unitsOk, normalizeFr, stripAmounts, UNITS_RULE } from "./units.mjs";
-import { nameRe } from "./acteurs.mjs";
+import { nameRe, TERMS } from "./acteurs.mjs";
 
-export const FIN_RULES = { insiderDays: 7, keepInsiders: 500, maxInsiderCalls: 2, days: 30, perCompany: 12, keepLabels: 40, labelBatch: 40, maxLabelCalls: 3, tries: 2, minLabeled: 3, minNew: 2, genDays: 7, marketDays: 30, keepGeneral: 700, fullGeneral: 80, maxGeneralCalls: 3, regenH: 20, maxCases: 6, whyMax: 140, pointMax: 170, pointsMax: 3, tone: 0.25, macro: 3 };
+export const FIN_RULES = { insiderDays: 7, keepInsiders: 500, maxInsiderCalls: 2, days: 30, perCompany: 12, keepLabels: 40, labelBatch: 40, maxLabelCalls: 8, tries: 2, minLabeled: 3, minNew: 2, genDays: 7, marketDays: 30, keepGeneral: 700, fullGeneral: 80, maxGeneralCalls: 3, regenH: 20, maxCases: 10, whyMax: 140, pointMax: 170, pointsMax: 3, tone: 0.25, macro: 3 };
 const STANCES = ["haussier", "neutre", "baissier"], SCOPES = ["societe", "secteur", "macro"];
 const clean = (s) => String(s || "").trim().replace(/\s+/g, " ");
 const DAY = 864e5, HOUR = 36e5;
@@ -126,7 +126,7 @@ export function weekRanking({ companies, now, storyOf, days = 7, top = 3 }) {
 
 /** Articles du fil qui nomment la société (30 jours, les plus récents d'abord). */
 export function companyArticles(actor, feed, now) {
-  const re = nameRe([actor.n]), items = feed?.items || [], linked = new Set((actor.news || []).map((x) => x.id));
+  const re = nameRe([actor.n, ...(TERMS[actor.n] || [])]), items = feed?.items || [], linked = new Set((actor.news || []).map((x) => x.id));
   return items
     .filter((i) => (i.importance || 1) >= 1 && now - Date.parse(i.ts) <= FIN_RULES.days * DAY && (re.test(`${i.title} ${i.summary || ""}`) || linked.has(i.id)))
     .sort((a, b) => b.ts.localeCompare(a.ts)).slice(0, FIN_RULES.perCompany);
@@ -168,7 +168,7 @@ export function macroRisks(feed, now = Date.now()) {
 export const LISTED_NO_FIGURES = new Set(["anthropic"]);
 
 export async function buildFinance({ acteurs, feed, outlook, prev, now, generateLabels, generateCases, generateGeneral, generateInsiders, insiders: insiderPool, stories }) {
-  const R = FIN_RULES, storyOf = storyIndex(stories), actors = (acteurs?.actors || []).filter((a) => (a.fin && (a.fin.quarter || a.fin.ttm)) || LISTED_NO_FIGURES.has(a.id));
+  const R = FIN_RULES, storyOf = storyIndex(stories), actors = acteurs?.actors || []; // tout le périmètre « Acteurs » : cotées avec ou sans chiffres SEC, et non cotées (libellés d'articles ; scénarios dès 3 articles libellés)
   if (!actors.length) return { doc: prev || null, reason: "aucune société avec chiffres SEC", stats: {} };
   const prevBy = new Map((prev?.companies || []).map((c) => [c.id, c]));
   const cos = actors.map((a) => {

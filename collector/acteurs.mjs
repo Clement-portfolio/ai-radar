@@ -7,7 +7,7 @@ export const ACTEURS_RULES = { news: 5, newsDays: 45, minImportance: 1, maxNameL
 /** Pays du siège, quand chain.json ne donne que « OTHER » ou « EU » (données éditoriales stables, pas des chiffres). */
 export const SIEGE = {
   TSMC: "Taïwan", ASE: "Taïwan", SPIL: "Taïwan", UMC: "Taïwan", Unimicron: "Taïwan", MediaTek: "Taïwan",
-  Samsung: "Corée du Sud", "SK hynix": "Corée du Sud",
+  Samsung: "Corée du Sud", "SK Hynix": "Corée du Sud",
   Tower: "Israël", Celestica: "Canada",
   Arm: "Royaume-Uni",
   ASML: "Pays-Bas", "Siemens Energy": "Allemagne", "Siemens EDA": "Allemagne", "AT&S": "Autriche",
@@ -28,13 +28,17 @@ export const KEEP = new Set([
   "CoreWeave", "Nebius", "Crusoe", "Humain", "G42",
   "Nvidia", "AMD", "Broadcom", "Marvell", "Huawei Ascend", "Cambricon", "MediaTek",
   "TSMC", "Samsung", "Intel Foundry", "GlobalFoundries", "SMIC", "ASML", "ASE",
-  "SK hynix", "Micron", "CXMT",
+  "SK Hynix", "Micron", "CXMT",
   "Arista", "Cisco", "Credo", "Astera Labs", "Coherent", "Lumentum", "Innolight",
-  "GE Vernova", "Siemens Energy", "Vertiv", "Eaton", "Oklo", "X-energy", "Vistra", "Constellation Energy",
+  "GE Vernova", "Siemens Energy", "Vertiv", "Eaton", "Oklo", "X-Energy", "Vistra", "Constellation Energy",
 ]);
 
 const ALIAS = { Google: "Alphabet", "Samsung Foundry": "Samsung", "Tower Semiconductor": "Tower" };
-const TERMS = { "Moonshot AI": ["Moonshot AI", "Kimi"], "Zhipu AI": ["Zhipu AI", "Zhipu", "Z.ai"], Alphabet: ["Alphabet", "Google"], Meta: ["Meta"], Microsoft: ["Microsoft"], Amazon: ["Amazon", "AWS"], Samsung: ["Samsung"], Nvidia: ["Nvidia"], SpaceX: ["SpaceX", "xAI", "Grok", "Colossus"] };
+export const TERMS = { "Moonshot AI": ["Moonshot AI", "Kimi"], "Zhipu AI": ["Zhipu AI", "Zhipu", "Z.ai"], Alphabet: ["Alphabet", "Google"], Meta: ["Meta"], Microsoft: ["Microsoft"], Amazon: ["Amazon", "AWS"], Samsung: ["Samsung"], Nvidia: ["Nvidia"], SpaceX: ["SpaceX", "xAI", "Grok", "Colossus"],
+  // noms sous lesquels la presse désigne ces sociétés (sinon leurs articles passent inaperçus)
+  TSMC: ["TSMC", "Taiwan Semiconductor"], "SK Hynix": ["SK Hynix", "Hynix"], "Huawei Ascend": ["Huawei Ascend", "Ascend", "Huawei"], "Intel Foundry": ["Intel Foundry", "Intel 18A", "Intel 14A"],
+  Alibaba: ["Alibaba", "Qwen", "Alibaba Cloud"], ByteDance: ["ByteDance", "Doubao"], Innolight: ["Innolight", "Zhongji Innolight"], CXMT: ["CXMT", "ChangXin Memory"],
+  "GE Vernova": ["GE Vernova"], "Siemens Energy": ["Siemens Energy"], "Constellation Energy": ["Constellation Energy"], "Astera Labs": ["Astera Labs"], "X-Energy": ["X-Energy", "Xe-100"], Anthropic: ["Anthropic"] };
 
 export const slug = (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const esc = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

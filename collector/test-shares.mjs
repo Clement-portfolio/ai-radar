@@ -38,7 +38,7 @@ assert.ok(isFoundryTitle(FT)); assert.ok(!isFoundryTitle("DRAM Prices Rise in 3Q
 
 // collectShares : scénario complet
 const base = () => ({ as_of: "16 nov. 2026", note: "n", charts: [
-  { id: "hbm", auto: true, title: "HBM", period: "T2 2026", period_key: "2026Q2", checked_at: "2026-11-16T18:00:00.000Z", url: COUNTERPOINT_URL, segments: [{ label: "SK hynix", pct: 50 }, { label: "Samsung", pct: 33 }, { label: "Micron", pct: 18 }] },
+  { id: "hbm", auto: true, title: "HBM", period: "T2 2026", period_key: "2026Q2", checked_at: "2026-11-16T18:00:00.000Z", url: COUNTERPOINT_URL, segments: [{ label: "SK Hynix", pct: 50 }, { label: "Samsung", pct: 33 }, { label: "Micron", pct: 18 }] },
   { id: "foundry", auto: true, title: "Fonderies", period: "T2 2026", period_key: "2026Q2", checked_at: "2026-11-16T18:00:00.000Z", url: "https://x/old", segments: [{ label: "TSMC", pct: 72.5 }, { label: "Samsung", pct: 5.9 }, { label: "SMIC", pct: 5.4 }, { label: "UMC", pct: 3.9 }, { label: "Autres", pct: 12.3 }] },
   { id: "owners", title: "Manuel", period: "T4 2025", segments: [{ label: "Google", pct: 24.8 }] },
 ] });
@@ -56,7 +56,7 @@ const dec = Date.parse("2026-12-12T09:00:00Z");
 let out = await collectShares({ prev: base(), fetchImpl: mk(pagesQ3), now: dec, sleep: noSleep });
 const by = (o, id) => o.doc.charts.find((c) => c.id === id);
 assert.equal(out.summary.refreshed, true);
-assert.equal(by(out, "hbm").period, "T3 2026"); assert.deepEqual(by(out, "hbm").segments, [{ label: "SK hynix", pct: 45 }, { label: "Samsung", pct: 38 }, { label: "Micron", pct: 17 }]);
+assert.equal(by(out, "hbm").period, "T3 2026"); assert.deepEqual(by(out, "hbm").segments, [{ label: "SK Hynix", pct: 45 }, { label: "Samsung", pct: 38 }, { label: "Micron", pct: 17 }]);
 const fo = by(out, "foundry");
 assert.equal(fo.period, "T3 2026"); assert.equal(fo.url, "https://www.trendforce.com/presscenter/news/20261209-13390.html", "le lien pointe vers le nouveau communiqué");
 assert.deepEqual(fo.segments.map((s) => s.label), ["TSMC", "Samsung", "SMIC", "UMC", "Autres"]); assert.equal(fo.segments.at(-1).pct, 11.8, "« Autres » = 100 − les quatre premiers");

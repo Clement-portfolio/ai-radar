@@ -6,7 +6,7 @@ import { parseActor, parseRelease, nameRe, slug, buildActeurs, KEEP } from "./ac
 // noms ambigus : sensibles à la casse
 assert.ok(nameRe(["Arm"]).test("Arm unveils a new core") && !nameRe(["Arm"]).test("the arm of the robot"), "Arm sensible à la casse");
 assert.ok(nameRe(["Meta"]).test("Meta signs a deal") && !nameRe(["Meta"]).test("a meta-analysis"), "Meta sensible à la casse");
-assert.equal(slug("SK hynix"), "sk-hynix");
+assert.equal(slug("SK Hynix"), "sk-hynix");
 
 // communiqué de résultats
 const r = parseRelease("NVIDIA today reported revenue for the quarter ended October 25, 2026, of $115.8 billion, up 20% from the previous quarter and up 103% from a year ago.");

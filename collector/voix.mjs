@@ -23,7 +23,7 @@ export const PEOPLE = [
   { id: "mustafa-suleyman", cat: "dirigeants", n: "Mustafa Suleyman", role: "Directeur de Microsoft AI", co: "Microsoft", actor: "microsoft", re: /\bSuleyman\b/ },
   { id: "lip-bu-tan", w: 1.6, cat: "dirigeants", n: "Lip-Bu Tan", role: "PDG d'Intel", co: "Intel", actor: "intel-foundry", re: /\bLip-Bu Tan\b/ },
   { id: "christophe-fouquet", cat: "dirigeants", n: "Christophe Fouquet", role: "PDG d'ASML", co: "ASML", actor: "asml", re: /\bFouquet\b/ },
-  { id: "kwak-noh-jung", cat: "dirigeants", n: "Kwak Noh-jung", role: "PDG de SK hynix", co: "SK hynix", actor: "sk-hynix", re: /\bKwak Noh[- ]?jung\b/ },
+  { id: "kwak-noh-jung", cat: "dirigeants", n: "Kwak Noh-jung", role: "PDG de SK Hynix", co: "SK Hynix", actor: "sk-hynix", re: /\bKwak Noh[- ]?jung\b/ },
   { id: "michael-intrator", cat: "dirigeants", n: "Michael Intrator", role: "PDG de CoreWeave", co: "CoreWeave", actor: null, re: /\bIntrator\b/ },
   { id: "alex-karp", cat: "dirigeants", n: "Alex Karp", role: "PDG de Palantir", co: "Palantir", actor: null, re: /\bKarp\b/ },
   { id: "robin-li", cat: "dirigeants", n: "Robin Li", role: "PDG de Baidu", co: "Baidu", actor: null, re: /\bRobin Li\b/, q: '"Robin Li" Baidu' },
@@ -132,7 +132,7 @@ const CUE = "says?|said|warns?|warned|predicts?|predicted|tells?|told|expects?|e
 // Pour les investisseurs et analystes, une prise de position compte aussi : achat, vente, pari, relèvement ou abaissement d'objectif.
 export const INVEST_CUE = "buys?|bought|sells?|sold|shorts?|shorted|bets?|dumps?|dumped|trims?|adds?|boosts?|raises?|cuts?|lowers?|upgrades?|downgrades?|initiates?|reiterates?|backs?|stakes?|invests?|exits?|loads?|doubles?|piles?";
 // Pouvoirs publics et investisseurs parlent de tout : on ne garde que ce qui touche à l'IA, aux puces, aux datacenters et aux grandes sociétés de l'IA.
-export const TOPIC = /\b(?:A\.?I\.?|artificial intelligence|chatbots?|Nvidia|OpenAI|Anthropic|Gemini|ChatGPT|Claude|xAI|Grok|chips?|semiconductors?|GPUs?|data ?cent(?:er|re)s?|Huang|Microsoft|Alphabet|Google|Meta|AMD|Broadcom|TSMC|Micron|Intel|Oracle|CoreWeave|Palantir|SoftBank|Samsung|SK hynix|ASML|hyperscalers?|robots?|robotics|singularity|AGI|LLMs?|compute|HBM|DRAM|Optimus|self-driving|FSD|Tencent|Alibaba|Baidu|DeepSeek|super ?intelligence|preempt\w*|export controls?|large loads?|AI Act|tech(?:nology)?)\b/i;
+export const TOPIC = /\b(?:A\.?I\.?|artificial intelligence|chatbots?|Nvidia|OpenAI|Anthropic|Gemini|ChatGPT|Claude|xAI|Grok|chips?|semiconductors?|GPUs?|data ?cent(?:er|re)s?|Huang|Microsoft|Alphabet|Google|Meta|AMD|Broadcom|TSMC|Micron|Intel|Oracle|CoreWeave|Palantir|SoftBank|Samsung|SK Hynix|ASML|hyperscalers?|robots?|robotics|singularity|AGI|LLMs?|compute|HBM|DRAM|Optimus|self-driving|FSD|Tencent|Alibaba|Baidu|DeepSeek|super ?intelligence|preempt\w*|export controls?|large loads?|AI Act|tech(?:nology)?)\b/i;
 // Garde-fou de dernier recours, pour tout le monde : un titre qui parle de société, de guerre ou de faits divers sans rien d'IA est écarté.
 export const OFFTOPIC = /\b(?:Taliban|Afghan\w*|women|girls|abortion|transgender|Gaza|Hamas|Ukraine|Putin|election|campaign|immigra\w*|deport\w*|racis\w*|murder|rape|shooting|assassinat\w*|Epstein|divorce|girlfriend|pregnan\w*|vaccine|religion|church|Pope|Israel|Iran|war)\b/i;
 /** Le titre a-t-il sa place sur un site consacré à l'IA ? (utilisé à la collecte et pour purger les anciennes entrées) */
