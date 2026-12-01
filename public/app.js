@@ -824,13 +824,14 @@ function fCoOnly(c){
   var en=isEn();
   return'<a class="back" href="#finance/entreprises">'+(en?'← Companies':'← Entreprises')+'</a><h2 class="sec">'+esc(c.n)+'</h2><p class="lede">'+(en?'Last 30 days.':'30 derniers jours.')+'</p>'+fCoBlocks(c)+fNote();
 }
+/* position affichée sous le nom : seulement si l'acteur est dans le top 3 (n° 1 à 3, 1er à 3e, seul fabricant) */
+function top3(a){var t=a&&a.rank&&a.rank.text;return!!t&&/^(n°\s*[123]\b|[123](er|e|ème)\b|seul)/i.test(String(t).trim())}
 function coFiche(a,c,from){
   var en=isEn();
   var blocks=a.roles.map(function(r){return r.block}).filter(function(x,i,l){return l.indexOf(x)===i});
   var h=(from==="finance"?'<a class="back" href="#finance/entreprises">'+(en?'← Companies':'← Entreprises')+'</a>':'<a class="back" href="#acteurs">← Tous les acteurs</a>')+'<h2 class="sec">'+esc(a.n)+'</h2>'+
-   '<p class="lede">'+esc(AGN[aGroup(a)][en?1:0])+' · '+esc(a.pays)+' · '+esc(a.bourse||"statut boursier non disponible")+(a.rank?' · '+esc(a.rank.text)+' <span class="small">('+aLink(a.rank.u,a.rank.src)+(a.rank.as_of?', '+esc(a.rank.as_of):'')+')</span>':'')+'</p>'+
-   '<div class="achips">'+blocks.map(function(b){return'<span class="chip">'+esc(b)+'</span>'}).join("")+'</div>'+
-   (a.desc?'<p class="adesc">'+esc(a.desc)+'</p>':'');
+   '<p class="lede">'+esc(AGN[aGroup(a)][en?1:0])+' · '+esc(a.pays)+(top3(a)?' · '+esc(a.rank.text)+(a.rank.u||a.rank.as_of?' <span class="small rdt">('+(a.rank.as_of?esc(a.rank.as_of)+' ':'')+(a.rank.u?'<a class="rlk" href="'+esc(link(a.rank.u))+'" target="_blank" rel="noopener" aria-label="'+esc(a.rank.src||'Source')+'">↗</a>':'')+')</span>':''):'')+'</p>'+
+   '<div class="achips">'+blocks.map(function(b){return'<span class="chip">'+esc(b)+'</span>'}).join("")+'</div>';
   var ly=layersOf(a);
   if(ly.length)h+='<p class="small apile">Dans la pile : '+ly.map(function(l){return'<a href="#infrastructure/'+esc(l.id)+'">'+esc(l.name)+'</a>'}).join(" · ")+'</p>';
   h+='<section class="tile">'+tHead('Position',en?'Against its competitors':'Face aux concurrents')+(a.markets&&a.markets.length?'<div class="cards3">'+a.markets.map(aMarketCard).join("")+'</div>':'<p class="empty">Aucune part de marché sourcée pour cet acteur.</p>')+'</section>';

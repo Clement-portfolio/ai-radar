@@ -1541,3 +1541,11 @@ body.fin #v-recherche .rsrcs,body.fin .details,body.fin .fdet,body.fin details.s
 body.fin .essmode .row .cat,body.fin .essmode .row .conf,body.fin .essmode .row .rsrc,body.fin .essmode .row .rsrc *,body.fin .essmode .row .small,body.fin .essmode .row .xb,body.fin .essmode .row .rk,body.fin .essmode .row .sum .meta *{color:#6E6E73}
 body.fin .essmode .row .meta a{color:#0071E3}
 body.fin #v-recherche.essmode .row.rr .rsrc,body.fin #v-recherche.essmode .row.rr .rsrc *{color:#6E6E73}
+
+/* fiche entreprise : retour centré juste au-dessus du nom ; source réduite à la date et à une flèche bleue */
+#v-acteurs .back{display:flex;align-items:center;justify-content:center;width:fit-content;margin:0 auto 14px}
+.lede .rdt{white-space:nowrap}
+.lede .rlk{color:var(--accent-ink,#0071E3);text-decoration:none}
+.lede .rlk:hover{text-decoration:none}
+.achips .chip{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 16px;line-height:1;text-align:center}
+.lede .rlk{font-size:15px;line-height:1}
