@@ -20,12 +20,12 @@ const PAYS = { US: "États-Unis", CN: "Chine", EU: "Europe", GULF: "Golfe", JP: 
 
 /** Liste retenue pour la page « Acteurs » (choix éditorial : peu d'entreprises, des fiches complètes). Une entreprise de chain.json absente d'ici n'a pas de fiche. */
 export const KEEP = new Set([
-  // Hyperscalers, clouds et souverains
-  "Microsoft", "Amazon", "Alphabet", "Meta", "Alibaba", "ByteDance", "Humain", "G42",
+  // Hyperscalers
+  "Microsoft", "Amazon", "Alphabet", "Meta", "SpaceX", "Alibaba", "ByteDance",
   // Laboratoires IA
   "OpenAI", "Anthropic", "DeepSeek", "Moonshot AI",
-  // Infrastructure IA : néoclouds, puces, fonderie, mémoire, réseau, énergie
-  "CoreWeave", "Nebius", "Crusoe",
+  // Infrastructure IA : néoclouds et souverains du Golfe, puces, fonderie, mémoire, réseau, énergie
+  "CoreWeave", "Nebius", "Crusoe", "Humain", "G42",
   "Nvidia", "AMD", "Broadcom", "Marvell", "Huawei Ascend", "Cambricon", "MediaTek",
   "TSMC", "Samsung", "Intel Foundry", "GlobalFoundries", "SMIC", "ASML", "ASE",
   "SK hynix", "Micron", "CXMT",
@@ -34,7 +34,7 @@ export const KEEP = new Set([
 ]);
 
 const ALIAS = { Google: "Alphabet", "Samsung Foundry": "Samsung", "Tower Semiconductor": "Tower" };
-const TERMS = { "Moonshot AI": ["Moonshot AI", "Kimi"], "Zhipu AI": ["Zhipu AI", "Zhipu", "Z.ai"], Alphabet: ["Alphabet", "Google"], Meta: ["Meta"], Microsoft: ["Microsoft"], Amazon: ["Amazon", "AWS"], Samsung: ["Samsung"], Nvidia: ["Nvidia"] };
+const TERMS = { "Moonshot AI": ["Moonshot AI", "Kimi"], "Zhipu AI": ["Zhipu AI", "Zhipu", "Z.ai"], Alphabet: ["Alphabet", "Google"], Meta: ["Meta"], Microsoft: ["Microsoft"], Amazon: ["Amazon", "AWS"], Samsung: ["Samsung"], Nvidia: ["Nvidia"], SpaceX: ["SpaceX", "xAI", "Grok", "Colossus"] };
 
 export const slug = (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const esc = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

@@ -20,6 +20,7 @@ export const SEC_ACTORS = [
   { name: "CoreWeave", cik: "1769628" }, { name: "IREN", cik: "1878848" },
   { name: "Anthropic", cik: "2130357" },
   { name: "Vistra", cik: "1692819" }, { name: "Constellation Energy", cik: "1868275" },
+  { name: "SpaceX", cik: "1181412" },
 ];
 // Carnet de commandes contractuel déclaré (RPO = obligations de performance restantes), valeur à une date, pas sur une période.
 export const BACKLOG = ["RevenueRemainingPerformanceObligation"];
