@@ -9,11 +9,14 @@ for (const f of ["market", "layers", "series", "shares", "indicators", "outlook"
   for (const w of WEAK) if (t.toLowerCase().includes(w)) ko(`${f}.json cite une source faible : ${w}`);
 }
 const market = JSON.parse(read("market")), series = JSON.parse(read("series")), shares = JSON.parse(read("shares"));
-const tile = market.tiles.find((t) => /OpenAI/.test(t.label)), rev = market.revenue.find((r) => r.name === "OpenAI");
+const rev = market.revenue.find((r) => r.name === "OpenAI");
 const curve = series.curves.find((c) => c.id === "runrate").series.find((s) => s.name === "OpenAI").points.slice(-1)[0];
 if (rev.num !== curve.v) ko(`OpenAI : revenus ${rev.num} Md$ ≠ dernier point de la courbe ${curve.v} Md$`);
-if (!tile.value.includes(String(curve.v))) ko(`OpenAI : tuile « ${tile.value} » ≠ dernier point de la courbe ${curve.v} Md$`);
 if (/date non confirmée|attendus? mi-/i.test(read("market"))) ko("market.json : mention de date d'événement non confirmée");
+// la tuile d'accueil du Marché : 6 chiffres, chacun renvoie à une donnée qui existe
+const known = { curve: new Set(series.curves.map((c) => c.id)), tile: new Set(market.tiles.map((t) => t.id)), stat: new Set(JSON.parse(read("indicators")).stats.map((s) => s.id)) };
+if ((market.hub || []).length !== 6) ko(`market.json : la tuile d'accueil doit avoir 6 chiffres (${(market.hub || []).length})`);
+for (const h of market.hub || []) if (!known[h.from]?.has(h.id)) ko(`market.json : chiffre d'accueil inconnu ${h.from}:${h.id}`);
 const curveSources = series.curves.map((c) => c.id), pieIds = shares.charts.map((c) => c.id);
 if (curveSources.includes("traffic") && pieIds.includes("chat")) ko("parts de trafic des chatbots présentes deux fois (courbe et camembert)");
 

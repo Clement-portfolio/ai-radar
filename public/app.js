@@ -298,7 +298,7 @@ function rMarket(){
     return;
   }
   el.innerHTML='<h2 class="sec">Marché</h2><p class="lede">'+(en?'Who spends, who earns, who leads. Sourced figures: the date and source appear under each number.':'Qui dépense, qui gagne de l\'argent, qui compte. Chiffres sourcés ; la date et la source figurent sous chaque donnée.')+'</p>'+
-   '<section class="tile">'+tHead(en?'Key figures':'Chiffres clés',en?'The market at a glance':'L’essentiel du marché')+'<div class="tnums n'+m.tiles.length+'">'+m.tiles.map(function(t){return'<div class="tnum"><span class="v">'+esc(t.value)+'</span><span class="l">'+esc(t.label)+'</span><span class="s">'+esc(t.sub)+'</span><span class="s"><a href="'+esc(link(t.u))+'" target="_blank" rel="noopener">'+esc(t.src)+'</a></span></div>'}).join("")+'</div></section>'+
+   '<section class="tile">'+tHead(en?'Key figures':'Chiffres clés',en?'The market at a glance':'L’essentiel du marché')+'<div class="cards3">'+hubCards().map(statCard).join("")+'</div></section>'+
    ETAGES.map(mkTile).join("")+mkSuivi();
 }
 
@@ -328,6 +328,30 @@ function shareCard(c){
    '<div class="sbody">'+donut(c.segments)+'<ul class="leg">'+leg+'</ul></div>'+
    '<div class="sf"><a href="'+esc(link(c.url))+'" target="_blank" rel="noopener">'+esc(c.source)+' ↗</a> '+conf(c.confidence)+'</div>'+(c.links&&c.links.length?'<div class="srcs">'+srcLinks(c.links)+'</div>':'')+'<div class="fr">'+shareFresh(c)+'</div>'+
    '<details class="why"><summary>Limites</summary><div class="sc">'+esc(c.caveat)+'</div></details></div>';
+}
+/* Les 6 chiffres génériques de l'accueil du Marché : adoption, usage, argent, infrastructure. Les valeurs tirées des courbes suivent leur dernier point. */
+function hubCards(){
+  var en=isEn(),M=S.market||{},cvs=(S.series&&S.series.curves)||[],today=new Date().toISOString().slice(0,10);
+  var cv=function(id){return cvs.filter(function(c){return c.id===id})[0]};
+  var pts=function(c,i){var x=c&&c.series&&c.series[i||0];return x&&x.points?x.points.slice().sort(function(a,b){return ms(a.d)-ms(b.d)}):[]};
+  var nb=function(x,d){return Number(x).toLocaleString(loc(),{maximumFractionDigits:d==null?1:d})};
+  var big=function(v){return v>=1000?nb(v/1000)+(en?' bn':' Md'):nb(v,0)+' M'};
+  var out=[];
+  (M.hub||[]).forEach(function(h){
+    var c,p,f,l,o=null;
+    if(h.from==="tile"){var t=(M.tiles||[]).filter(function(x){return x.id===h.id})[0];if(t)o={title:t.label,value:t.value,sub:t.sub,url:t.u,source:t.src,confidence:t.confidence||"moyenne",as_of:t.as_of};}
+    else if(h.from==="stat"){o=((S.ind&&S.ind.stats)||[]).filter(function(x){return x.id===h.id})[0]||null}
+    else{
+      c=cv(h.id);p=pts(c,h.series);if(!c||!p.length)return;
+      l=p[p.length-1];f=p[0];
+      if(h.id==="btos"){o={title:en?'US businesses using AI':'Entreprises américaines qui utilisent l’IA',value:nb(l.v)+' %',sub:en?'of all US businesses used AI in the last two weeks · '+nb(f.v)+' % on '+fmtD(f.d)+' ('+(l.v>=f.v?'+':'')+nb(l.v-f.v)+' points)':'de toutes les entreprises américaines ont utilisé l’IA ces deux dernières semaines · '+nb(f.v)+' % le '+fmtD(f.d)+' ('+(l.v>=f.v?'+':'−')+nb(Math.abs(l.v-f.v))+' points)',source:'Census Bureau (BTOS)',url:c.url,confidence:'haute',as_of:fmtD(l.d),caveat:c.caveat}}
+      else if(h.id==="users"){o={title:en?'ChatGPT weekly users':'ChatGPT, utilisateurs actifs par semaine',value:big(l.v),sub:en?'weekly active users · '+big(f.v)+' on '+fmtD(f.d):'utilisateurs actifs par semaine · '+big(f.v)+' le '+fmtD(f.d)+(f.v>0&&l.v/f.v>=1.5?' (×'+nb(l.v/f.v)+')':''),source:l.src,url:l.url,confidence:'moyenne',as_of:fmtD(l.d),caveat:c.caveat}}
+      else if(h.id==="dc_power"){var past=p.filter(function(x){return x.d<=today}),pa=past[past.length-1],fu=p.filter(function(x){return x.d>today}).pop();if(!pa)return;
+        o={title:en?'Data centers’ electricity use':'Électricité consommée par les datacenters',value:nb(pa.v,0)+' TWh',sub:(en?'per year worldwide in ':'par an dans le monde en ')+pa.d.slice(0,4)+(fu?(en?' · '+nb(fu.v,0)+' TWh projected for '+fu.d.slice(0,4)+' (base scenario)':' · '+nb(fu.v,0)+' TWh projetés en '+fu.d.slice(0,4)+' (scénario de base)'):''),source:'IEA, relayé par la presse',url:pa.url,confidence:'moyenne',as_of:'estimation de l’IEA, avril 2026',caveat:c.caveat}}
+    }
+    if(o)out.push(o);
+  });
+  return out;
 }
 var ETAGES=[
   [1,"Compute","Qui construit et possède la puissance de calcul ?","compute"],
@@ -436,7 +460,7 @@ function curveCard(c){
 }
 function statCard(c){
   return'<div class="share stat1"><h4>'+esc(c.title)+'</h4><div class="bigv">'+esc(c.value)+'</div><div class="sm2">'+esc(c.sub)+'</div>'+
-   (c.links&&c.links.length?'<div class="sf">'+srcLinks(c.links)+' '+conf(c.confidence)+'</div>':'<div class="sf"><a href="'+esc(link(c.url))+'" target="_blank" rel="noopener">'+esc(c.source)+' ↗</a> '+conf(c.confidence)+'</div>')+'<div class="fr"><span class="small">'+esc(c.as_of)+'</span></div>'+
+   (c.links&&c.links.length?'<div class="sf">'+srcLinks(c.links)+' '+conf(c.confidence)+'</div>':'<div class="sf"><a href="'+esc(link(c.url))+'" target="_blank" rel="noopener">'+esc(c.source)+' ↗</a> '+conf(c.confidence)+'</div>')+(c.as_of?'<div class="fr"><span class="small">'+esc(c.as_of)+'</span></div>':'')+
    (c.caveat?'<details class="why"><summary>Limites</summary><div class="sc">'+esc(c.caveat)+'</div></details>':'')+'</div>';
 }
 function nvidiaShare(){
