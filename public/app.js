@@ -49,12 +49,12 @@ function ctag(c){return '<span class="tag c-'+esc(c)+'">'+esc(CLABEL[c]||c)+'</s
 function conf(c){var L={haute:'Source primaire',moyenne:'Presse',faible:'Non vérifié'};return '<span class="conf '+esc(c)+'"><i></i>'+(L[c]||esc(c))+'</span>'}
 function imp(n){return '<span class="imp" title="Importance '+n+'/3">'+[1,2,3].map(function(i){return'<i class="'+(i<=n?'f':'')+'"></i>'}).join("")+'</span>'}
 function cdot(c){var L={haute:'Source primaire',moyenne:'Presse',faible:'Non vérifié'};return '<i class="cd '+esc(c)+'" title="'+esc(L[c]||c)+'"></i>'}
-function rowHTML(it){
+function rowHTML(it,nl){
   var k='f'+it.id,open=S.open[k]?' open':'';
   return '<div class="row i'+it.importance+open+'"'+fSAttr(fLabOf(it))+'><span class="time">'+esc(fmtTime(it.ts))+'</span>'+ctag(it.country)+
    '<a class="ttl" href="'+esc(link(it.url))+'" target="_blank" rel="noopener">'+esc(tx(it,'title'))+'</a>'+
    '<span class="rsrc">'+esc(it.source)+cdot(it.confidence)+'</span>'+
-   '<button class="rtog" data-toggle="'+esc(k)+'" aria-label="Afficher le résumé">'+ARW+'</button>'+fLabLine(fLabOf(it))+(it.why?'<p class="rwhy">'+esc(tx(it,'why'))+'</p>':'')+
+   '<button class="rtog" data-toggle="'+esc(k)+'" aria-label="Afficher le résumé">'+ARW+'</button>'+(nl?'':fLabLine(fLabOf(it)))+(it.why?'<p class="rwhy">'+esc(tx(it,'why'))+'</p>':'')+
    '<div class="sum">'+(it.pending?'<p><i class="small">(titre d\'origine, non classé par l\'IA)</i></p>':'')+'<div class="meta"><span class="cat">'+esc(CATS[it.category]||it.category)+'</span>'+(it.layer?'<span>'+esc(it.layer)+'</span>':'')+imp(it.importance)+conf(it.confidence)+'<a href="'+esc(link(it.url))+'" target="_blank" rel="noopener">Lire sur '+esc(it.source)+' ↗</a></div></div></div>';
 }
 function srcLinks(a){return (a||[]).map(function(s){return'<a href="'+esc(link(s.u))+'" target="_blank" rel="noopener">'+esc(s.t)+'</a>'}).join("")}
@@ -237,18 +237,18 @@ function groupFeed(items){
   });
   return out;
 }
-function groupHTML(g,arts){
+function groupHTML(g,arts,nl){
   var en=isEn(),k='g'+g.id,open=S.open[k]?' open':'',media={},imax=1,lead=arts[0];
   arts.forEach(function(a){media[a.source]=1;if((a.importance||1)>imax)imax=a.importance||1;if((a.importance||1)>(lead.importance||1))lead=a});
   var nm=Object.keys(media).length,head=stripAttribution(tx(g,'head')||tx(lead,'title')),sum=tx(g,'summary')||(lead.pending?"":tx(lead,'summary'))||"";
   var badge=arts.length+(en?' articles':' articles')+' · '+nm+(en?' outlets':' médias');
   var MENU='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>';
   var subs=arts.map(function(a){return'<div class="gsr"'+'><span class="time">'+esc(fmtTime(a.ts))+'</span>'+ctag(a.country)+
-   '<a class="ttl" href="'+esc(link(a.url))+'" target="_blank" rel="noopener">'+esc(tx(a,'title'))+'</a><span class="rsrc">'+fLabMini(fLabOf(a))+esc(a.source)+cdot(a.confidence)+'</span>'+
+   '<a class="ttl" href="'+esc(link(a.url))+'" target="_blank" rel="noopener">'+esc(tx(a,'title'))+'</a><span class="rsrc">'+(nl?'':fLabMini(fLabOf(a)))+esc(a.source)+cdot(a.confidence)+'</span>'+
    '<a class="rtog" href="'+esc(link(a.url))+'" target="_blank" rel="noopener" aria-label="'+(en?'Read the article':'Lire l\'article')+'">'+ARW+'</a></div>'}).join("");
   return '<div class="row grp i'+imax+open+'"'+fSAttr(fLabGroup(arts))+'><span class="time">'+esc(fmtTime(arts[0].ts))+'</span>'+ctag(lead.country)+
    '<button class="ttl gt" data-toggle="'+esc(k)+'">'+esc(head)+'</button><span class="rsrc gb">'+esc(badge)+'</span>'+
-   '<button class="rtog" data-toggle="'+esc(k)+'" aria-label="'+(en?'Show the articles':'Afficher les articles')+'">'+MENU+'</button>'+fLabLine(fLabGroup(arts))+
+   '<button class="rtog" data-toggle="'+esc(k)+'" aria-label="'+(en?'Show the articles':'Afficher les articles')+'">'+MENU+'</button>'+(nl?'':fLabLine(fLabGroup(arts)))+
    '<div class="sum">'+(sum?'<p>'+esc(sum)+'</p>':'')+'</div><div class="gsub">'+subs+'</div></div>';
 }
 function rFeed(){
@@ -269,7 +269,7 @@ function rFeed(){
   rows.forEach(function(r){
     var t=r.g?r.arts[0].ts:r.it.ts,d=dayKey(t);
     if(d!==day){day=d;h+='<div class="day">'+esc(fmtDay(t))+' <span>'+(dayCount[d]||0)+' articles</span></div>'}
-    h+=r.g?groupHTML(r.g,r.arts):rowHTML(r.it);
+    h+=r.g?groupHTML(r.g,r.arts,true):rowHTML(r.it,true);
   });
   if(total>rows.length)h+='<div style="text-align:center;padding:24px 0"><button class="btn" data-more="1">Voir '+Math.min(120,total-rows.length)+' actualités de plus ('+(total-rows.length)+' restantes)</button></div>';
   el.innerHTML=h;
