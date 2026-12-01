@@ -1445,3 +1445,37 @@ body.fin #v-finance>.lede a{color:#9CC8FF}
 #v-marche .mkl li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) auto auto;gap:6px 16px;align-items:baseline;padding:10px 0;border-top:1px solid var(--hair);font-size:14px}
 #v-marche .mkl li em{font-style:normal;color:var(--mute);font-size:12px}
 @media(max-width:700px){#v-marche .mkl li{grid-template-columns:1fr auto}}
+
+/* ===== Survol : teinte grise des encadrés cliquables, jamais de soulignement ===== */
+:root{--hov:#EAEAEE}
+a:hover,.row .ttl:hover,.vrow .ttl:hover,.e h3 a:hover,.bl .bt:hover,.anews a:hover,.vwho a:hover,.vht:hover,.acard:hover .an,.src-list a:hover,.tnum .s a:hover,#v-recherche .rr .ttl:hover,.anews a:hover,.leader a:hover{text-decoration:none!important}
+.row:hover,.vrow:hover,.acard:hover,.frk:hover,.scard:hover,.tcard:has(a[href]):hover,.fmk:has(a[href]):hover,.toc a:hover,.lhead:hover,.lyall .lhead:hover,.share:has(a[href]):hover{background:var(--hov)!important}
+.essmode .row:hover,.essmode .vrow:hover{background:#1C1C1E!important}
+.row,.vrow,.acard,.frk,.tcard,.fmk,.toc a,.lhead{transition:background-color .15s ease}
+
+/* ===== Mode Finance global : même fond noir partout, étiquettes Bullish / Bearish ===== */
+body.fin .view>.sec,body.fin .view>.hero h1,body.fin .view>.hero .hdate{color:#fff}
+body.fin .view>.lede,body.fin .view>.hero p,body.fin .view>.small,body.fin .view>.fnote{color:rgba(255,255,255,.82)}
+body.fin .day{color:rgba(255,255,255,.72);border-bottom-color:rgba(255,255,255,.28)}
+body.fin .day span{color:rgba(255,255,255,.6)}
+body.fin .empty{color:rgba(255,255,255,.7)}
+body.fin .frow{background:#fff}
+body.fin .fpanel{background:#fff}
+.chip.fsd{display:inline-flex;align-items:center;gap:8px}
+.chip.fsd .tri{width:13px;height:13px}
+.chip.fsd.on{background:var(--ink);color:#fff}
+.chip.fsd.on .tri.up{fill:#3DDC84}.chip.fsd.on .tri.dn{fill:#FF6B6B}
+.flr{grid-column:3;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:2px 0 0;font-size:13px}
+@media(max-width:720px){.flr{grid-column:1/-1}}
+.flab{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13px;line-height:1;padding:5px 10px 5px 8px;border-radius:999px}
+.flab .tri{width:11px;height:11px}
+.flab.bull{background:rgba(26,127,55,.12);color:#126B2C}
+.flab.bear{background:rgba(215,0,21,.10);color:#B00012}
+.flab.neu{background:var(--fill);color:var(--mute);font-weight:500}
+.flab .fdash{display:inline-block;width:9px;height:2px;border-radius:1px;background:currentColor}
+.fsc{font-size:13px;color:var(--mute)}
+.fmini{display:inline-flex;vertical-align:-1px;margin-right:6px}.fmini .tri{width:11px;height:11px}
+.acard .an{display:flex;align-items:center;gap:10px}
+.flt{display:inline-flex;gap:10px;font:500 12px var(--ui);color:var(--mute)}
+.flt .u,.flt .d{display:inline-flex;align-items:center;gap:4px}.flt .tri{width:10px;height:10px}
+body.fin .view .frow,body.fin #v-actualites .frow{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}

@@ -30,7 +30,7 @@ var CATS={modeles:"LLMs",puces:"Puces",energie:"Énergie",capex:"Finance",politi
 var TABS=["une","actualites","recherche","marche","finance","infrastructure","acteurs","carte","methode"];
 var S={xfo:false,xq:"",lang:"fr",feed:[],brief:null,sec:null,market:null,layers:null,status:null,country:"ALL",cat:"ALL",top:false,tab:"une",layerSort:"tension",open:{},limit:120,run:null,fo:null,focus:null,figs:null,acteurs:null,voix:null,vc:"ALL",vv:"flux",vfo:null,vq:"",ve:false,vlimit:80,actor:null,aq:"",ab:"ALL",afo:false,arv:false,rech:null,rd:"ALL",rk:"ALL",rtop:false,rfo:null,rlimit:100,vsrc:"decl",xk:"ALL",xnr:false,xlimit:100};
 
-function fApply(){var on=S.tab==="finance";if(document.body)document.body.classList.toggle("fin",on);var b=document.getElementById("fbtn");if(b)b.setAttribute("aria-pressed",on?"true":"false")}
+function fApply(){var on=!!S.fm;if(document.body)document.body.classList.toggle("fin",on);var b=document.getElementById("fbtn");if(b)b.setAttribute("aria-pressed",on?"true":"false")}
 try{var ql=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang");if(ql==="en"||ql==="fr")S.lang=ql}catch(e){}
 function isEn(){return S.lang==="en"}
 function loc(){return isEn()?"en-GB":"fr-FR"}
@@ -54,7 +54,7 @@ function rowHTML(it){
   return '<div class="row i'+it.importance+open+'"'+'><span class="time">'+esc(fmtTime(it.ts))+'</span>'+ctag(it.country)+
    '<a class="ttl" href="'+esc(link(it.url))+'" target="_blank" rel="noopener">'+esc(tx(it,'title'))+'</a>'+
    '<span class="rsrc">'+esc(it.source)+cdot(it.confidence)+'</span>'+
-   '<button class="rtog" data-toggle="'+esc(k)+'" aria-label="Afficher le résumé">'+ARW+'</button>'+(it.why?'<p class="rwhy">'+esc(tx(it,'why'))+'</p>':'')+
+   '<button class="rtog" data-toggle="'+esc(k)+'" aria-label="Afficher le résumé">'+ARW+'</button>'+fLabLine(fLabOf(it))+(it.why?'<p class="rwhy">'+esc(tx(it,'why'))+'</p>':'')+
    '<div class="sum">'+(it.pending?'<p><i class="small">(titre d\'origine, non classé par l\'IA)</i></p>':'')+'<div class="meta"><span class="cat">'+esc(CATS[it.category]||it.category)+'</span>'+(it.layer?'<span>'+esc(it.layer)+'</span>':'')+imp(it.importance)+conf(it.confidence)+'<a href="'+esc(link(it.url))+'" target="_blank" rel="noopener">Lire sur '+esc(it.source)+' ↗</a></div></div></div>';
 }
 function srcLinks(a){return (a||[]).map(function(s){return'<a href="'+esc(link(s.u))+'" target="_blank" rel="noopener">'+esc(s.t)+'</a>'}).join("")}
@@ -244,11 +244,11 @@ function groupHTML(g,arts){
   var badge=arts.length+(en?' articles':' articles')+' · '+nm+(en?' outlets':' médias');
   var MENU='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>';
   var subs=arts.map(function(a){return'<div class="gsr"'+'><span class="time">'+esc(fmtTime(a.ts))+'</span>'+ctag(a.country)+
-   '<a class="ttl" href="'+esc(link(a.url))+'" target="_blank" rel="noopener">'+esc(tx(a,'title'))+'</a><span class="rsrc">'+esc(a.source)+cdot(a.confidence)+'</span>'+
+   '<a class="ttl" href="'+esc(link(a.url))+'" target="_blank" rel="noopener">'+esc(tx(a,'title'))+'</a><span class="rsrc">'+fLabMini(fLabOf(a))+esc(a.source)+cdot(a.confidence)+'</span>'+
    '<a class="rtog" href="'+esc(link(a.url))+'" target="_blank" rel="noopener" aria-label="'+(en?'Read the article':'Lire l\'article')+'">'+ARW+'</a></div>'}).join("");
   return '<div class="row grp i'+imax+open+'"'+'><span class="time">'+esc(fmtTime(arts[0].ts))+'</span>'+ctag(lead.country)+
    '<button class="ttl gt" data-toggle="'+esc(k)+'">'+esc(head)+'</button><span class="rsrc gb">'+esc(badge)+'</span>'+
-   '<button class="rtog" data-toggle="'+esc(k)+'" aria-label="'+(en?'Show the articles':'Afficher les articles')+'">'+MENU+'</button>'+
+   '<button class="rtog" data-toggle="'+esc(k)+'" aria-label="'+(en?'Show the articles':'Afficher les articles')+'">'+MENU+'</button>'+fLabLine(fLabGroup(arts))+
    '<div class="sum">'+(sum?'<p>'+esc(sum)+'</p>':'')+'</div><div class="gsub">'+subs+'</div></div>';
 }
 function rFeed(){
@@ -256,12 +256,13 @@ function rFeed(){
   var cats=[["ALL","Toutes"]].concat(Object.keys(CATS).map(function(k){return[k,CATS[k]]}));
   var items=S.feed.filter(byCountry).filter(function(x){return S.cat==="ALL"||x.category===S.cat}).filter(function(x){return!S.top||x.importance>=3});
   var dupF=voixDupFn(),nDup=0;items=items.filter(function(x){if(dupF(x)){nDup++;return false}return true});
+  if(S.fm)items=items.filter(function(x){return fFlOk(fLabOf(x))});
   var cn=COUNTRIES.filter(function(c){return c[0]===S.country})[0][1],cl=S.cat==="ALL"?"Toutes":CATS[S.cat];
   var panel="";
   if(S.fo==="pays")panel='<div class="fpanel">'+COUNTRIES.map(function(c){return'<button class="chip'+(S.country===c[0]?' on':'')+'" data-c="'+c[0]+'">'+c[1]+'</button>'}).join("")+'</div>';
   if(S.fo==="cat")panel='<div class="fpanel">'+cats.map(function(c){return'<button class="chip'+(S.cat===c[0]?' on':'')+'" data-cat="'+c[0]+'">'+c[1]+'</button>'}).join("")+'</div>';
   var h='<h2 class="sec">Actualités</h2><p class="lede">Les informations collectées, de la plus récente à la plus ancienne. Cliquez sur un titre pour lire l\'article.</p>'+
-   '<div class="toolbar frow"><button class="chip fb'+(S.fo==="pays"?' open':'')+(S.country!=="ALL"?' set':'')+'" data-fo="pays">Pays : '+esc(cn)+' <span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button><button class="chip fb'+(S.fo==="cat"?' open':'')+(S.cat!=="ALL"?' set':'')+'" data-fo="cat">Catégorie : '+esc(cl)+' <span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button><span class="sp"></span><a class="chip insl" href="#recherche" title="Percées scientifiques et recherche en IA">Recherche<span class="insa"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a><a class="chip insl" href="#acteurs/voix" title="'+nDup+' article(s) déjà dans Insiders, non répétés ici">Insiders<span class="insa"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a><button class="chip'+(S.top?' on':'')+'" data-top="1">Essentiel seulement</button></div>'+panel;
+   '<div class="toolbar frow"><button class="chip fb'+(S.fo==="pays"?' open':'')+(S.country!=="ALL"?' set':'')+'" data-fo="pays">Pays : '+esc(cn)+' <span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button><button class="chip fb'+(S.fo==="cat"?' open':'')+(S.cat!=="ALL"?' set':'')+'" data-fo="cat">Catégorie : '+esc(cl)+' <span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button><span class="sp"></span>'+(S.fm?fFlChips():'<a class="chip insl" href="#recherche" title="Percées scientifiques et recherche en IA">Recherche<span class="insa"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a><a class="chip insl" href="#acteurs/voix" title="'+nDup+' article(s) déjà dans Insiders, non répétés ici">Insiders<span class="insa"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>')+'<button class="chip'+(S.top?' on':'')+'" data-top="1">Essentiel seulement</button></div>'+panel;
   if(!items.length)h+='<div class="empty">Aucune actualité pour ces filtres.</div>';
   var dayCount={};items.forEach(function(x){var d=dayKey(x.ts);dayCount[d]=(dayCount[d]||0)+1});var day="";
   var rows=groupFeed(items),total=rows.length;rows=rows.slice(0,S.limit);
@@ -721,17 +722,26 @@ function aSubs(g){
   var seen={},out=[];((S.acteurs&&S.acteurs.actors)||[]).filter(function(a){return aGroup(a)===g}).forEach(function(a){if(a.pays&&!seen[a.pays]){seen[a.pays]=1;out.push(a.pays)}});
   return out;
 }
+function aTally(a){return S.fm?fCoTally(a.id):null}
+function aFlt(t){return t?'<span class="flt" title="'+(isEn()?'Rolling 7 days':'7 jours glissants')+'"><span class="u">'+fTri(1)+t.haussier+'</span><span class="d">'+fTri(0)+t.baissier+'</span></span>':''}
 function aCard(a){
   var line=a.rank?a.rank.text:a.roles.map(function(r){return r.sub.replace(/\s*\(.*$/,"")}).filter(function(x,i,l){return l.indexOf(x)===i}).slice(0,2).join(" · ");
-  return'<a class="acard" href="#acteurs/'+esc(a.id)+'"><span class="an">'+esc(a.n)+'</span><span class="ap">'+esc(a.pays)+'</span><span class="ar">'+esc(line)+'</span></a>';
+  return'<a class="acard" href="#acteurs/'+esc(a.id)+'"><span class="an">'+esc(a.n)+aFlt(aTally(a))+'</span><span class="ap">'+esc(a.pays)+'</span><span class="ar">'+esc(line)+'</span></a>';
 }
 function aList(){
-  var A=S.acteurs.actors,q=S.aq.trim().toLowerCase();
+  var A=S.acteurs.actors,q=S.fm?"":S.aq.trim().toLowerCase();
   var list=A.filter(function(a){
     if(aGroup(a)!==(S.ag||"infra"))return false;
     if(S.ab!=="ALL"&&((S.ag||"infra")==="infra"?!aInfra(a,S.ab):a.pays!==S.ab))return false;
     return !q||(a.n+" "+a.pays+" "+a.roles.map(function(r){return r.sub}).join(" ")).toLowerCase().indexOf(q)>=0;
   });
+  if(S.fm){
+    var fl=S.fl||{},bearOnly=fl.bear&&!fl.bull,T={};
+    list.forEach(function(a){T[a.id]=fCoTally(a.id)||{haussier:0,baissier:0,neutre:0,n:0}});
+    if(fl.bull||fl.bear)list=list.filter(function(a){var t=T[a.id];return(fl.bull&&t.haussier>0)||(fl.bear&&t.baissier>0)});
+    list=list.map(function(a,i){return[a,i]}).sort(function(x,y){var A=T[x[0].id],B=T[y[0].id];
+      return(bearOnly?(B.baissier-A.baissier):(B.haussier-A.haussier))||(B.n-A.n)||(x[1]-y[1])}).map(function(x){return x[0]});
+  }
   return list.length?list.map(aCard).join(""):'<p class="small">Aucun acteur ne correspond.</p>';
 }
 function aSortMarket(m){
@@ -833,7 +843,7 @@ function aTabs(on){
 }
 var VCATS=[["ALL","Tous"],["dirigeants","Dirigeants"],["cadres","Cadres et conseil"],["chercheurs","Chercheurs"],["pouvoirs","Pouvoirs publics"],["investisseurs","Analystes et investisseurs"]];
 function vItems(){
-  var q=nz(S.vq).trim(),out=[];
+  var q=S.fm?"":nz(S.vq).trim(),out=[];
   ((S.voix&&S.voix.people)||[]).forEach(function(p){
     if(q&&nz(p.n).indexOf(q)<0)return;
     (p.items||[]).forEach(function(n){out.push({p:p,n:n})});
@@ -862,7 +872,7 @@ function vPanel(){
 function ctt(t){t=String(t||"");var m=t.match(/\s*[:–—-]\s*[«“‘"']\s*[^»”’"'.!?]{0,24}$/);return m&&m.index>20?t.slice(0,m.index):t}
 function vList(){
   var ve=S.ve,vc=S.vc||"ALL",h="";
-  var L=vItems().filter(function(x){return(!ve||x.n.e)&&(vc==="ALL"||x.p.cat===vc)});
+  var L=vItems().filter(function(x){return(!ve||x.n.e)&&(vc==="ALL"||x.p.cat===vc)&&(!S.fm||fFlOk(fLabOf(x.n)))});
   if(!L.length)return'<div class="empty">Aucune déclaration pour ces filtres.</div>';
   var ttl=function(n){return esc(ctt(!isEn()&&n.title_fr?n.title_fr:n.title))};
   if(S.vv==="pers"){
@@ -874,7 +884,7 @@ function vList(){
       h+='<div class="vperson" id="vp-'+esc(p.id)+'"><div class="ahead"><h3 class="vname">'+esc(p.n)+'</h3><span class="small">'+esc(p.role)+(co?' · <a href="#acteurs/'+esc(co.id)+'">Fiche '+esc(co.n)+'</a>':'')+'</span></div>';
       if(p.alerts&&p.alerts.length)h+='<div class="valert small">Changement de poste possible, signalé par la presse : <a href="'+esc(link(p.alerts[0].url))+'" target="_blank" rel="noopener">'+esc(p.alerts[0].title)+' ↗</a></div>';
       h+=by[p.id].map(function(n){
-        return'<div class="anews"><span class="small">'+esc(new Date(n.ts).toLocaleDateString(loc(),{day:"numeric",month:"short"}))+'</span><a href="'+esc(link(n.url))+'" target="_blank" rel="noopener">'+ttl(n)+'</a><span class="small">'+(n.kind==="video"?"Vidéo · ":"")+esc(n.source)+'</span></div>';
+        return'<div class="anews"><span class="small">'+esc(new Date(n.ts).toLocaleDateString(loc(),{day:"numeric",month:"short"}))+'</span><a href="'+esc(link(n.url))+'" target="_blank" rel="noopener">'+ttl(n)+'</a><span class="small">'+fLabMini(fLabOf(n))+(n.kind==="video"?"Vidéo · ":"")+esc(n.source)+'</span></div>';
       }).join("")+'</div>';
     });
     if(!ve&&!S.vq.trim()&&vc==="ALL"){
@@ -892,7 +902,7 @@ function vList(){
     if(d!==day){day=d;h+='<div class="day">'+esc(fmtDay(n.ts))+' <span>'+dc[d]+' '+(dc[d]>1?'déclarations':'déclaration')+'</span></div>'}
     h+='<div class="vrow'+(S.open[k]?' open':'')+'"'+'><span class="time">'+esc(fmtTime(n.ts))+'</span><span class="vwho"><a href="#acteurs/voix/'+esc(x.p.id)+'" data-vp="'+esc(x.p.id)+'">'+esc(x.p.n)+'</a><span class="small">'+esc(x.p.role)+'</span></span>'+
      '<a class="ttl" href="'+esc(link(n.url))+'" target="_blank" rel="noopener">'+ttl(n)+'</a><span class="rsrc">'+(n.kind==="video"?"Vidéo · ":"")+esc(n.source)+'</span>'+
-     '<button class="rtog" data-toggle="'+esc(k)+'" aria-label="Afficher le détail">'+ARW+'</button>'+
+     '<button class="rtog" data-toggle="'+esc(k)+'" aria-label="Afficher le détail">'+ARW+'</button>'+fLabLine(fLabOf(n))+
      '<div class="sum"><div class="meta"><span class="cat">'+esc(catL[x.p.cat]||x.p.cat)+'</span>'+imp(vImp(n))+'<a href="'+esc(link(n.url))+'" target="_blank" rel="noopener">Lire sur '+esc(n.source)+' ↗</a></div></div></div>';
   });
   if(total>L.length)h+='<div style="text-align:center;padding:24px 0"><button class="btn" data-vmore="1">Voir '+Math.min(80,total-L.length)+' déclarations de plus ('+(total-L.length)+' restantes)</button></div>';
@@ -903,7 +913,7 @@ function aVoix(){
   var h='<h2 class="sec">Insiders</h2><p class="lede">Ce que disent les dirigeants, cofondateurs, chercheurs, responsables publics et investisseurs de l\'IA. Et les passionnés sur X !</p>'+xSwitch();
   if(S.vsrc==="x")return h+xHtml();
   if(!P.length)return h+'<p class="small">Aucune déclaration collectée pour l\'instant.</p>';
-  return h+'<div class="toolbar frow vtool"><span id="vbtns">'+vBtns()+'</span><span class="sp"></span><input id="vq" class="vsearch" type="search" placeholder="Rechercher" value="'+esc(S.vq)+'" aria-label="Rechercher une personne"><span id="vess">'+vEss()+'</span></div><div id="vpanel">'+vPanel()+'</div><div id="vbody">'+vList()+'</div>';
+  return h+'<div class="toolbar frow vtool"><span id="vbtns">'+vBtns()+'</span><span class="sp"></span>'+(S.fm?fFlChips():'<input id="vq" class="vsearch" type="search" placeholder="Rechercher" value="'+esc(S.vq)+'" aria-label="Rechercher une personne">')+'<span id="vess">'+vEss()+'</span></div><div id="vpanel">'+vPanel()+'</div><div id="vbody">'+vList()+'</div>';
 }
 
 function rActeurs(){
@@ -917,7 +927,7 @@ function rActeurs(){
   var seg='<div class="segw"><span class="seg2" role="tablist">'+["infra","hyper","labs"].map(function(k){return'<button type="button" role="tab" aria-selected="'+(k===g)+'" class="'+(k===g?'on':'')+'" data-ag="'+k+'">'+esc(AGN[k][en?1:0])+'</button>'}).join("")+'</span></div>';
   var chips=subs.length>1?'<span class="achs"><button class="chip'+(S.ab==="ALL"?' on':'')+'" data-ab="ALL">'+(en?'All':'Tous')+'</button>'+subs.map(function(b){var f=g==="infra"&&aFilt(b);return'<button class="chip'+(S.ab===b?' on':'')+'" data-ab="'+esc(b)+'"'+(f?' title="'+esc(f.tip[en?1:0])+'"':'')+'>'+(f?esc(f[en?'en':'fr']):'<span>'+esc(b)+'</span>')+'</button>'}).join("")+'</span>':'';
   el.innerHTML='<h2 class="sec">Acteurs</h2><p class="lede">Les entreprises de la chaîne de l\'IA : ce qu\'elles font, leurs chiffres, leurs parts de marché et leurs clients.</p>'+seg+
-   '<div class="toolbar frow">'+chips+'<span class="sp"></span><input id="aq" class="asearch" type="search" placeholder="Rechercher" value="'+esc(S.aq)+'" aria-label="Rechercher un acteur"></div><div id="alist" class="agrid">'+aList()+'</div>';
+   '<div class="toolbar frow">'+chips+'<span class="sp"></span>'+(S.fm?fFlChips():'<input id="aq" class="asearch" type="search" placeholder="Rechercher" value="'+esc(S.aq)+'" aria-label="Rechercher un acteur">')+'</div><div id="alist" class="agrid">'+aList()+'</div>';
 }
 
 /* Mode Finance : encadrés de tête (accueil, Actualités) */
@@ -960,6 +970,38 @@ function fSmap(){
   if(S._smapSrc!==S.stories){var m={};((S.stories&&S.stories.stories)||[]).forEach(function(st){(st.ids||[]).forEach(function(i){m[i]=st.id})});S._smap=m;S._smapSrc=S.stories}
   return S._smap;
 }
+/* ===== Mode Finance global : libellés Bullish / Bearish sur chaque page ===== */
+function fTri(up){return'<svg class="tri '+(up?'up':'dn')+'" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2 13 12H1z"/></svg>'}
+function fLabIdx(){
+  if(S._fli&&S._fliSrc===S.fin)return S._fli;
+  var m={},F=S.fin||{},st=function(x){return x==="haussier"?"bull":x==="baissier"?"bear":"neu"};
+  (F.general||[]).forEach(function(l){m[l.id]={s:st(l.stance),sc:l.scope==="macro"?"macro":"secteur"}});
+  (F.insiders||[]).forEach(function(l){if(!m[l.id])m[l.id]={s:st(l.stance),sc:"ins"}});
+  (F.companies||[]).forEach(function(c){(c.labels||[]).forEach(function(l){m[l.id]={s:st(l.stance),sc:"co",nm:c.n,cid:c.id}})});
+  S._fli=m;S._fliSrc=S.fin;return m;
+}
+function fLabOf(it){if(!S.fm||!S.fin||!it)return null;var m=fLabIdx();return m[it.id]||m[it.url]||null}
+function fLabGroup(arts){
+  if(!S.fm||!S.fin)return null;
+  var h=0,b=0,n=0,first=null,sc={};
+  arts.forEach(function(a){var l=fLabOf(a);if(!l)return;n++;if(!first||(l.sc==="co"&&first.sc!=="co"))first=l;if(l.s==="bull")h++;else if(l.s==="bear")b++});
+  if(!n)return null;
+  return{s:h>b&&h*2>=n?"bull":b>h&&b*2>=n?"bear":"neu",sc:first.sc,nm:first.nm,cid:first.cid};
+}
+function fScopeTxt(l){var en=isEn();return l.sc==="co"?l.nm:l.sc==="macro"?"Macro":l.sc==="secteur"?(en?"AI sector":"Secteur IA"):""}
+function fLabPill(l){
+  if(!l)return"";var en=isEn(),sc=fScopeTxt(l);
+  return'<span class="flab '+l.s+'">'+(l.s==="bull"?fTri(1)+'Bullish':l.s==="bear"?fTri(0)+'Bearish':'<i class="fdash"></i>'+(en?'Neutral':'Neutre'))+'</span>'+(sc?'<span class="fsc">'+esc(sc)+'</span>':'');
+}
+function fLabLine(l){return l?'<p class="flr">'+fLabPill(l)+'</p>':''}
+function fLabMini(l){return l&&l.s!=="neu"?'<i class="fmini '+l.s+'" title="'+(l.s==="bull"?'Bullish':'Bearish')+'">'+fTri(l.s==="bull")+'</i>':''}
+function fFlOk(l){var f=S.fl||{};if(!S.fm||(!f.bull&&!f.bear))return true;return!!l&&((f.bull&&l.s==="bull")||(f.bear&&l.s==="bear"))}
+function fFlChips(){
+  var f=S.fl||{};
+  return['bear','bull'].map(function(k){return'<button class="chip fb fsd '+k+(f[k]?' on':'')+'" data-fl="'+k+'" aria-pressed="'+(f[k]?'true':'false')+'">'+fTri(k==="bull")+(k==="bull"?'Bullish':'Bearish')+'</button>'}).join("");
+}
+/* tally 7 jours glissants d'une société pour le mode Finance */
+function fCoTally(id){var c=((S.fin&&S.fin.companies)||[]).filter(function(x){return x.id===id})[0];return c?fTally(c.labels):null}
 function fWin(labels){var lim=Date.now()-7*864e5;return(labels||[]).filter(function(l){return Date.parse(l.ts)>=lim})}
 function fGroup(labels){
   var m=fSmap(),g={},ord=[];
@@ -1281,13 +1323,16 @@ function renderAll(){
 function show(tab){
   var parts=String(tab||"").split("/");tab=parts[0];if(tab==="usa-chine")tab="marche";
   if(TABS.indexOf(tab)<0)tab="une";
+  if(tab==="finance")S.fm=true;
+  if(S.fm&&tab==="une"){tab="finance";parts=["finance"]}
   if(tab==="marche"){var mk=parts[1]||null;if(mk==="calendrier")mk="perspectives";S.mk=ETAGES.some(function(x){return x[3]===mk})?mk:null;if(S.market)rMarket();if(parts[1]==="calendrier"){var mcl=$("m-cal");if(mcl){mcl.open=true;setTimeout(function(){mcl.scrollIntoView({block:"start"})},0)}}}
   if(tab==="finance"){S.fco=parts[1]||null;if(S.fco==="actualites")S.ff=parts[2]==="haussier"?{bull:1}:parts[2]==="baissier"?{bear:1}:(S.ff||{});if(S.fin)rFinance()}
   if(tab==="acteurs"){S.actor=parts[1]||null;S.vsrc=(parts[1]==="voix"&&parts[2]==="x")?"x":"decl";S.arv=false;if(S.acteurs)rActeurs()}
   if(tab!=="finance")S.fback=location.hash||"#une";
   S.tab=tab;fApply();if(typeof mSet==="function")mSet(false);if(typeof sClose==="function")sClose();
   TABS.forEach(function(t){$("v-"+t).classList.toggle("on",t===tab)});
-  [].forEach.call(document.querySelectorAll(".tab"),function(b){b.classList.toggle("on",b.getAttribute("data-tab")===tab)});
+  var hlt=(tab==="finance"&&!parts[1])?"une":tab;
+  [].forEach.call(document.querySelectorAll(".tab"),function(b){b.classList.toggle("on",b.getAttribute("data-tab")===hlt)});
   window.scrollTo(0,0);
   if(tab==="infrastructure"&&parts[1]){S.open["l"+parts[1]]=true;if(S.layers)rInfra();var dl=$("infra-list");dl=dl&&dl.closest("details");if(dl)dl.open=true;var lye=$("ly-"+parts[1]);if(lye)lye.scrollIntoView({block:"start"})}
   if(tab==="acteurs"&&parts[1]==="voix"&&!parts[2]&&S.vv!=="flux"){S.vv="flux";rActeurs()}
@@ -1316,9 +1361,10 @@ document.addEventListener("click",function(e){
   var afo=e.target.closest("[data-afo]");if(afo){S.afo=!S.afo;rActeurs();return}
   var ab=e.target.closest("[data-ab]");if(ab){S.ab=ab.getAttribute("data-ab");S.afo=false;rActeurs();return}
   if(e.target.closest("[data-arv]")){S.arv=!S.arv;if(S.tab==="finance")rFinance();else rActeurs();return}
-  var t=e.target.closest("[data-tab],[data-fo],[data-c],[data-cat],[data-top],[data-ls],[data-toggle],[data-go],[data-more],[data-ff]");if(!t)return;if(t.getAttribute("data-tab")==="acteurs"){S.ag="infra";S.ab="ALL"}
+  var t=e.target.closest("[data-tab],[data-fo],[data-c],[data-cat],[data-top],[data-ls],[data-toggle],[data-go],[data-more],[data-ff],[data-fl]");if(!t)return;if(t.getAttribute("data-tab")==="acteurs"){S.ag="infra";S.ab="ALL"}
   if(t.hasAttribute("data-tab"))return go(t.getAttribute("data-tab"));
   if(t.hasAttribute("data-go")){if(t.getAttribute("data-ag")){S.ag=t.getAttribute("data-ag");S.ab="ALL"}if(t.getAttribute("data-part"))chainSelect(t.getAttribute("data-part"));return go(t.getAttribute("data-go"))}
+  if(t.hasAttribute("data-fl")){var flk=t.getAttribute("data-fl");S.fl=S.fl||{};S.fl[flk]=!S.fl[flk];S.limit=120;S.vlimit=80;if(S.tab==="actualites")rFeed();else if(S.tab==="acteurs")rActeurs();else renderAll();return}
   if(t.hasAttribute("data-ff")){var ffk=t.getAttribute("data-ff");S.ff=S.ff||{};S.ff[ffk]=!S.ff[ffk];if(S.tab==="finance")rFinance();else rActeurs();return}
   if(t.hasAttribute("data-more")){S.limit+=120;rFeed();return}
   if(t.hasAttribute("data-fo")){var f=t.getAttribute("data-fo");S.fo=S.fo===f?null:f;rFeed();return}
@@ -1423,7 +1469,10 @@ function sSug(){
 function sOpen(){var o=$("sov");o.hidden=false;document.body.style.overflow="hidden";var i=$("sq");i.value="";sRun("");i.focus()}
 function sClose(){var o=$("sov");if(o.hidden)return;o.hidden=true;document.body.style.overflow=""}
 document.addEventListener("click",function(e){
-  if(e.target.closest("#fbtn")){if(S.tab==="finance"){var bk=(S.fback||"#une").slice(1);go(bk||"une")}else go("finance");return}
+  if(e.target.closest("#fbtn")){
+    var fh=(location.hash||"#une").slice(1)||"une";S.fm=!S.fm;
+    if(!S.fm&&S.tab==="finance"){go("une");return}
+    var fy=window.scrollY;renderAll();show(fh);window.scrollTo(0,fy);return}
   if(e.target.closest("#mbtn")){var m=$("mnu");mSet(m.hidden);if(!m.hidden)sClose();return}
   if(e.target.closest("#sbtn")){mSet(false);sOpen();return}
   if(e.target.closest("[data-sclose]")){sClose();return}
