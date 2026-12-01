@@ -1479,3 +1479,29 @@ body.fin .fpanel{background:#fff}
 .flt{display:inline-flex;gap:10px;font:500 12px var(--ui);color:var(--mute)}
 .flt .u,.flt .d{display:inline-flex;align-items:center;gap:4px}.flt .tri{width:10px;height:10px}
 body.fin .view .frow,body.fin #v-actualites .frow{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* ===== Survol des encadrés foncés : un cran plus clair, texte blanc intact ===== */
+.tile.dark{--hov:#2C2C2E}
+
+/* ===== Mode Finance : encadrés gris foncé sur fond noir ===== */
+body.fin{--card:#1C1C1E;--fill:#2C2C2E;--pill:#3A3A3C;--ink:#F5F5F7;--ink2:#D1D1D6;--mute:#9A9AA0;--hair:rgba(255,255,255,.14);--pos:#3DDC84;--neg:#FF6B6B;--accent-ink:#6CB0FF;--hov:#2C2C2F;--cg:#48484A}
+body.fin .tile{--hov:#3A3A3D}
+body.fin #mbtn,body.fin #fbtn{color:#000}
+body.fin #mbtn[aria-expanded="true"]{background:#fff;color:#000}
+body.fin .tile,body.fin .lyall{background:var(--card);color:var(--ink)}
+body.fin .tcard,body.fin .fcase,body.fin .fbox,body.fin .fmk,body.fin .frk{background:var(--fill)}
+body.fin .lyall .layer{background:var(--fill)}
+body.fin .frow,body.fin .view .frow,body.fin #v-actualites .frow,body.fin .fffil,body.fin .fpanel{background:var(--card)}
+body.fin .chip{background:var(--fill);color:var(--ink)}
+body.fin .chip.on{background:#fff;color:#000}
+body.fin .chip.fsd.on{background:#fff;color:#000}
+body.fin .chip.fsd.on .tri.up{fill:#0A7A3D}body.fin .chip.fsd.on .tri.dn{fill:#C11414}
+body.fin .tile .row,body.fin .tile .vrow{background:var(--fill)}
+body.fin .rtog,body.fin .arw,body.fin .lgo{background:var(--pill);color:var(--ink)}
+body.fin .frr .rows .row .rtog{background:var(--pill)}
+body.fin .flab.bull{background:rgba(61,220,132,.16);color:#6EE7A3}
+body.fin .flab.bear{background:rgba(255,107,107,.16);color:#FF9A9A}
+body.fin .flab.neu{background:var(--pill);color:var(--mute)}
+body.fin .tile.dark .tcard{background:var(--fill)}
+body.fin .back,body.fin #v-acteurs .back,body.fin #v-finance .back{background:var(--fill);color:var(--ink)}
+body.fin [data-s="neu"],body.fin .row[data-s="neu"]:hover,body.fin .gsr[data-s="neu"]{box-shadow:inset 0 0 0 1px #6B6B70}

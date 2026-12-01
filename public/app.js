@@ -30,7 +30,8 @@ var CATS={modeles:"LLMs",puces:"Puces",energie:"Énergie",capex:"Finance",politi
 var TABS=["une","actualites","recherche","marche","finance","infrastructure","acteurs","carte","methode"];
 var S={xfo:false,xq:"",lang:"fr",feed:[],brief:null,sec:null,market:null,layers:null,status:null,country:"ALL",cat:"ALL",top:false,tab:"une",layerSort:"tension",open:{},limit:120,run:null,fo:null,focus:null,figs:null,acteurs:null,voix:null,vc:"ALL",vv:"flux",vfo:null,vq:"",ve:false,vlimit:80,actor:null,aq:"",ab:"ALL",afo:false,arv:false,rech:null,rd:"ALL",rk:"ALL",rtop:false,rfo:null,rlimit:100,vsrc:"decl",xk:"ALL",xnr:false,xlimit:100};
 
-function fApply(){var on=!!S.fm;if(document.body)document.body.classList.toggle("fin",on);var b=document.getElementById("fbtn");if(b)b.setAttribute("aria-pressed",on?"true":"false")}
+function frameFin(fr){try{var d=fr&&fr.contentDocument;if(d&&d.documentElement)d.documentElement.classList.toggle("fin",!!S.fm)}catch(e){}}
+function fApply(){var on=!!S.fm;if(typeof chainFrame!=="undefined")frameFin(chainFrame);if(typeof carteFrame!=="undefined")frameFin(carteFrame);if(document.body)document.body.classList.toggle("fin",on);var b=document.getElementById("fbtn");if(b)b.setAttribute("aria-pressed",on?"true":"false")}
 try{var ql=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang");if(ql==="en"||ql==="fr")S.lang=ql}catch(e){}
 function isEn(){return S.lang==="en"}
 function loc(){return isEn()?"en-GB":"fr-FR"}
@@ -593,7 +594,7 @@ function chainSelect(p){S.chainSel=p;if(chainFrame){var ok=false;try{var w=chain
 function chainHost(){
   var h=$("chain-host");if(!h)return;
   if(!chainFrame){
-    chainFrame=document.createElement("iframe");chainFrame.id="chain-frame";chainFrame.src=chainSrc();chainFrame.title="Schéma interactif d'un datacenter IA, du campus à la puce";chainFrame.setAttribute("scrolling","no");chainFrame.setAttribute("loading","lazy");chainFrame.style.height="900px";
+    chainFrame=document.createElement("iframe");chainFrame.id="chain-frame";chainFrame.src=chainSrc();chainFrame.title="Schéma interactif d'un datacenter IA, du campus à la puce";chainFrame.setAttribute("scrolling","no");chainFrame.setAttribute("loading","lazy");chainFrame.style.height="900px";chainFrame.addEventListener("load",function(){frameFin(chainFrame)});
     h.appendChild(chainFrame);
   }
 }
@@ -605,7 +606,7 @@ var carteFrame=null;
 function carteHost(){
   var h=$("carte-host");if(!h)return;
   if(!carteFrame){
-    carteFrame=document.createElement("iframe");carteFrame.id="carte-frame";carteFrame.src="carte.html?lang="+S.lang;carteFrame.title="Carte du monde des datacenters et des usines de puces";carteFrame.setAttribute("scrolling","no");carteFrame.setAttribute("loading","lazy");carteFrame.style.height="1200px";
+    carteFrame=document.createElement("iframe");carteFrame.id="carte-frame";carteFrame.src="carte.html?lang="+S.lang;carteFrame.title="Carte du monde des datacenters et des usines de puces";carteFrame.setAttribute("scrolling","no");carteFrame.setAttribute("loading","lazy");carteFrame.style.height="1200px";carteFrame.addEventListener("load",function(){frameFin(carteFrame)});
     h.appendChild(carteFrame);
   }
 }

@@ -543,3 +543,8 @@ details.nwd>summary{font:600 28px/1.2 var(--display);letter-spacing:-.025em}
 .mmode .mini{position:fixed;inset:0;height:auto;background:transparent;border-radius:0;perspective:1100px}
 
 @media(min-width:901px){.flt .srch{flex:0 0 340px;width:340px}}
+
+/* Mode Finance (classe posée par la page parente) : même habillage sombre que le reste du site — inversion des couleurs, cartes pré-inversées pour tomber sur du gris foncé */
+html.fin{filter:invert(1) hue-rotate(180deg);--stage:#D3D3D1;--pill:#D3D3D1}
+html.fin .tile,html.fin .bar,html.fin .flt{background:#E3E3E1}
+html.fin .chip,html.fin .srch{background:#D3D3D1}
