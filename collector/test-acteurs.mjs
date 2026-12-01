@@ -1,7 +1,7 @@
 // Tests hors ligne des fiches acteurs : parsing, règles de rang et de parts, fiches curées, cohérence du seed.
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { parseActor, parseRelease, nameRe, slug, buildActeurs } from "./acteurs.mjs";
+import { parseActor, parseRelease, nameRe, slug, buildActeurs, KEEP } from "./acteurs.mjs";
 
 // noms ambigus : sensibles à la casse
 assert.ok(nameRe(["Arm"]).test("Arm unveils a new core") && !nameRe(["Arm"]).test("the arm of the robot"), "Arm sensible à la casse");
@@ -15,7 +15,9 @@ assert.equal(parseRelease("Rien de chiffré ici."), null, "texte sans chiffre : 
 
 // seed : cohérence de chaque fiche
 const doc = JSON.parse(fs.readFileSync(new URL("../public/data/acteurs.json", import.meta.url), "utf8"));
-assert.ok(doc.actors.length >= 60);
+
+assert.equal(doc.actors.length, KEEP.size, "la page Acteurs ne contient que la liste retenue");
+assert.deepEqual(doc.actors.map((a) => a.id).sort(), [...KEEP].map(slug).sort());
 const ids = new Set(doc.actors.map((a) => a.id)); assert.equal(ids.size, doc.actors.length, "identifiants uniques");
 for (const a of doc.actors) {
   assert.ok(a.n && a.pays && a.roles.length, a.id + " : nom, pays, rôle");

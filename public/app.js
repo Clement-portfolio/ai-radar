@@ -704,7 +704,7 @@ function aMd(v){var b=v/1e9;return b>=1?(Math.round(b*10)/10).toString().replace
 function aSigned(x){if(x==null)return"";var v=Math.abs(x)>=10?Math.round(x):Math.round(x*10)/10;return(v>0?"+":v<0?"−":"")+String(Math.abs(v)).replace(".",",")+" %"}
 function aLink(u,t){return'<a href="'+esc(link(u))+'" target="_blank" rel="noopener">'+esc(t)+' ↗</a>'}
 function aById(id){return((S.acteurs&&S.acteurs.actors)||[]).filter(function(a){return a.id===id})[0]}
-var AHYPER=["alphabet","amazon","microsoft","meta","alibaba","bytedance"];
+var AHYPER=["alphabet","amazon","microsoft","meta","alibaba","bytedance","humain","g42"];
 var AGN={infra:["Infrastructure IA","AI infrastructure"],hyper:["Hyperscalers","Hyperscalers"],labs:["Laboratoires IA","Frontier labs"]};
 function aGroup(a){return a.roles.some(function(r){return r.blockId==="modeles"})?"labs":AHYPER.indexOf(a.id)>=0?"hyper":"infra"}
 var AFILT=[

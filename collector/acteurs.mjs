@@ -18,6 +18,21 @@ export const SIEGE = {
 };
 const PAYS = { US: "États-Unis", CN: "Chine", EU: "Europe", GULF: "Golfe", JP: "Japon", UK: "Royaume-Uni", OTHER: "Autres" };
 
+/** Liste retenue pour la page « Acteurs » (choix éditorial : peu d'entreprises, des fiches complètes). Une entreprise de chain.json absente d'ici n'a pas de fiche. */
+export const KEEP = new Set([
+  // Hyperscalers, clouds et souverains
+  "Microsoft", "Amazon", "Alphabet", "Meta", "Alibaba", "ByteDance", "Humain", "G42",
+  // Laboratoires IA
+  "OpenAI", "Anthropic", "DeepSeek", "Moonshot AI",
+  // Infrastructure IA : néoclouds, puces, fonderie, mémoire, réseau, énergie
+  "CoreWeave", "Nebius", "Crusoe",
+  "Nvidia", "AMD", "Broadcom", "Marvell", "Huawei Ascend", "Cambricon", "MediaTek",
+  "TSMC", "Samsung", "Intel Foundry", "GlobalFoundries", "SMIC", "ASML", "ASE",
+  "SK hynix", "Micron", "CXMT",
+  "Arista", "Cisco", "Credo", "Astera Labs", "Coherent", "Lumentum", "Innolight",
+  "GE Vernova", "Siemens Energy", "Vertiv", "Eaton", "Oklo", "X-energy", "Vistra", "Constellation Energy",
+]);
+
 const ALIAS = { Google: "Alphabet", "Samsung Foundry": "Samsung", "Tower Semiconductor": "Tower" };
 const TERMS = { "Moonshot AI": ["Moonshot AI", "Kimi"], "Zhipu AI": ["Zhipu AI", "Zhipu", "Z.ai"], Alphabet: ["Alphabet", "Google"], Meta: ["Meta"], Microsoft: ["Microsoft"], Amazon: ["Amazon", "AWS"], Samsung: ["Samsung"], Nvidia: ["Nvidia"] };
 
@@ -185,6 +200,9 @@ export function buildActeurs({ chain, feed, sec, releases = [], fiches = {}, now
     o.needs = (b0?.needs || []).map((id) => blocks.get(id)?.name).filter(Boolean);
     o.sig = crypto.createHash("sha1").update(JSON.stringify([o.roles, o.figs, o.markets, o.backlog, o.fin, o.news.map((n) => n.id)])).digest("hex").slice(0, 8);
   }
+  const keepIds = new Set([...KEEP].map(slug));
+  for (const id of [...by.keys()]) if (!keepIds.has(id)) by.delete(id);
+  for (const o of by.values()) o.rivals = o.rivals.map((r) => ({ ...r, ids: r.ids.filter((id) => keepIds.has(id)) })).filter((r) => r.ids.length);
   const actors = [...by.values()].sort((a, b) => a.n.localeCompare(b.n, "fr"));
   return { v: 1, generated_at: new Date(now).toISOString(), chain_as_of: chain.as_of || "", actors };
 }
