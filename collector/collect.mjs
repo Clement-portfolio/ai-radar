@@ -16,6 +16,7 @@ import { makeFigures, FIG_SYSTEM, FIG_SCHEMA } from "./chiffres.mjs";
 import { collectResults } from "./resultats.mjs";
 import { collectSec, SEC_ACTORS } from "./sec.mjs";
 import { buildActeurs } from "./acteurs.mjs";
+import { collectSegments } from "./segments.mjs";
 import { buildFinance, LABEL_SYSTEM, LABEL_SCHEMA, GENERAL_SYSTEM, GENERAL_SCHEMA, INSIDER_SYSTEM, INSIDER_SCHEMA, CASES_SYSTEM, CASES_SCHEMA } from "./finance.mjs";
 import { collectVoix, translateVoix, hotVoix, annotateVoix, VOIX_SYSTEM, VOIX_SCHEMA } from "./voix.mjs";
 import { collectShares } from "./shares.mjs";
@@ -690,7 +691,13 @@ export async function run(opts = {}) {
   let secAct = { doc: secActPrev, summary: { refreshed: false, reason: "erreur" } }, acteurs = null;
   try { secAct = await collectSec({ ua: env.SEC_USER_AGENT, fetchImpl, prev: secActPrev, now: nowMs, companies: SEC_ACTORS, metrics: ["revenue", "capex", "backlog", "stakes"], maxAgeH: 24, sleep: opts.sleep, log }); }
   catch (e) { secAct.summary.reason = String(e.message || e); log("SEC acteurs : " + secAct.summary.reason); }
-  try { if (chainRes.chain) acteurs = buildActeurs({ chain: chainRes.chain, feed: { items: keep }, sec: secAct.doc, releases: (resSrc.doc && resSrc.doc.items) || [], fiches: JSON.parse(await fs.readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "acteurs-fiches.json"), "utf8")).actors, now: nowMs }); }
+  // Revenus par activité IA (communiqués de résultats officiels) ; ne bloque jamais la collecte
+  const segPrev = await readJson("segments.json", null);
+  let seg = { doc: segPrev, reason: "erreur" };
+  try { seg = await collectSegments({ http, ua: env.SEC_USER_AGENT, now: nowMs, prev: segPrev, log, ...(opts.sleep ? { pause: 0 } : {}) }); }
+  catch (e) { seg.reason = String(e.message || e).slice(0, 120); }
+  log("Revenus par activité : " + seg.reason);
+  try { if (chainRes.chain) acteurs = buildActeurs({ chain: chainRes.chain, feed: { items: keep }, sec: secAct.doc, segments: seg.doc, releases: (resSrc.doc && resSrc.doc.items) || [], fiches: JSON.parse(await fs.readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "acteurs-fiches.json"), "utf8")).actors, now: nowMs }); }
   catch (e) { log("Fiches acteurs : " + String(e.message || e).slice(0, 120)); }
   log(`Fiches acteurs : ${acteurs ? acteurs.actors.length : 0} fiche(s)`);
   // Voix : ce que disent les dirigeants (presse et vidéos), titres traduits ; ne bloque jamais la collecte
@@ -784,6 +791,7 @@ export async function run(opts = {}) {
     if (chainRes.changes.length) await fs.writeFile(path.join(dataDir, "chain.json"), JSON.stringify(chainRes.chain, null, 1));
     if (enRes.changed) await fs.writeFile(path.join(dataDir, "en.json"), JSON.stringify(enRes.dict, null, 1));
     if (secRes.doc) await fs.writeFile(path.join(dataDir, "sec.json"), JSON.stringify(secRes.doc, null, 1));
+    if (seg.doc && JSON.stringify({ ...seg.doc, updated_at: 0 }) !== JSON.stringify({ ...(segPrev || {}), updated_at: 0 })) await fs.writeFile(path.join(dataDir, "segments.json"), JSON.stringify(seg.doc, null, 1));
     if (secAct.doc && JSON.stringify(secAct.doc) !== JSON.stringify(secActPrev)) await fs.writeFile(path.join(dataDir, "sec-acteurs.json"), JSON.stringify(secAct.doc, null, 1));
     if (voix.doc && JSON.stringify({ ...voix.doc, generated_at: 0 }) !== JSON.stringify({ ...(voixPrev || {}), generated_at: 0 })) await fs.writeFile(path.join(dataDir, "voix.json"), JSON.stringify(voix.doc, null, 1));
     if (rech.doc && JSON.stringify({ ...rech.doc, generated_at: 0 }) !== JSON.stringify({ ...(rechPrev || {}), generated_at: 0 })) await fs.writeFile(path.join(dataDir, "recherche.json"), JSON.stringify(rech.doc));

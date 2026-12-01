@@ -1,6 +1,7 @@
 // Fiches « Acteurs » : assemblées sans IA à partir de données déjà sourcées (chain.json, sec-acteurs.json, feed.json).
 // Rien n'est estimé : un champ sans source reste vide et n'est pas affiché (clients principaux : aucune source collectée à ce jour).
 import crypto from "node:crypto";
+import { WHOLE } from "./segments.mjs";
 
 export const ACTEURS_RULES = { news: 5, newsDays: 45, minImportance: 1, maxNameLen: 40 };
 
@@ -77,7 +78,7 @@ export function parseRelease(text) {
 
 const fmtPct = (x) => (Math.round(x * 10) / 10).toString().replace(".", ",");
 
-export function buildActeurs({ chain, feed, sec, releases = [], fiches = {}, now = Date.now() }) {
+export function buildActeurs({ chain, feed, sec, releases = [], fiches = {}, segments = null, now = Date.now() }) {
   const by = new Map();
   const get = (a) => {
     const id = slug(a.name);
@@ -171,6 +172,10 @@ export function buildActeurs({ chain, feed, sec, releases = [], fiches = {}, now
       if (ok) fin.quarter = { end: pr.end, value: pr.value, qoq: pr.qoq, yoy: pr.yoy, prev: null, form: "communiqué", filed: rel.ts.slice(0, 10), url: rel.url, src: "Communiqué de résultats (SEC)", calc: false };
       else fin.pending = { ts: rel.ts, url: rel.url };
     }
+    // Revenu dans le secteur de l'acteur (infrastructure IA) : activité lue dans son communiqué ; sinon chiffre d'affaires total si toute son activité est dans ce secteur
+    const sg = segments?.items?.[o.n];
+    if (sg && sg.value > 0) { const { checked_at, ...keep } = sg; fin.segment = keep; }
+    else if (WHOLE.includes(o.n) && fin.quarter) fin.segment = { label: "Chiffre d'affaires total", whole: true, value: fin.quarter.value, yoy: fin.quarter.yoy, qoq: fin.quarter.qoq, end: fin.quarter.end, filed: fin.quarter.filed, url: fin.quarter.url, src: fin.quarter.src };
     if (!fin.backlog) { const b = o.backlog[0]; if (b) fin.backlog = { text: b.v, label: b.l, as_of: b.as_of, src: b.src, url: b.u, kind: "press" }; }
     if (Object.keys(fin).length) o.fin = fin;
   }

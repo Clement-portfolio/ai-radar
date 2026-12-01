@@ -307,16 +307,16 @@ function rMarket(){
 
 function dcol(i,label){return/^(autres?|other)/i.test(label||"")?"var(--cg)":"var(--c"+(Math.min(i,5)+1)+")"}
 function fmtPct(v){return String(v).replace(".",",")+" %"}
-function donut(segs){
-  var tot=segs.reduce(function(a,x){return a+x.pct},0),R=52,r=32,c=60,a0=-Math.PI/2,out="";
+function donut(segs,mid){
+  /* même anneau que la répartition haussier / baissier : fond gris, arcs arrondis séparés ; palette inchangée */
+  var tot=segs.reduce(function(a,x){return a+x.pct},0),C=2*Math.PI*44,CAP=9,GAP=3,a=0,out='<circle class="rt" cx="50" cy="50" r="44"/>';
   segs.forEach(function(x,i){
-    var a1=a0+x.pct/tot*2*Math.PI,big=(a1-a0)>Math.PI?1:0;
-    var P=function(rad,a){return(c+rad*Math.cos(a)).toFixed(2)+" "+(c+rad*Math.sin(a)).toFixed(2)};
-    var d=segs.length===1?"":"M"+P(R,a0)+" A"+R+" "+R+" 0 "+big+" 1 "+P(R,a1)+" L"+P(r,a1)+" A"+r+" "+r+" 0 "+big+" 0 "+P(r,a0)+" Z";
-    out+='<path d="'+d+'" style="fill:'+dcol(i,x.label)+'" stroke="var(--bg)" stroke-width="1.5"><title>'+esc(x.label)+' : '+fmtPct(x.pct)+'</title></path>';
-    a0=a1;
+    var len=x.pct/tot*C,ti='<title>'+esc(x.label)+' : '+fmtPct(x.pct)+'</title>',col=dcol(i,x.label);
+    if(segs.length===1)out+='<circle cx="50" cy="50" r="44" style="stroke:'+col+'" transform="rotate(-90 50 50)">'+ti+'</circle>';
+    else out+='<circle cx="50" cy="50" r="44" style="stroke:'+col+'" stroke-dasharray="'+Math.max(.01,len-CAP-GAP).toFixed(2)+' '+C.toFixed(2)+'" stroke-dashoffset="'+(-(a+(CAP+GAP)/2)).toFixed(2)+'" transform="rotate(-90 50 50)">'+ti+'</circle>';
+    a+=len;
   });
-  return'<svg class="donut" viewBox="0 0 120 120" role="img" aria-label="Camembert">'+out+'</svg>';
+  return'<div class="hpring fring donut" role="img" aria-label="Répartition"><svg viewBox="0 0 100 100" aria-hidden="true">'+out+'</svg>'+(mid!=null?'<span class="rn"><b>'+esc(String(mid).replace(".",","))+'</b><i>%</i></span>':'')+'</div>';
 }
 function shareFresh(c){
   var days=c.checked_at?Math.floor((Date.now()-new Date(c.checked_at).getTime())/86400000):null;
@@ -755,7 +755,7 @@ function aMarketCard(m){
   var segs=aSortMarket(m).map(function(x){return{label:x.n,pct:x.v}});
   var leg=segs.map(function(x,i){return'<li><i style="background:'+dcol(i,x.label)+'"></i><span>'+esc(x.label)+'</span><b>'+fmtPct(x.pct)+'</b></li>'}).join("");
   return'<div class="share"><h4>'+esc(m.t)+'</h4><div class="sm">'+esc(m.as_of)+(m.calc?' · part calculée entre les acteurs listés':'')+'</div>'+
-   (segs.length>1?'<div class="sbody">'+donut(segs)+'<ul class="leg">'+leg+'</ul></div>':'<div class="bigv" style="margin:14px 0 4px">'+fmtPct(segs[0].pct)+'</div><div class="sm2">'+esc(segs[0].label)+' (seule part publiée, pas de répartition complète)</div>')+
+   (segs.length>1?'<div class="sbody">'+donut(segs,(m.items.filter(function(x){return x.self})[0]||{}).v)+'<ul class="leg">'+leg+'</ul></div>':'<div class="bigv" style="margin:14px 0 4px">'+fmtPct(segs[0].pct)+'</div><div class="sm2">'+esc(segs[0].label)+' (seule part publiée, pas de répartition complète)</div>')+
    '<div class="sf">'+aLink(m.u,m.src)+'</div>'+(m.note?'<div class="fr"><span class="small">'+esc(m.note)+'</span></div>':'')+'</div>';
 }
 function aFinCards(a){
@@ -826,6 +826,23 @@ function fCoOnly(c){
 }
 /* position affichée sous le nom : seulement si l'acteur est dans le top 3 (n° 1 à 3, 1er à 3e, seul fabricant) */
 function top3(a){var t=a&&a.rank&&a.rank.text;return!!t&&/^(n°\s*[123]\b|[123](er|e|ème)\b|seul)/i.test(String(t).trim())}
+/* Chiffre d'affaires dans le secteur de l'acteur (infrastructure IA, pas ses autres métiers) : dernier trimestre, annualisé, croissance sur un an */
+function aRevenue(a,en){
+  var sg=a.fin&&a.fin.segment,sub=sg?(sg.whole?"Chiffre d'affaires total, l'activité de la société étant essentiellement dans ce secteur":sg.label):"Ses revenus dans l'infrastructure IA";
+  var h='<section class="tile">'+tHead("Chiffre d'affaires",sg?(sg.whole?"Les revenus de "+a.n:"Les revenus de "+a.n+" : "+sg.label):sub);
+  if(!sg){
+    var why=/^(non cotée|huawei : non cotée)/i.test(a.bourse||"")?"société non cotée, aucun résultat publié régulièrement.":/^cotée · (Corée|Taïwan|Allemagne|Hong Kong|Shanghai|Shenzhen)/i.test(a.bourse||"")||(a.fin&&a.fin.foreign)?"société cotée hors des États-Unis, ses communiqués ne sont pas encore lus.":"la société ne publie pas ses revenus dans son secteur IA (seul le chiffre d'affaires total existe, avec d'autres métiers).";
+    return h+'<p class="empty">Non disponible : '+why+'</p></section>';
+  }
+  var when=sg.end?'Trimestre clos le '+fmtD(sg.end):'Résultats publiés le '+fmtD(sg.filed),
+    src='<div class="sf">'+aLink(sg.url,sg.src||"Communiqué de résultats")+'</div><div class="fr"><span class="small">'+esc(when)+'</span></div>';
+  h+='<div class="cards3">'+
+   '<div class="share stat1"><h4>Dernier trimestre</h4><div class="bigv">'+esc(aMd(sg.value))+'</div><div class="sm2">'+esc(sg.whole?"Chiffre d'affaires total":sg.label)+'</div>'+src+'</div>'+
+   '<div class="share stat1"><h4>Annualisé</h4><div class="bigv">'+esc(aMd(sg.value*4))+'</div><div class="sm2">Dernier trimestre × 4 : un rythme annuel, pas une prévision</div>'+src+'</div>'+
+   (sg.yoy!=null?'<div class="share stat1"><h4>Croissance sur un an</h4><div class="bigv '+(sg.yoy>=0?'posv':'negv')+'">'+esc(aSigned(sg.yoy))+'</div><div class="sm2">Par rapport au même trimestre de l\'an dernier'+(sg.qoq!=null?' · '+esc(aSigned(sg.qoq))+' sur le trimestre précédent':'')+'</div>'+src+'</div>':'<div class="share stat1"><h4>Croissance sur un an</h4><div class="bigv mutev">Non disponible</div><div class="sm2">Variation non publiée dans le communiqué</div></div>')+
+   '</div></section>';
+  return h;
+}
 function coFiche(a,c,from){
   var en=isEn();
   var blocks=a.roles.map(function(r){return r.block}).filter(function(x,i,l){return l.indexOf(x)===i});
@@ -834,6 +851,7 @@ function coFiche(a,c,from){
    '<div class="achips">'+blocks.map(function(b){return'<span class="chip">'+esc(b)+'</span>'}).join("")+'</div>';
   var ly=layersOf(a);
   if(ly.length)h+='<p class="small apile">Dans la pile : '+ly.map(function(l){return'<a href="#infrastructure/'+esc(l.id)+'">'+esc(l.name)+'</a>'}).join(" · ")+'</p>';
+  h+=aRevenue(a,en);
   h+='<section class="tile">'+tHead('Position',en?'Against its competitors':'Face aux concurrents')+(a.markets&&a.markets.length?'<div class="cards3">'+a.markets.map(aMarketCard).join("")+'</div>':'<p class="empty">Aucune part de marché sourcée pour cet acteur.</p>')+'</section>';
   h+='<section class="tile">'+tHead('Chiffres clés',en?a.n+' in numbers':'Les chiffres de '+a.n)+'<div class="cards3">'+aFinCards(a)+'</div></section>';
   h+='<section class="tile">'+tHead('Clients principaux',en?'Who buys from it':'Qui lui achète')+aClients(a)+'</section>';
