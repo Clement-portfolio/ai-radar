@@ -544,7 +544,32 @@ details.nwd>summary{font:600 28px/1.2 var(--display);letter-spacing:-.025em}
 
 @media(min-width:901px){.flt .srch{flex:0 0 340px;width:340px}}
 
-/* Mode Finance (classe posée par la page parente) : même habillage sombre que le reste du site — inversion des couleurs, cartes pré-inversées pour tomber sur du gris foncé */
-html.fin{filter:invert(1) hue-rotate(180deg);--stage:#D3D3D1;--pill:#D3D3D1}
-html.fin .tile,html.fin .bar,html.fin .flt{background:#E3E3E1}
-html.fin .chip,html.fin .srch{background:#D3D3D1}
+/* Mode Finance (classe posée par la page parente) : habillage sombre, mêmes gris que le reste du site ; les maquettes 3D gardent leurs couleurs */
+html.fin{--ink:#F5F5F7;--ink2:#D1D1D6;--mute:#9A9AA0;--hair:rgba(255,255,255,.14);--pill:#2C2C2E;--stage:#2C2C2E}
+html.fin .tile,html.fin .flt{background:#1C1C1E}
+html.fin .scene{background:#2C2C2E}
+html.fin .chip,html.fin .lay .chip,html.fin .btn,html.fin .acts .btn,html.fin .nwb .btn{background:#2C2C2E;color:#F5F5F7;box-shadow:none}
+html.fin .chip:hover,html.fin .btn:hover,html.fin .acts .btn:hover,html.fin .nwb .btn:hover{background:#3A3A3C;color:#F5F5F7}
+html.fin .chip.sel,html.fin .lay .chip.sel,html.fin .btn.on,html.fin .btn.on:hover{background:#fff;color:#000}
+html.fin .lay .chip.sel b{color:rgba(0,0,0,.55)}
+html.fin .srch input{background-color:#2C2C2E;color:#F5F5F7;border-radius:999px}
+html.fin .srch input::placeholder{color:#8E8E93}
+html.fin .res,html.fin .res button{background:#2C2C2E;color:#F5F5F7;border-color:rgba(255,255,255,.14)}
+html.fin .res button.on,html.fin .res button:hover{background:#3A3A3C}
+html.fin .lb{background:#3A3A3C;color:#F5F5F7;box-shadow:none}
+html.fin .lb.sel{background:#fff;color:#000}html.fin .lb.sel small{color:rgba(0,0,0,.55)}
+html.fin .fzl,html.fin .fzr,html.fin .mc,html.fin .nwb .none2{background:#2C2C2E}
+html.fin .fiche .tag,html.fin .fiche .nco{background:#3A3A3C;color:#D1D1D6}
+html.fin .fiche .none{background:#2C2C2E;color:#D1D1D6}
+html.fin .row:hover{background:#2C2C2E}
+html.fin .lb{text-shadow:none}
+html.fin .zc{text-shadow:0 0 4px #2C2C2E,0 0 4px #2C2C2E}
+html.fin .bx.ground i.t,html.fin .bx.floor i.t{background:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px) 0 0/48px 48px,#2C2C2E}
+html.fin .bx.plate{--c:#1C1C1E;--cs:#101012}html.fin .bx.plate i{border-color:rgba(255,255,255,.08)}
+html.fin .dock{background:rgba(28,28,30,.88);box-shadow:0 8px 28px rgba(0,0,0,.5)}
+html.fin .dock button:hover{background:rgba(255,255,255,.08)}
+html.fin .dock button.on{background:#fff;color:#000}html.fin .dock button.on .dt{box-shadow:0 0 0 2px #fff}
+html.fin .dock .in:hover{background:rgba(255,255,255,.14)}html.fin .dock button.on .in:hover{background:rgba(0,0,0,.12)}
+html.fin .shd .shm{background:#3A3A3C;color:#F5F5F7;box-shadow:none}
+html.fin .lt{background:rgba(142,142,147,.28);color:#D1D1D6}html.fin .lt.hi{background:rgba(255,59,48,.22);color:#FF8A84}html.fin .lt.mid{background:rgba(255,149,0,.22);color:#FFB454}
+html.fin .shd .crumb button{color:#6CB0FF}
