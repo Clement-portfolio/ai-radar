@@ -1518,3 +1518,17 @@ body.fin .scard{background:var(--fill)}
 body.fin .scard em{background:var(--pill);color:var(--ink)}
 body.fin .sr.kb,body.fin .sr:hover,body.fin .sr:focus{background:var(--fill)}
 body.fin .sr mark{background:rgba(108,176,255,.28);color:#fff}
+
+/* Mode Finance + « Essentiel seulement » : encadrés blancs (inverse du mode normal, où ils passent en noir) */
+body.fin .essmode .row,body.fin .essmode .vrow,body.fin .essmode .vperson{background:#fff}
+body.fin .essmode .row:hover,body.fin .essmode .vrow:hover{background:#EDEDF0!important}
+body.fin .essmode .row .ttl,body.fin .essmode .row .ttl:hover,body.fin .essmode .vrow .ttl,body.fin .essmode .vrow .vwho a,body.fin .essmode .vperson .vname,body.fin .essmode .vperson .anews a,body.fin .essmode .row .gt,body.fin #v-recherche.essmode .rr .ttl{color:#111}
+body.fin .essmode .row .time,body.fin .essmode .row .rsrc,body.fin .essmode .row .tag,body.fin .essmode .row .meta,body.fin .essmode .vrow .time,body.fin .essmode .vrow .rsrc,body.fin .essmode .vrow .small,body.fin .essmode .vperson .small,body.fin .essmode .vrow .meta,body.fin .essmode .vrow .cat,body.fin .essmode .vrow .xb,body.fin #v-recherche.essmode .rr .tag,body.fin #v-recherche.essmode .rr .rk{color:#6E6E73}
+body.fin .essmode .row .rwhy,body.fin .essmode .row .sum p,body.fin .essmode .glist a,body.fin .essmode .vrow .xq,body.fin .essmode .vrow .rsm,body.fin .essmode .vrow .rsm b,body.fin .essmode.view .rr .rsm,body.fin #v-recherche.essmode .rr .rsm{color:#3A3A3C}
+body.fin .essmode .row .rtog,body.fin .essmode .vrow .rtog{background:#E5E5EA;color:#111}
+body.fin .essmode .row .meta a,body.fin .essmode .vrow .meta a{color:#0071E3}
+body.fin .essmode .vrow .xq{border-left-color:rgba(0,0,0,.25)}
+body.fin .essmode .glist li,body.fin .essmode .vperson .anews{border-color:rgba(0,0,0,.12)}
+body.fin .essmode [data-s="neu"],body.fin .essmode .row[data-s="neu"]:hover{box-shadow:inset 0 0 0 1px #B4B4BA}
+body.fin .essmode [data-s="bull"]{box-shadow:inset 0 0 0 1px #1FA85A}
+body.fin .essmode [data-s="bear"]{box-shadow:inset 0 0 0 1px #E04848}
