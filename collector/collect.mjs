@@ -697,7 +697,7 @@ export async function run(opts = {}) {
   try { seg = await collectSegments({ http, ua: env.SEC_USER_AGENT, now: nowMs, prev: segPrev, log, ...(opts.sleep ? { pause: 0 } : {}) }); }
   catch (e) { seg.reason = String(e.message || e).slice(0, 120); }
   log("Revenus par activité : " + seg.reason);
-  try { if (chainRes.chain) acteurs = buildActeurs({ chain: chainRes.chain, feed: { items: keep }, sec: secAct.doc, segments: seg.doc, releases: (resSrc.doc && resSrc.doc.items) || [], fiches: JSON.parse(await fs.readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "acteurs-fiches.json"), "utf8")).actors, now: nowMs }); }
+  try { if (chainRes.chain) acteurs = buildActeurs({ chain: chainRes.chain, feed: { items: keep }, sec: secAct.doc, segments: seg.doc, releases: (resSrc.doc && resSrc.doc.items) || [], fiches: JSON.parse(await fs.readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "acteurs-fiches.json"), "utf8")).actors, revenus: JSON.parse(await fs.readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "revenus-editorial.json"), "utf8")), now: nowMs }); }
   catch (e) { log("Fiches acteurs : " + String(e.message || e).slice(0, 120)); }
   log(`Fiches acteurs : ${acteurs ? acteurs.actors.length : 0} fiche(s)`);
   // Voix : ce que disent les dirigeants (presse et vidéos), titres traduits ; ne bloque jamais la collecte

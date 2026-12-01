@@ -16,6 +16,14 @@ assert.deepEqual(PARSERS.Broadcom("Q3 AI semiconductor revenue of $16.7 billion 
 const mu = PARSERS.Micron("Cloud Memory Business Unit Revenue $ 16,283 $ 13,769 $ 4,543 Gross margin 83 % Core Data Center Business Unit Revenue $ 18,002 $ 11,524 $ 1,577 Gross margin 90 %");
 assert.equal(mu.value, 34285e6); assert.equal(mu.yoy, 460.2); assert.equal(mu.qoq, 35.6);
 assert.equal(PARSERS.Micron("Cloud Memory Business Unit Revenue $ 1 $ 2 $ 3"), null);
+
+// nouveaux analyseurs (phrases réelles du T3 2026)
+assert.deepEqual(PARSERS["Intel Foundry"]("Intel Products CCPG 8.1 DCAI 7.3 up 78% Total Intel Products revenue 15.4 up 22% Intel Foundry 6.7 up 58% All Other 3 0.7 down 30%"), { value: 6.7e9, qoq: null, yoy: 58 });
+assert.deepEqual(PARSERS.Marvell("Revenue by End Market (In millions) August 1, 2026 May 2, 2026 August 2, 2025 YoY QoQ Data center $ 2,171.5 $ 1,832.7 $ 1,490.5 46 % 18 % Communications and other $ 567.8"), { value: 2171.5e6, qoq: 18, yoy: 46 });
+assert.deepEqual(PARSERS.Microsoft("• Microsoft Cloud revenue was $63.9 billion and increased 30% (up 31% in constant currency)"), { value: 63.9e9, qoq: null, yoy: 30 });
+const sx = PARSERS.SpaceX("Advertising revenues $538 $367 $454 SI solutions & infrastructure revenues 7,022 2,194 359 SI revenues $7,560 $2,561 $813 Less: Cost of revenue");
+assert.equal(sx.value, 7560e6); assert.equal(sx.yoy, 829.9); assert.equal(sx.qoq, 195.2);
+assert.equal(PARSERS.Marvell("Marvell to acquire Lumentum"), null);
 assert.ok(WHOLE.includes("Arista") && !WHOLE.includes("Nvidia"));
 
 // collecte : un communiqué déjà lu n'est pas relu ; un échec garde la valeur précédente

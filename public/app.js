@@ -751,12 +751,28 @@ function aSortMarket(m){
   var self=m.items.filter(function(x){return x.self}),oth=m.items.filter(function(x){return !x.self&&!/^(autres?|reste)/i.test(x.n)}).sort(function(a,b){return b.v-a.v}),aut=m.items.filter(function(x){return !x.self&&/^(autres?|reste)/i.test(x.n)});
   return self.concat(oth,aut);
 }
+// plus de 4 acteurs nommés : les 3 premiers (+ l'acteur de la fiche s'il n'en fait pas partie) puis « Autres »
+function aTop3(m){
+  var isAut=function(x){return /^(autres?|reste)/i.test(x.n)};
+  var named=m.items.filter(function(x){return !isAut(x)}).sort(function(a,b){return b.v-a.v});
+  if(named.length<=4)return aSortMarket(m);
+  var keep=named.slice(0,3),self=named.filter(function(x){return x.self})[0];
+  if(self&&keep.indexOf(self)<0)keep.push(self);
+  var rest=m.items.filter(function(x){return keep.indexOf(x)<0}),tot=0;
+  rest.forEach(function(x){tot+=x.v});
+  var out=keep.slice().sort(function(a,b){return (b.self?1:0)-(a.self?1:0)||b.v-a.v});
+  out.push({n:isEn()?"Others":"Autres",v:Math.round(tot*10)/10});
+  return out;
+}
 function aMarketCard(m){
-  var segs=aSortMarket(m).map(function(x){return{label:x.n,pct:x.v}});
+  var its=aTop3(m),sum=0;
+  m.items.forEach(function(x){sum+=x.v});sum=Math.round(sum*10)/10;
+  var segs=its.map(function(x){return{label:x.n,pct:x.v}});
   var leg=segs.map(function(x,i){return'<li><i style="background:'+dcol(i,x.label)+'"></i><span>'+esc(x.label)+'</span><b>'+fmtPct(x.pct)+'</b></li>'}).join("");
+  var rnd=!m.calc&&sum!==100&&Math.abs(sum-100)<=3?(isEn()?'Published shares add up to '+fmtPct(sum)+': rounding in the source.':'Les parts publiées totalisent '+fmtPct(sum)+' : arrondis de la source.'):'';
   return'<div class="share"><h4>'+esc(m.t)+'</h4><div class="sm">'+esc(m.as_of)+(m.calc?' · part calculée entre les acteurs listés':'')+'</div>'+
-   (segs.length>1?'<div class="sbody">'+donut(segs,(m.items.filter(function(x){return x.self})[0]||{}).v)+'<ul class="leg">'+leg+'</ul></div>':'<div class="bigv" style="margin:14px 0 4px">'+fmtPct(segs[0].pct)+'</div><div class="sm2">'+esc(segs[0].label)+' (seule part publiée, pas de répartition complète)</div>')+
-   '<div class="sf">'+aLink(m.u,m.src)+'</div>'+(m.note?'<div class="fr"><span class="small">'+esc(m.note)+'</span></div>':'')+'</div>';
+   (segs.length>1?'<div class="sbody">'+donut(segs,(its.filter(function(x){return x.self})[0]||{}).v)+'<ul class="leg">'+leg+'</ul></div>':'<div class="bigv" style="margin:14px 0 4px">'+fmtPct(segs[0].pct)+'</div><div class="sm2">'+esc(segs[0].label)+' (seule part publiée, pas de répartition complète)</div>')+
+   '<div class="sf">'+aLink(m.u,m.src)+'</div>'+(m.note||rnd?'<div class="fr"><span class="small">'+esc((m.note?m.note+' ':'')+rnd)+'</span></div>':'')+'</div>';
 }
 function aFinCards(a){
   var f=a.fin||{},h="",q=f.quarter,nocote=/^(non cotée|huawei : non cotée)/i.test(a.bourse||"")?"Société non cotée : aucun résultat publié régulièrement.":(/^cotée · (Corée|Taïwan|Allemagne|Hong Kong|Shanghai|Shenzhen)/i.test(a.bourse||"")?"Cotée hors des États-Unis : ses résultats ne sont pas déposés à la SEC, source en cours d'ajout.":"Pas de dépôt trimestriel exploitable auprès de la SEC pour cette société.");
@@ -828,20 +844,24 @@ function fCoOnly(c){
 function top3(a){var t=a&&a.rank&&a.rank.text;return!!t&&/^(n°\s*[123]\b|[123](er|e|ème)\b|seul)/i.test(String(t).trim())}
 /* Chiffre d'affaires dans le secteur de l'acteur (infrastructure IA, pas ses autres métiers) : dernier trimestre, annualisé, croissance sur un an */
 function aRevenue(a,en){
-  var sg=a.fin&&a.fin.segment,sub=sg?(sg.whole?"Chiffre d'affaires total, l'activité de la société étant essentiellement dans ce secteur":sg.label):"Ses revenus dans l'infrastructure IA";
-  var h='<section class="tile">'+tHead("Chiffre d'affaires",sg?(sg.whole?"Les revenus de "+a.n:"Les revenus de "+a.n+" : "+sg.label):sub);
-  if(!sg){
-    var why=/^(non cotée|huawei : non cotée)/i.test(a.bourse||"")?"société non cotée, aucun résultat publié régulièrement.":/^cotée · (Corée|Taïwan|Allemagne|Hong Kong|Shanghai|Shenzhen)/i.test(a.bourse||"")||(a.fin&&a.fin.foreign)?"société cotée hors des États-Unis, ses communiqués ne sont pas encore lus.":"la société ne publie pas ses revenus dans son secteur IA (seul le chiffre d'affaires total existe, avec d'autres métiers).";
-    return h+'<p class="empty">Non disponible : '+why+'</p></section>';
-  }
-  var when=sg.end?'Trimestre clos le '+fmtD(sg.end):'Résultats publiés le '+fmtD(sg.filed),
-    src='<div class="sf">'+aLink(sg.url,sg.src||"Communiqué de résultats")+'</div><div class="fr"><span class="small">'+esc(when)+'</span></div>';
-  h+='<div class="cards3">'+
-   '<div class="share stat1"><h4>Dernier trimestre</h4><div class="bigv">'+esc(aMd(sg.value))+'</div><div class="sm2">'+esc(sg.whole?"Chiffre d'affaires total":sg.label)+'</div>'+src+'</div>'+
-   '<div class="share stat1"><h4>Annualisé</h4><div class="bigv">'+esc(aMd(sg.value*4))+'</div><div class="sm2">Dernier trimestre × 4 : un rythme annuel, pas une prévision</div>'+src+'</div>'+
-   (sg.yoy!=null?'<div class="share stat1"><h4>Croissance sur un an</h4><div class="bigv '+(sg.yoy>=0?'posv':'negv')+'">'+esc(aSigned(sg.yoy))+'</div><div class="sm2">Par rapport au même trimestre de l\'an dernier'+(sg.qoq!=null?' · '+esc(aSigned(sg.qoq))+' sur le trimestre précédent':'')+'</div>'+src+'</div>':'<div class="share stat1"><h4>Croissance sur un an</h4><div class="bigv mutev">Non disponible</div><div class="sm2">Variation non publiée dans le communiqué</div></div>')+
-   '</div></section>';
-  return h;
+  var sg=a.fin&&a.fin.segment,sub="Ses revenus dans l'infrastructure IA";
+  var h='<section class="tile">'+tHead("Chiffre d'affaires",sg?(sg.whole?"Les revenus de "+a.n+" : chiffre d'affaires total":"Les revenus de "+a.n+" dans l'infrastructure IA"):sub);
+  if(!sg)return h+'<p class="empty">Non disponible : aucune source de revenus trouvée pour cette société.</p></section>';
+  var fm=function(v){var t=(!sg.cur||sg.cur==="USD")?aMd(v):aMc(v,sg.cur);return (sg.approx?"≈ ":"")+t};
+  var when=sg.end?'Période close le '+fmtD(sg.end):(sg.filed?'Publié le '+fmtD(sg.filed):''),
+    src=sg.url?'<div class="sf">'+aLink(sg.url,sg.src||"Source")+'</div>'+(when?'<div class="fr"><span class="small">'+esc(when)+'</span></div>':''):'';
+  var note=sg.note?'<p class="small rnote">'+esc(sg.note)+'</p>':'';
+  if(sg.na)return h+'<div class="cards3"><div class="share stat1"><h4>Sans objet</h4><div class="bigv mutev">—</div><div class="sm2">'+esc(sg.na)+'</div>'+src+'</div></div></section>';
+  if(!(sg.value>0)&&!sg.ann)return h+'<div class="cards3"><div class="share stat1"><h4>Revenus de l\'activité IA</h4><div class="bigv mutev">Non publié</div><div class="sm2">'+esc(sg.nodata||"Chiffre non publié par la société.")+'</div>'+src+'</div></div>'+note+'</section>';
+  var per=sg.per==="semestre"?"semestre":"trimestre",mult=sg.mult||4;
+  var nd=function(t,why){return'<div class="share stat1"><h4>'+t+'</h4><div class="bigv mutev">Non publié</div><div class="sm2">'+esc(why)+'</div></div>'};
+  var sm=sg.whole?"Chiffre d'affaires total":sg.label;
+  var c1=sg.value>0?'<div class="share stat1"><h4>Dernier '+per+'</h4><div class="bigv">'+esc(fm(sg.value))+'</div><div class="sm2">'+esc(sm)+'</div>'+src+'</div>':nd("Dernier trimestre",sg.nodata||"Chiffre non publié par la société.");
+  var c2=sg.ann?'<div class="share stat1"><h4>Annualisé</h4><div class="bigv">'+esc(fm(sg.ann.value))+'</div><div class="sm2">'+esc(sg.ann.label)+'</div>'+src+'</div>':
+    sg.value>0?'<div class="share stat1"><h4>Annualisé</h4><div class="bigv">'+esc(fm(sg.value*mult))+'</div><div class="sm2">Dernier '+per+' × '+mult+' : un rythme annuel, pas une prévision</div>'+src+'</div>':nd("Annualisé",sg.nodata||"Chiffre non publié par la société.");
+  var c3=sg.yoy!=null?'<div class="share stat1"><h4>Croissance sur un an</h4><div class="bigv '+(sg.yoy>=0?'posv':'negv')+'">'+esc(aSigned(sg.yoy))+'</div><div class="sm2">Par rapport à la même période de l\'an dernier'+(sg.qoq!=null?' · '+esc(aSigned(sg.qoq))+' sur le '+per+' précédent':'')+'</div>'+src+'</div>':
+    nd("Croissance sur un an",sg.value>0?(sg.qoq!=null?"Variation sur un an non publiée ; "+aSigned(sg.qoq)+" sur le "+per+" précédent.":"Variation non publiée."):(sg.nodata||"Variation non publiée."));
+  return h+'<div class="cards3">'+c1+c2+c3+'</div>'+note+'</section>';
 }
 function coFiche(a,c,from){
   var en=isEn();

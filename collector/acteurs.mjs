@@ -78,7 +78,7 @@ export function parseRelease(text) {
 
 const fmtPct = (x) => (Math.round(x * 10) / 10).toString().replace(".", ",");
 
-export function buildActeurs({ chain, feed, sec, releases = [], fiches = {}, segments = null, now = Date.now() }) {
+export function buildActeurs({ chain, feed, sec, releases = [], fiches = {}, segments = null, revenus = null, now = Date.now() }) {
   const by = new Map();
   const get = (a) => {
     const id = slug(a.name);
@@ -176,6 +176,8 @@ export function buildActeurs({ chain, feed, sec, releases = [], fiches = {}, seg
     const sg = segments?.items?.[o.n];
     if (sg && sg.value > 0) { const { checked_at, ...keep } = sg; fin.segment = keep; }
     else if (WHOLE.includes(o.n) && fin.quarter) fin.segment = { label: "Chiffre d'affaires total", whole: true, value: fin.quarter.value, yoy: fin.quarter.yoy, qoq: fin.quarter.qoq, end: fin.quarter.end, filed: fin.quarter.filed, url: fin.quarter.url, src: fin.quarter.src };
+    // Repli : revenus saisis à la main depuis des sources citées (sociétés étrangères, non cotées, lignes que le communiqué SEC ne détaille pas)
+    if (!fin.segment && revenus?.items?.[o.n]) { const { ...ed } = revenus.items[o.n]; fin.segment = { ...ed, editorial: true }; }
     if (!fin.backlog) { const b = o.backlog[0]; if (b) fin.backlog = { text: b.v, label: b.l, as_of: b.as_of, src: b.src, url: b.u, kind: "press" }; }
     if (Object.keys(fin).length) o.fin = fin;
   }
