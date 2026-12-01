@@ -21,6 +21,10 @@ export const SEC_ACTORS = [
   { name: "Anthropic", cik: "2130357" },
   { name: "Vistra", cik: "1692819" }, { name: "Constellation Energy", cik: "1868275" },
   { name: "SpaceX", cik: "1181412" },
+  // Émetteurs étrangers : dépôts annuels 20-F, en devise locale (jamais convertie : rien n'est estimé)
+  { name: "TSMC", cik: "1046179", tax: "ifrs-full", cur: "TWD", revenueConcepts: ["Revenue", "RevenueFromContractsWithCustomers"], capexConcepts: ["PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities"] },
+  { name: "ASML", cik: "937966", cur: "EUR", revenueConcepts: ["RevenueFromContractWithCustomerExcludingAssessedTax"], capexConcepts: ["PaymentsToAcquirePropertyPlantAndEquipment"] },
+  { name: "Alibaba", cik: "1577552", cur: "CNY", revenueConcepts: ["Revenues"], capexConcepts: [] },
 ];
 // Carnet de commandes contractuel déclaré (RPO = obligations de performance restantes), valeur à une date, pas sur une période.
 export const BACKLOG = ["RevenueRemainingPerformanceObligation"];
@@ -50,7 +54,7 @@ export function trailing(entries) {
     if (!o || String(e.filed) > String(o.filed)) byPeriod.set(k, e);
   }
   const all = [...byPeriod.values()];
-  const A = all.filter((e) => dur(e) >= 350 && dur(e) <= 380 && /^10-K/.test(e.form || "")).sort((a, b) => b.end.localeCompare(a.end))[0];
+  const A = all.filter((e) => dur(e) >= 350 && dur(e) <= 380 && /^(10-K|20-F|40-F)/.test(e.form || "")).sort((a, b) => b.end.localeCompare(a.end))[0];
   if (!A) return null;
   const Y = all.filter((e) => e.end > A.end && dur(e) >= 80 && dur(e) < 350).sort((a, b) => b.end.localeCompare(a.end) || dur(b) - dur(a))[0];
   const P = Y && all.find((e) => Math.abs(ms(e.end) - (ms(Y.end) - 365 * DAY)) <= 12 * DAY && Math.abs(dur(e) - dur(Y)) <= 7);
@@ -72,7 +76,7 @@ export function latestInstant(entries) {
 }
 
 export async function getConcept(c, concept, { ua, fetchImpl, sleep }) {
-  const url = `https://data.sec.gov/api/xbrl/companyconcept/CIK${String(c.cik).padStart(10, "0")}/us-gaap/${concept}.json`;
+  const url = `https://data.sec.gov/api/xbrl/companyconcept/CIK${String(c.cik).padStart(10, "0")}/${c.tax || "us-gaap"}/${concept}.json`;
   let err;
   for (let a = 0; a < 2; a++) {
     try {
@@ -80,7 +84,7 @@ export async function getConcept(c, concept, { ua, fetchImpl, sleep }) {
       if (r.status === 404) return null;
       if (!r.ok) throw new Error("HTTP " + r.status);
       const j = JSON.parse(await r.text());
-      return j?.units?.USD || null;
+      return j?.units?.[c.cur || "USD"] || null;
     } catch (e) { err = e; await sleep(1500); }
   }
   throw err;
@@ -104,7 +108,7 @@ export function quarterly(entries) {
   const steps = [[170, 190, 90], [260, 280, 180], [350, 380, 270]];
   for (const y of all) {
     for (const [lo, hi, prevDur] of steps) {
-      if (dur(y) < lo || dur(y) > hi || (lo === 350 && !/^10-K/.test(y.form || ""))) continue;
+      if (dur(y) < lo || dur(y) > hi || (lo === 350 && !/^(10-K|20-F|40-F)/.test(y.form || ""))) continue;
       const prev = all.find((p) => p.start === y.start && Math.abs(dur(p) - prevDur) <= 12);
       if (prev && !has(y.end)) out.set(y.end, { end: y.end, value: y.val - prev.val, basis: "cumul", form: y.form, filed: y.filed });
     }
@@ -120,12 +124,12 @@ async function metric(c, concepts, ctx, nowMs, instant = false, withQuarters = f
     const t = t0 && withQuarters ? { ...t0, quarters: quarterly(raw).slice(-6) } : t0;
     await ctx.sleep(150);
     if (!t || !(t.value > 0)) continue;
-    if (nowMs - ms(t.end) > (instant ? 400 : 600) * DAY) continue; // balise abandonnée
+    if (nowMs - ms(t.end) > (instant ? 400 : c.cur && c.cur !== "USD" ? 800 : 600) * DAY) continue; // balise abandonnée (les 20-F annuels sont plus espacés)
     if (!best || t.end > best.end) best = { ...t, concept };
   }
   if (!best) return null;
   const n = String(best.accn || "");
-  return { ...best, fetched_at: new Date(nowMs).toISOString(), url: n ? `https://www.sec.gov/Archives/edgar/data/${+c.cik}/${n.replace(/-/g, "")}/${n}-index.htm` : `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${c.cik}&type=10-Q` };
+  return { ...best, ...(c.cur && c.cur !== "USD" ? { cur: c.cur } : {}), fetched_at: new Date(nowMs).toISOString(), url: n ? `https://www.sec.gov/Archives/edgar/data/${+c.cik}/${n.replace(/-/g, "")}/${n}-index.htm` : `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${c.cik}&type=10-Q` };
 }
 
 /**
@@ -144,9 +148,9 @@ export async function collectSec({ ua, fetchImpl = fetch, prev = null, now = Dat
     if (p && metrics.every((k) => (k in p) && (p[k] ? (Array.isArray(p[k]) ? readFresh : fresh(p[k])) : readFresh))) { out.push(p); skipped++; continue; }
     try {
       const got = {};
-      if (metrics.includes("capex")) got.capex = await metric(c, CAPEX, ctx, now);
-      if (metrics.includes("revenue")) got.revenue = await metric(c, REVENUE, ctx, now, false, metrics.includes("stakes"));
-      if (metrics.includes("stakes")) {
+      if (metrics.includes("capex")) got.capex = (c.capexConcepts || CAPEX).length ? await metric(c, c.capexConcepts || CAPEX, ctx, now) : null;
+      if (metrics.includes("revenue")) got.revenue = await metric(c, c.revenueConcepts || REVENUE, ctx, now, false, metrics.includes("stakes") && !c.cur);
+      if (metrics.includes("stakes") && !c.cur) {
         const rows = [];
         for (const [concept, label] of STAKES) {
           const t = trailing(await getConcept(c, concept, ctx));
@@ -155,7 +159,7 @@ export async function collectSec({ ua, fetchImpl = fetch, prev = null, now = Dat
         }
         got.stakes = rows.length ? rows : null;
       }
-      if (metrics.includes("backlog")) got.backlog = await metric(c, BACKLOG, ctx, now, true);
+      if (metrics.includes("backlog") && !c.cur) got.backlog = await metric(c, BACKLOG, ctx, now, true);
       if (!Object.values(got).some(Boolean)) throw new Error("aucune donnée XBRL exploitable");
       const row = { name: c.name, cik: String(c.cik) };
       for (const k of metrics) row[k] = got[k] || p?.[k] || null;

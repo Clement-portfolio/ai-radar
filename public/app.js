@@ -702,6 +702,7 @@ function rMethod(){
 
 /* ---------- Acteurs : liste et fiche ---------- */
 function aMd(v){var b=v/1e9;return b>=1?(Math.round(b*10)/10).toString().replace(".",",")+" Md$":Math.round(v/1e6).toLocaleString(loc())+" M$"}
+function aMc(v,cur){var b=v/1e9;return(b>=1?(Math.round(b*10)/10).toLocaleString(loc()):Math.round(v/1e6).toLocaleString(loc()))+(b>=1?" Md ":" M ")+cur}
 function aSigned(x){if(x==null)return"";var v=Math.abs(x)>=10?Math.round(x):Math.round(x*10)/10;return(v>0?"+":v<0?"−":"")+String(Math.abs(v)).replace(".",",")+" %"}
 function aLink(u,t){return'<a href="'+esc(link(u))+'" target="_blank" rel="noopener">'+esc(t)+' ↗</a>'}
 function aById(id){return((S.acteurs&&S.acteurs.actors)||[]).filter(function(a){return a.id===id})[0]}
@@ -757,7 +758,7 @@ function aMarketCard(m){
    '<div class="sf">'+aLink(m.u,m.src)+'</div>'+(m.note?'<div class="fr"><span class="small">'+esc(m.note)+'</span></div>':'')+'</div>';
 }
 function aFinCards(a){
-  var f=a.fin||{},h="",q=f.quarter,nocote=/^(non cotée|huawei : non cotée)/i.test(a.bourse||"")?"Société non cotée : aucun résultat publié régulièrement.":"Pas de dépôt trimestriel exploitable auprès de la SEC pour cette société.";
+  var f=a.fin||{},h="",q=f.quarter,nocote=/^(non cotée|huawei : non cotée)/i.test(a.bourse||"")?"Société non cotée : aucun résultat publié régulièrement.":(/^cotée · (Corée|Taïwan|Allemagne|Hong Kong|Shanghai|Shenzhen)/i.test(a.bourse||"")?"Cotée hors des États-Unis : ses résultats ne sont pas déposés à la SEC, source en cours d'ajout.":"Pas de dépôt trimestriel exploitable auprès de la SEC pour cette société.");
   var none=function(t,why){return'<div class="share stat1"><h4>'+t+'</h4><div class="bigv mutev">Non disponible</div><div class="sm2">'+why+'</div></div>'};
   // 1. chiffre d'affaires du dernier trimestre
   if(q){
@@ -765,12 +766,20 @@ function aFinCards(a){
     h+='<div class="share stat1"><h4>Chiffre d\'affaires du trimestre</h4><div class="bigv">'+esc(aMd(q.value))+'</div><div class="sm2">'+esc(vs.join(" · ")||"Variation non disponible")+'</div>'+
      '<div class="sf">'+aLink(q.url,q.src)+(q.calc?' <span class="small">variations calculées</span>':'')+'</div><div class="fr"><span class="small">Trimestre clos le '+esc(fmtD(q.end))+'</span></div>'+
      (f.pending?'<div class="sm2" style="margin-top:6px">Des résultats plus récents sont publiés par communiqué ; ils seront ajoutés avec le dépôt SEC.</div>':'')+'</div>';
+  }else if(f.foreign&&f.foreign.revenue){
+    var fr=f.foreign.revenue;
+    h+='<div class="share stat1"><h4>Chiffre d\'affaires de l\'exercice</h4><div class="bigv">'+esc(aMc(fr.value,f.foreign.cur))+'</div><div class="sm2">Dernier exercice annuel publié, en devise d\'origine (aucune conversion en dollars).</div>'+
+     '<div class="sf">'+aLink(fr.url,"SEC ("+fr.form+")")+'</div><div class="fr"><span class="small">Exercice clos le '+esc(fmtD(fr.end))+'</span></div></div>';
   }else h+=none("Chiffre d'affaires du trimestre",nocote);
   // 2. investissement sur 12 mois
   if(f.capex){
     var st=(f.stakes||[]).map(function(x){return esc(x.label)+' : '+esc(aMd(x.value))+' <span class="small">('+(x.basis==="ttm"?"12 mois":"exercice clos le "+esc(fmtD(x.end)))+')</span>'}).join("<br>");
     h+='<div class="share stat1"><h4>Investissement sur 12 mois</h4><div class="bigv">'+esc(aMd(f.capex.value))+'</div><div class="sm2">Investissements en équipements (capex)'+(st?'<br><b>Participations et acquisitions</b><br>'+st:'')+'</div>'+
      '<div class="sf">'+aLink(f.capex.url,"SEC ("+f.capex.form+")")+'</div><div class="fr"><span class="small">'+(f.capex.basis==="ttm"?"12 mois":"Dernier exercice")+' clos le '+esc(fmtD(f.capex.end))+'</span></div></div>';
+  }else if(f.foreign&&f.foreign.capex){
+    var fc=f.foreign.capex;
+    h+='<div class="share stat1"><h4>Investissement de l\'exercice</h4><div class="bigv">'+esc(aMc(fc.value,f.foreign.cur))+'</div><div class="sm2">Investissements en équipements (capex), en devise d\'origine.</div>'+
+     '<div class="sf">'+aLink(fc.url,"SEC ("+fc.form+")")+'</div><div class="fr"><span class="small">Exercice clos le '+esc(fmtD(fc.end))+'</span></div></div>';
   }else h+=none("Investissement sur 12 mois",nocote);
   // 3. carnet de commandes
   var b=f.backlog;

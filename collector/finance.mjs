@@ -58,6 +58,7 @@ export const CASES_SCHEMA = {
 };
 
 const fmtMoney = (v) => { const a = Math.abs(v); return a >= 1e9 ? `${(v / 1e9).toFixed(1).replace(".", ",")} Md$` : `${Math.round(v / 1e6).toLocaleString("fr-FR")} M$`; };
+const fmtCur = (v, cur) => (Math.abs(v) >= 1e9 ? `${(v / 1e9).toFixed(1).replace(".", ",")} Md ${cur}` : `${Math.round(v / 1e6).toLocaleString("fr-FR")} M ${cur}`);
 const pct = (x) => `${x >= 0 ? "+" : "−"}${Math.abs(x).toFixed(1).replace(".", ",")} %`;
 const dFr = (d) => { const [y, m, j] = String(d).slice(0, 10).split("-"); return `${+j}/${+m}/${y}`; };
 
@@ -68,6 +69,9 @@ export function fundamentals(fin) {
   if (q?.value) out.push({ k: "f1", text: `Revenus du trimestre clos le ${dFr(q.end)} : ${fmtMoney(q.value)}${q.yoy != null ? ` (${pct(q.yoy)} sur un an${q.qoq != null ? `, ${pct(q.qoq)} sur le trimestre` : ""})` : ""}.`, url: q.url || "", src: q.src || "SEC" });
   if (fin?.ttm?.value) out.push({ k: "f2", text: `Revenus sur les douze derniers mois (au ${dFr(fin.ttm.end)}) : ${fmtMoney(fin.ttm.value)}.`, url: q?.url || "", src: "SEC" });
   if (fin?.capex?.value) out.push({ k: "f3", text: `Investissements (capex) sur douze mois (au ${dFr(fin.capex.end)}) : ${fmtMoney(fin.capex.value)}${fin.ttm?.value ? `, soit ${Math.round((fin.capex.value / fin.ttm.value) * 100)} % des revenus` : ""}.`, url: fin.capex.url || "", src: `SEC (${fin.capex.form || "dépôt"})` });
+  const fr = fin?.foreign;
+  if (fr?.revenue?.value) out.push({ k: "f4", text: `Revenus de l'exercice clos le ${dFr(fr.revenue.end)} : ${fmtCur(fr.revenue.value, fr.cur)} (dépôt annuel ${fr.revenue.form}, devise d'origine).`, url: fr.revenue.url || "", src: `SEC (${fr.revenue.form})` });
+  if (fr?.capex?.value) out.push({ k: "f5", text: `Investissements (capex) de l'exercice clos le ${dFr(fr.capex.end)} : ${fmtCur(fr.capex.value, fr.cur)}.`, url: fr.capex.url || "", src: `SEC (${fr.capex.form})` });
   return out;
 }
 

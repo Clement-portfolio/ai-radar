@@ -145,7 +145,12 @@ export function buildActeurs({ chain, feed, sec, releases = [], fiches = {}, now
   for (const o of by.values()) {
     const c = sy.get(o.id);
     const fin = {};
-    if (c) {
+    const cur = c && (c.revenue?.cur || c.capex?.cur);
+    const one = (m) => (m && m.value > 0 ? { value: m.value, basis: m.basis, end: m.end, form: m.form, url: m.url } : null);
+    if (cur) {
+      // émetteur étranger (20-F) : exercice annuel, devise locale, aucune conversion
+      fin.foreign = { cur, revenue: one(c.revenue), capex: one(c.capex) };
+    } else if (c) {
       const q = c.revenue?.quarters || [];
       const last = q[q.length - 1];
       if (last) {

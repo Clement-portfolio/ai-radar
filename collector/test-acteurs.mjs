@@ -35,4 +35,10 @@ const nv = doc.actors.find((a) => a.id === "nvidia");
 assert.equal(nv.fin.quarter.value > 1e11, true, "Nvidia : trimestre > 100 Md$");
 assert.equal(doc.actors.find((a) => a.id === "tsmc").clients_ranked, true);
 assert.equal(doc.actors.find((a) => a.id === "nvidia").clients_ranked, false, "Nvidia : ordre non publié");
+// émetteurs étrangers (20-F) : exercice annuel en devise d'origine, ni trimestre ni conversion en dollars
+for (const [id, cur] of [["tsmc", "TWD"], ["asml", "EUR"], ["alibaba", "CNY"]]) {
+  const f = doc.actors.find((a) => a.id === id).fin;
+  assert.equal(f.foreign.cur, cur, id + " : devise d'origine"); assert.ok(f.foreign.revenue.url && f.foreign.revenue.end, id + " : chiffre daté et sourcé");
+  assert.equal(f.quarter, undefined, id + " : pas de trimestre inventé"); assert.equal(f.ttm, undefined, id + " : pas de 12 mois converti");
+}
 console.log("test-acteurs OK");
