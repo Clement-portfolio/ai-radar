@@ -746,7 +746,7 @@ function aMarketCard(m){
    '<div class="sf">'+aLink(m.u,m.src)+'</div>'+(m.note?'<div class="fr"><span class="small">'+esc(m.note)+'</span></div>':'')+'</div>';
 }
 function aFinCards(a){
-  var f=a.fin||{},h="",q=f.quarter;
+  var f=a.fin||{},h="",q=f.quarter,nocote=/^(non cotée|huawei : non cotée)/i.test(a.bourse||"")?"Société non cotée : aucun résultat publié régulièrement.":"Pas de dépôt trimestriel exploitable auprès de la SEC pour cette société.";
   var none=function(t,why){return'<div class="share stat1"><h4>'+t+'</h4><div class="bigv mutev">Non disponible</div><div class="sm2">'+why+'</div></div>'};
   // 1. chiffre d'affaires du dernier trimestre
   if(q){
@@ -754,19 +754,25 @@ function aFinCards(a){
     h+='<div class="share stat1"><h4>Chiffre d\'affaires du trimestre</h4><div class="bigv">'+esc(aMd(q.value))+'</div><div class="sm2">'+esc(vs.join(" · ")||"Variation non disponible")+'</div>'+
      '<div class="sf">'+aLink(q.url,q.src)+(q.calc?' <span class="small">variations calculées</span>':'')+'</div><div class="fr"><span class="small">Trimestre clos le '+esc(fmtD(q.end))+'</span></div>'+
      (f.pending?'<div class="sm2" style="margin-top:6px">Des résultats plus récents sont publiés par communiqué ; ils seront ajoutés avec le dépôt SEC.</div>':'')+'</div>';
-  }else h+=none("Chiffre d'affaires du trimestre","Pas de dépôt trimestriel exploitable auprès de la SEC pour cette société.");
+  }else h+=none("Chiffre d'affaires du trimestre",nocote);
   // 2. investissement sur 12 mois
   if(f.capex){
     var st=(f.stakes||[]).map(function(x){return esc(x.label)+' : '+esc(aMd(x.value))+' <span class="small">('+(x.basis==="ttm"?"12 mois":"exercice clos le "+esc(fmtD(x.end)))+')</span>'}).join("<br>");
     h+='<div class="share stat1"><h4>Investissement sur 12 mois</h4><div class="bigv">'+esc(aMd(f.capex.value))+'</div><div class="sm2">Investissements en équipements (capex)'+(st?'<br><b>Participations et acquisitions</b><br>'+st:'')+'</div>'+
      '<div class="sf">'+aLink(f.capex.url,"SEC ("+f.capex.form+")")+'</div><div class="fr"><span class="small">'+(f.capex.basis==="ttm"?"12 mois":"Dernier exercice")+' clos le '+esc(fmtD(f.capex.end))+'</span></div></div>';
-  }else h+=none("Investissement sur 12 mois","Pas de dépôt trimestriel exploitable auprès de la SEC pour cette société.");
+  }else h+=none("Investissement sur 12 mois",nocote);
   // 3. carnet de commandes
   var b=f.backlog;
   if(b&&b.kind==="rpo")h+='<div class="share stat1"><h4>Carnet de commandes</h4><div class="bigv">'+esc(aMd(b.value))+'</div><div class="sm2">Contrats signés restant à facturer (RPO), déclarés à la SEC. Les commandes non contractualisées n\'y figurent pas.</div>'+
    '<div class="sf">'+aLink(b.url,"SEC ("+b.form+")")+'</div><div class="fr"><span class="small">Au '+esc(fmtD(b.end))+'</span></div></div>';
   else if(b)h+='<div class="share stat1"><h4>Carnet de commandes</h4><div class="bigv">'+esc(b.text)+'</div><div class="sm2">'+esc(b.label)+'</div><div class="sf">'+aLink(b.url,b.src)+'</div><div class="fr"><span class="small">'+esc(b.as_of)+'</span></div></div>';
   else h+=none("Carnet de commandes","Aucun carnet publié dans une source collectée.");
+  // 4. valorisation (capitalisation ou dernière levée), seulement si une source datée existe
+  var va=a.valuation;
+  h+=va?'<div class="share stat1"><h4>Valorisation</h4><div class="bigv">'+esc(va.v)+'</div><div class="sm2">'+esc(va.l)+'</div><div class="sf">'+aLink(va.u,va.src)+'</div><div class="fr"><span class="small">'+esc(va.as_of)+'</span></div></div>':none("Valorisation","Aucune valorisation sourcée collectée pour l'instant.");
+  // 5. mesure propre au métier : premier chiffre sourcé de l'infrastructure (GW, carnet de turbines, parts…)
+  var kp=(a.figs||[])[0];
+  h+=kp?'<div class="share stat1"><h4>Mesure clé du métier</h4><div class="bigv">'+esc(kp.v)+'</div><div class="sm2">'+esc(kp.l)+'</div><div class="sf">'+aLink(kp.u,kp.src)+'</div><div class="fr"><span class="small">'+esc(kp.as_of)+'</span></div></div>':none("Mesure clé du métier","Aucun chiffre propre au métier sourcé pour l'instant.");
   return h;
 }
 function aClients(a){
@@ -801,13 +807,13 @@ function coFiche(a,c,from){
   var en=isEn();
   var blocks=a.roles.map(function(r){return r.block}).filter(function(x,i,l){return l.indexOf(x)===i});
   var h=(from==="finance"?'<a class="back" href="#finance/entreprises">'+(en?'← Listed companies':'← Sociétés cotées')+'</a>':'<a class="back" href="#acteurs">← Tous les acteurs</a>')+'<h2 class="sec">'+esc(a.n)+'</h2>'+
-   '<p class="lede">'+esc(a.pays)+(a.rank?' · '+esc(a.rank.text)+' <span class="small">('+aLink(a.rank.u,a.rank.src)+(a.rank.as_of?', '+esc(a.rank.as_of):'')+')</span>':'')+'</p>'+
+   '<p class="lede">'+esc(AGN[aGroup(a)][en?1:0])+' · '+esc(a.pays)+' · '+esc(a.bourse||"statut boursier non disponible")+(a.rank?' · '+esc(a.rank.text)+' <span class="small">('+aLink(a.rank.u,a.rank.src)+(a.rank.as_of?', '+esc(a.rank.as_of):'')+')</span>':'')+'</p>'+
    '<div class="achips">'+blocks.map(function(b){return'<span class="chip">'+esc(b)+'</span>'}).join("")+'</div>'+
    (a.desc?'<p class="adesc">'+esc(a.desc)+'</p>':'');
   var ly=layersOf(a);
   if(ly.length)h+='<p class="small apile">Dans la pile : '+ly.map(function(l){return'<a href="#infrastructure/'+esc(l.id)+'">'+esc(l.name)+'</a>'}).join(" · ")+'</p>';
+  h+='<section class="tile">'+tHead('Position',en?'Against its competitors':'Face aux concurrents')+(a.markets&&a.markets.length?'<div class="cards3">'+a.markets.map(aMarketCard).join("")+'</div>':'<p class="empty">Aucune part de marché sourcée pour cet acteur.</p>')+'</section>';
   h+='<section class="tile">'+tHead('Chiffres clés',en?a.n+' in numbers':'Les chiffres de '+a.n)+'<div class="cards3">'+aFinCards(a)+'</div></section>';
-  h+='<section class="tile">'+tHead('Parts de marché',en?'Against its competitors':'Face aux concurrents')+(a.markets&&a.markets.length?'<div class="cards3">'+a.markets.map(aMarketCard).join("")+'</div>':'<p class="empty">Aucune part de marché sourcée pour cet acteur.</p>')+'</section>';
   h+='<section class="tile">'+tHead('Clients principaux',en?'Who buys from it':'Qui lui achète')+aClients(a)+'</section>';
   var an=a;
   if(c){
@@ -815,8 +821,10 @@ function coFiche(a,c,from){
     var seen={};(c.labels||[]).forEach(function(l){seen[l.url]=1});
     an=Object.assign({},a,{news:(a.news||[]).filter(function(n){return!seen[n.url]})});
   }
+  else h+='<section class="tile">'+tHead(en?'Scenarios':'Scénarios',en?'Bear, base and bull cases':'Cas baissier, de base et haussier')+'<p class="empty">Non disponible : les scénarios ne sont pas encore rédigés pour cette entreprise.</p></section>';
   if(!c||(an.news&&an.news.length))h+='<section class="tile">'+tHead('Actualités',c?(en?'Other recent news':'Autres nouvelles récentes'):(en?'Latest news':'Les dernières nouvelles'))+aNews(an)+'</section>';
   h+=aRivals(a);
+  if(from!=="finance"&&S.acteurs&&S.acteurs.generated_at)h+='<p class="small fupd">Fiche mise à jour '+esc(ago(S.acteurs.generated_at))+' ; chaque donnée porte sa date et sa source.</p>';
   return h+(c?fNote():'');
 }
 function aFiche(a){return coFiche(a,fById(a.id),"acteurs")}

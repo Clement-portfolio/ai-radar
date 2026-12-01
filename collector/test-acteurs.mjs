@@ -29,6 +29,8 @@ for (const a of doc.actors) {
   for (const c of a.clients || []) assert.ok(c.src && c.u, a.id + " : client sourcé");
   if (a.rank) assert.ok(a.rank.src && a.rank.u, a.id + " : rang sourcé");
 }
+for (const a of doc.actors) { if (a.valuation) assert.ok(a.valuation.src && a.valuation.u && a.valuation.as_of, a.id + " : valorisation sourcée et datée"); }
+assert.ok(doc.actors.filter((a) => a.bourse).length >= 45, "statut boursier renseigné pour presque toutes les fiches");
 const nv = doc.actors.find((a) => a.id === "nvidia");
 assert.equal(nv.fin.quarter.value > 1e11, true, "Nvidia : trimestre > 100 Md$");
 assert.equal(doc.actors.find((a) => a.id === "tsmc").clients_ranked, true);

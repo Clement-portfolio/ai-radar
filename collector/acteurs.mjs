@@ -177,6 +177,8 @@ export function buildActeurs({ chain, feed, sec, releases = [], fiches = {}, now
     if (!f) continue;
     if (f.desc) o.desc = f.desc;
     if (f.rank) o.rank = f.rank;
+    if (f.bourse) o.bourse = f.bourse;
+    if (f.valuation) o.valuation = f.valuation;
     if (Array.isArray(f.markets)) o.markets = [...f.markets.map((m) => ({ ...m, items: m.items.map((x) => ({ ...x, self: x.self ?? new RegExp("^" + esc(o.n) + "(?![\\p{L}\\p{N}])", "iu").test(x.n) })), calc: false, pct: (m.items.find((x) => x.self ?? new RegExp("^" + esc(o.n) + "(?![\\p{L}\\p{N}])", "iu").test(x.n)) || {}).v })), ...o.markets.filter((a) => !f.markets.some((m) => m.t === a.t))];
     if (Array.isArray(f.clients)) { o.clients = f.clients; o.clients_ranked = f.clients_ranked === true; if (f.clients_note) o.clients_note = f.clients_note; }
   }
