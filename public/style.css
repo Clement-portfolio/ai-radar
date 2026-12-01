@@ -1601,10 +1601,12 @@ body.fin .tile .frow.fffil .chip.fsd:not(.on) .tri.dn{fill:var(--neg)}
 .rvcols2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .rvcols3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:820px){.rvcols2,.rvcols3{grid-template-columns:minmax(0,1fr)}}
-.rvcard{display:flex;flex-direction:column}
-.rvcard h4{font:600 13px var(--ui,inherit);letter-spacing:.02em;text-transform:none;color:var(--mute);margin:0}
-.rvcard .rvsub{font-size:14px;color:var(--ink2);margin:2px 0 8px}
-.rvrow{display:flex;flex-direction:column;gap:2px;padding:14px 0;border-top:1px solid var(--hair)}
-.rvrow:first-of-type{border-top:0;padding-top:6px}
-.rvrow .rvn{font:600 26px/1.15 var(--display);letter-spacing:-.02em;color:var(--ink);text-decoration:none}
-.rvrow .rvp{font-size:14px;color:var(--mute)}
+.rvcard{display:flex;flex-direction:column;gap:10px}
+.rvcard h4{font:600 20px var(--display);letter-spacing:-.015em;text-transform:none;color:var(--ink);text-align:center;margin:0 0 6px}
+.rvbox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:12px 18px;border-radius:16px;background:var(--card);text-align:center;text-decoration:none;color:var(--ink)}
+.rvbox .rvn{font:600 24px/1.15 var(--display);letter-spacing:-.02em}
+.rvbox .rvp{font-size:14px;color:var(--mute)}
+
+/* fiche : barre de filtre plus proche du premier article, comme sur les autres pages */
+#v-acteurs .tile .frow.fffil,.tile .frow.fffil{margin-bottom:-14px}
+.cards3>.share.rvcard{display:flex;flex-direction:column;gap:10px;grid-row:auto;row-gap:10px}

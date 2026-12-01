@@ -817,7 +817,18 @@ function aBox(inner){return'<div class="cards3"><div class="share stat1 rwide">'
 function aClients(a){
   if(!a.clients||!a.clients.length)return aBox('<div class="bigv mutev">Non disponible</div><div class="sm2">Aucune source fiable collectée pour l\'instant.</div>');
   var li=a.clients.map(function(c,i){return'<li><span class="cn">'+(a.clients_ranked?'<b>'+(i+1)+'</b> ':'')+esc(c.n)+'</span>'+(c.v?'<span class="cv">'+esc(c.v)+'</span>':'')+(c.note?'<span class="small cnote">'+esc(c.note)+'</span>':'')+'<span class="small csrc">'+aLink(c.u,c.src)+'</span></li>'}).join("");
-  return aBox('<ul class="clist">'+li+'</ul>'+(a.clients_note?'<div class="sm2 cnote2">'+esc(a.clients_note)+'</div>':!a.clients_ranked?'<div class="sm2 cnote2">Ordre non publié par la société ou par la source.</div>':''));
+  var list=aBox('<ul class="clist">'+li+'</ul>'+(a.clients_note?'<div class="sm2 cnote2">'+esc(a.clients_note)+'</div>':!a.clients_ranked?'<div class="sm2 cnote2">Ordre non publié par la société ou par la source.</div>':''));
+  /* cercle de répartition : seulement si chaque client nommé a une part publiée sur la même base (ex. « 19 % du chiffre d'affaires 2025 ») */
+  var en=isEn(),pc=/^\s*(\d+(?:[.,]\d+)?)\s*%\s*(.*)$/,ok=a.clients_ranked&&a.clients.length>=2,segs=[],base=null,sum=0;
+  a.clients.forEach(function(c){var m=ok&&c.v&&pc.exec(c.v);if(!m){ok=false;return}var v=parseFloat(m[1].replace(",","."));if(base===null)base=m[2];else if(base!==m[2])ok=false;segs.push({label:c.n,pct:v});sum+=v});
+  if(!ok||sum>=100)return list;
+  var rest=Math.round((100-sum)*10)/10;
+  segs.push({label:en?"Other customers":"Autres clients",pct:rest});
+  var leg=segs.map(function(x,i){return'<li><i style="background:'+dcol(i,x.label)+'"></i><span>'+esc(x.label)+'</span><b>'+fmtPct(x.pct)+'</b></li>'}).join("");
+  var c0=a.clients[0],card='<div class="cards3"><div class="share rwide"><h4>'+(en?'Customer split':'Répartition des clients')+'</h4><div class="sm">'+esc(base.replace(/^du /,"Part du ").replace(/^de /,"Part de "))+'</div>'+
+   '<div class="sbody">'+donut(segs,segs[0].pct)+'<ul class="leg">'+leg+'</ul></div>'+
+   '<div class="sf">'+aLink(c0.u,c0.src)+'</div><div class="fr"><span class="small">'+(en?'“Other customers” is the remainder to 100 %, calculated.':'« Autres clients » : solde à 100 %, calculé.')+'</span></div></div></div>';
+  return card+list;
 }
 function aNews(a){
   if(!a.news||!a.news.length)return aBox('<div class="bigv mutev">Aucune</div><div class="sm2">Aucune actualité récente dans le fil.</div>');
@@ -836,21 +847,32 @@ function rvScore(m,r){
 }
 function aRivals(a){
   if(!a.rivals||!a.rivals.length)return"";
-  var en=isEn(),cards=a.rivals.map(function(r){
-    var rows=r.ids.map(function(id){
+  var en=isEn(),other=/^(autres?|others?)\b/i;
+  /* un encadré par bloc (Fabrication, Mémoire…) : deux marchés d'un même bloc sont réunis */
+  var blocks=[];
+  a.rivals.forEach(function(r){var b=blocks.filter(function(x){return x.block===r.block})[0];if(!b){b={block:r.block,subs:[],ids:[]};blocks.push(b)}b.subs.push(r);r.ids.forEach(function(id){if(b.ids.indexOf(id)<0)b.ids.push(id)})});
+  var cards=blocks.map(function(b){
+    var rows=b.ids.map(function(id,k){
       var o=aById(id);if(!o)return null;
-      var best=null,bs=-1;
-      (a.markets||[]).forEach(function(m){var me=rvFind(m.items,a,true),ot=rvFind(m.items,o,false);if(me&&ot){var sc=rvScore(m,r);if(sc>bs){bs=sc;best={me:me.v,v:ot.v}}}});
-      return{o:o,p:best};
+      var tags=[],top=-1;
+      b.subs.forEach(function(r){
+        if(r.ids.indexOf(id)<0)return;
+        var best=null,bs=-1;
+        (a.markets||[]).forEach(function(m){var me=rvFind(m.items,a,true),ot=rvFind(m.items,o,false);if(me&&ot){var sc=rvScore(m,r);if(sc>bs){bs=sc;best={v:ot.v,lead:m.items.every(function(x){return x===ot||other.test(x.n)||x.v<ot.v})}}}});
+        if(!best)return;
+        if(best.v>top)top=best.v;
+        /* « n°1 » seulement quand c'est le concurrent qui est premier ; rien si l'acteur lui-même est premier */
+        if(best.lead)tags.push((en?'No. 1 ':'n°1 ')+r.sub.split(" (")[0]);
+      });
+      return{o:o,v:top,k:k,tags:tags};
     }).filter(Boolean);
-    rows.sort(function(x,y){return(y.p?y.p.v:-1)-(x.p?x.p.v:-1)});
+    rows.sort(function(x,y){return(y.v-x.v)||(x.k-y.k)});
     var body=rows.map(function(x){
-      var line=x.p?fmtPct(x.p.v)+' · '+(x.p.v>x.p.me?(en?'ahead of ':'devant ')+esc(a.n):x.p.v<x.p.me?(en?'behind ':'derrière ')+esc(a.n):(en?'level with ':'à égalité avec ')+esc(a.n)):'';
-      return'<div class="rvrow"><a class="rvn" href="#acteurs/'+esc(x.o.id)+'">'+esc(x.o.n)+'</a>'+(line?'<span class="rvp">'+line+'</span>':'')+'</div>';
+      return'<a class="rvbox" href="#acteurs/'+esc(x.o.id)+'"><span class="rvn">'+esc(x.o.n)+'</span>'+(x.tags.length?'<span class="rvp">'+esc(x.tags.join(" · "))+'</span>':'')+'</a>';
     }).join("");
-    return'<div class="share stat1 rvcard"><h4>'+esc(r.block)+'</h4><div class="sm2 rvsub">'+esc(r.sub)+'</div>'+body+'</div>';
+    return'<div class="share stat1 rvcard"><h4>'+esc(b.block)+'</h4>'+body+'</div>';
   }).join("");
-  return'<section class="tile">'+tHead(en?'Competitors':'Concurrents',en?'Who it faces':'Qui il affronte')+'<div class="cards3 rvcols'+a.rivals.length+'">'+cards+'</div></section>';
+  return'<section class="tile">'+tHead(en?'Competitors':'Concurrents',en?'Who it faces':'Qui il affronte')+'<div class="cards3 rvcols'+blocks.length+'">'+cards+'</div></section>';
 }
 /* fiche unique d'une société : profil (chiffres, parts de marché, clients) et, si elle est cotée, où penche l'actualité (scénarios, évolution, articles libellés) */
 function fCoBlocks(c){
