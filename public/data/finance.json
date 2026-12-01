@@ -1,6 +1,6 @@
 {
  "v": 1,
- "generated_at": "2026-12-01T13:03:18.353Z",
+ "generated_at": "2026-12-01T13:53:56.669Z",
  "note": "Scénarios et libellés rédigés par IA à partir de sources citées ; ce ne sont ni des prévisions ni un conseil en investissement.",
  "companies": [
   {
@@ -50,6 +50,19 @@
     }
    ],
    "labels": [
+    {
+     "id": "04145de0873f",
+     "ts": "2026-12-01T13:20:11.000Z",
+     "title": "Megaspeed révèle 13,3 milliards de dollars de contrats de puces IA Nvidia, incluant une unité d'Alibaba",
+     "title_en": "Megaspeed records show $13.3B in Nvidia AI chip deals, including with Alibaba unit",
+     "source": "Quartz",
+     "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBvenlDbkI5NjJBQnZZeDE2THBNOGZGb3pIX2RTOHBqbS16b1EyVjEzRGxVVGV4MDNHV1dZY0VyN1ZPdDBpODIzaVcxZEE2em1EaUVUaVNLQ19POUFXSWEwVGdwX2o4cUxkcDFSRnVvZEVnNDg?oc=5",
+     "stance": "neutre",
+     "scope": "secteur",
+     "main": false,
+     "lv": 2,
+     "why": "Megaspeed annonce d'importants contrats de puces Nvidia incluant des unites liees a Alibaba."
+    },
     {
      "id": "75e09e383b86",
      "ts": "2026-12-01T08:30:21.000Z",
@@ -121,7 +134,8 @@
     "7d976e3e3161": 1,
     "6e284b763f46": 1,
     "a73307f36646": 1,
-    "0b3c3350d0b4": 1
+    "0b3c3350d0b4": 1,
+    "04145de0873f": 1
    },
    "cases": {
     "at": "2026-12-01T12:50:08.654Z",
@@ -2843,12 +2857,12 @@
    "n": "Cisco",
    "c": "US",
    "tone": {
-    "haussier": 0,
+    "haussier": 1,
     "neutre": 2,
     "baissier": 0,
-    "n": 2,
-    "net": 0,
-    "label": "peu d'articles"
+    "n": 3,
+    "net": 0.33,
+    "label": "haussière"
    },
    "trend": [
     {
@@ -2870,10 +2884,10 @@
      "n": 0
     },
     {
-     "haussier": 0,
+     "haussier": 1,
      "neutre": 2,
      "baissier": 0,
-     "n": 2
+     "n": 3
     }
    ],
    "fund": [
@@ -2897,6 +2911,19 @@
     }
    ],
    "labels": [
+    {
+     "id": "b506a011c97c",
+     "ts": "2026-12-01T13:49:46.000Z",
+     "title": "Cisco AI Defense obtient l'évaluation FedRAMP Class C",
+     "title_en": "Cisco AI Defense Completes FedRAMP Class C Assessment",
+     "source": "Cisco Blogs",
+     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNSUFfQUd4cGxrMVJrZlhLRDNWSlhUZUVWQ2dydVBlVU5FaExlMmhQOGFpR3JWdkNGaFg0VEtHNC1pbEhBUTdDT2NoZWtCU3RORnd2bVh1SHIxNXVXNUhxMzFNLVN6RkNFZXJlMktMU1NrNF9QVjN6Tk1GeENDd0hSRG9PM0s3aDg?oc=5",
+     "stance": "haussier",
+     "scope": "societe",
+     "main": true,
+     "lv": 2,
+     "why": "La solution de defense IA de Cisco obtient la certification FedRAMP Class C pour le secteur public."
+    },
     {
      "id": "41d0163b2f7a",
      "ts": "2026-12-01T11:36:41.000Z",
@@ -2926,9 +2953,50 @@
    ],
    "tries": {
     "1997e06493aa": 2,
-    "41d0163b2f7a": 1
+    "41d0163b2f7a": 1,
+    "b506a011c97c": 1
    },
-   "cases": null
+   "cases": {
+    "at": "2026-12-01T13:53:56.669Z",
+    "bear": [
+     {
+      "t": "Les investissements sur douze mois s'élèvent à 1,6 milliard de dollars, représentant 2 % des revenus.",
+      "ref": "f3"
+     }
+    ],
+    "base": [
+     {
+      "t": "Les revenus du trimestre clos le 24 octobre 2026 atteignent 18,5 milliards de dollars.",
+      "ref": "f1"
+     }
+    ],
+    "bull": [
+     {
+      "t": "La solution Cisco AI Defense obtient l'évaluation FedRAMP Class C pour le secteur public.",
+      "ref": "n1"
+     }
+    ],
+    "ids": [
+     "b506a011c97c",
+     "41d0163b2f7a",
+     "1997e06493aa"
+    ],
+    "refs": [
+     [
+      "n1",
+      "b506a011c97c"
+     ],
+     [
+      "n2",
+      "41d0163b2f7a"
+     ],
+     [
+      "n3",
+      "1997e06493aa"
+     ]
+    ],
+    "sig": "[[\"Revenus du trimestre clos le 24/10/2026 : 18,5 Md$ (+24,4 % sur un an, +7,3 % sur le trimestre).\",\"Revenus sur les douze derniers mois (au 24/10/2026) : 67,0 Md$.\",\"Investissements (capex) sur douze mois (au 24/10/2026) : 1,6 Md$, soit 2 % des revenus.\"],[\"b506a011c97c\",\"41d0163b2f7a\",\"1997e06493aa\"]]"
+   }
   },
   {
    "id": "coherent",
@@ -5530,11 +5598,11 @@
    "n": "Nvidia",
    "c": "US",
    "tone": {
-    "haussier": 1,
+    "haussier": 2,
     "neutre": 37,
     "baissier": 1,
-    "n": 39,
-    "net": 0,
+    "n": 40,
+    "net": 0.03,
     "label": "mitigée"
    },
    "trend": [
@@ -5557,10 +5625,10 @@
      "n": 0
     },
     {
-     "haussier": 1,
+     "haussier": 2,
      "neutre": 37,
      "baissier": 1,
-     "n": 39
+     "n": 40
     }
    ],
    "fund": [
@@ -5584,6 +5652,58 @@
     }
    ],
    "labels": [
+    {
+     "id": "7ea980587052",
+     "ts": "2026-12-01T13:30:00.000Z",
+     "title": "Trump force Nvidia à réintégrer Jensen Huang",
+     "title_en": "Make socialism great again: Trump makes Nvidia reinstate Jensen Huang",
+     "source": "The Hill",
+     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOdkdpN3FJQk9CTU0tVUhDbWJfSEQxVmJWVGxwRXF0RFU4TVVodzVPYkE3WFFINmF1UnZLUVZKeERJSWliMzUxREc5LTZqSVB3LWVBLW90b0NRc2QxalhKQW5LRkVsdlVaT3VMaTRMbnY4T19UdWZ5SGJ3eGlVdHNFa2Vrby10MzFjTHfSAY8BQVVfeXFMTk1NdXZMaHdEbjVSb0FXMmdaZFhCN0lCMDNMc09ULWg3S1BQcW9RR2VLZU9MejQ3cGhrWGQtM1Y4VjJ0SlliVDNOVDFDZmdpazdBWmVSa3A3NnR6Xzk0TVhmOGpfRzRGX29ORy1uV0Z3ZWZscU9sTk84aVpKMWI1dkk4SUNYU3lzRklnelEtakk?oc=5",
+     "stance": "neutre",
+     "scope": "societe",
+     "main": true,
+     "lv": 2,
+     "why": "Le president intervient pour imposer le retour du dirigeant a la tete de Nvidia."
+    },
+    {
+     "id": "5fe13f67472f",
+     "ts": "2026-12-01T13:23:55.000Z",
+     "title": "Nvidia exige que les entreprises étrangères de cloud IA utilisent un logiciel de suivi de puces",
+     "title_en": "Nvidia exige que les entreprises étrangères de cloud IA utilisent un logiciel de suivi de puces.",
+     "source": "Quartz en Français",
+     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxONG5kSk9oMDZRR09qcHR2OUxGeGhibzhKRU1SRWVhSGp2SVI5UUVMcF83dmlyVEZELU50MldxVGR6UU9wUGw3ZER4bThadTdfMzkyUDJfYlhzWW81S2dWeHd4WjU2MktONm4xU1JIc0ZSdkNVa2hGSFZiMnRmbUpaQ1FzQ0NTUQ?oc=5",
+     "stance": "neutre",
+     "scope": "societe",
+     "main": true,
+     "lv": 2,
+     "why": "Nvidia impose un logiciel de suivi a ses clients cloud etrangers pour surveiller l'usage de ses puces."
+    },
+    {
+     "id": "04145de0873f",
+     "ts": "2026-12-01T13:20:11.000Z",
+     "title": "Megaspeed révèle 13,3 milliards de dollars de contrats de puces IA Nvidia, incluant une unité d'Alibaba",
+     "title_en": "Megaspeed records show $13.3B in Nvidia AI chip deals, including with Alibaba unit",
+     "source": "Quartz",
+     "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBvenlDbkI5NjJBQnZZeDE2THBNOGZGb3pIX2RTOHBqbS16b1EyVjEzRGxVVGV4MDNHV1dZY0VyN1ZPdDBpODIzaVcxZEE2em1EaUVUaVNLQ19POUFXSWEwVGdwX2o4cUxkcDFSRnVvZEVnNDg?oc=5",
+     "stance": "haussier",
+     "scope": "societe",
+     "main": true,
+     "lv": 2,
+     "why": "Megaspeed annonce des contrats de puces Nvidia pour 13,3 milliards de dollars incluant des clients lies a Alibaba."
+    },
+    {
+     "id": "0dc4dcf82ec2",
+     "ts": "2026-12-01T13:10:41.000Z",
+     "title": "Nvidia en baisse de 37 % par rapport à son sommet. L'histoire indique ce qui suit.",
+     "title_en": "Nvidia Is Down 37% From Its High. History Says This Is What Happens Next.",
+     "source": "The Globe and Mail",
+     "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNUS16RHlBYkJOUVRHb1dDRDJWeDdWMlIxSnM3YUk4VnYxY2RsYm5neW1ZR3NWcnljdUJ0cjdLS2V6WXJhQ2VhNjdWc1lVN2xVMkVYVHdyYVVYVFFaY054NERXeDU1Wk16ZlhPNlBETGxjNVgybUJRMWZRSlN2bHozWHI4TXBjT2k4V1F2b2R0dzcwMHhPSVRyM1NnWW9sUjV4ank0VXVfWU04eVk4M2ZvZnd0MUdldFJDcVVMTG5uYmtKS3JUUFc1ZHVrQkRzRkY2WkNvd2dUSjJxT05wM0g0RFJyM0xYbjB6WWVzUg?oc=5",
+     "stance": "neutre",
+     "scope": "societe",
+     "main": true,
+     "lv": 2,
+     "why": "Analyse de la chute boursiere de Nvidia et des perspectives historiques sans fait nouveau."
+    },
     {
      "id": "be2e19009333",
      "ts": "2026-12-01T12:00:00.000Z",
@@ -6051,67 +6171,11 @@
      "main": true,
      "lv": 2,
      "why": "Nvidia renforce ses mesures de contrôle des exportations suite à un scandale lié à la sécurité nationale."
-    },
-    {
-     "id": "e08e88bf7acc",
-     "ts": "2026-11-30T16:01:13.000Z",
-     "title": "Nvidia renforce les contrôles à l'exportation de puces d'IA alors que Jensen Huang se rend au Congrès",
-     "title_en": "Nvidia strengthens AI chip export controls as Jensen Huang heads to Congress",
-     "source": "CNBC Tech",
-     "url": "https://www.cnbc.com/2026/11/30/nvidia-ai-chip-export-controls-jensen-huang.html",
-     "stance": "neutre",
-     "scope": "societe",
-     "main": true,
-     "lv": 2,
-     "why": "Nvidia élargit ses garanties de sécurité avant la visite de son PDG au Congrès."
-    },
-    {
-     "id": "4277c84a0824",
-     "ts": "2026-11-30T15:57:30.000Z",
-     "title": "Nvidia va élargir sa conformité en matière de sécurité nationale et de contrôle des exportations",
-     "title_en": "Nvidia to Expand National Security, Export Control Compliance",
-     "source": "Bloomberg",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOcG1iOWh5YVFLZEVqNk0tcGE0MWduTWxma3hXMDFsVVROME5MQ0xYc3c0VVhkNlhLNnUwZlVSMVhtUjYzaHFOMFdlRWtUa2JNdU13UXl5eHBSbmY4ZHBNcDItUE1fdExZRUZFSjFYZnZMZXRXTG90eGY4NEtNVUE2b29RZlAtcmtOTlZnal83WEtOSEd6bDhkdkhaX0k2M1VOZzQxMER6b3dmai0xY3o5Ng?oc=5",
-     "stance": "neutre",
-     "scope": "societe",
-     "main": true,
-     "lv": 2,
-     "why": "Nvidia annonce l'extension de ses programmes de conformité à l'exportation."
-    },
-    {
-     "id": "e8e8e75816ef",
-     "ts": "2026-11-30T15:45:19.000Z",
-     "title": "Gigabyte affirme qu'un serveur Nvidia signalé en Chine a été expédié en Malaisie",
-     "title_en": "Taiwan’s Gigabyte says Nvidia server reportedly in China was shipped to Malaysia",
-     "source": "TechCrunch IA",
-     "url": "https://techcrunch.com/2026/11/30/taiwans-gigabyte-says-nvidia-server-reportedly-in-china-was-shipped-to-malaysia/",
-     "stance": "neutre",
-     "scope": "societe",
-     "main": true,
-     "lv": 2,
-     "why": "Gigabyte indique qu'un serveur Nvidia retrouvé en Chine provenait de Malaisie."
-    },
-    {
-     "id": "65b0f803ce52",
-     "ts": "2026-11-30T15:43:53.000Z",
-     "title": "Nvidia révise les contrôles à l'exportation avant le témoignage de Jensen Huang",
-     "title_en": "Nvidia révise les contrôles à l'exportation avant le témoignage de Jensen Huang",
-     "source": "Quartz en Français",
-     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNQ19aY0o4Z2dSdEhqRDNoSGdXdF81eGVvYXZ3ekI2Y1JUVFZTZnlRUUhVZDVrWjZqcFMxYXdMWHNJMnZROGpKRnNEZEhxRGpzN2JycjhQQkxGRmVIaVFCMENUZXJ5Nk5mYkpNaWJ2OURvYTc2R3BlRV9jdmE3eVMtdVhEY2lXcGM2djNJ?oc=5",
-     "stance": "neutre",
-     "scope": "societe",
-     "main": true,
-     "lv": 2,
-     "why": "Nvidia ajuste ses politiques de contrôle avant l'audition de Jensen Huang."
     }
    ],
    "tries": {
     "16cce5f2ac5b": 1,
     "5eff7363b9a0": 1,
-    "e08e88bf7acc": 1,
-    "4277c84a0824": 1,
-    "e8e8e75816ef": 1,
-    "65b0f803ce52": 1,
     "6a419c11452f": 1,
     "f74caba8df18": 1,
     "5c72ff1b9688": 1,
@@ -6145,7 +6209,11 @@
     "06215a81941c": 1,
     "364c84f35ba5": 1,
     "c20c2f3154d9": 1,
-    "0542e90a1769": 1
+    "0542e90a1769": 1,
+    "7ea980587052": 1,
+    "5fe13f67472f": 1,
+    "04145de0873f": 1,
+    "0dc4dcf82ec2": 1
    },
    "cases": {
     "at": "2026-12-01T11:34:03.345Z",
@@ -8053,6 +8121,30 @@
  ],
  "general": [
   {
+   "id": "b1fc70c7b165",
+   "ts": "2026-12-01T13:21:32.000Z",
+   "title": "Le régulateur britannique exhorte les banques à se préparer aux risques cryptographiques liés à l'IA",
+   "title_en": "UK watchdog urges banks to prepare for AI-driven cryptography risks",
+   "source": "CNA",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQejlzZkU5SDlpcGtGRTZDWkxKUHhoMGZuMi1RTE45TG1tODYwS2dkSGRpQXp0TGEtUGg0dkczczB3bW5ZNGlWT1gtci1DRXViMDFabHA3VS1jSFFMVUU0UlkwMHEyVE9UWnF3UXV0cEVFQjJMS0lWNFM0MTN2OEFoQ1NNUGI0cWt0MkpIb0Jvb1JEaHhWQnZ6TEtxOVY2bUZVTVpLbURBNTdIQ1lNeXc?oc=5",
+   "stance": "neutre",
+   "scope": "secteur",
+   "lv": 2,
+   "why": "Les autorités demandent aux banques d'anticiper les menaces de l'IA sur la cryptographie sans fait nouveau sur l'infrastructure."
+  },
+  {
+   "id": "144ef806aedb",
+   "ts": "2026-12-01T13:01:00.000Z",
+   "title": "انحسار الذكاء الاصطناعي يكبد عمالقة التعدين نصف تريليون دولار",
+   "title_en": "AI Slump Costs Mining Giants Half a Trillion Dollars",
+   "source": "العربية",
+   "url": "https://news.google.com/rss/articles/CBMilwVBVV95cUxOelZkVEFDMXU0Nm5rUUVISHhHTFZteGF0SHlOS2FjM0ZHSGtJQTcwcmxsYml3MTRCM2h1U3ZQWjlWNEE5d1dGeTFfNC1WMm54X05vaGg5NGxtMTdCSW5CNHc5MmRCaDZtZnloNGk4YnNqWEltS1N5Uno2LUtMS1lvcm1kTVlXUTVqWENHME9DQWU1ak1NN3lyYnU1aEgwbUkzNDNpb2MxZ2ItcVEwYmV1b05rdFFYbzJvZ2tIV3NSbHZHZVRkYU1lMm9kT0s2UHhUbGdfX1hOeDhJNmVlR0xFN1FFQXlGWG0tTG9hN0llOW5vSUU4Q3RYc3BSakhtekN5aExpMlpEZXJKRm1WN2hGenBIT0xSSUpPSDB0dmIyblJFMUM5RnBzaVFRbWNmQmZqSk1ZUmsxdFl2aTlQQ3Y3b0IwbkV1UmlxTHlBMVU0dFk0c3VwYWZoNU9UaHlUUnA4YTVBVmJkVTRBZjJ1bS1ZNERKQ1oxcVRfSmpMUXRLeEFCcUZWRG50d3RuM1lLdkx3aGNxUkU5UjlqamJITzdIbFVrY0E3MEYzc1BKZTUxdF9HZXVQTkpKYWR2RDc1NEYtRGM2WW9zQVlldVZVVHNKTmxwdnlrMlg3cVVURUF2YV8yaTR6TGtqM25pNjBya0lTSzc1YWxPUlp3OWtHal9RZlR2akdOTVZiZS1HekJ2Z3h6VnpBRkU1NDh0bXcteHJDYzdHb2hyeDZMLWlCZERMS1FOWnJUR2hOSmc3WGFZNWo3WnZacjlpRjUteW1Qei10R05hblFoazJqTTFGSzMtMUVyVGFkcVl4Q1p4Z0tWcnVTV0dNSnFWZW5qbERnOG92ZThIX1JWWUkwNU1wcGlucVAycUVhdjjSAZcFQVVfeXFMTnpWZFRBQzF1NDZua1FFSEh4R0xWbXhhdEh5TkthYzNGR0hrSUE3MHJsbGJpdzE0QjNodVN2UFo5VjRBOXdXRnkxXzQtVjJueF9Ob2hoOTRsbTE3QkluQjR3OTJkQmg2bWZ5aDRpOGJzalhJbUtTeVJ6Ni1LTEtZb3JtZE1ZV1E1alhDRzBPQ0FlNWpNTTd5cmJ1NWhIMG1JMzQzaW9jMWdiLXFRMGJldW9Oa3RRWG8yb2drSFdzUmx2R2VUZGFNZTJvZE9LNlB4VGxnX19YTng4STZlZUdMRTdRRUF5RlhtLUxvYTdJZTlub0lFOEN0WHNwUmpIbXpDeWhMaTJaRGVySkZtVjdoRnpwSE9MUklKT0gwdHZiMm5SRTFDOUZwc2lRUW1jZkJmakpNWVJrMXRZdmk5UEN2N29CMG5FdVJpcUx5QTFVNHRZNHN1cGFmaDVPVGh5VFJwOGE1QVZiZFU0QWYydW0tWTRESkNaMXFUX0pqTFF0S3hBQnFGVkRudHd0bjNZS3ZMd2hjcVJFOVI5ampiSE83SGxVa2NBNzBGM3NQSmU1MXRfR2V1UE5KSmFkdkQ3NTRGLURjNllvc0FZZXVWVVRzSk5scHZ5azJYN3FVVEVBdmFfMmk0ekxrajNuaTYwcmtJU0s3NWFsT1JadzlrR2pfUWZUdmpHTk1WYmUtR3pCdmd4elZ6QUZFNTQ4dG13LXhyQ2M3R29ocng2TC1pQmRETEtRTlpyVEdoTkpnN1hhWTVqN1p2WnI5aUY1LXltUHotdEdOYW5RaGsyak0xRkszLTFFclRhZHFZeENaeGdLVnJ1U1dHTUpxVmVuamxEZzhvdmU4SF9SVllJMDVNcHBpbnFQMnFFYXY4?oc=5",
+   "stance": "neutre",
+   "scope": "secteur",
+   "lv": 2,
+   "why": "Article sans résumé ni détails exploitables pour l'industrie."
+  },
+  {
    "id": "4bfb4ab2c58f",
    "ts": "2026-12-01T12:59:11.000Z",
    "title": "Valve annule le Next Fest de février 2027 sur Steam face à un déluge de jeux générés par IA",
@@ -8137,6 +8229,18 @@
    "why": "Une juge américaine interdit l'usage de l'intelligence artificielle par les avocats."
   },
   {
+   "id": "3cf42dddf87a",
+   "ts": "2026-12-01T12:00:00.000Z",
+   "title": "La startup de navigateur IA Kernel lève 60 millions de dollars",
+   "title_en": "Exclusive / AI browser startup Kernel raises $60M",
+   "source": "Semafor",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPQWR4UmluN29GTFU1ZHVneEZJQzgycFZQVnBFZHI0Qms1ZUlVcEZ5Q2szRnY4TnQwdkFNdktMVTQ0R2FMM2YyMWZYc1NTOGI2eklvSnMxMEVmVFZHQVpTMUFyRHZXUEk3RnI5WUl1blFtSlFBM0VHSWpxWlBBcy1HaDBYZVEzQQ?oc=5",
+   "stance": "haussier",
+   "scope": "secteur",
+   "lv": 2,
+   "why": "Kernel obtient un financement de 60 millions de dollars pour son navigateur basé sur l'IA."
+  },
+  {
    "id": "e3799d680cee",
    "ts": "2026-12-01T11:57:53.000Z",
    "title": "Les actions des puces IA chinoises bondissent alors que les restrictions à l'exportation américaines stimulent la demande d'alternatives nationales",
@@ -8171,6 +8275,18 @@
    "scope": "secteur",
    "lv": 2,
    "why": "Valve annule son événement en raison d'une surcharge de soumissions de jeux générés par IA."
+  },
+  {
+   "id": "15b6d8af42f8",
+   "ts": "2026-12-01T11:46:22.000Z",
+   "title": "Les craintes liées à l'IA augmentent le coût de l'assurance sur la dette des entreprises technologiques",
+   "title_en": "AI Fears Raise the Cost of Insurance on Tech Corporate Debt",
+   "source": "الشرق الأوسط",
+   "url": "https://news.google.com/rss/articles/CBMi5gRBVV95cUxOWUpFQXhvYWhHMGFudklPRFpLT0NSZFo3eHV0YmJrX0JSMFJkb2Z3b2RqbC1pMFNCSFZNZThSYVNhM2VpVnhWc0s2S3hJVE03dkxHdVphT3l6WHZLLWw4RTRiRl9jeU9wdk40TnhFTnhmMVhVcnZFMkVqYlBLeF8ycWt2RWV5NDdUZXRlM3RWWE1TcmxiWjZ1N1huOV9PT00zeE93Si1FcHlJaWVFOWNxcUdlc1ZrMS1kWHBheWc0SXNYbGhSdjdJQVBjaV90WUFuSFlaaUthWXFIMzFNMXJ3OHdxMDlBRjAyMlNXZUhrWTF2c0QyYWUwOHJZQjVTRWhkNHB6NTVOOTI5MUstYUVacml4SUk4YXFWVmwxQXByaXJ3OHZGVGJNb2lYV3FIRFJhR1RmX1Zvcm4xSlRPTXVUWVFTaWZhUndoQ1dPcE1zaWkzZTFOemNJRXNWZmdzRVVxUHI4WW5yS2ZrRUs1OXFScnJRckt1ZndiNkNUWDBvTlhGWDVMTmc5ZzZRcVdtSzkzMXZadmhTRzFQWWVkWVBxVmxfeE80aVpNeWtTMjhLbzNURUluTUFpYzd3UkxHeGQ1aTRyYXZ2Y0hDWGxMV3VBUDc0eDBqdERrVEtpX0JIZWxOQjYxbmcteDFQclF1V1dOaHlRaXFCczBXOWh5MHJmdXJic0VKRWM2d3VNNzQyeGJrSXRyTTZHNTNObDZjR1dWZWxuT3d0YlpXQWlYQlZWb1VuLVVSTXVwQ0dRUVN1QmdRX3preUxKd2RrazlrbTFNY0JIS1VuMW9sN2N1XzZLOU53dzBJdw?oc=5",
+   "stance": "baissier",
+   "scope": "secteur",
+   "lv": 2,
+   "why": "L'incertitude autour de l'IA accroît les primes de risque sur la dette des entreprises technologiques."
   },
   {
    "id": "8def52884b8c",
@@ -8269,6 +8385,30 @@
    "why": "La Chine investit massivement dans les puces optiques pour ses centres de données malgré les menaces."
   },
   {
+   "id": "bcda3dbe0348",
+   "ts": "2026-12-01T10:00:52.000Z",
+   "title": "NVIDIA fait progresser les réseaux sans fil en tant que plateformes pour l'IA physique",
+   "title_en": "NVIDIA Advances Wireless Networks as Platforms for Physical AI",
+   "source": "NVIDIA blog",
+   "url": "https://blogs.nvidia.com/blog/wireless-networks-physical-ai/",
+   "stance": "neutre",
+   "scope": "secteur",
+   "lv": 2,
+   "why": "Nvidia lance un portefeuille open source pour les réseaux sans fil et l'IA physique."
+  },
+  {
+   "id": "d1e5c84e59e9",
+   "ts": "2026-12-01T10:00:47.000Z",
+   "title": "NVIDIA GeoNeMo aide les développeurs à créer des agents pour accélérer l'intelligence géospatiale de la Terre à l'orbite",
+   "title_en": "NVIDIA GeoNeMo Helps Developers Build Agents to Speed Geospatial Intelligence from Earth to Orbit",
+   "source": "NVIDIA blog",
+   "url": "https://blogs.nvidia.com/blog/geonemo-open-toolkit/",
+   "stance": "neutre",
+   "scope": "secteur",
+   "lv": 2,
+   "why": "Nvidia lance un kit d'outils pour créer des modèles géospatiaux et analyser les données satellites."
+  },
+  {
    "id": "8e2398de5605",
    "ts": "2026-12-01T10:00:43.000Z",
    "title": "FIREPOWER : les nouvelles demandes SAFE atteignent 10 milliards d'euros",
@@ -8279,6 +8419,30 @@
    "scope": "macro",
    "lv": 2,
    "why": "Les demandes de financement pour le programme SAFE atteignent 10 milliards d'euros pour l'IA militaire."
+  },
+  {
+   "id": "980f5a534700",
+   "ts": "2026-12-01T10:00:31.000Z",
+   "title": "NVIDIA étend ses travaux sur la mission Genesis avec une nouvelle technologie de fusion pour faire progresser la découverte de nouvelles sources d'énergie",
+   "title_en": "NVIDIA Expands Its Genesis Mission Work With New Fusion Technology to Advance Discovery of New Energy Sources",
+   "source": "NVIDIA blog",
+   "url": "https://blogs.nvidia.com/blog/genesis-mission-fusion-research/",
+   "stance": "neutre",
+   "scope": "secteur",
+   "lv": 2,
+   "why": "Nvidia introduit une bibliothèque CUDA-X pour simuler la fusion nucléaire."
+  },
+  {
+   "id": "29773c990f06",
+   "ts": "2026-12-01T10:00:26.000Z",
+   "title": "Les patients se rapprochent de meilleurs traitements alors que NVIDIA et les leaders de la santé accélèrent la recherche",
+   "title_en": "Patients Move Closer to Better Treatments as NVIDIA and Healthcare Leaders Speed Research",
+   "source": "NVIDIA blog",
+   "url": "https://blogs.nvidia.com/blog/healthcare-leaders-patients-better-treatments-speed-research/",
+   "stance": "neutre",
+   "scope": "secteur",
+   "lv": 2,
+   "why": "Nvidia collabore avec des acteurs de la santé pour utiliser l'IA dans la recherche biomédicale."
   },
   {
    "id": "8048c6442552",
@@ -8919,98 +9083,58 @@
   {
    "id": "3c6ef81fdf7c",
    "ts": "2026-12-01T04:19:38.000Z",
-   "title": "OpenHarmony, issu de Huawei, veut être l'Android des robots ; RoboOH 2.0 et M-Robots testent l'emprise de ROS",
-   "title_en": "Huawei-rooted OpenHarmony wants to be Android of robots; RoboOH 2.0, M-Robots test ROS's grip",
-   "source": "Digitimes",
-   "url": "https://www.digitimes.com/news/a20261201VL208/huawei-openharmony-robot-operating-system.html",
    "stance": "neutre",
    "scope": "secteur",
-   "lv": 2,
-   "why": "La communauté OpenHarmony lance un système d'exploitation pour l'IA incarnée visant les standards actuels."
+   "lv": 2
   },
   {
    "id": "c8ed93b3daad",
    "ts": "2026-12-01T04:16:00.000Z",
-   "title": "Face à la pénurie, le leader japonais des substrats investit massivement pour augmenter ses capacités de production",
-   "title_en": "AI semiconductor substrates also face supply crunch... Japan's top firm invests 19 trillion won",
-   "source": "조선일보",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNLVo5OE9FOVl2emZHYmVta1BEVHFtMG5DaGp4d0Rja1poZHgyWFM4TUZnNDZXTTBoT2d5dG9BU3lIQU1NNDhmWW53c3lxbEhBZXd5ZHJldjRJX0pUU2xPaUMtZWQ1RGJySGxSN1pFSUtrRjloM3Z4VEs4TmVocHY1RlRQYw?oc=5",
    "stance": "haussier",
    "scope": "secteur",
-   "lv": 2,
-   "why": "Face à la pénurie, le leader japonais des substrats investit massivement pour augmenter ses capacités."
+   "lv": 2
   },
   {
    "id": "38b1f12872a3",
    "ts": "2026-12-01T04:12:23.000Z",
-   "title": "Le gouvernement canadien victime d'une cyberattaque assistée par IA",
-   "title_en": "Canadian government targeted in cyberattack carried out with AI assistance",
-   "source": "العربية",
-   "url": "https://news.google.com/rss/articles/CBMi4gNBVV95cUxQZFZ3czZuX25IYldwVHVGM1NjdVRZalloYndFRzdiVThTMkl6cFlBWFJiY3h4Q1BST2c4a0h5SDZxV3hXSnZCeEh3UVJiWGJJRk1hdmRKc3NNWjQ1a1FYMDFlMVoyUjJXbWZMa3Nncm1jeVQwQnpCbnlhanRMTklXX3ZNSmdVdW5LN1pCTVZxWDJUekxNcy0tVFJrc0ZHMUp0dlJRTXVBTTI4ZDFJTlBiUUJCdE1FamM0WGdMSWMtQ3pmY3dURGRod3VJQUo0UHRKRjMyTTd3ZGxPWExMdy1SVmxBa1gwTmJxRGJ5dTUzMXU4a2JYYmF6VVRqU2k5NDNfc1lzeDd2SGZWT0xORzJhOUw4UFZLZTMzdUZCOG9RZHE3R2RsSk53dXY4VnRxWXFteGlOejFsRkpzZ0Zua05nY1Y5a1k5VU5tbnZWNHJWY2ZfRTRIZ3pzQXZvVER5VTVjQ19hRDd6a2pld0wyX1dIdUZCRlp1LVc3d3doWUh6dERqVDI0TUVhRHJwSjFUNzFTTmxyaWl6bERnaVZPUWRCMzkzRE1JUXJDenZVMFpkNEJmbXR4MTFXUXRTMHp4S3ZhNTF6U2lLdkUxZWxhLVB3MHZGM2Z6QjFvNmhyVnp0anpSd9IB5wNBVV95cUxQdlcxbjNITmFBLUZLMXl6Z19PcTlPejZJc1Z0RlZtYkwzZFdEVVFqTXN4MHo5eDRZTGRfMXZGZ2x5Uy1pNWVoaERELTA2czNlaEZLUmdUelgxY1FEOWdLTHBveXA5d0dMYTBkZGlWcWdxejk4MkRvTVFqbkNWZndvck9uUW1WY0hwc3FZSU0xVFFJTndiVllWLW9yR2ozcHlwNTBDN0E2SzFBU1BKODU2SEhJQzQxdUcteEFfdUtMQnZ6U3JyNTN3X0hxSTVuZkZWd1RXS2l1NHhaQzVkbUpOUVg3Z0dVWTU3MG9SeWtaZEJwRy1iaHZ1VEMtcFZxazAtUkZWWjUtSkxvbDAxMENzbURrdlNJelY4X1F2UlYwWXNldWpVbVdCT2RUOG5XQ3ZEaGdWWDQ3cGlXUFlnR0o0RUVybE1zelMyX05WcEtpRHNHQ1QzY3pfNEhiWUFQUE1DMXJwc2F4dmFyaEllMmpINVRlUW9xWFBrZjYwbkQ0V3pEWjhNQlVsZ2RKZUxaUHd0NGd4VUs4b1V3TzAzb3lQTmVPcmdKR0FkS0xBS0tMZmdqWTdGV2lEQVhPVFFmX1dOYkpqUFdQMzZlSmozRVB4anFqeWNxLTExYnd2NnNEV3NtRzBGczNv?oc=5",
    "stance": "baissier",
    "scope": "macro",
-   "lv": 2,
-   "why": "Le gouvernement du Canada a été la cible d'une cyberattaque utilisant des capacités d'intelligence artificielle."
+   "lv": 2
   },
   {
    "id": "c76b972f2ed2",
    "ts": "2026-12-01T04:10:32.000Z",
-   "title": "Les vendeurs de serveurs GPU baissent leurs prix alors que l'offre dépasse la demande sur certains segments",
-   "title_en": "GPU server sellers cut prices as supply outpaces demand in parts of the market",
-   "source": "Digitimes",
-   "url": "https://www.digitimes.com/news/a20261201VL209/ai-server-capacity-gpu-demand-nvidia.html",
    "stance": "baissier",
    "scope": "secteur",
-   "lv": 2,
-   "why": "Certains segments du marché des serveurs GPU connaissent une baisse des prix due à une offre excédentaire."
+   "lv": 2
   },
   {
    "id": "910d618e96e3",
    "ts": "2026-12-01T04:08:00.000Z",
-   "title": "La Malaisie demande aux États-Unis la liste des acheteurs de puces Nvidia pour faciliter l'application des règles",
-   "title_en": "Malaysia Asks US for Nvidia Chip Buyer List to Aid Enforcement",
-   "source": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWTdPQkNJUDFuMTRBY0t1bGhJY2dmblFTaXlqdHRmUkFyYzk4VklXZ1ZkZ0Z6YzU0WWJsREduejYzMGI1SWhVOG9Lb25zb1JlUHJBZ1gyck5MNThYbk85MkU1Zm55d3NCLVMxSEpkVUtybVhyNTdaeE50WURqaC1KanNudDY0YV90UEM3ZHJyWHdtV29RRjk5R1ZFd1BnYUtraHNqOFVGZUhNVWxSWXRpVTZaMA?oc=5",
    "stance": "neutre",
    "scope": "macro",
-   "lv": 2,
-   "why": "La Malaisie sollicite l'aide des États-Unis pour identifier les acheteurs de puces Nvidia afin de mieux contrôler les exportations."
+   "lv": 2
   },
   {
    "id": "fbc574196f46",
    "ts": "2026-12-01T04:00:07.000Z",
-   "title": "Le boom des datacenters IA en région parisienne pose des défis énergétiques et environnementaux",
-   "title_en": "Boom of AI data centers in Paris region poses energy and environmental challenges",
-   "source": "Le Monde.fr",
-   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQZml5TS1nUzFqQnBIUzlRU0U3bXpraHpmZEc2M291Nm50cWk1cW5fekFINUV4dkRNUzJDemxVeHdIMUxFS1VnOEtTWUo5LXZCdGhVeEFzSVVVWmZrTXBlbnE4ZDMxaGdTSjlydVFyRk9qS1dtbll6ODdQRTVjMHI4WlpnUVVONjVBRUhYN1JlVkRhazc2eDJxZTBDZVJ2dzlUenNyTHAtcUZ3SWlJZnV2ejcyOUljN3NOcTI4Q3BsVjlrZUZQbm5VcXBKbFktd2xjaDlUN2E4X1FwLXdVSlpHOXRQWVo?oc=5",
    "stance": "baissier",
    "scope": "secteur",
-   "lv": 2,
-   "why": "L'expansion rapide des datacenters d'IA soulève des inquiétudes sur la consommation d'énergie."
+   "lv": 2
   },
   {
    "id": "812ff75f724f",
    "ts": "2026-12-01T03:53:06.000Z",
-   "title": "[News] Ibiden Eyes JPY 2T Expansion, More Capacity for Intel EMIB; Taiwan Firms Could Win More NVIDIA Substrate Orders",
-   "title_en": "[News] Ibiden Eyes JPY 2T Expansion, More Capacity for Intel EMIB; Taiwan Firms Could Win More NVIDIA Substrate Orders",
-   "source": "TrendForce",
-   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQUFpPdFF4SXBNekx5Uk5zdVpTVi1POE9yTVU3RVJXV3pCVWo5bHNYbTFzTmlxcWF1OFMzLWdCWG84ajBDUURUZm5jYnNiMUYzZ1k4MnZkOUhZZ01oTEp0S1NWSDY1OXRYWUh5QTZvMXJOWXdQbHhvSEhGVWJVMWlzcXFXUXdVQTVaMlNBLUd1WnI1ejBqa0p5N3dfZWJQSzNvOWpaUVJ3ZzlLWHF4clpBdUx4cnc4X0d3b1pfZHJLYS1VcG5ublRoSV9oUXRrY2JpQTZBQWl4UDF6SnVuaVB4cjd5azJpX3NxUXYtVEtRTQ?oc=5",
    "stance": "haussier",
    "scope": "secteur",
-   "lv": 2,
-   "why": "Ibiden envisage de lourds investissements pour augmenter ses capacités destinées à Intel et aux commandes de NVIDIA."
+   "lv": 2
   },
   {
    "id": "81661c9280c7",
    "ts": "2026-12-01T03:19:26.000Z",
-   "title": "Des puces plus grandes, des paris plus audacieux : l'ambition de 2 000 milliards de yens d'Ibiden relève les enchères dans la course aux substrats pour l'IA en Asie",
-   "title_en": "Bigger chips, bigger bets: Ibiden's JPY2 trillion ambition raises the stakes in Asia's AI substrate race",
-   "source": "digitimes",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOUDUtamxJTzM2dzBRT0xXVkR0dmdsbE52anduX1VHT09PdnBUY1IweHJYUmk4WU9nSFBMVXBLRUZWV1BrT3lSR3U3RUZOc08wUEZHR2U5dXgxV1lJQ3JzQUJZWGRlQ003UmhSUEc1M1JNZGtFakp3c1Z4U0dEeXh4bW9yMDVRd2g0WldaNnZfUTFyX0xfSE5j?oc=5",
    "stance": "haussier",
    "scope": "secteur",
-   "lv": 2,
-   "why": "Ibiden affiche une ambition de 2 000 milliards de yens dans la course aux substrats pour l'IA en Asie avec des investissements massifs."
+   "lv": 2
   },
   {
    "id": "dd7d84fc23f5",
@@ -9043,6 +9167,13 @@
   {
    "id": "6d6a77f42ae9",
    "ts": "2026-12-01T01:41:27.000Z",
+   "stance": "baissier",
+   "scope": "secteur",
+   "lv": 2
+  },
+  {
+   "id": "03c1f5fad53b",
+   "ts": "2026-12-01T01:23:41.000Z",
    "stance": "baissier",
    "scope": "secteur",
    "lv": 2
@@ -13283,69 +13414,6 @@
    "stance": "neutre",
    "scope": "secteur",
    "lv": 2
-  },
-  {
-   "id": "3c6428f4ab62",
-   "ts": "2026-11-26T13:07:44.000Z",
-   "stance": "baissier",
-   "scope": "secteur",
-   "lv": 2
-  },
-  {
-   "id": "6055846a8de0",
-   "ts": "2026-11-26T13:00:14.000Z",
-   "stance": "neutre",
-   "scope": "macro",
-   "lv": 2
-  },
-  {
-   "id": "a1eb78f5d12d",
-   "ts": "2026-11-26T13:00:00.000Z",
-   "stance": "haussier",
-   "scope": "secteur",
-   "lv": 2
-  },
-  {
-   "id": "4440cdffde33",
-   "ts": "2026-11-26T12:50:52.000Z",
-   "stance": "haussier",
-   "scope": "secteur",
-   "lv": 2
-  },
-  {
-   "id": "4724dbdcb7b1",
-   "ts": "2026-11-26T12:30:13.000Z",
-   "stance": "neutre",
-   "scope": "secteur",
-   "lv": 2
-  },
-  {
-   "id": "c7834a84e267",
-   "ts": "2026-11-26T12:30:00.000Z",
-   "stance": "neutre",
-   "scope": "secteur",
-   "lv": 2
-  },
-  {
-   "id": "72d076d05bd9",
-   "ts": "2026-11-26T12:25:00.000Z",
-   "stance": "haussier",
-   "scope": "secteur",
-   "lv": 2
-  },
-  {
-   "id": "eceff2e471c9",
-   "ts": "2026-11-26T12:24:14.000Z",
-   "stance": "neutre",
-   "scope": "macro",
-   "lv": 2
-  },
-  {
-   "id": "60c82649df75",
-   "ts": "2026-11-26T12:23:31.000Z",
-   "stance": "baissier",
-   "scope": "macro",
-   "lv": 2
   }
  ],
  "general_tries": {
@@ -13614,15 +13682,6 @@
   "1791f9b46732": 2,
   "742e5359a1f0": 2,
   "418a4e0ff678": 2,
-  "3c6428f4ab62": 2,
-  "6055846a8de0": 2,
-  "a1eb78f5d12d": 2,
-  "4440cdffde33": 2,
-  "4724dbdcb7b1": 2,
-  "c7834a84e267": 2,
-  "72d076d05bd9": 2,
-  "eceff2e471c9": 2,
-  "60c82649df75": 2,
   "86cfa25b7316": 2,
   "14d077de8a23": 2,
   "ce809484ed53": 2,
@@ -14029,32 +14088,12 @@
   "94ad732f818f": 1,
   "f614534111bb": 1,
   "bfe2889e22df": 1,
-  "8e2bb5beaa26": 2,
-  "d9fad293ecfb": 2,
-  "1363c8c06e79": 2,
-  "0fbac6b29122": 2,
-  "9de2c9ec6ae3": 2,
-  "e4670f5848f3": 2,
-  "cb78c13a3309": 2,
-  "c64a22909941": 2,
-  "e1cf3b456c45": 2,
-  "893ca3b5875c": 2,
-  "f27e0de9d097": 2,
-  "44506d88ac9f": 2,
-  "aa4eed38ec8d": 2,
-  "79fb3834c327": 2,
-  "0d127089d778": 2,
-  "f8a1c3ddec9a": 2,
-  "c1998ba1aaf2": 2,
-  "c38765969e36": 2,
-  "6610ab754e63": 2,
-  "01643d8bf70e": 2,
-  "ff65335b07d8": 1,
-  "8d547773c44a": 1,
-  "da191387f2a4": 1,
-  "3d9b112787e1": 1,
-  "8bae682544f1": 1,
-  "767f93adc9c0": 1,
+  "ff65335b07d8": 2,
+  "8d547773c44a": 2,
+  "da191387f2a4": 2,
+  "3d9b112787e1": 2,
+  "8bae682544f1": 2,
+  "767f93adc9c0": 2,
   "1f3781a607e0": 1,
   "37a68a440ad4": 1,
   "63ad0443a931": 1,
@@ -14068,81 +14107,6 @@
   "62326d6191ce": 1,
   "920bad401607": 1,
   "402aea12aca4": 1,
-  "87d6073fbce2": 2,
-  "eedb1de97de0": 2,
-  "fdc8ab13e566": 2,
-  "d73563559186": 2,
-  "7f852450c684": 2,
-  "45083652fe7a": 2,
-  "bbbe6ac2273d": 2,
-  "ab1fd2e58650": 2,
-  "d0346efc5629": 2,
-  "9cf5a36a76db": 2,
-  "c80349c02a5e": 2,
-  "77a80af9d337": 2,
-  "4f0d4826ded0": 2,
-  "db6892e02d02": 2,
-  "9971f204aba0": 2,
-  "85f3ff98ada5": 2,
-  "4201acd82d3b": 2,
-  "30ec97e414c3": 2,
-  "9013a426a707": 2,
-  "3d57f68f8ea3": 2,
-  "fba7bd9df361": 2,
-  "80b5fd678884": 2,
-  "2824e52f8b17": 2,
-  "59ad3ce51ba3": 2,
-  "2044ad785db9": 2,
-  "181a1686d1f0": 2,
-  "a4563c394c9a": 2,
-  "16b9ff9d80af": 2,
-  "00b247ef1e19": 2,
-  "22b3e91f8822": 2,
-  "660b5d44ffeb": 2,
-  "f0f0fb98c15e": 2,
-  "e9b809d2e10d": 2,
-  "e4acf5e44a50": 2,
-  "c52f36f68e67": 2,
-  "2ef1a298ab29": 2,
-  "d3aa48daa62d": 2,
-  "fe7e692260f3": 2,
-  "e98ede8e65c8": 2,
-  "c7f26e61d757": 2,
-  "d949ab3d1d58": 2,
-  "6f77cdf398ab": 2,
-  "09a8658fe747": 2,
-  "7a7175ef0317": 2,
-  "2c1295214e86": 2,
-  "386ebf6489b6": 2,
-  "e0864f8f73e1": 2,
-  "edb5cfb927e1": 2,
-  "ddb1abc9de33": 2,
-  "04c593cfa323": 2,
-  "b1da965fc8c6": 2,
-  "3b3dae279945": 2,
-  "60014e6f4edb": 2,
-  "fa58a9e057ea": 2,
-  "caa79d6e2cf8": 2,
-  "c0ef0f67a589": 2,
-  "517339f130ff": 2,
-  "e71cd2d9da23": 2,
-  "c3a2d5e1d403": 2,
-  "3c730600985a": 2,
-  "dcbb092fda2d": 2,
-  "154574b91190": 2,
-  "d1885cd748b5": 2,
-  "d0141c50b9c6": 2,
-  "2ed826c1af0e": 2,
-  "cca2b435f8cf": 2,
-  "7994551616da": 2,
-  "330baa3318c5": 2,
-  "ea7846207d79": 2,
-  "d99121c5cc62": 2,
-  "e73cece637cf": 2,
-  "6542276459b5": 2,
-  "8e72bf0fd7bd": 2,
-  "2ec6adbfbcf3": 2,
-  "5fe04a826f8b": 2,
   "4bfb4ab2c58f": 1,
   "be1a714f9ee5": 1,
   "8048c6442552": 1,
@@ -14150,24 +14114,87 @@
   "156fd545f1fe": 1,
   "45dd80f42f10": 1,
   "969e9e18e480": 1,
-  "afa08db982a9": 1,
-  "35df4b85bc2e": 1,
-  "ce30f58198f0": 1,
-  "9cbfa8def305": 1,
-  "13e24b6da03e": 1,
-  "c0afb00f6c44": 1,
-  "5f624bfda20f": 1,
-  "2c7d83ef9d6e": 1,
-  "625470986818": 1,
-  "6985f271a9e5": 1,
-  "2cad5cdc31a7": 1,
-  "dc2c4c899ef6": 1,
-  "c154a90e6756": 1,
-  "838b4d9c1926": 1,
-  "ef9dac87c499": 1,
-  "1f66daec2a46": 1,
-  "dc7f497f02ae": 1,
-  "5600a42d4d47": 1
+  "afa08db982a9": 2,
+  "35df4b85bc2e": 2,
+  "ce30f58198f0": 2,
+  "9cbfa8def305": 2,
+  "13e24b6da03e": 2,
+  "c0afb00f6c44": 2,
+  "5f624bfda20f": 2,
+  "2c7d83ef9d6e": 2,
+  "625470986818": 2,
+  "6985f271a9e5": 2,
+  "2cad5cdc31a7": 2,
+  "dc2c4c899ef6": 2,
+  "c154a90e6756": 2,
+  "838b4d9c1926": 2,
+  "ef9dac87c499": 2,
+  "1f66daec2a46": 2,
+  "dc7f497f02ae": 2,
+  "5600a42d4d47": 2,
+  "b1fc70c7b165": 1,
+  "144ef806aedb": 1,
+  "3cf42dddf87a": 1,
+  "15b6d8af42f8": 1,
+  "bcda3dbe0348": 1,
+  "d1e5c84e59e9": 1,
+  "980f5a534700": 1,
+  "29773c990f06": 1,
+  "03c1f5fad53b": 1,
+  "15eb6a14288f": 1,
+  "471809de59f6": 1,
+  "cdc846159d82": 1,
+  "32ca40fa71ff": 1,
+  "2f4622176c43": 1,
+  "c31d6345e1ad": 1,
+  "2f3335af4c5b": 1,
+  "f4d61f0af588": 1,
+  "7cefc951ac11": 1,
+  "0ea1f411680d": 1,
+  "4a40bebca283": 1,
+  "32214889bfc7": 1,
+  "403442a1249f": 1,
+  "5321a5c079f0": 1,
+  "b30e85c24d25": 1,
+  "dce53e57f5a8": 1,
+  "f1200a6ae9c1": 1,
+  "18f9fee0b411": 1,
+  "3bf25c5f3769": 1,
+  "cd987be4faa7": 1,
+  "88ccc216fc0e": 1,
+  "f5e5c5573114": 1,
+  "a4372e6a82f0": 1,
+  "740f81f2e5d1": 1,
+  "c1dc41f0728a": 1,
+  "b182b8bd7bec": 1,
+  "5b614351e602": 1,
+  "cd24b3128ebf": 1,
+  "c5e5e9bb5b36": 1,
+  "ff14eae79cbe": 1,
+  "55e8e397a8a4": 1,
+  "04555771ead0": 1,
+  "2d2f19a6d90e": 1,
+  "2d31fb682e8d": 1,
+  "3d6abda084cf": 1,
+  "506b74d1aabd": 1,
+  "c89240affac7": 1,
+  "e7d7a2ca3b37": 1,
+  "e9a493fbbd87": 1,
+  "d59a9fd96499": 1,
+  "379e55a2e099": 1,
+  "bf241fa7d2b8": 1,
+  "822f02026944": 1,
+  "b0576938c855": 1,
+  "10f9c5a42147": 1,
+  "dc1226520aab": 1,
+  "3a28c192df7d": 1,
+  "e3007f25728e": 1,
+  "328f856e0496": 1,
+  "2136a8e159c4": 1,
+  "ac6e047a0164": 1,
+  "6f3643518d77": 1,
+  "82949454d7b6": 1,
+  "1343f7f3b435": 1
  },
  "insiders": [
   {
@@ -14328,6 +14355,11 @@
   {
    "id": "2127435398158971043",
    "ts": "2026-11-30T16:11:39.000Z",
+   "stance": "neutre"
+  },
+  {
+   "id": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPVHhJMXJzTjRwTUhxNlo4YTNRcVE1ZVB0SE1ad1YxZjVSbVN4MFpoSUVJc1VZUmJhNFFwcmt5UjliMWFHekkwcVNUTjF5S25ZM1ZmcU95bFdhX21tcVozUGVyVVYtUHNsOEFPc1JaUWs2R0kta1Brckhaa21DQ2xtR3pUNVpSeHVkdnROdlFMZVk?oc=5",
+   "ts": "2026-11-30T16:06:26.000Z",
    "stance": "neutre"
   },
   {
@@ -14494,6 +14526,11 @@
    "id": "2127225521570459955",
    "ts": "2026-11-30T02:17:40.000Z",
    "stance": "haussier"
+  },
+  {
+   "id": "https://news.google.com/rss/articles/CBMigAJBVV95cUxOUTlkRjNJWUpES2ZhNmstNUJld3cwM1hNSlhlLTZqUmVFcnF0MU5WUllXS0t4WVA1WTBKeGdqRkhRWjBPUnBKNmxmRllNb1pUd3VmU2lMSG9VdXBtMEFPYThSTFduOXl2WDdSU2RCd0NTZ1h4RnBwN1dlQjNQOHFaUVpyUU1mcW1ydnZKN3lkaUk1cFRleUdTdFFjVmZUWUo5VUVwM0d4UzIxeWdBV2U2a0h3TmM3VHgxbXVYYjh6UllBbUZSYW9KVENZbWY4T3hpbk5GaktZcEhEb3AyV0ZGSU91VXU4Y2J4Z2dBMUE2bWFiMHh3WEo3c0ljR2pGOGtr0gGGAkFVX3lxTE9IOXFWV0w0UWdXN2pjUnR1Ml8yakxOV3lPZnh1VFhvb0F4V1phSzN4TW1QQmd0bEZqY1hzeDFEUEhFQkxKeEVEWHNQaWJQd2tJRUtEeDM2ZjFzR2dOZFJMblR1bUQ2cDFrR0FTWTgwUm84aFltV20wb3BzMjdqY2loSjA2Vk5YNHZNRl8wZEExTVNJN0xYZmdNcFFxdU9WdmtRX01WSTFESzNkN0l3MENmanUyQkdzLWd6SGxLS1E1M0lrc0UzQWh1Y0xnQXZXVkZaTG92S1V2aTFDRVMwR0lwRUlYaW56OE9oYWlXOFZ2MzFFamdWR3MyYU9kdTYwQXNOTUpRWkE?oc=5",
+   "ts": "2026-11-30T02:11:00.000Z",
+   "stance": "neutre"
   },
   {
    "id": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNRE92dm9PM3hzQkxHdFNEdGFxbTVOdjhmdjBORExwcmdZTEZjOWY3U0dXWWFKNEpCb3pLRVpobGFhM0xnVFVkbVZlNm0ybTlueGstdFNOUm81YW1iUkJpRkZHYnV3ZnhWdDVob09ob19WaF8zdUJwQTF0a1ROZzROVkxoMmxLTkJibGN0VmVmWEoteVBlckJkMFpVTFg?oc=5",
@@ -15554,21 +15591,6 @@
    "id": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxQeVNKY3VPVDVTWVM1eGZ6ZEMxTFcwc0lvS2EyOE94STNDVG04RUxvcDVRdGpFYktrUHRCRDVlUklxeVk4S1ZiZW8zMlNSVm5sVURHcUFVMVJzbDltSVgzU0ZycGRBZnNOZWs5Si14RkQ0NDA1c1NPaTV2MVphMTlJZW5FZG1IV3VnRXZWV0lXajNqTVdqYTZoa3hzemxjbG8wZ1BLckptUmFRaU45SkN6OXRIeElmMnB4NFQ4ckRYX254eW1lVXBaYlkzSURyV1Qta2lmRnY5UTIyYUdaTHlyY1VUTW1DYnVMR3UyOHRzVFhQaEVieHA3VXVMN3pEcUluWEVidTI4bXRjQlXSAZACQVVfeXFMUHp2LUdGZjJ6MHhKdzBOSWZMWmN6SGtUa09BTEpHR1JDR3dxa21BNjEya0huY0t2UXF6TUNjNmVmN2JUdG83ai1PS1RHV1Y3azEtZGxkc1gzODN5WkliX1dkMHZ5VnA3YllsR05Jc0pmekFWbGRwZGJ6aXo4UVRrbmxndXJHQ1lWT1JJeFdseVJ1ekxmeVJpeFZwTk1QV24wVFlXNEF3WmxLTF85bEJRVzZtYkJVeEdnM3IzUU9td1dVaG9PQWpwUHlhUGtNVXhFVHRNNmp2eVBRWkttWHNOWldNXzhGT1MyZzdKUXNXM1RVSlFxb0RlSHJVYUUxZEpIWDF1TlR1NEQtZ1BLOHh1TEc?oc=5",
    "ts": "2026-11-24T14:08:36.000Z",
    "stance": "baissier"
-  },
-  {
-   "id": "2125221023994028165",
-   "ts": "2026-11-24T13:32:31.000Z",
-   "stance": "haussier"
-  },
-  {
-   "id": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQR3QzdmVmZnllcE82OXk1SFk3bDAxZHpYNmtCR2hJYWNfWm1tX0lNUjFFZFJWNWk1VWV2dFMtU3BOZlVyMFppZ1FuYThMNVprYVY5MlpfSGt5a05KQUlsQmhmWGRLZFo2Z3J4c1Z2MnJsNHVRRHJYMGR0ZVdQZzY0dg?oc=5",
-   "ts": "2026-11-24T13:31:58.000Z",
-   "stance": "neutre"
-  },
-  {
-   "id": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQc0J1RHpjR3NnTUlFUGlPX1hGb3NsSkp4QVU2LXZhRWtMWFIyMkJMU0hWOWpaOUYzM0JiWklOaGliSFc3eXF6NkxFaEJpQVY1UU13ZmRoT2pCY0pnWTR4TGdjaUliaTUxLVRJQm56SjNPUE1ucWo2R2R4NXFybG5ncjhURFgwTXlqblNzeXBKaEFVRC0ybWtvMTI1RGxfd0ItbUtQWktpazE3YnBYME5Lek1iWjh2NnhCbmR4UjNpaXltN2NDdlpXTUdHaW5TLWtP?oc=5",
-   "ts": "2026-11-24T13:19:00.000Z",
-   "stance": "baissier"
   }
  ],
  "insiders_tries": {
@@ -15707,9 +15729,6 @@
   "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNYkJFSjJ4MkJzUWpzdmdaSTljeU1pN29pSUpfeWg3RXZXdG10c3h4bnZ2OTdULUhuSFNsV2N6d3VyT3Yyc0RVbDhNRkJ1azdQcHNiRnl3MXRZY29rbk1hdFBnWnQyVDhzV1d4U19LTHpzd1pBMHZseXBFbXNYMUlqVjgyaVEwZDBVRGhpSkdCUlJScTQydl8tcG1MQ25pZHA1bm5SdzJCZDZxLTFGOHdMbVY1VGllYkVRcjNaNFdJUmJoRTdNdFJFRDZ1UkdzYU54bThiSVV2ZHNJRHdCNkVVZ1hZNnoyTzJmVk5tbTl3QWhDVzDSAfgBQVVfeXFMT1JWWG5CUnR4VGxTenROdGtQc2lIXzhuNlFRM0YxcjZGMW1vRHcxNms4SlNtNnBjN1ZPTDBQbVpDaWFGSmY1RVI0UTRlXzNDUmxudUNUWHB1OXlUMFA0OEljM2JUTUxBelhvNDF2al9xMUU5MktpVS1FTl9UQmsyTGM2cmlScDJvMkNLVGMtLThWWTFMYmF1dkl5THNJd2M3U0x1eUhmS2RYTVh2ZUNod0lsaVZZWmNPWk1pRm1TWUZFUTdNcW03SThVSWRQcF9jaEFGaHdzeWg4Q3dncnFta2t1NGV4amJUV2UyUHE5QjhhSGU3Sm9KaXE?oc=5": 1,
   "https://news.google.com/rss/articles/CBMinwFBVV95cUxNUlFVY3k5WmVQdWhMRElKWUpWc0NJQUhZczdGNkRUUnlYbk5hSG5FSWpITTZONm5hYzNWQ1V0aXp5ZDdHaDZoQTEzb1dWVXA2cXo0SzhLVjZ6MzRkYzhUMHJtQXBpbXRCaVFvaWlMLXRqRjV2bFpBNDVRQ1RsSWppSEhZQUVaa2szQnctcm1IZWJ4LWN6QzRXTlNBajRrN2M?oc=5": 1,
   "https://news.google.com/rss/articles/CBMiiwJBVV95cUxQeVNKY3VPVDVTWVM1eGZ6ZEMxTFcwc0lvS2EyOE94STNDVG04RUxvcDVRdGpFYktrUHRCRDVlUklxeVk4S1ZiZW8zMlNSVm5sVURHcUFVMVJzbDltSVgzU0ZycGRBZnNOZWs5Si14RkQ0NDA1c1NPaTV2MVphMTlJZW5FZG1IV3VnRXZWV0lXajNqTVdqYTZoa3hzemxjbG8wZ1BLckptUmFRaU45SkN6OXRIeElmMnB4NFQ4ckRYX254eW1lVXBaYlkzSURyV1Qta2lmRnY5UTIyYUdaTHlyY1VUTW1DYnVMR3UyOHRzVFhQaEVieHA3VXVMN3pEcUluWEVidTI4bXRjQlXSAZACQVVfeXFMUHp2LUdGZjJ6MHhKdzBOSWZMWmN6SGtUa09BTEpHR1JDR3dxa21BNjEya0huY0t2UXF6TUNjNmVmN2JUdG83ai1PS1RHV1Y3azEtZGxkc1gzODN5WkliX1dkMHZ5VnA3YllsR05Jc0pmekFWbGRwZGJ6aXo4UVRrbmxndXJHQ1lWT1JJeFdseVJ1ekxmeVJpeFZwTk1QV24wVFlXNEF3WmxLTF85bEJRVzZtYkJVeEdnM3IzUU9td1dVaG9PQWpwUHlhUGtNVXhFVHRNNmp2eVBRWkttWHNOWldNXzhGT1MyZzdKUXNXM1RVSlFxb0RlSHJVYUUxZEpIWDF1TlR1NEQtZ1BLOHh1TEc?oc=5": 1,
-  "2125221023994028165": 1,
-  "https://news.google.com/rss/articles/CBMigAFBVV95cUxQR3QzdmVmZnllcE82OXk1SFk3bDAxZHpYNmtCR2hJYWNfWm1tX0lNUjFFZFJWNWk1VWV2dFMtU3BOZlVyMFppZ1FuYThMNVprYVY5MlpfSGt5a05KQUlsQmhmWGRLZFo2Z3J4c1Z2MnJsNHVRRHJYMGR0ZVdQZzY0dg?oc=5": 1,
-  "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQc0J1RHpjR3NnTUlFUGlPX1hGb3NsSkp4QVU2LXZhRWtMWFIyMkJMU0hWOWpaOUYzM0JiWklOaGliSFc3eXF6NkxFaEJpQVY1UU13ZmRoT2pCY0pnWTR4TGdjaUliaTUxLVRJQm56SjNPUE1ucWo2R2R4NXFybG5ncjhURFgwTXlqblNzeXBKaEFVRC0ybWtvMTI1RGxfd0ItbUtQWktpazE3YnBYME5Lek1iWjh2NnhCbmR4UjNpaXltN2NDdlpXTUdHaW5TLWtP?oc=5": 1,
   "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQMUNiWUktY2dITXIxQkpjTi1UUFBzckVvcjh3OEtJX1kwZFVHeWpoTnU1bGFEa0pnNTVmZU5fVHJialRQMDFGWTkxUGRWTEpqWmk3bEJwbV9faDY0aEVQTTA0UXFza2lYcUYxVlZsZEJhUTB0RnhDX2VXRndVTzl5X0luUmNRNHpWRDVoUTVFODQ0eXlld0F2SjVOa1JZbV9EUnhqSDNQNWxxZjdDVjI4NFh6T2xaVGpVYzUxYmVrRHF1VTV5bGZ4UmJvdTVzcTMtQm05ZUY5SkNYZDhZSDJlN19DZmlDdU8y?oc=5": 2,
   "https://news.google.com/rss/articles/CBMiekFVX3lxTFByYmdLMURnTXFsSTdqaUtDN3pkcVpNckk1ZjBTTlcybnlYdkNxWm44d1c2cUp3MmNhdkRiQjk5ZXB3WjlYa2tRUU9kMlpJQ3U4VWtpdVhpdUdudkx5Uml6VXNxUTFNTW53bkJoZUtTRURMZ3Q2N2MzcnNB?oc=5": 1,
   "https://news.google.com/rss/articles/CBMivgFBVV95cUxNN3pZeG5jMDBDdzhtRElKNWxfWURBTmZrSVNxblhtdC0yYXJ6ckdXVV9YNHVydGRBMzlzbmpGNzVTVEtObmk0ZFZUd1FCaVdqZE5tSmdualZobXZZdEJXbFJSbmdmRDZ6SXAwVXJMZ21rcUpsWmtESDNrUXBKVmhDQ1dkeXVPbUNaUkFvOTZUUHZtakpUQUJHcGpOdHJyd2lHbWNOU0FCWk8wR1hsTldwTVVxLU1TaUIxX0pvSW9B?oc=5": 1,
@@ -15849,57 +15868,59 @@
   "https://news.google.com/rss/articles/CBMihAJBVV95cUxNcG5WSTZ3dWhaUFBYTXM0dV9CVldvb1M4S2NkcU9ibUszaGJFY2NNcmRlQXR6c1hKMkpFMnpDLWR5RXgxY1hESmxlUjhFLWlqeEYxYmxNS29PNm5pdkxmRlFEcy0wbUJEV1lIN0lHeXQwRGtGS19FTk16aUh3cy1laThaaVFfWjN0d3gwaHNwWkppMy1leGFKR25ScU05azU5ZXh1Qk1Wb0N1YktSbGNDOHcwN2NibDF5VXh3ZjFCMDdiaVlpRkt6eDYxMWRCNzlpbnBGT01xVUx2dkt1bjBIN0hKbjFCQVdEb0lhMVlMNXl1LVc2UVgtSkdsMVBwemRxaTNIVQ?oc=5": 1,
   "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5rcG41RV8wZHVRWGJPRzJuZENLV2phc3NrVGFRclRQVEhOSWRPWDNEZXI2a2gtZ2taV3pDdEttZ0NXY3hLT2JrRTRkSHk5RlF0ZUk0YTRUWjdpVEE?oc=5": 1,
   "https://news.google.com/rss/articles/CBMisgFBVV95cUxNQjBQUmhpQXM3X1g2V0ZGa19SUERlRFI5RV9EUTZpeHdRZTFuZnZqd0pfNjNJQlJUTk14ckN3UTIwUDB6Q2NxTXNaR3dpWFFpNVZlYldmd2hWT2szdl9aTUdvOTBPNFU0ckIwaFljTmtXNUp4dG9VbGhRdXUtcXRMYmRSUGdtM29uMjVVR2o1ZngtdFRkc0ZRQV90NGlDVVY3d0sxajU2b0xYaWdSZGJlSG9R?oc=5": 1,
-  "https://news.google.com/rss/articles/CBMikAFBVV95cUxNVmRodWVsMWI2a1FMaDdhUTRmSmdHLThMVDN3Tm8zOVBnbGVxQk5GSWQ5ZW9oYXlJbkVzd0ZBMzkyajBIS2VlZUg1N2t3QnZNS1NwTUhmcjEwMmdDaDV6U05HNGF0X3A5NDFGSWM0a055S3ZuQ3lVWHN5OGt4SzNwQ2M3MkNMUWs5NXQxSEpaaGs?oc=5": 1
+  "https://news.google.com/rss/articles/CBMikAFBVV95cUxNVmRodWVsMWI2a1FMaDdhUTRmSmdHLThMVDN3Tm8zOVBnbGVxQk5GSWQ5ZW9oYXlJbkVzd0ZBMzkyajBIS2VlZUg1N2t3QnZNS1NwTUhmcjEwMmdDaDV6U05HNGF0X3A5NDFGSWM0a055S3ZuQ3lVWHN5OGt4SzNwQ2M3MkNMUWs5NXQxSEpaaGs?oc=5": 1,
+  "https://news.google.com/rss/articles/CBMikAFBVV95cUxPVHhJMXJzTjRwTUhxNlo4YTNRcVE1ZVB0SE1ad1YxZjVSbVN4MFpoSUVJc1VZUmJhNFFwcmt5UjliMWFHekkwcVNUTjF5S25ZM1ZmcU95bFdhX21tcVozUGVyVVYtUHNsOEFPc1JaUWs2R0kta1Brckhaa21DQ2xtR3pUNVpSeHVkdnROdlFMZVk?oc=5": 1,
+  "https://news.google.com/rss/articles/CBMigAJBVV95cUxOUTlkRjNJWUpES2ZhNmstNUJld3cwM1hNSlhlLTZqUmVFcnF0MU5WUllXS0t4WVA1WTBKeGdqRkhRWjBPUnBKNmxmRllNb1pUd3VmU2lMSG9VdXBtMEFPYThSTFduOXl2WDdSU2RCd0NTZ1h4RnBwN1dlQjNQOHFaUVpyUU1mcW1ydnZKN3lkaUk1cFRleUdTdFFjVmZUWUo5VUVwM0d4UzIxeWdBV2U2a0h3TmM3VHgxbXVYYjh6UllBbUZSYW9KVENZbWY4T3hpbk5GaktZcEhEb3AyV0ZGSU91VXU4Y2J4Z2dBMUE2bWFiMHh3WEo3c0ljR2pGOGtr0gGGAkFVX3lxTE9IOXFWV0w0UWdXN2pjUnR1Ml8yakxOV3lPZnh1VFhvb0F4V1phSzN4TW1QQmd0bEZqY1hzeDFEUEhFQkxKeEVEWHNQaWJQd2tJRUtEeDM2ZjFzR2dOZFJMblR1bUQ2cDFrR0FTWTgwUm84aFltV20wb3BzMjdqY2loSjA2Vk5YNHZNRl8wZEExTVNJN0xYZmdNcFFxdU9WdmtRX01WSTFESzNkN0l3MENmanUyQkdzLWd6SGxLS1E1M0lrc0UzQWh1Y0xnQXZXVkZaTG92S1V2aTFDRVMwR0lwRUlYaW56OE9oYWlXOFZ2MzFFamdWR3MyYU9kdTYwQXNOTUpRWkE?oc=5": 1
  },
  "market": {
   "all": {
-   "haussier": 162,
-   "neutre": 394,
+   "haussier": 160,
+   "neutre": 396,
    "baissier": 105,
    "n": 661,
-   "net": 0.09,
+   "net": 0.08,
    "label": "mitigée"
   },
   "macro": {
    "haussier": 13,
-   "neutre": 121,
-   "baissier": 20,
-   "n": 154,
-   "net": -0.05,
+   "neutre": 119,
+   "baissier": 19,
+   "n": 151,
+   "net": -0.04,
    "label": "mitigée"
   },
   "secteur": {
-   "haussier": 150,
-   "neutre": 276,
-   "baissier": 86,
-   "n": 512,
-   "net": 0.13,
+   "haussier": 148,
+   "neutre": 280,
+   "baissier": 87,
+   "n": 515,
+   "net": 0.12,
    "label": "mitigée"
   }
  },
  "marketWeek": {
   "all": {
-   "haussier": 162,
-   "neutre": 394,
+   "haussier": 160,
+   "neutre": 396,
    "baissier": 105,
    "n": 661,
-   "net": 0.09,
+   "net": 0.08,
    "label": "mitigée"
   },
   "macro": {
    "haussier": 13,
-   "neutre": 121,
-   "baissier": 20,
-   "n": 154,
-   "net": -0.05,
+   "neutre": 119,
+   "baissier": 19,
+   "n": 151,
+   "net": -0.04,
    "label": "mitigée"
   },
   "secteur": {
-   "haussier": 150,
-   "neutre": 276,
-   "baissier": 86,
-   "n": 512,
-   "net": 0.13,
+   "haussier": 148,
+   "neutre": 280,
+   "baissier": 87,
+   "n": 515,
+   "net": 0.12,
    "label": "mitigée"
   }
  },
@@ -16026,7 +16047,7 @@
   },
   {
    "k": "financement",
-   "n": 18,
+   "n": 19,
    "items": [
     {
      "id": "2aa17c68800e",
@@ -16281,6 +16302,45 @@
     "topBear": []
    },
    {
+    "id": "nvidia",
+    "n": "Nvidia",
+    "bull": 2,
+    "bear": 1,
+    "neu": 37,
+    "total": 40,
+    "top": [
+     {
+      "id": "04145de0873f",
+      "title": "Megaspeed révèle 13,3 milliards de dollars de contrats de puces IA Nvidia, incluant une unité d'Alibaba",
+      "title_en": "Megaspeed records show $13.3B in Nvidia AI chip deals, including with Alibaba unit",
+      "source": "Quartz",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBvenlDbkI5NjJBQnZZeDE2THBNOGZGb3pIX2RTOHBqbS16b1EyVjEzRGxVVGV4MDNHV1dZY0VyN1ZPdDBpODIzaVcxZEE2em1EaUVUaVNLQ19POUFXSWEwVGdwX2o4cUxkcDFSRnVvZEVnNDg?oc=5",
+      "ts": "2026-12-01T13:20:11.000Z",
+      "media": 1
+     },
+     {
+      "id": "0542e90a1769",
+      "title": "NVIDIA : 200 000 GPU et les usines d'IA du futur en Israël",
+      "title_en": "NVIDIA: 200,000 GPUs and Israel’s AI Factories of the Future",
+      "source": "Data Centre Magazine",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPRkFERnROWGJYRGF0VjUtdnNMVW9qSjE3TmFNSDgwSDdzWWdCeXp3STR4QXVZU2E1SG83OEctSXdQdlJxZjNlNmk1VnJHTVNiZGlQa2lzejc3N3kwU3ktUmRFS3l6OVVNUHlsQzAzZVVUeUNuSTBESEhuZ3ZNaGRBVkpVSzJ6MzJfR0R4Rkk1ZzlUQXRKMUpXag?oc=5",
+      "ts": "2026-12-01T10:59:57.000Z",
+      "media": 1
+     }
+    ],
+    "topBear": [
+     {
+      "id": "bb458779df78",
+      "title": "Nvidia Ignored Warning Signs as Chinese Chip Smuggling Fears Rose",
+      "title_en": "",
+      "source": "The New York Times",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPNlYwcy1vNzRlTmpDSC1rSG91TFhxaWYyRXFSRWRaRDBobzBJa3R4eDlicHllM25pX3pJQUY5UHMyUmd3bS10YjVGbEU0emxpYVRmUDB4OFZWMEZSTmNDSExLbUwyR3kyTUxuMlJhWnJVZEx2Qm44VlN6SWp4aDlSdVVjdGtqWnZWQ3lB?oc=5",
+      "ts": "2026-12-01T10:04:04.000Z",
+      "media": 1
+     }
+    ]
+   },
+   {
     "id": "amazon",
     "n": "Amazon",
     "bull": 1,
@@ -16335,6 +16395,26 @@
       "source": "SCMP Tech",
       "url": "https://www.scmp.com/tech/big-tech/article/3375870/alibaba-sells-us482-million-zto-express-shares-ai-focus-sharpens",
       "ts": "2026-11-26T05:04:00.000Z",
+      "media": 1
+     }
+    ],
+    "topBear": []
+   },
+   {
+    "id": "cisco",
+    "n": "Cisco",
+    "bull": 1,
+    "bear": 0,
+    "neu": 2,
+    "total": 3,
+    "top": [
+     {
+      "id": "b506a011c97c",
+      "title": "Cisco AI Defense obtient l'évaluation FedRAMP Class C",
+      "title_en": "Cisco AI Defense Completes FedRAMP Class C Assessment",
+      "source": "Cisco Blogs",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNSUFfQUd4cGxrMVJrZlhLRDNWSlhUZUVWQ2dydVBlVU5FaExlMmhQOGFpR3JWdkNGaFg0VEtHNC1pbEhBUTdDT2NoZWtCU3RORnd2bVh1SHIxNXVXNUhxMzFNLVN6RkNFZXJlMktMU1NrNF9QVjN6Tk1GeENDd0hSRG9PM0s3aDg?oc=5",
+      "ts": "2026-12-01T13:49:46.000Z",
       "media": 1
      }
     ],
@@ -16421,36 +16501,6 @@
     "topBear": []
    },
    {
-    "id": "nvidia",
-    "n": "Nvidia",
-    "bull": 1,
-    "bear": 1,
-    "neu": 37,
-    "total": 39,
-    "top": [
-     {
-      "id": "0542e90a1769",
-      "title": "NVIDIA : 200 000 GPU et les usines d'IA du futur en Israël",
-      "title_en": "NVIDIA: 200,000 GPUs and Israel’s AI Factories of the Future",
-      "source": "Data Centre Magazine",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPRkFERnROWGJYRGF0VjUtdnNMVW9qSjE3TmFNSDgwSDdzWWdCeXp3STR4QXVZU2E1SG83OEctSXdQdlJxZjNlNmk1VnJHTVNiZGlQa2lzejc3N3kwU3ktUmRFS3l6OVVNUHlsQzAzZVVUeUNuSTBESEhuZ3ZNaGRBVkpVSzJ6MzJfR0R4Rkk1ZzlUQXRKMUpXag?oc=5",
-      "ts": "2026-12-01T10:59:57.000Z",
-      "media": 1
-     }
-    ],
-    "topBear": [
-     {
-      "id": "bb458779df78",
-      "title": "Nvidia Ignored Warning Signs as Chinese Chip Smuggling Fears Rose",
-      "title_en": "",
-      "source": "The New York Times",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPNlYwcy1vNzRlTmpDSC1rSG91TFhxaWYyRXFSRWRaRDBobzBJa3R4eDlicHllM25pX3pJQUY5UHMyUmd3bS10YjVGbEU0emxpYVRmUDB4OFZWMEZSTmNDSExLbUwyR3kyTUxuMlJhWnJVZEx2Qm44VlN6SWp4aDlSdVVjdGtqWnZWQ3lB?oc=5",
-      "ts": "2026-12-01T10:04:04.000Z",
-      "media": 1
-     }
-    ]
-   },
-   {
     "id": "micron",
     "n": "Micron",
     "bull": 1,
@@ -16527,16 +16577,6 @@
     "bear": 0,
     "neu": 3,
     "total": 3,
-    "top": [],
-    "topBear": []
-   },
-   {
-    "id": "cisco",
-    "n": "Cisco",
-    "bull": 0,
-    "bear": 0,
-    "neu": 2,
-    "total": 2,
     "top": [],
     "topBear": []
    },
