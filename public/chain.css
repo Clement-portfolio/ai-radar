@@ -573,3 +573,34 @@ html.fin .dock .in:hover{background:rgba(255,255,255,.14)}html.fin .dock button.
 html.fin .shd .shm{background:#3A3A3C;color:#F5F5F7;box-shadow:none}
 html.fin .lt{background:rgba(142,142,147,.28);color:#D1D1D6}html.fin .lt.hi{background:rgba(255,59,48,.22);color:#FF8A84}html.fin .lt.mid{background:rgba(255,149,0,.22);color:#FFB454}
 html.fin .shd .crumb button{color:#6CB0FF}
+
+/* ===== Mode Finance : sélection en bleu, aucune étiquette grisée, actualités lisibles ===== */
+html.fin .chip.sel,html.fin .lay .chip.sel,html.fin .btn.on,html.fin .btn.on:hover,html.fin .dock button.on{background:#0071E3;color:#fff}
+html.fin .lay .chip.sel b{color:rgba(255,255,255,.75)}
+html.fin .dock button.on .dt{box-shadow:0 0 0 2px #0071E3}html.fin .dock button.on .in:hover{background:rgba(255,255,255,.2)}
+html.fin .lb,html.fin .lb:hover,html.fin .lb.fc{background:transparent;box-shadow:none;color:#F5F5F7}
+html.fin .lb small{color:#9A9AA0}
+html.fin .lb:hover,html.fin .lb.sel{background:transparent;color:#2997FF}html.fin .lb.sel small{color:#9A9AA0}
+html.fin .nwb .row{background:#1C1C1E}
+html.fin .nwb .row:hover{background:#2C2C2E;box-shadow:none}
+html.fin .nwb .row .tag{background:none;color:#F5F5F7;padding:0}
+html.fin .nwb .row .ttl{color:#F5F5F7}
+html.fin .nwb .row .sum p{color:#D1D1D6}
+html.fin .nwb .rtog{background:#2C2C2E;color:#F5F5F7}
+html.fin .nwb .row:hover .rtog{background:#fff;color:#000}
+html.fin .nwb .row.open .rtog{background:#fff;color:#000}
+html.fin .nwb .nmw .btn{background:#0071E3;color:#fff}
+html.fin .nwb .nmw .btn:hover{background:#0077ED}
+html.fin details.nwd>summary::before{background-color:#2C2C2E;filter:invert(1) hue-rotate(180deg)}
+html.fin details.wlst{color:#9A9AA0}
+
+/* ===== Actualités du composant : titre centré, espacement resserré ===== */
+details.nwd>summary{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:4px 48px}
+details.nwd>summary::before{position:absolute;right:0;top:50%;margin-top:-15px}
+details.nwd>summary em{display:block}
+.nwb{margin-top:8px}
+.nwb .day{padding:26px 4px 10px}
+.nwb>.day:first-child{padding-top:12px}
+.nwb .row:hover .rtog{background:#000;color:#fff}
+
+.fiche .mc:has(.cleg) .lc .ax{font-size:9.5px}

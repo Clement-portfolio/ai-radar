@@ -37,9 +37,12 @@ export const TRADING_DOMAINS = ["seekingalpha.com", "fool.com", "zacks.com", "be
 
 const hostOf = (u) => { try { return new URL(u).hostname.toLowerCase().replace(/^www\./, ""); } catch { return ""; } };
 
+// Contenu sponsorisé : exclu comme le reste de la collecte.
+const SPONSORED_RE = /^\s*(\[?\s*(sponsored|sponsorisé|sponsorisée|sponsored content|contenu sponsorisé|partner content|advertorial|paid post|promoted)\s*\]?)\s*[:|\-–—]/i;
 /** Vrai si l'article parle surtout de cours, de notes d'analystes ou de consensus. */
 export function isTrading(it) {
   if (it.trading === true) return true;
+  if ([it.title, it.orig, it.title_en].some((t) => SPONSORED_RE.test(String(t || "")))) return true;
   const h = hostOf(it.url);
   if (h && TRADING_DOMAINS.some((d) => h === d || h.endsWith("." + d))) return true;
   const t = `${it.title || ""} ${it.orig || ""} ${it.title_en || ""}`;

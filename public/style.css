@@ -131,7 +131,7 @@ h3.sub2{font-family:var(--display);font-size:18px;font-weight:600;letter-spacing
 .stack{border-top:1px solid var(--ink);margin-top:14px}
 .layer{border-bottom:1px solid var(--hair)}
 .lhead{display:grid;grid-template-columns:30px minmax(0,1fr) 230px 24px;gap:16px;align-items:center;padding:16px 0;width:100%;background:none;border:0;text-align:left}
-.lhead:hover{background:var(--fill)}
+.lhead:hover{background:none}
 .lnum{font-family:var(--mono);font-size:12px;color:var(--mute)}
 .lname{font-family:var(--display);font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
 .lstat{font-size:13px;color:var(--ink2);line-height:1.35}
@@ -1449,7 +1449,7 @@ body.fin #v-finance>.lede a{color:#9CC8FF}
 /* ===== Survol : teinte grise des encadrés cliquables, jamais de soulignement ===== */
 :root{--hov:#EAEAEE}
 a:hover,.row .ttl:hover,.vrow .ttl:hover,.e h3 a:hover,.bl .bt:hover,.anews a:hover,.vwho a:hover,.vht:hover,.acard:hover .an,.src-list a:hover,.tnum .s a:hover,#v-recherche .rr .ttl:hover,.anews a:hover,.leader a:hover{text-decoration:none!important}
-.row:hover,.vrow:hover,.acard:hover,.frk:hover,.scard:hover,.tcard:has(a[href]):hover,.fmk:has(a[href]):hover,.toc a:hover,.lhead:hover,.lyall .lhead:hover,.share:has(a[href]):hover{background:var(--hov)!important}
+.acard:hover,.scard:hover,.tcard:has(a[href]):hover,.fmk:has(a[href]):hover,.share:has(a[href]):hover{background:var(--hov)!important}
 .essmode .row:hover,.essmode .vrow:hover{background:#1C1C1E!important}
 .row,.vrow,.acard,.frk,.tcard,.fmk,.toc a,.lhead{transition:background-color .15s ease}
 
@@ -1619,3 +1619,31 @@ body.fin .rvbox:hover{background:#3A3A3C}
 .lhead:hover .lgo,.lyall .lhead:hover .lgo,.hpl .lhead:hover .lgo,body.fin .lhead:hover .lgo{background:#000;color:#fff}
 /* concurrents : le survol ne grise que l'encadré, pas tout le bloc */
 .cards3>.share.rvcard:hover,.cards3>.share.rvcard:has(a[href]):hover{background:transparent!important}
+
+/* ===== Survol harmonisé : pas de surlignage gris sur les listes, seule la flèche passe au noir ===== */
+.row:hover,.vrow:hover,.frk:hover,.toc a:hover,.lhead:hover{background:none!important}
+.row:hover .rtog,.vrow:hover .rtog,.lhead:hover .lgo,.frk:hover .arw,.arw:hover{background:#000!important;color:#fff!important}
+body.fin .row:hover .rtog,body.fin .vrow:hover .rtog,body.fin .lhead:hover .lgo,body.fin .arw:hover,.tile.dark .arw:hover,.essmode .row:hover .rtog,.essmode .vrow:hover .rtog{background:#fff!important;color:#000!important}
+.tcard:has(a[href]),.fmk:has(a[href]),.share:has(a[href]),.scard:has(a[href]),.acard:has(a[href]),.frk{cursor:pointer}
+.tcard .kick .hdl{font-weight:400;opacity:.75;margin-left:2px}
+
+/* ===== Chiffres : trois encadrés côte à côte (gris foncé sur noir à l'accueil, gris clair sur Marché) ===== */
+.tnums{gap:16px}
+.tnum,.tnum+.tnum{border:0;border-radius:var(--r-l);background:var(--fill);padding:28px 20px 24px;justify-content:flex-start}
+.tile.dark .tnum{background:#1C1C1E;color:#fff}
+.tile.dark .tnum .l{color:#fff}.tile.dark .tnum .s{color:#A1A1A6}
+@media(max-width:1000px){.tnum+.tnum{border:0;padding-top:28px}.tnums{gap:12px}}
+
+/* ===== Marché : sélecteur centré (sélection en bleu) et un encadré par section ===== */
+.mkseg{margin:0 0 var(--sp)}
+#v-marche>.etage+.etage{margin-top:var(--sp)}
+#v-marche>.etage{padding:var(--pad)}
+.etage .thead{text-align:center;margin-bottom:24px}
+.etage>.cards3{margin-top:0}
+.mknote{margin-bottom:var(--sp)}
+.etage .lede.mkl0{text-align:center;margin:-12px auto 20px}
+/* une ou deux cartes : centrées, à la largeur d'une colonne */
+@media(min-width:1001px){
+.etage>.cards3:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr));width:calc((100% - 32px)*2/3 + 16px);margin-inline:auto}
+.etage>.cards3:has(>:first-child:last-child){grid-template-columns:minmax(0,1fr);width:calc((100% - 32px)/3);margin-inline:auto}
+}

@@ -427,16 +427,19 @@ function lineChart(d){
  d.pts.forEach(function(p,i){var hollow=p.calc||p.proj;g+='<circle cx="'+X(i)+'" cy="'+Y(p.v)+'" r="3.6" style="fill:'+(hollow?'#fff':C)+';stroke:'+C+'" stroke-width="1.8"/><text class="vl" x="'+X(i)+'" y="'+(Y(p.v)-10)+'" text-anchor="middle">'+(p.min&&!p.l?'> ':'')+esc(p.l||fmt(p.v))+'</text><text class="ax" x="'+X(i)+'" y="'+(H-pb+17)+'" text-anchor="middle">'+esc(p.x)+'</text>'});
  return'<svg class="lc" viewBox="0 0 '+W+' '+H+'">'+g+'</svg>'}
 function revChart(c){
- var W=560,H=184,L=38,R=22,T=10,B=24,n=c.x.length,mx=0;
+ /* même gabarit que les courbes de la page Marché : 340 × 196, grille légère, 5 repères, points seulement si peu nombreux */
+ var W=340,H=196,L=40,R=10,T=10,B=24,n=c.x.length,mx=0;
  c.ser.forEach(function(s){s.v.forEach(function(v){if(v>mx)mx=v})});mx=nice(mx*1.04);
  function X(i){return L+(W-L-R)*i/(n-1)}function Y(v){return T+(H-T-B)*(1-v/mx)}
  var g='';
- [0,.5,1].forEach(function(k){var yy=Y(mx*k).toFixed(1);g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" class="'+(k?'gl':'gl2')+'"/><text x="'+(L-5)+'" y="'+(+yy+3)+'" text-anchor="end" class="ax">'+fv(mx*k)+'</text>'});
- c.x.forEach(function(x,i){g+='<text x="'+X(i).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" class="ax">'+esc(x)+'</text>'});
+ var NT=2;[5,4,3,2].some(function(q){var r=mx/q*10;if(Math.abs(r-Math.round(r))<1e-6){NT=q;return true}});
+ for(var kk=0;kk<=NT;kk++){var k=kk/NT;var yy=Y(mx*k).toFixed(1);g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" class="gl"/><text x="'+(L-5)+'" y="'+(+yy+3)+'" text-anchor="end" class="ax">'+fv(mx*k)+'</text>'}
+ var every=n>6?2:1;
+ c.x.forEach(function(x,i){if((n-1-i)%every)return;var xx=X(i).toFixed(1);g+='<line x1="'+xx+'" x2="'+xx+'" y1="'+(H-B)+'" y2="'+(H-B+3)+'" class="gl2"/><text x="'+xx+'" y="'+(H-6)+'" text-anchor="'+(i===n-1?'end':(i===0?'start':'middle'))+'" class="ax">'+esc(x)+'</text>'});
  c.ser.forEach(function(s,i){
   var col=SH(s.n,i),d="";s.v.forEach(function(v,k){d+=(k?'L':'M')+X(k).toFixed(1)+' '+Y(v).toFixed(1)});
-  g+='<path d="'+d+'" fill="none" style="stroke:'+col+'" stroke-width="1.9" stroke-linejoin="round"'+(s.dash?' stroke-dasharray="6 4"':'')+'/>';
-  s.v.forEach(function(v,k){var hol=(s.hol||[]).indexOf(k)>=0,last=k===n-1;g+='<circle cx="'+X(k).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="'+(last?3.4:2.4)+'" style="'+(hol?'fill:#fff;stroke:'+col+';stroke-width:1.6':'fill:'+col)+'"><title>'+esc(s.n+" · "+c.x[k]+" : "+fv(v)+(s.eur?" Md€":" Md$")+(hol?" (calculé)":""))+'</title></circle>'})});
+  g+='<path d="'+d+'" fill="none" style="stroke:'+col+'" stroke-width="1.7" stroke-linejoin="round"'+(s.dash?' stroke-dasharray="6 3"':'')+'/>';
+  s.v.forEach(function(v,k){var hol=(s.hol||[]).indexOf(k)>=0,last=k===n-1;if(n>12&&!last)return;g+='<circle cx="'+X(k).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="'+(last?2.8:2)+'" style="'+(hol?'fill:#fff;stroke:'+col+';stroke-width:1.4':'fill:'+col)+'"><title>'+esc(s.n+" · "+c.x[k]+" : "+fv(v)+(s.eur?" Md€":" Md$")+(hol?" (calculé)":""))+'</title></circle>'})});
  var leg=c.ser.map(function(s,i){
   var a=s.v[n-1],b=s.v[n-5],hl=s.hol||[],gr=(b>0&&!(s.interp&&(hl.indexOf(n-1)>=0||hl.indexOf(n-5)>=0)))?Math.round((a/b-1)*100):null;
   return'<li><svg width="22" height="8" viewBox="0 0 22 8" aria-hidden="true"><path d="M0 4H22" style="stroke:'+SH(s.n,i)+'" stroke-width="2"'+(s.dash?' stroke-dasharray="6 4"':'')+' fill="none"/></svg><span>'+esc(s.n)+'</span><b>'+fv(a)+(s.eur?' Md€':' Md$')+'</b>'+(gr==null?'<em class="dl"></em>':'<em class="dl '+(gr>=0?'up':'dn')+'" title="Variation sur un an">'+(gr>=0?'▲ ':'▼ ')+Math.abs(gr)+' %</em>')+'</li>'}).join("");
@@ -522,7 +525,7 @@ var HINT='<p class="hint fnote">Schéma simplifié : nombre de racks, de piles H
 function mkHtml(part){
  var P=PARTS[part],key=FMAP[part],f=key&&FM[key],m=MKT[part]||{},nm=f?f.name:P.n;
  var pie=f?f.pie:sPie(m.s),ch=f?(f.chart||null):null,rv=f?(f.rev||null):(m.d||null),ti=tensInfo(part);
- return'<div class="fmh"><span class="kicker">Fiche marché</span><h4 class="fmt">'+esc(nm)+'</h4>'+(FMVIA[part]?'<span class="via">'+esc(FMVIA[part])+'</span>':'')+'</div>'+
+ return'<div class="fmh"><span class="kicker">Fiche marché</span>'+(FMVIA[part]?'<span class="via">'+esc(FMVIA[part])+'</span>':'')+'</div>'+
   '<div class="g3">'+piePanel(pie)+chartPanel(ch,rv)+tensPanel(ti)+'</div>'+HINT+
   notesHtml(f,pie,ch,rv,ti)+'</section>'+(WT?'<section class="tile nwt"><details class="nwd" id="nw"'+(nwDetOpen?' open':'')+'>'+newsHtml()+'</details></section>':'')}
 var nwDetOpen=false,lastPart=null;
@@ -560,15 +563,15 @@ function centerMini(box){
  var u=all();if(!u){sp.style.transform="";sp.style.animation="";return}
  var k=Math.min(bb.width*.74/(u.r-u.l),bb.height*.8/(u.b-u.t));S=Math.max(.3,Math.min(S*k,S*6,14));
  mw.style.transform="rotateX(58deg) scale("+S+")";
- var T=[];for(var j=0;j<N;j++){var q=bbAt(j*STEP);T.push({x:bb.left+bb.width/2-(q.l+q.r)/2,y:bb.top+bb.height/2-(q.t+q.b)/2})}
- var a0=0,last=performance.now(),paused=false;
+ /* rotation simple autour d'un axe fixe : le cadrage est calculé une fois sur toutes les orientations, la maquette ne glisse plus pendant qu'elle tourne */
+ var uu=all()||u,T0={x:bb.left+bb.width/2-(uu.l+uu.r)/2,y:bb.top+bb.height/2-(uu.t+uu.b)/2};
+ var a0=-35,last=performance.now(),paused=false;
  box.onmouseenter=function(){paused=true};box.onmouseleave=function(){paused=false};
  function frame(now){
   if(!box.isConnected){box._mr=0;return}
   if(!paused)a0=(a0+Math.max(0,Math.min(100,now-last))*360/22000)%360;last=now;
-  var f=a0/STEP,i=Math.floor(f),g=f-i,A=T[i%N],B=T[(i+1)%N];
-  sp.style.transform="rotateZ("+a0+"deg)";
-  mw.style.transform="translate("+(A.x+(B.x-A.x)*g).toFixed(1)+"px,"+(A.y+(B.y-A.y)*g).toFixed(1)+"px) rotateX(58deg) scale("+S+")";
+  sp.style.transform="rotateZ("+a0.toFixed(2)+"deg)";
+  mw.style.transform="translate("+T0.x.toFixed(1)+"px,"+T0.y.toFixed(1)+"px) rotateX(58deg) scale("+S+")";
   box._mr=requestAnimationFrame(frame)}
  frame(performance.now());
 }

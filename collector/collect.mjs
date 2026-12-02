@@ -48,7 +48,11 @@ export const outletName = (host) => { const h = String(host || "").toLowerCase()
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // Page de rubrique, de tag ou de sélection d'articles (et non un article) : à écarter, on ne publie que des articles.
+// Contenu sponsorisé (publicité déguisée en article) : exclu de la collecte.
+export const SPONSORED_RE = /^\s*(\[?\s*(sponsored|sponsorisé|sponsorisée|sponsored content|contenu sponsorisé|partner content|advertorial|paid post|promoted)\s*\]?)\s*[:|\-–—]/i;
+export const isSponsored = (c) => SPONSORED_RE.test(String(c.title || "")) || SPONSORED_RE.test(String(c.title_en || ""));
 export function isHubPage(c) {
+  if (isSponsored(c)) return true;
   const core = String(c.title || "").replace(/\s+[-–—|]\s+[^-–—|]{2,40}$/, "").trim().toLowerCase().replace(/[“”"«»]/g, "");
   const words = core.match(/[\p{L}\p{N}]+/gu) || [];
   const GEN = /^(a\.?i\.?|artificial intelligence|machine learning|technology|tech|business|economy|world|news|latest|chips?|semiconductors?|robots?|robotics|data ?cent(er|re)s?|intelligence artificielle|ia)( \(.*\))?( news| latest| topics?)?$/;
@@ -607,7 +611,7 @@ export async function run(opts = {}) {
   const byId = new Map();
   for (const it of [...feedDoc.items, ...added]) byId.set(it.id, it);
   for (const id of dropIds) byId.delete(id);
-  const keep = [...byId.values()].filter((it) => !isHubPage({ title: it.title, url: it.url })).filter((it) => nowMs - new Date(it.ts).getTime() < (it.importance >= 3 ? 180 : it.importance === 2 ? 120 : 45) * 86400000)
+  const keep = [...byId.values()].filter((it) => !isHubPage({ title: it.title, title_en: it.title_en, url: it.url })).filter((it) => nowMs - new Date(it.ts).getTime() < (it.importance >= 3 ? 180 : it.importance === 2 ? 120 : 45) * 86400000)
     .sort((a, b) => b.ts.localeCompare(a.ts)).slice(0, 1500);
 
   // Aujourd'hui : 5 puces « À retenir » (focus.json)

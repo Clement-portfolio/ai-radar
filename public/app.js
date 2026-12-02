@@ -28,7 +28,7 @@ var COUNTRIES=[["ALL","Tous"],["US","États-Unis"],["CN","Chine"],["EU","Europe"
 var CLABEL={US:"États-Unis",CN:"Chine",EU:"Europe",GULF:"Golfe",JP:"Japon",KR:"Corée du Sud",TW:"Taïwan",IN:"Inde",OTHER:"Autres",UK:"Royaume-Uni"};
 var CATS={modeles:"LLMs",puces:"Puces",energie:"Énergie",capex:"Finance",politique:"Politique",regul:"Régulation",adoption:"Adoption",recherche:"Recherche"};
 var TABS=["une","actualites","recherche","marche","finance","infrastructure","acteurs","carte","methode"];
-var S={xfo:false,xq:"",lang:"fr",feed:[],brief:null,sec:null,market:null,layers:null,status:null,country:"ALL",cat:"ALL",top:false,tab:"une",layerSort:"tension",open:{},limit:120,run:null,fo:null,focus:null,figs:null,acteurs:null,voix:null,vc:"ALL",vv:"flux",vfo:null,vq:"",ve:false,vlimit:80,actor:null,aq:"",ab:"ALL",afo:false,arv:false,rech:null,rd:"ALL",rk:"ALL",rtop:false,rfo:null,rlimit:100,vsrc:"decl",xk:"ALL",xnr:false,xlimit:100};
+var S={xfo:false,xq:"",nq:"",lang:"fr",feed:[],brief:null,sec:null,market:null,layers:null,status:null,country:"ALL",cat:"ALL",top:false,tab:"une",layerSort:"tension",open:{},limit:120,run:null,fo:null,focus:null,figs:null,acteurs:null,voix:null,vc:"ALL",vv:"flux",vfo:null,vq:"",ve:false,vlimit:80,actor:null,aq:"",ab:"ALL",afo:false,arv:false,rech:null,rd:"ALL",rk:"ALL",rtop:false,rfo:null,rlimit:100,vsrc:"decl",xk:"ALL",xnr:false,xlimit:100};
 
 function frameFin(fr){try{var d=fr&&fr.contentDocument;if(d&&d.documentElement)d.documentElement.classList.toggle("fin",!!S.fm)}catch(e){}}
 function fApply(){var on=!!S.fm;if(typeof chainFrame!=="undefined")frameFin(chainFrame);if(typeof carteFrame!=="undefined")frameFin(carteFrame);if(document.body)document.body.classList.toggle("fin",on);var b=document.getElementById("fbtn");if(b)b.setAttribute("aria-pressed",on?"true":"false")}
@@ -93,7 +93,7 @@ function toast(txt){var t=$("toast");t.textContent=txt;t.classList.add("on");cle
 function refresh(){
   if(S.run)return S.run;
   var was=S.status&&S.status.updated_at;$("ptr").classList.add("spin","show");
-  S.run=loadData().then(function(){freshness();renderAll();var now=S.status&&S.status.updated_at;toast(was&&now&&now!==was?"Nouvelles données":"Déjà à jour")}).catch(function(e){setStatus("err","Données indisponibles");console.error(e);toast("Échec de l'actualisation")})
+  S.run=loadData().then(function(){freshness();renderAll();var now=S.status&&S.status.updated_at;toast(was&&now&&now!==was?"Nouvelles données":"Données à jour")}).catch(function(e){setStatus("err","Données indisponibles");console.error(e);toast("Échec de l'actualisation")})
   .then(function(){var p=$("ptr");p.classList.remove("spin","show");p.style.transform="";S.run=null});
   return S.run;
 }
@@ -128,7 +128,8 @@ function essHTML(it,n){
    '<div class="meta">'+ctag(it.country)+'<span class="cat">'+esc(CATS[it.category]||it.category)+'</span><span>'+esc(it.source)+'</span>'+conf(it.confidence)+'<span>'+esc(ago(it.ts))+'</span></div></div></article>';
 }
 var ARW='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
-function arrowA(href,label,ext){return'<a class="arw" href="'+esc(href)+'"'+(ext?' target="_blank" rel="noopener"':'')+' aria-label="'+esc(label)+'">'+ARW+'</a>'}
+var XLOGO='<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
+function arrowA(href,label,ext,ico){return'<a class="arw" href="'+esc(href)+'"'+(ext?' target="_blank" rel="noopener"':'')+' aria-label="'+esc(label)+'">'+(ico||ARW)+'</a>'}
 function figV(v){return String(v).replace(/(\d[\d\u00a0\u202f .,]*\d|\d)\s*(milliards?|millions?)\s+(?:de|d['’])\s*(dollars?|euros?)/gi,function(_,n,u,c){return n.trim()+' '+(/^milliard/i.test(u)?'Md':'M')+(/^dollar/i.test(c)?'$':'€')})}
 function tHead(eb,ttl){return'<div class="thead"><span class="eb">'+esc(eb)+'</span><h2>'+esc(ttl)+'</h2></div>'}
 function cta(go,label){return'<div class="tcta"><button class="pill" data-go="'+esc(go)+'">'+esc(label)+'</button></div>'}
@@ -258,12 +259,14 @@ function rFeed(){
   var items=S.feed.filter(byCountry).filter(function(x){return S.cat==="ALL"||x.category===S.cat}).filter(function(x){return!S.top||x.importance>=3});
   var dupF=voixDupFn(),nDup=0;items=items.filter(function(x){if(dupF(x)){nDup++;return false}return true});
   if(S.fm)items=items.filter(function(x){return fFlOk(fLabOf(x))});
+  var nqv=S.fm?"":nz(S.nq).trim();
+  if(nqv)items=items.filter(function(x){return nz([x.title,x.title_en,x.summary,x.summary_en,x.source].join(" ")).indexOf(nqv)>=0});
   var cn=COUNTRIES.filter(function(c){return c[0]===S.country})[0][1],cl=S.cat==="ALL"?"Toutes":CATS[S.cat];
   var panel="";
   if(S.fo==="pays")panel='<div class="fpanel">'+COUNTRIES.map(function(c){return'<button class="chip'+(S.country===c[0]?' on':'')+'" data-c="'+c[0]+'">'+c[1]+'</button>'}).join("")+'</div>';
   if(S.fo==="cat")panel='<div class="fpanel">'+cats.map(function(c){return'<button class="chip'+(S.cat===c[0]?' on':'')+'" data-cat="'+c[0]+'">'+c[1]+'</button>'}).join("")+'</div>';
   var h='<h2 class="sec">Actualités</h2><p class="lede">Les informations collectées, de la plus récente à la plus ancienne. Cliquez sur un titre pour lire l\'article.</p>'+
-   '<div class="toolbar frow">'+(S.fm?fFlChips():'')+'<button class="chip fb'+(S.fo==="pays"?' open':'')+(S.country!=="ALL"?' set':'')+'" data-fo="pays">Pays : '+esc(cn)+' <span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button><button class="chip fb'+(S.fo==="cat"?' open':'')+(S.cat!=="ALL"?' set':'')+'" data-fo="cat">Catégorie : '+esc(cl)+' <span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button><span class="sp"></span>'+(S.fm?'':'<a class="chip insl" href="#recherche" title="Percées scientifiques et recherche en IA">Recherche<span class="insa"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a><a class="chip insl" href="#acteurs/voix" title="'+nDup+' article(s) déjà dans Insiders, non répétés ici">Insiders<span class="insa"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>')+'<button class="chip'+(S.top?' on':'')+'" data-top="1">Essentiel seulement</button></div>'+panel;
+   '<div class="toolbar frow">'+(S.fm?fFlChips():'')+'<button class="chip fb'+(S.fo==="pays"?' open':'')+(S.country!=="ALL"?' set':'')+'" data-fo="pays">Pays : '+esc(cn)+' <span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button><button class="chip fb'+(S.fo==="cat"?' open':'')+(S.cat!=="ALL"?' set':'')+'" data-fo="cat">Catégorie : '+esc(cl)+' <span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button><span class="sp"></span>'+(S.fm?'':'<input id="nq" class="vsearch" type="search" placeholder="Rechercher" value="'+esc(S.nq)+'" aria-label="Rechercher une actualité">')+'<button class="chip'+(S.top?' on':'')+'" data-top="1">Essentiel seulement</button></div>'+panel;
   if(!items.length)h+='<div class="empty">Aucune actualité pour ces filtres.</div>';
   var dayCount={};items.forEach(function(x){var d=dayKey(x.ts);dayCount[d]=(dayCount[d]||0)+1});var day="";
   var rows=groupFeed(items),total=rows.length;rows=rows.slice(0,S.limit);
@@ -365,7 +368,7 @@ var ETAGES=[
 var MK_SHORT=["Compute","Modèles","Adoption","Financement","Perspectives"];
 function mkCta(i){var en=isEn();return en?["See compute","See models","See adoption","See financing","See outlook and risks"][i]:["Voir le compute","Voir les modèles","Voir l’adoption","Voir le financement","Voir perspectives et risques"][i]}
 function sommaire(cur){
-  return'<nav class="toolbar frow mnav" aria-label="Sommaire du marché">'+ETAGES.map(function(e,i){return'<button type="button" class="chip'+(e[3]===cur?' on':'')+'" data-go="marche/'+e[3]+'">'+esc(MK_SHORT[i])+'</button>'}).join("")+'</nav>';
+  return'<div class="segw mkseg"><span class="seg2" role="tablist" aria-label="Sommaire du marché">'+ETAGES.map(function(e,i){return'<a role="tab" aria-selected="'+(e[3]===cur)+'" class="'+(e[3]===cur?'on':'')+'" href="#marche/'+e[3]+'">'+esc(MK_SHORT[i])+'</a>'}).join("")+'</span></div>';
 }
 function capexPie(){
   var d=S.sec;if(!d||!d.companies)return null;
@@ -495,12 +498,12 @@ function timeline(cat,today){
   return'<div class="tl">'+ax+'<ol class="tlist">'+li+'</ol></div>';
 }
 function outlookHTML(){
-  var o=S.outlook;if(!o)return'<div class="empty small">Perspectives indisponibles.</div>';
+  var o=S.outlook;if(!o)return mkSect("Perspectives","Indisponibles",'');
   var today=new Date().toISOString().slice(0,10),h='';
   var rk=(o.risks||[]).map(riskCard).join("");
-  if(rk)h+='<div class="sgroup">Trois indicateurs de risque <em>'+esc(o.risks_note)+'</em></div><div class="cards3">'+rk+'</div>';
+  if(rk)h+=mkSect("Risques","Trois indicateurs de risque",(o.risks_note?'<p class="lede mkl0">'+esc(o.risks_note)+'</p>':'')+'<div class="cards3">'+rk+'</div>');
   var cat=(o.catalysts||[]).filter(function(c){return c.date>=new Date(Date.now()-2*86400000).toISOString().slice(0,10)});
-  if(cat.length)h+='<details class="details sec2" id="m-cal"><summary><span>Calendrier des six prochains mois</span><em>événements datés, avec la probabilité de chacun</em></summary>'+timeline(cat,today)+'<p class="small mute" style="margin:8px 0 0">'+esc(o.catalysts_note)+'</p></details>';
+  if(cat.length)h+=mkSect("Calendrier","Les six prochains mois",'<details class="details sec2" id="m-cal" open><summary><span>Événements datés</span><em>avec la probabilité de chacun</em></summary>'+timeline(cat,today)+'<p class="small mute" style="margin:8px 0 0">'+esc(o.catalysts_note)+'</p></details>');
   return h;
 }
 function etageData(n){
@@ -525,22 +528,32 @@ function mkSuivi(){
   var h='<section class="tile">'+tHead(en?'Tracking':'Suivi',en?'Automatic updates':'Mises à jour automatiques');
   h+='<p class="lede mkl0">'+(en?'Hand-entered figures are re-read every day against collected articles. A change is applied by itself only if the source is official or confirmed by two outlets, and the order of magnitude stays plausible; anything else waits for review.':'Les chiffres saisis sont relus chaque jour à partir des articles collectés. Un changement n’est appliqué seul que si la source est officielle ou confirmée par deux médias et que l’ordre de grandeur reste plausible ; le reste attend une validation.')+'</p>';
   h+='<p class="mkl1">'+(R&&R.last_run?(en?'Last automatic check: ':'Dernière relecture automatique : ')+esc(ago(R.last_run)):(en?'No automatic check recorded yet.':'Aucune relecture automatique enregistrée.'))+(S.market&&S.market.as_of?' · '+(en?'page last edited ':'page mise à jour le ')+esc(S.market.as_of):'')+(R&&R.pending?' · '+R.pending+(en?' proposal(s) awaiting review':' proposition(s) à valider'):'')+'</p>';
-  h+=ap.length?'<ul class="mkl">'+ap.map(function(x){var c=(x.changes||[])[0]||{};return'<li><b>'+esc(String(x.label||"").replace(/^[^›]*›\s*/,""))+'</b><span>'+esc(String(c.old==null?"–":c.old))+' → '+esc(String(c.new))+'</span><a href="'+esc(link(x.url))+'" target="_blank" rel="noopener">'+esc(x.source)+' ↗</a><em>'+esc(ago(x.ts))+'</em></li>'}).join("")+'</ul>':'<p class="mkl1">'+(en?'No automatic change yet.':'Aucune modification automatique pour l’instant.')+'</p>';
+  h+=ap.length?'<ul class="mkl">'+ap.map(function(x){var c=(x.changes||[])[0]||{};return'<li><b>'+esc(String(x.label||"").replace(/^[^›]*›\s*/,""))+'</b><span>'+esc(String(c.old==null?"–":c.old))+' → '+esc(String(c.new))+'</span><a href="'+esc(link(x.url))+'" target="_blank" rel="noopener">'+esc(x.source)+' ↗</a><em>'+esc(ago(x.ts))+'</em></li>'}).join("")+'</ul>':'';
   return h+'</section>';
 }
+/* Page d'une catégorie du marché : un encadré par section (qui domine, puces, mémoire, chiffres, évolution…) */
+var MK_THEMES={1:[
+  {eb:"Qui possède",ttl:"Qui possède et accueille le compute IA",ids:["owners","countries"]},
+  {eb:"Puces IA",ttl:"Qui conçoit et fabrique les puces IA",ids:["designers","foundry"]},
+  {eb:"Mémoire",ttl:"Qui fournit la mémoire HBM",ids:["hbm"]}]};
+function mkSect(eb,ttl,body,cls){return'<section class="etage'+(cls?' '+cls:'')+'">'+tHead(eb,ttl)+body+'</section>'}
 function etagePage(e,det){
-  var d=etageData(e[0]),pies=d.pies,cur=d.cur,st=d.st;
-  var h='<section class="etage">';
-  if(e[0]===5&&S.outlook&&S.outlook.rule)h+='<div class="note"><b>Règle.</b> '+esc(S.outlook.rule)+'</div>';
-  if(pies.length)h+='<div class="sgroup">Qui domine <em>parts de marché, chaque camembert est une mesure différente</em></div><div class="cards3">'+pies.map(shareCard).join("")+'</div>';
-  if(st.length)h+='<div class="sgroup">Chiffres clés <em>une mesure par carte, datée et sourcée</em></div><div class="cards3">'+st.map(statCard).join("")+'</div>';
-  if(cur.length)h+='<div class="sgroup">Comment ça évolue <em>courbes dans le temps</em></div><div class="cards3">'+cur.map(curveCard).join("")+'</div>';
-  if(!pies.length&&!st.length&&!cur.length&&e[0]!==5)h+='<div class="empty small">Données en cours de collecte.</div>';
+  var d=etageData(e[0]),pies=d.pies,cur=d.cur,st=d.st,h='';
+  if(e[0]===5&&S.outlook&&S.outlook.rule)h+='<div class="note mknote"><b>Règle.</b> '+esc(S.outlook.rule)+'</div>';
+  var th=MK_THEMES[e[0]];
+  if(th&&pies.length){
+    var used={};
+    th.forEach(function(t){var ps=pies.filter(function(c){return t.ids.indexOf(c.id)>=0});ps.forEach(function(c){used[c.id]=1});if(ps.length)h+=mkSect(t.eb,t.ttl,'<div class="cards3">'+ps.map(shareCard).join("")+'</div>')});
+    var rest=pies.filter(function(c){return!used[c.id]});
+    if(rest.length)h+=mkSect("Qui domine","Parts de marché",'<div class="cards3">'+rest.map(shareCard).join("")+'</div>');
+  }else if(pies.length)h+=mkSect("Qui domine","Parts de marché, une mesure par camembert",'<div class="cards3">'+pies.map(shareCard).join("")+'</div>');
+  if(st.length)h+=mkSect("Chiffres clés","Une mesure par carte, datée et sourcée",'<div class="cards3">'+st.map(statCard).join("")+'</div>');
+  if(cur.length)h+=mkSect("Comment ça évolue","Courbes dans le temps",'<div class="cards3">'+cur.map(curveCard).join("")+'</div>');
+  if(!pies.length&&!st.length&&!cur.length&&e[0]!==5)h+=mkSect(e[1],"Données en cours de collecte",'');
   if(e[0]===5)h+=outlookHTML();
-  if(det)h+='<div class="sgroup">Capex annoncé, revenus et dépôts SEC <em>détail par société</em></div>'+det;
-  return h+'</section>';
+  if(det)h+=mkSect("Détail par société","Capex annoncé, revenus et dépôts SEC",det);
+  return h;
 }
-function fmtM(iso){return new Date(String(iso).slice(0,10)+"T00:00:00Z").toLocaleDateString(loc(),{month:"short",year:"numeric",timeZone:"UTC"})}
 function fmtD(iso){return new Date(String(iso).slice(0,10)+"T00:00:00Z").toLocaleDateString(loc(),{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})}
 function mdUsd(v){return (v/1e9).toFixed(1).replace(".",",")+" Md$"}
 function secCell(m){
@@ -949,8 +962,7 @@ function vImp(n){return 1+(n.e?1:0)+((n.m||1)>=3?1:0)}
 function vCl(){return VCATS.filter(function(c){return c[0]===(S.vc||"ALL")})[0][1]}
 function vBtns(){
   var vo=S.vfo;
-  return'<button class="chip fb'+(vo==="vue"?' open':'')+'" data-vfo="vue">Vue : '+(S.vv==="pers"?"Par personne":"Chronologique")+' <span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>'+
-   '<button class="chip fb'+(vo==="cat"?' open':'')+((S.vc||"ALL")!=="ALL"?' set':'')+'" data-vfo="cat">Catégorie : '+esc(vCl())+' <span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>';
+  return'<button class="chip fb'+(vo==="cat"?' open':'')+((S.vc||"ALL")!=="ALL"?' set':'')+'" data-vfo="cat">Catégorie : '+esc(vCl())+' <span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>';
 }
 function vEss(){return'<button class="chip'+(S.ve?' on':'')+'" data-ve="1">Essentiel seulement</button>'}
 function vPanel(){
@@ -1004,7 +1016,7 @@ function vList(){
 }
 function aVoix(){
   var P=(S.voix&&S.voix.people)||[];
-  var h='<h2 class="sec">Insiders</h2><p class="lede">Ce que disent les dirigeants, cofondateurs, chercheurs, responsables publics et investisseurs de l\'IA. Et les passionnés sur X !</p>'+xSwitch();
+  var h='<h2 class="sec">Insiders</h2><p class="lede">Ce que disent les dirigeants, cofondateurs, chercheurs, responsables publics et investisseurs de l\'IA. Et les passionnés sur les plateformes !</p>'+xSwitch();
   if(S.vsrc==="x")return h+xHtml();
   if(!P.length)return h+'<p class="small">Aucune déclaration collectée pour l\'instant.</p>';
   return h+'<div class="toolbar frow vtool">'+(S.fm?fFlChips():'')+'<span id="vbtns">'+vBtns()+'</span><span class="sp"></span>'+(S.fm?'':'<input id="vq" class="vsearch" type="search" placeholder="Rechercher" value="'+esc(S.vq)+'" aria-label="Rechercher une personne">')+'<span id="vess">'+vEss()+'</span></div><div id="vpanel">'+vPanel()+'</div><div id="vbody">'+vList()+'</div>';
@@ -1349,17 +1361,17 @@ function rResearch(){
 var XKIND={annonce:["Annonce","Announcement"],info:["Information","Information"],analyse:["Analyse","Analysis"],donnee:["Donnée","Data"],rumeur:["Rumeur","Rumour"],autre:["Autre","Other"]};
 function xSwitch(){
   var en=isEn(),on=S.vsrc==="x";
-  return '<div class="segw"><span class="seg2" role="tablist"><a role="tab" aria-selected="'+(!on)+'" class="'+(on?'':'on')+'" href="#acteurs/voix">'+(en?'Press':'Presse')+'</a><a role="tab" aria-selected="'+on+'" class="'+(on?'on':'')+'" href="#acteurs/voix/x">'+(en?'On X':'Sur X')+'</a></span></div>';
+  return '<div class="segw"><span class="seg2" role="tablist"><a role="tab" aria-selected="'+(!on)+'" class="'+(on?'':'on')+'" href="#acteurs/voix">'+(en?'Press':'Presse')+'</a><a role="tab" aria-selected="'+on+'" class="'+(on?'on':'')+'" href="#acteurs/voix/x">'+(en?'Platforms':'Plateformes')+'</a></span></div>';
 }
 /* Accueil : les posts X les plus importants des derniers jours (un par compte), avec accès direct à Insiders / Sur X */
 function xHome(en){
   var all=((S.x&&S.x.items)||[]).filter(function(x){return x.priority!=="P4"});if(!all.length)return"";
   var now=Date.now(),seen={},pick=all.filter(function(x){return Date.parse(x.ts)>=now-864e5&&!x.pending}).map(function(x){return{x:x,sc:(x.imp||1)*10+(x.media===0?2:0)+Math.min(3,Math.log10((x.eng||0)+1))-(now-Date.parse(x.ts))/864e5}}).sort(function(a,b){return b.sc-a.sc}).map(function(o){return o.x}).filter(function(x){var k=x.handle||x.id;if(seen[k])return false;seen[k]=1;return true}).slice(0,3);
-  if(!pick.length)return'<section class="tile">'+tHead(en?'Insiders on X':'Insiders sur X',en?'What stands out on the platform':'Ce qui ressort sur la plateforme')+'<p class="empty">'+(en?'No standout post in the last 24 hours (collections run at 8 am and 8 pm, Riyadh time).':'Aucun post marquant ces dernières 24 h (collectes à 8 h et 20 h, heure de Riyad).')+'</p>'+cta("acteurs/voix/x",en?'See Insiders on X':'Voir Insiders sur X')+'</section>';
-  return'<section class="tile">'+tHead(en?'Insiders on X':'Insiders sur X',en?'What stands out on the platform':'Ce qui ressort sur la plateforme')+'<div class="tgrid3">'+pick.map(function(it){
+  if(!pick.length)return'<section class="tile">'+tHead(en?'Insiders on platforms':'Insiders sur les plateformes',en?'What stands out on the platform':'Ce qui ressort sur la plateforme')+'<p class="empty">'+(en?'No standout post in the last 24 hours (collections run at 8 am and 8 pm, Riyadh time).':'Aucun post marquant ces dernières 24 h (collectes à 8 h et 20 h, heure de Riyad).')+'</p>'+cta("acteurs/voix/x",en?'See Insiders on platforms':'Voir Insiders sur les plateformes')+'</section>';
+  return'<section class="tile">'+tHead(en?'Insiders on platforms':'Insiders sur les plateformes',en?'What stands out on the platform':'Ce qui ressort sur la plateforme')+'<div class="tgrid3">'+pick.map(function(it){
     var w=xWho(it);
-    return'<article class="tcard"'+'><span class="kick">'+esc(w.name)+'</span><h3>'+esc(xTitle(it))+'</h3><div class="tfoot"><span>'+esc((w.role?w.role+' · ':'')+ago(it.ts))+'</span>'+arrowA(link(it.url),en?'See the post on X':'Voir le post sur X',true)+'</div></article>';
-  }).join("")+'</div>'+cta("acteurs/voix/x",en?'See Insiders on X':'Voir Insiders sur X')+'</section>';
+    return'<article class="tcard"'+'><span class="kick">'+esc(w.name)+(it.handle?' <span class="hdl">@'+esc(it.handle)+'</span>':'')+'</span><h3>'+esc(xTitle(it))+'</h3><div class="tfoot"><span>'+esc((w.role?w.role+' · ':'')+ago(it.ts))+'</span>'+arrowA(link(it.url),en?'See the post on X':'Voir le post sur X',true,XLOGO)+'</div></article>';
+  }).join("")+'</div>'+cta("acteurs/voix/x",en?'See Insiders on platforms':'Voir Insiders sur les plateformes')+'</section>';
 }
 /* Accueil : probabilités des prochains événements du calendrier (paris Polymarket), un anneau par événement */
 function pRing(p){
@@ -1387,7 +1399,7 @@ function xRow(it){
   var pLabel=it.priority?'<span class="xb">'+esc(it.priority+" · "+(pNames[it.priority]||""))+'</span>':"";
   var relay=it.kind==="rumeur"?'<span class="xb">'+(en?'Unconfirmed':'Non confirmé')+'</span>':'';
   relay+=it.media>0?'<span class="xb">'+(en?'Picked up by '+it.media+' outlet'+(it.media>1?'s':''):'Repris par '+it.media+' média'+(it.media>1?'s':''))+'</span>':'<span class="xb">'+(en?'Not yet covered by the press':'Non relayé par la presse')+'</span>';
-  return '<div class="vrow'+(S.open[k]?' open':'')+'"'+fSAttr(fLabOf(it))+'><span class="time">'+esc(fmtTime(it.ts))+'</span><span class="vwho"><a href="https://x.com/'+esc(it.handle)+'" target="_blank" rel="noopener">'+esc(w.name)+'</a><span class="small">'+esc(w.role||("@"+(it.handle||"?")))+'</span></span>'+
+  return '<div class="vrow'+(S.open[k]?' open':'')+'"'+fSAttr(fLabOf(it))+'><span class="time">'+esc(fmtTime(it.ts))+'</span><span class="vwho"><a href="https://x.com/'+esc(it.handle)+'" target="_blank" rel="noopener">'+esc(w.name)+'</a><span class="small">'+esc((w.role?w.role+' · ':'')+'@'+(it.handle||'?'))+'</span></span>'+
    '<a class="ttl" href="'+esc(link(it.url))+'" target="_blank" rel="noopener">'+esc(xTitle(it))+'</a><span class="rsrc">'+(it.pending?(en?'(unsorted)':'(non trié)'):'')+'</span>'+
    '<button class="rtog" data-toggle="'+esc(k)+'" aria-label="'+(en?'Show the post':'Afficher le post')+'">'+ARW+'</button>'+
    '<div class="sum"><div class="meta">'+imp(it.imp||1)+pLabel+'<span class="xb">'+esc(kd[en?1:0])+'</span>'+relay+'</div><blockquote class="xq">'+esc(body)+'</blockquote>'+
@@ -1481,10 +1493,10 @@ document.addEventListener("click",function(e){
   if(e.target.closest("[data-rmore]")){S.rlimit+=100;rResearch();return}
 });
 function vRefresh(){var b=$("vbody");if(b){$("v-acteurs").classList.toggle("essmode",!!S.ve);$("vess").innerHTML=vEss();$("vbtns").innerHTML=vBtns();$("vpanel").innerHTML=vPanel();b.innerHTML=vList()}else rActeurs()}
-document.addEventListener("input",function(e){if(e.target&&e.target.id==="xq"){var xp=e.target.selectionStart;S.xq=e.target.value;S.xlimit=100;rActeurs();var xn=$("xq");if(xn){xn.focus();try{xn.setSelectionRange(xp,xp)}catch(x){}}return}if(e.target&&e.target.id==="rq"){var pos=e.target.selectionStart;S.rq=e.target.value;S.rlimit=100;rResearch();var n=$("rq");if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}return}if(e.target&&e.target.id==="vq"){S.vq=e.target.value;S.vlimit=80;vRefresh();return}if(e.target&&e.target.id==="aq"){S.aq=e.target.value;var l=$("alist");if(l)l.innerHTML=aList()}});
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="nq"){var np=e.target.selectionStart;S.nq=e.target.value;S.limit=120;rFeed();var nn=$("nq");if(nn){nn.focus();try{nn.setSelectionRange(np,np)}catch(x){}}return}if(e.target&&e.target.id==="xq"){var xp=e.target.selectionStart;S.xq=e.target.value;S.xlimit=100;rActeurs();var xn=$("xq");if(xn){xn.focus();try{xn.setSelectionRange(xp,xp)}catch(x){}}return}if(e.target&&e.target.id==="rq"){var pos=e.target.selectionStart;S.rq=e.target.value;S.rlimit=100;rResearch();var n=$("rq");if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}return}if(e.target&&e.target.id==="vq"){S.vq=e.target.value;S.vlimit=80;vRefresh();return}if(e.target&&e.target.id==="aq"){S.aq=e.target.value;var l=$("alist");if(l)l.innerHTML=aList()}});
 
 /* Recherche globale */
-var SG=["Entreprises","Personnes","Déclarations","Actualités","Infrastructure","Recherche","Sur X"],SCAP=[6,6,6,8,3,6,6];
+var SG=["Entreprises","Personnes","Déclarations","Actualités","Infrastructure","Recherche","Plateformes"],SCAP=[6,6,6,8,3,6,6];
 function sIndex(){
   var K=[],A=(S.acteurs&&S.acteurs.actors)||[],P=(S.voix&&S.voix.people)||[],en=isEn();
   A.forEach(function(a){
@@ -1515,7 +1527,7 @@ function sIndex(){
   });
   return K;
 }
-var SGEN=["Companies","People","Statements","News","Infrastructure","Research","On X"],SF=-1;
+var SGEN=["Companies","People","Statements","News","Infrastructure","Research","Platforms"],SF=-1;
 function sgn(g){return isEn()?SGEN[g]:SG[g]}
 function sHl(t,T){
   var raw=String(t==null?"":t),n=nz(raw),m=new Array(raw.length+1).join("0").split("").map(Number);
@@ -1563,6 +1575,16 @@ function sSug(){
 }
 function sOpen(){var o=$("sov");o.hidden=false;document.body.style.overflow="hidden";var i=$("sq");i.value="";sRun("");i.focus()}
 function sClose(){var o=$("sov");if(o.hidden)return;o.hidden=true;document.body.style.overflow=""}
+/* Encadré mono-lien : tout l'encadré est cliquable, pas seulement la flèche */
+var MONO=".tcard,.fmk,.share,.scard,.acard,.frk,.lcard";
+document.addEventListener("click",function(e){
+  if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  if(e.target.closest("a,button,input,select,textarea,summary,label"))return;
+  var box=e.target.closest(MONO);if(!box)return;
+  var ls=box.querySelectorAll("a[href]");if(ls.length!==1)return;
+  var a=ls[0],h=a.getAttribute("href");if(!h)return;
+  if(a.target==="_blank")window.open(h,"_blank","noopener");else if(h.charAt(0)==="#")location.hash=h;else location.href=h;
+});
 document.addEventListener("click",function(e){
   if(e.target.closest("#fbtn")){
     var fh=(location.hash||"#une").slice(1)||"une";S.fm=!S.fm;
