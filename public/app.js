@@ -292,10 +292,11 @@ function rMarket(){
   var rev=m.revenue.slice();
   var maxR=Math.max.apply(null,m.revenue.map(function(r){return r.num}));
   var rv=rev.length?rev.map(function(r){return'<div class="bar"><div class="nm">'+esc(r.name)+'</div><div class="track"><div class="fill'+(r.country==="CN"?' cn':'')+'" style="width:'+Math.max(2,r.num/maxR*100)+'%"></div></div><div class="val">'+esc(r.value)+' Md$</div><div class="nt">'+esc(r.note)+' · <a href="'+esc(link(r.url))+'" target="_blank" rel="noopener">'+esc(r.source)+'</a>, '+esc(r.as_of)+' · '+conf(r.confidence)+'</div></div>'}).join(""):'<div class="empty">Aucune donnée de revenus pour ce pays.</div>';
-  var det='<div class="two"><div class="panel"><span class="kicker">Qui dépense</span><h3>Capex 2026, États-Unis</h3><div class="sub">Guidance annuelle, en milliards de dollars. Zone claire = fourchette.</div><table class="table cx"><colgroup><col style="width:24%"><col style="width:26%"><col></colgroup><thead><tr><th>Société</th><th>Guidance</th><th>Détail</th></tr></thead><tbody>'+cu+'</tbody></table></div>'+
-   '<div class="panel"><span class="kicker">Qui dépense</span><h3>Capex, Chine</h3><div class="sub">Montants en yuans, comparables au capex américain à un facteur de 5 à 7 près.</div><table class="table cx"><colgroup><col style="width:24%"><col style="width:26%"><col></colgroup><thead><tr><th>Société</th><th>Montant</th><th>Détail</th></tr></thead><tbody>'+cc+'</tbody></table></div></div>'+
-   '<div class="two"><div class="panel"><span class="kicker">Qui gagne</span><h3>Revenus de l\'IA</h3><div class="sub">Run-rate annualisé, en milliards de dollars.</div>'+rv+'</div>'+
-   '<div class="note"><b>À lire avant de comparer.</b> '+esc(m.caveat)+'</div></div>'+
+  var cxUS=S.mkcx!=="cn";
+  var det=mkSect("Qui dépense","Capex annoncé par les géants",'<div class="segw"><span class="seg2" role="tablist" aria-label="Pays"><button type="button" role="tab" aria-selected="'+cxUS+'" class="'+(cxUS?'on':'')+'" data-cx="us">États-Unis</button><button type="button" role="tab" aria-selected="'+!cxUS+'" class="'+(cxUS?'':'on')+'" data-cx="cn">Chine</button></span></div>'+
+    (cxUS?'<div class="panel"><div class="sub">Guidance annuelle 2026, en milliards de dollars. Zone claire = fourchette.</div><table class="table cx"><colgroup><col style="width:24%"><col style="width:26%"><col></colgroup><thead><tr><th>Société</th><th>Guidance</th><th>Détail</th></tr></thead><tbody>'+cu+'</tbody></table></div>'
+    :'<div class="panel"><div class="sub">Montants en yuans, comparables au capex américain à un facteur de 5 à 7 près.</div><table class="table cx"><colgroup><col style="width:24%"><col style="width:26%"><col></colgroup><thead><tr><th>Société</th><th>Montant</th><th>Détail</th></tr></thead><tbody>'+cc+'</tbody></table></div>'))+
+   mkSect("Qui gagne","Revenus de l\'IA",'<div class="panel"><div class="sub">Run-rate annualisé, en milliards de dollars.</div>'+rv+'</div><div class="note"><b>À lire avant de comparer.</b> '+esc(m.caveat)+'</div>')+
    secPanel();
   var en=isEn(),cur=null;ETAGES.forEach(function(x){if(x[3]===S.mk)cur=x});
   if(cur){
@@ -551,7 +552,7 @@ function etagePage(e,det){
   if(cur.length)h+=mkSect("Comment ça évolue","Courbes dans le temps",'<div class="cards3">'+cur.map(curveCard).join("")+'</div>');
   if(!pies.length&&!st.length&&!cur.length&&e[0]!==5)h+=mkSect(e[1],"Données en cours de collecte",'');
   if(e[0]===5)h+=outlookHTML();
-  if(det)h+=mkSect("Détail par société","Capex annoncé, revenus et dépôts SEC",det);
+  if(det)h+=det;
   return h;
 }
 function fmtD(iso){return new Date(String(iso).slice(0,10)+"T00:00:00Z").toLocaleDateString(loc(),{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})}
@@ -569,9 +570,9 @@ function secPanel(){
     var ratio=c.capex&&c.revenue&&c.capex.end===c.revenue.end&&c.capex.basis===c.revenue.basis?Math.round(100*c.capex.value/c.revenue.value)+" %":"–";
     return '<tr><td>'+esc(c.name)+'</td>'+secCell(c.capex)+secCell(c.revenue)+'<td class="sv">'+ratio+'</td></tr>';
   }).join("");
-  return '<div class="panel"><h3 class="sub2">Réalisé : ce que les géants ont déjà dépensé</h3><p class="lede" style="margin-bottom:6px">Capex et revenus des 12 derniers mois, lus automatiquement dans les dépôts officiels à la SEC (10-K et 10-Q). Aucun chiffre n\'est estimé : chacun porte sa période, sa date de dépôt et son lien.</p>'+
+  return mkSect("Réalisé","Ce que les géants ont déjà dépensé",'<div class="panel"><div class="sub">Capex et revenus des 12 derniers mois, lus automatiquement dans les dépôts officiels à la SEC (10-K et 10-Q). Aucun chiffre n\'est estimé : chacun porte sa période, sa date de dépôt et son lien.</div>'+
    '<table class="table sec"><thead><tr><th>Société</th><th>Capex</th><th>Revenus</th><th>Capex / revenus</th></tr></thead><tbody>'+rows+'</tbody></table>'+
-   '<div class="note"><b>À lire avant de comparer.</b> Le capex est la sortie de trésorerie pour immobilisations corporelles telle que déclarée dans les données XBRL ; il n\'inclut pas toujours les contrats de location-financement, d\'où un écart possible avec les guidances ci-dessus. Les exercices sont décalés : Oracle (mai), Microsoft (juin) ; les périodes affichées sont donc propres à chaque société.</div></div>';
+   '<div class="note"><b>À lire avant de comparer.</b> Le capex est la sortie de trésorerie pour immobilisations corporelles telle que déclarée dans les données XBRL ; il n\'inclut pas toujours les contrats de location-financement, d\'où un écart possible avec les guidances ci-dessus. Les exercices sont décalés : Oracle (mai), Microsoft (juin) ; les périodes affichées sont donc propres à chaque société.</div></div>');
 }
 function meter(t){
   var cls=t>=8?"hi":(t>=6?"mid":"lo");
@@ -1367,8 +1368,8 @@ function xSwitch(){
 function xHome(en){
   var all=((S.x&&S.x.items)||[]).filter(function(x){return x.priority!=="P4"});if(!all.length)return"";
   var now=Date.now(),seen={},pick=all.filter(function(x){return Date.parse(x.ts)>=now-864e5&&!x.pending}).map(function(x){return{x:x,sc:(x.imp||1)*10+(x.media===0?2:0)+Math.min(3,Math.log10((x.eng||0)+1))-(now-Date.parse(x.ts))/864e5}}).sort(function(a,b){return b.sc-a.sc}).map(function(o){return o.x}).filter(function(x){var k=x.handle||x.id;if(seen[k])return false;seen[k]=1;return true}).slice(0,3);
-  if(!pick.length)return'<section class="tile">'+tHead(en?'Insiders on platforms':'Insiders sur les plateformes',en?'What stands out on the platform':'Ce qui ressort sur la plateforme')+'<p class="empty">'+(en?'No standout post in the last 24 hours (collections run at 8 am and 8 pm, Riyadh time).':'Aucun post marquant ces dernières 24 h (collectes à 8 h et 20 h, heure de Riyad).')+'</p>'+cta("acteurs/voix/x",en?'See Insiders on platforms':'Voir Insiders sur les plateformes')+'</section>';
-  return'<section class="tile">'+tHead(en?'Insiders on platforms':'Insiders sur les plateformes',en?'What stands out on the platform':'Ce qui ressort sur la plateforme')+'<div class="tgrid3">'+pick.map(function(it){
+  if(!pick.length)return'<section class="tile">'+tHead(en?'Insiders on platforms':'Insiders sur les plateformes',en?'What stands out on the platforms':'Ce qui ressort sur les plateformes')+'<p class="empty">'+(en?'No standout post in the last 24 hours (collections run at 8 am and 8 pm, Riyadh time).':'Aucun post marquant ces dernières 24 h (collectes à 8 h et 20 h, heure de Riyad).')+'</p>'+cta("acteurs/voix/x",en?'See Insiders on platforms':'Voir Insiders sur les plateformes')+'</section>';
+  return'<section class="tile">'+tHead(en?'Insiders on platforms':'Insiders sur les plateformes',en?'What stands out on the platforms':'Ce qui ressort sur les plateformes')+'<div class="tgrid3">'+pick.map(function(it){
     var w=xWho(it);
     return'<article class="tcard"'+'><span class="kick">'+esc(w.name)+(it.handle?' <span class="hdl">@'+esc(it.handle)+'</span>':'')+'</span><h3>'+esc(xTitle(it))+'</h3><div class="tfoot"><span>'+esc((w.role?w.role+' · ':'')+ago(it.ts))+'</span>'+arrowA(link(it.url),en?'See the post on X':'Voir le post sur X',true,XLOGO)+'</div></article>';
   }).join("")+'</div>'+cta("acteurs/voix/x",en?'See Insiders on platforms':'Voir Insiders sur les plateformes')+'</section>';
@@ -1575,6 +1576,7 @@ function sSug(){
 }
 function sOpen(){var o=$("sov");o.hidden=false;document.body.style.overflow="hidden";var i=$("sq");i.value="";sRun("");i.focus()}
 function sClose(){var o=$("sov");if(o.hidden)return;o.hidden=true;document.body.style.overflow=""}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-cx]");if(b){S.mkcx=b.getAttribute("data-cx");rMarket()}});
 /* Encadré mono-lien : tout l'encadré est cliquable, pas seulement la flèche */
 var MONO=".tcard,.fmk,.share,.scard,.acard,.frk,.lcard";
 document.addEventListener("click",function(e){

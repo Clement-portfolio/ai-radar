@@ -29,7 +29,7 @@ var D={"Ce que disent les dirigeants, cofondateurs, chercheurs, responsables pub
 "Nouvelles données":"New data","Données à jour":"Data up to date","Échec de l'actualisation":"Refresh failed","Données indisponibles":"Data unavailable","Données en cours de collecte.":"Data is being collected.","Courbes en cours de collecte.":"Charts are being collected.",
 "Afficher le résumé":"Show summary","Lire sur":"Read on",
 "Qui dépense, qui gagne de l'argent, qui compte. Chiffres sourcés ; la date et la source figurent sous chaque donnée.":"Who spends, who makes money, who matters. Sourced figures; the date and source appear under each data point.",
-"Marché":"Market","Qui dépense":"Who spends","Qui gagne":"Who earns","Qui compte":"Who matters","Principaux acteurs":"Main players","Détails":"Details","Détail":"Detail",
+"Marché":"Market","Qui dépense":"Who spends","Qui gagne":"Who earns","Guidance annuelle 2026, en milliards de dollars. Zone claire = fourchette.":"2026 annual guidance, in billions of dollars. Light zone = range.","Réalisé":"Actual","Ce que les géants ont déjà dépensé":"What the giants have already spent","Capex announcé par les géants":"Capex announced by the giants","Qui compte":"Who matters","Principaux acteurs":"Main players","Détails":"Details","Détail":"Detail",
 "Capex annoncé, revenus, dépôts SEC, principaux acteurs":"Announced capex, revenue, SEC filings, main players",
 "Capex 2026, États-Unis":"2026 capex, United States","Capex, Chine":"Capex, China","Capex":"Capex","Capex 2026, 5 géants":"2026 capex, 5 giants","Capex / revenus":"Capex / revenue",
 "Guidance annuelle, en milliards de dollars. Zone claire = fourchette.":"Annual guidance, in billions of dollars. Light area = range.",
