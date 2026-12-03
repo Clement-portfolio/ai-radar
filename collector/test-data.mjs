@@ -46,7 +46,9 @@ const chain = JSON.parse(read("chain"));
       if (new Set(names).size !== names.length) ko(`chain : fiche « ${key} », séries en double`);
       for (const x of c.ser) {
         if (x.v.length !== c.x.length) ko(`chain : fiche « ${key} », série « ${x.n} » : ${x.v.length} points pour ${c.x.length} trimestres`);
-        if (x.v.some((v) => !(v > 0))) ko(`chain : fiche « ${key} », série « ${x.n} » : valeur manquante ou nulle`);
+        // une série peut s'arrêter avant le dernier trimestre (null en fin de série : chiffre pas encore publié), jamais de trou au milieu
+        let end = x.v.length; while (end > 0 && x.v[end - 1] === null) end--;
+        if (end === 0 || x.v.slice(0, end).some((v) => !(v > 0))) ko(`chain : fiche « ${key} », série « ${x.n} » : valeur manquante ou nulle`);
         for (const i of x.hol || []) if (!(i >= 0 && i < c.x.length)) ko(`chain : fiche « ${key} », série « ${x.n} » : point creux hors graphique`);
       }
       if (f.pie && !f.pie.indep) {

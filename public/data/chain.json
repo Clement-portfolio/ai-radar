@@ -923,12 +923,10 @@
    "id": "modeles",
    "n": 10,
    "name": "Modèles",
-   "short": "Les grands modèles de langage",
+   "short": "Les grands modèles de langage (LLM) et leurs laboratoires",
    "layer": "modeles",
    "why": "Ce que la chaîne produit : des modèles qui apprennent (entraînement) puis répondent (inférence). Plus le calcul, la mémoire et le réseau sont abondants, plus ils grossissent.",
-   "feeds": [
-    "applications"
-   ],
+   "feeds": [],
    "needs": [
     "calcul",
     "memoire",
@@ -957,17 +955,106 @@
    ]
   },
   {
-   "id": "applications",
+   "id": "orbite",
    "n": 11,
-   "name": "Applications",
-   "short": "Produits et revenus",
-   "layer": "apps",
-   "why": "Là où l'argent rentre : assistants, API, outils pour entreprises. Leurs revenus doivent finir par justifier les centaines de milliards investis en amont.",
-   "feeds": [],
-   "needs": [
+   "name": "Calcul en orbite",
+   "short": "Datacenters dans l'espace (émergent)",
+   "layer": "orbite",
+   "why": "Faire tourner le calcul en orbite : le soleil y brille presque sans interruption et le courant ne dépend d'aucun réseau électrique ni permis de construire. Tout reste à prouver : coût de lancement, refroidissement dans le vide, maintenance. Une seule puce de datacenter a volé (nov. 2025) et le premier feu vert réglementaire date du 25 nov. 2026.",
+   "feeds": [
     "modeles"
    ],
-   "subs": []
+   "needs": [
+    "calcul",
+    "memoire",
+    "optique"
+   ],
+   "subs": [
+    {
+     "name": "Constellations de calcul orbitales",
+     "why": "Des projets de milliers à un million de satellites qui calculent en orbite et renvoient les résultats vers la Terre. Un seul est autorisé à ce jour ; les autres attendent la décision de la FCC.",
+     "actors": [
+      {
+       "n": "SpaceX (xAI), projet Starmind",
+       "c": "US"
+      },
+      {
+       "n": "Starcloud",
+       "c": "US"
+      },
+      {
+       "n": "Blue Origin",
+       "c": "US"
+      },
+      {
+       "n": "Google, projet Suncatcher",
+       "c": "US"
+      }
+     ],
+     "figs": [
+      {
+       "v": "1 million",
+       "l": "de satellites autorisés par la FCC à SpaceX (projet Starmind), première autorisation américaine d'une constellation de datacenters orbitaux",
+       "as_of": "25 nov. 2026",
+       "src": "Satellite Today",
+       "u": "https://satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation"
+      },
+      {
+       "v": "450 M$",
+       "l": "levés au total par Starcloud, valorisée 2,3 Md$ après sa levée de 250 M$",
+       "as_of": "24 août 2026",
+       "src": "Storage Newsletter",
+       "u": "https://www.storagenewsletter.com/2026/08/24/starcloud-raises-250-million-at-2-3-billion-valuation-to-scale-ai-with-orbital-data-centers/"
+      }
+     ]
+    },
+    {
+     "name": "Lancement",
+     "why": "Chaque satellite doit être mis en orbite : la capacité de lancement est la principale contrainte et elle est presque entièrement chez SpaceX.",
+     "actors": [
+      {
+       "n": "SpaceX (Starship)",
+       "c": "US"
+      },
+      {
+       "n": "Blue Origin (New Glenn)",
+       "c": "US"
+      }
+     ],
+     "figs": [
+      {
+       "v": "≈ 3 600 $/kg",
+       "l": "coût actuel d'un lancement Falcon 9 réutilisable ; les analystes visent ≈ 200 $/kg pour que l'orbite soit compétitive",
+       "as_of": "11 févr. 2026",
+       "src": "TechCrunch",
+       "u": "https://techcrunch.com/2026/02/11/why-the-economics-of-orbital-ai-are-so-brutal"
+      }
+     ]
+    },
+    {
+     "name": "Puces et énergie embarquées",
+     "why": "Les puces d'IA doivent survivre au lancement et aux radiations ; l'énergie vient de grands panneaux solaires, la chaleur s'évacue par de grands radiateurs.",
+     "actors": [
+      {
+       "n": "NVIDIA",
+       "c": "US"
+      },
+      {
+       "n": "Google (TPU)",
+       "c": "US"
+      }
+     ],
+     "figs": [
+      {
+       "v": "2027",
+       "l": "année prévue pour le premier rack NVIDIA Vera Rubin (Kyber Galaxy), redessiné avec SpaceX pour l'orbite",
+       "as_of": "1 déc. 2026",
+       "src": "NVIDIA (GTC Washington)",
+       "u": "https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/"
+      }
+     ]
+    }
+   ]
   }
  ],
  "parts": {
@@ -1019,13 +1106,6 @@
    "b": "modeles",
    "s": -1,
    "r": "Les modèles sont entraînés et exécutés dans les datacenters ; ils sont dessinés à part pour montrer qui reçoit le calcul."
-  },
-  "apps": {
-   "n": "Applications",
-   "c": "ceux qui profitent du calcul",
-   "b": "applications",
-   "s": -1,
-   "r": "Assistants, API, outils pour entreprises : c'est là que l'argent rentre, et ce que tout le reste doit finir par justifier."
   },
   "rack": {
    "n": "Racks de calcul",
@@ -1187,6 +1267,41 @@
    "b": "fabrication",
    "s": -1,
    "r": "Les fonderies derrière TSMC : Samsung pour le très avancé, SMIC pour la Chine, UMC et GlobalFoundries surtout pour des puces matures (capteurs, auto, réseau). Elles pèsent un quart du marché des dix premières."
+  },
+  "osat": {
+   "n": "Satellite de calcul",
+   "c": "puces IA en orbite",
+   "b": "orbite",
+   "s": 0,
+   "r": "Un satellite qui embarque des puces d'IA : il calcule en orbite et renvoie les résultats vers la Terre. Starcloud-1 a emporté en novembre 2025 une puce NVIDIA H100, la première puce de datacenter en orbite."
+  },
+  "osol": {
+   "n": "Panneaux solaires",
+   "c": "énergie du soleil",
+   "b": "orbite",
+   "s": 0,
+   "r": "En orbite, le soleil brille presque sans interruption et aucun réseau électrique n'est nécessaire. L'énergie est gratuite à la source, mais les panneaux doivent être très grands et il faut les lancer."
+  },
+  "orad": {
+   "n": "Radiateurs",
+   "c": "évacuent la chaleur",
+   "b": "orbite",
+   "s": 0,
+   "r": "Dans le vide, il n'y a ni air ni eau pour refroidir : la chaleur ne part que par rayonnement, grâce à de grands panneaux radiateurs. C'est l'une des difficultés techniques majeures du calcul en orbite."
+  },
+  "olas": {
+   "n": "Liaisons laser",
+   "c": "entre les satellites",
+   "b": "orbite",
+   "s": 0,
+   "r": "Les satellites se parlent par laser et renvoient les résultats vers le sol. SpaceX relie son projet au réseau de liaisons optiques de Starlink, déjà en service."
+  },
+  "olnc": {
+   "n": "Lancement",
+   "c": "Starship, SpaceX",
+   "b": "orbite",
+   "s": 0,
+   "r": "Tout part d'une fusée. Le coût du kilo envoyé en orbite décide de la rentabilité, et la fusée visée, Starship, est toujours en développement."
   }
  },
  "det": {
@@ -1391,13 +1506,6 @@
     "entraînés et servis dans les datacenters ; dessinés à part"
    ]
   ],
-  "apps": [
-   [
-    "use",
-    "Applications",
-    "assistants, API, outils pour entreprises"
-   ]
-  ],
   "fibc": [
    [
     "op",
@@ -1451,6 +1559,46 @@
     "calc",
     "Samsung, SMIC",
     "Seuls autres acteurs proches du très avancé"
+   ]
+  ],
+  "osat": [
+   [
+    "calc",
+    "Puces d'IA",
+    "calculent comme dans un datacenter au sol"
+   ],
+   [
+    "st",
+    "Structure du satellite",
+    "porte les puces, l'énergie et les antennes"
+   ]
+  ],
+  "osol": [
+   [
+    "en",
+    "Panneaux solaires",
+    "produisent le courant en continu, sans réseau électrique"
+   ]
+  ],
+  "orad": [
+   [
+    "cool",
+    "Radiateurs",
+    "évacuent la chaleur par rayonnement, faute d'air et d'eau"
+   ]
+  ],
+  "olas": [
+   [
+    "op",
+    "Liaisons laser",
+    "relient les satellites entre eux et vers le sol"
+   ]
+  ],
+  "olnc": [
+   [
+    "st",
+    "Fusée de lancement",
+    "amène chaque satellite en orbite"
    ]
   ]
  },
@@ -1835,26 +1983,6 @@
    "src": "OfficeChai (Amazon, Alphabet, Microsoft, Meta)",
    "url": "https://officechai.com/ai/ai-capex-spend-at-top-4-hyperscalers-to-touch-715-billion-in-2026/",
    "note": "2026 : prévisions annoncées par les entreprises."
-  },
-  "appsD": {
-   "t": "Revenu annualisé cumulé OpenAI + Anthropic",
-   "u": "Md$",
-   "pts": [
-    {
-     "x": "fin 2025",
-     "v": 30,
-     "l": "≈ 30"
-    },
-    {
-     "x": "fin sept. 2026",
-     "v": 115,
-     "l": "≈ 115"
-    }
-   ],
-   "as_of": "2026",
-   "src": "Bloomberg (FT), Bloomberg et Reuters",
-   "url": "https://news.bgov.com/financial-accounting/anthropic-revenue-run-rate-surpasses-65-billion-ahead-of-ipo",
-   "note": "Méthodes de calcul différentes selon les entreprises."
   }
  },
  "mkt": {
@@ -1943,9 +2071,6 @@
   },
   "models": {
    "d": "capexD"
-  },
-  "apps": {
-   "d": "appsD"
   }
  },
  "fm": {
@@ -3539,72 +3664,22 @@
       "as_of": "semaine du 9 nov. 2026",
       "src": "OpenRouter",
       "u": "https://openrouter.ai/rankings?duration=month"
+     },
+     {
+      "v": "1,2 milliard",
+      "l": "d'utilisateurs actifs de ChatGPT par semaine (800 millions en oct. 2025)",
+      "as_of": "29 sept. 2026",
+      "src": "OpenAI (DevDay)",
+      "u": "https://openai.com/index/devday-2026-recap/"
+     },
+     {
+      "v": "55,7 %",
+      "l": "des visites des sites d'IA générative vont à ChatGPT (Gemini 24,2 %, Claude 11,5 %), sites web seulement",
+      "as_of": "31 oct. 2026",
+      "src": "Similarweb, relayé par OfficeChai",
+      "u": "https://officechai.com/ai/claude-takes-website-traffic-share-from-chatgpt-gemini-in-october/"
      }
     ]
-   }
-  },
-  "apps": {
-   "name": "Applications : qui capte les usagers",
-   "pie": {
-    "t": "Visites des sites d'IA générative",
-    "m": "Octobre 2026 · sites web seulement, ni applications mobiles ni IA intégrée",
-    "items": [
-     {
-      "n": "ChatGPT",
-      "v": 55.7
-     },
-     {
-      "n": "Gemini",
-      "v": 24.2
-     },
-     {
-      "n": "Claude",
-      "v": 11.5
-     },
-     {
-      "n": "Autres",
-      "v": 8.6
-     }
-    ],
-    "as_of": "31 oct. 2026",
-    "src": "Similarweb, relayé par OfficeChai",
-    "u": "https://officechai.com/ai/claude-takes-website-traffic-share-from-chatgpt-gemini-in-october/",
-    "note": "« Autres » : 100 moins les trois premiers (Perplexity, DeepSeek, Grok…), calculé. Les relais de presse divergent parfois d'environ un point. Confiance : moyenne."
-   },
-   "rev": {
-    "t": "Utilisateurs actifs de ChatGPT par semaine",
-    "u": "millions d'utilisateurs actifs par semaine",
-    "pts": [
-     {
-      "x": "fév. 2025",
-      "v": 400,
-      "l": "400"
-     },
-     {
-      "x": "oct. 2025",
-      "v": 800,
-      "l": "800"
-     },
-     {
-      "x": "fév. 2026",
-      "v": 900,
-      "l": "900"
-     },
-     {
-      "x": "août 2026",
-      "v": 1000,
-      "l": "1 000"
-     },
-     {
-      "x": "sept. 2026",
-      "v": 1200,
-      "l": "1 200"
-     }
-    ],
-    "as_of": "29 sept. 2026",
-    "src": "OpenAI (DevDay)",
-    "url": "https://openai.com/index/devday-2026-recap/",
-    "note": "Autres assistants, mesures non équivalentes : Gemini 1 milliard d'utilisateurs actifs par mois (Google, 11 août 2026) ; Doubao 382 millions par mois, en Chine seulement (QuestMobile, 1ᵉʳ semestre 2026) ; Meta AI plus d'un milliard par mois dans les applications Meta (dernier chiffre : mai 2025, ancien) ; Claude environ 245 millions par mois selon une estimation externe de Sensor Tower, confiance faible (Anthropic ne publie pas ce nombre)."
    }
   },
   "euv": {
@@ -3898,6 +3973,19 @@
     ],
     "ser": [
      {
+      "n": "Samsung (fonderie)",
+      "v": [
+       3.26,
+       2.893,
+       3.159,
+       3.183,
+       3.399,
+       3.201,
+       3.26,
+       null
+      ]
+     },
+     {
       "n": "SMIC",
       "v": [
        2.2,
@@ -3977,9 +4065,13 @@
      [
       "GlobalFoundries T1 2026",
       "https://anysilicon.com/?p=111612"
+     ],
+     [
+      "Samsung Foundry : TrendForce T4 2025 à T2 2026 (même classement que ci-dessus)",
+      "https://www.trendforce.com/presscenter/news/20260909-13225.html"
      ]
     ],
-    "note": "Chiffres de TrendForce (classement trimestriel des fonderies) ; Points creux : le chiffre est calculé à partir de la croissance annoncée ou du total annuel, pas publié tel quel. Samsung Foundry (hors System LSI) n'est pas tracé : son chiffre du T3 2026 n'est pas encore publié (classement TrendForce attendu en décembre). SMIC a un taux d'utilisation de 97,3 % au T3 2026 ; UMC, 92 % (85 % au T2).",
+    "note": "Chiffres de TrendForce (classement trimestriel des fonderies) ; Points creux : le chiffre est calculé à partir de la croissance annoncée ou du total annuel, pas publié tel quel. Samsung (activité de fonderie seule, hors System LSI) s'arrête au T2 2026 : son chiffre du T3 n'est pas encore publié (classement TrendForce attendu en décembre). SMIC a un taux d'utilisation de 97,3 % au T3 2026 ; UMC, 92 % (85 % au T2).",
     "proj": [
      {
       "v": "≈ 2,0 Md$",
@@ -3994,15 +4086,6 @@
       "as_of": "12 nov. 2026",
       "src": "SMIC (via TechNode)",
       "u": "https://technode.global/?p=997555"
-     }
-    ],
-    "oth": [
-     {
-      "v": "3,26 Md$",
-      "l": "Samsung Foundry (hors System LSI) au T2 2026 : dernier chiffre publié, le T3 n'est pas encore sorti, donc absent des courbes",
-      "as_of": "9 sept. 2026",
-      "src": "TrendForce",
-      "u": "https://www.trendforce.com/presscenter/news/20260909-13225.html"
      }
     ]
    },
@@ -4025,6 +4108,103 @@
      "as_of": "28 oct. 2026",
      "src": "UMC (Business Wire)",
      "u": "https://www.financialcontent.com/article/bizwire-2026-10-28-umc-reports-third-quarter-2026-results"
+    }
+   ]
+  },
+  "osat": {
+   "name": "Calcul en orbite : encore à ses débuts",
+   "pie": {
+    "t": "Satellites-datacenters demandés ou autorisés à la FCC",
+    "m": "Nombre de satellites par projet · seul SpaceX est autorisé (25 nov. 2026)",
+    "items": [
+     {
+      "n": "SpaceX · Starmind (autorisé)",
+      "v": 1000000
+     },
+     {
+      "n": "Starcloud (déposé)",
+      "v": 88000
+     },
+     {
+      "n": "Blue Origin · Sunrise (déposé)",
+      "v": 51600
+     }
+    ],
+    "as_of": "25 nov. 2026",
+    "src": "Satellite Today ; SiliconAngle",
+    "u": "https://satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation",
+    "note": "Part de chaque projet dans le nombre de satellites déposés, pas dans la capacité de calcul ni dans un marché : aucun de ces satellites ne vend encore de calcul. Seul SpaceX est autorisé (FCC, accord en partie) : premier lancement avant nov. 2033, moitié de la constellation d'ici nov. 2038, totalité d'ici nov. 2040 (Broadband Breakfast). Starcloud vise 88 000 satellites et 20 GW (SiliconAngle, 21 août 2026) ; Blue Origin, 51 600 (SiliconAngle, 25 nov. 2026). Il n'est pas certain que SpaceX lance un million de satellites : il a pu demander plus qu'il ne compte utiliser.",
+    "indep": true
+   },
+   "rev": {
+    "t": "Coût de lancement vers l'orbite",
+    "u": "dollars par kilo envoyé en orbite (le second point est un seuil visé, pas une mesure)",
+    "pts": [
+     {
+      "x": "2026",
+      "v": 3600,
+      "l": "≈ 3 600"
+     },
+     {
+      "x": "mi-années 2030",
+      "v": 200,
+      "l": "≈ 200",
+      "proj": 1
+     }
+    ],
+    "as_of": "11 févr. 2026",
+    "src": "TechCrunch",
+    "url": "https://techcrunch.com/2026/02/11/why-the-economics-of-orbital-ai-are-so-brutal",
+    "note": "Premier point : coût actuel d'un lancement Falcon 9 réutilisable, ≈ 3 600 $/kg (TechCrunch). Second point (creux) : seuil de ≈ 200 $/kg que Google (projet Suncatcher) juge nécessaire et plausible vers le milieu des années 2030 ; c'est une projection, pas une mesure. Starcloud dit viser ≈ 500 $/kg pour être compétitif (TechCrunch, 30 mars 2026). Bain estime que le calcul orbital pourrait monter en charge au début des années 2030 et que le coût de lancement par unité de calcul pourrait baisser de 80 % d'ici 2035. Projections d'acteurs : SpaceX parle de déplacer jusqu'à 100 GW de calcul hors de la Terre, Starcloud vise 20 GW. Starship, nécessaire à ces projets, est toujours en développement."
+   },
+   "ten": {
+    "t": null,
+    "em": true,
+    "why": "Pas de tension mesurable : aucun datacenter orbital ne vend de calcul à grande échelle, donc il n'y a ni offre ni demande à comparer. Le verrou est le coût de lancement : ≈ 3 600 $/kg aujourd'hui contre ≈ 200 $/kg nécessaires.",
+    "basis": "Couche émergente : l'échelle de tension (écart documenté entre offre et demande) ne s'applique pas encore"
+   },
+   "evid": [
+    {
+     "v": "1 million",
+     "l": "de satellites autorisés à SpaceX (Starmind) : première autorisation américaine d'un datacenter orbital, accordée en partie et assortie d'échéances",
+     "as_of": "25 nov. 2026",
+     "src": "Satellite Today",
+     "u": "https://satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation"
+    },
+    {
+     "v": "2 nov. 2025",
+     "l": "première puce de datacenter (NVIDIA H100) en orbite, à bord de Starcloud-1",
+     "as_of": "juin 2026",
+     "src": "Quartz",
+     "u": "https://qz.com/orbital-data-center-startups-competitive-landscape-061526"
+    },
+    {
+     "v": "2027",
+     "l": "année prévue pour le premier rack NVIDIA Vera Rubin (Kyber Galaxy), redessiné avec SpaceX pour l'orbite",
+     "as_of": "1 déc. 2026",
+     "src": "NVIDIA (GTC Washington)",
+     "u": "https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/"
+    },
+    {
+     "v": "≈ 1 000",
+     "l": "lancements de Falcon 9 par an pour 1 GW de calcul, avec le poids actuel des satellites : bien au-delà de la cadence d'aujourd'hui",
+     "as_of": "2026",
+     "src": "Bain & Company",
+     "u": "https://www.bain.com/insights/orbital-data-centers-beyond-the-grid"
+    },
+    {
+     "v": "+ 50 %",
+     "l": "surcoût par kilowatt d'une constellation orbitale de 100 MW face à un site terrestre comparable, aujourd'hui",
+     "as_of": "2026",
+     "src": "Bain & Company",
+     "u": "https://www.bain.com/insights/orbital-data-centers-beyond-the-grid"
+    },
+    {
+     "v": "42,4 Md$",
+     "l": "coût estimé d'un datacenter orbital de 1 GW, presque 3 fois son équivalent au sol (modèle ouvert d'Andrew McCalip)",
+     "as_of": "11 févr. 2026",
+     "src": "TechCrunch",
+     "u": "https://techcrunch.com/2026/02/11/why-the-economics-of-orbital-ai-are-so-brutal"
     }
    ]
   }
@@ -4056,10 +4236,14 @@
   "cu": "cu",
   "aec": "cu",
   "models": "models",
-  "apps": "apps",
   "euv": "euv",
   "tsmc": "tsmc",
-  "fnd": "fnd"
+  "fnd": "fnd",
+  "osat": "osat",
+  "osol": "osat",
+  "orad": "osat",
+  "olas": "osat",
+  "olnc": "osat"
  },
  "fmvia": {
   "rack": "Les racks empilent des puces IA : voici le chiffre d'affaires de leurs vendeurs.",
@@ -4077,7 +4261,11 @@
   "fibc": "Ces fibres relient le datacenter au réseau : voici le marché du réseau.",
   "aec": "Les câbles cuivre actifs sont vendus par Credo : voici la fiche cuivre et connectique.",
   "euv": "Ces machines sont vendues aux fonderies : voici la fiche de leur fabricant (chiffres propres, hors fonderies).",
-  "fnd": "Les fonderies hors pointe : voici leur marché (le leader est dans sa propre fiche)."
+  "fnd": "Les fonderies hors pointe : voici leur marché (le leader est dans sa propre fiche).",
+  "osol": "Les panneaux solaires alimentent les satellites : voici la fiche du calcul en orbite.",
+  "orad": "Les radiateurs évacuent la chaleur des puces : voici la fiche du calcul en orbite.",
+  "olas": "Les liaisons laser relient la constellation : voici la fiche du calcul en orbite.",
+  "olnc": "Le lancement est le principal frein de coût : voici la fiche du calcul en orbite."
  },
  "bmk": {
   "fabrication": "tsmc",
@@ -4090,7 +4278,7 @@
   "datacenter": "bld",
   "energie": "gas",
   "modeles": "models",
-  "applications": "apps"
+  "orbite": "osat"
  },
  "rule": "Échelle éditoriale déduite des chiffres ci-dessus, pas une mesure : écart documenté inférieur à 10 % → 1 à 5 ; 10 à 19 % → 6 ou 7 ; 20 à 29 % → 8 ; 30 % et plus, ou délai de livraison de 3 ans et plus → 9 ; 10 = rupture avérée (livraisons impossibles)."
 }

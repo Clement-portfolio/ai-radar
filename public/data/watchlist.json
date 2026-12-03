@@ -3132,206 +3132,86 @@
    ]
   },
   {
-   "id": "apps",
-   "name": "Applications et adoption",
+   "id": "orbit",
+   "name": "Calcul en orbite",
    "parts": [
-    "apps"
+    "osat",
+    "osol",
+    "orad",
+    "olas",
+    "olnc"
    ],
-   "scope": "Produits d'IA et adoption en entreprise",
+   "scope": "Datacenters en orbite : constellations, autorisations, lancement et puces spatiales",
    "cos": [
     {
-     "n": "ChatGPT",
+     "n": "SpaceX",
      "c": "US",
      "k": "k",
      "a": [
-      "ChatGPT"
-     ]
-    },
-    {
-     "n": "Claude",
-     "c": "US",
-     "k": "k",
-     "a": [
-      "Claude Code",
-      "Claude Cowork",
-      "Claude.ai"
+      "Starmind",
+      "Starship"
      ],
-     "x": 1
-    },
-    {
-     "n": "Gemini app",
-     "c": "US",
-     "k": "k",
-     "a": [
-      "Google AI Mode",
-      "AI Overviews",
-      "=Gemini app"
-     ],
-     "x": 1
-    },
-    {
-     "n": "Microsoft Copilot",
-     "c": "US",
-     "k": "k",
-     "a": [
-      "Microsoft Copilot",
-      "GitHub Copilot",
-      "Copilot Studio"
-     ],
-     "x": 1,
      "w": 1
     },
     {
-     "n": "Cursor",
-     "c": "US",
-     "k": "k",
-     "a": [
-      "Anysphere",
-      "=Cursor"
-     ],
-     "x": 1
-    },
-    {
-     "n": "Cognition",
-     "c": "US",
-     "k": "e",
-     "a": [
-      "Devin",
-      "Windsurf"
-     ]
-    },
-    {
-     "n": "Replit",
-     "c": "US",
-     "k": "e"
-    },
-    {
-     "n": "Lovable",
-     "c": "EU",
-     "k": "e"
-    },
-    {
-     "n": "Perplexity",
+     "n": "Starcloud",
      "c": "US",
      "k": "k"
     },
     {
-     "n": "Harvey",
-     "c": "US",
-     "k": "e",
-     "a": [
-      "=Harvey AI"
-     ],
-     "x": 1
-    },
-    {
-     "n": "Glean",
-     "c": "US",
-     "k": "e"
-    },
-    {
-     "n": "Sierra",
-     "c": "US",
-     "k": "e",
-     "a": [
-      "=Sierra AI"
-     ],
-     "x": 1
-    },
-    {
-     "n": "Decagon",
-     "c": "US",
-     "k": "e"
-    },
-    {
-     "n": "Palantir",
+     "n": "Blue Origin",
      "c": "US",
      "k": "k",
-     "a": [],
+     "a": [
+      "Project Sunrise",
+      "New Glenn"
+     ],
      "w": 1
     },
     {
-     "n": "Salesforce Agentforce",
+     "n": "Google Suncatcher",
      "c": "US",
      "k": "k",
      "a": [
-      "Agentforce"
+      "Suncatcher"
      ]
     },
     {
-     "n": "ServiceNow",
-     "c": "US",
-     "k": "k",
-     "w": 1
-    },
-    {
-     "n": "Adobe Firefly",
-     "c": "US",
-     "k": "e",
-     "a": []
-    },
-    {
-     "n": "ElevenLabs",
-     "c": "EU",
-     "k": "e"
-    },
-    {
-     "n": "Runway",
-     "c": "US",
-     "k": "e",
-     "a": [
-      "=Runway"
-     ],
-     "x": 1
-    },
-    {
-     "n": "Midjourney",
+     "n": "Aetherflux",
      "c": "US",
      "k": "e"
     },
     {
-     "n": "Character.AI",
+     "n": "Axiom Space",
+     "c": "US",
+     "k": "e"
+    },
+    {
+     "n": "Lonestar",
      "c": "US",
      "k": "e",
      "a": [
-      "Character.AI"
+      "Lonestar Data"
      ]
     },
     {
-     "n": "Doubao",
-     "c": "CN",
-     "k": "k"
-    },
-    {
-     "n": "Yuanbao",
-     "c": "CN",
-     "k": "e"
-    },
-    {
-     "n": "Hugging Face",
-     "c": "EU",
-     "k": "e",
-     "w": 1
-    },
-    {
-     "n": "Notion AI",
+     "n": "Cowboy Space",
      "c": "US",
      "k": "e"
     },
     {
-     "n": "Figma Make",
+     "n": "Aethero",
      "c": "US",
      "k": "e"
     }
    ],
-   "kw": "AI agents?|agentic (?:AI|commerce|coding|workflows?)|coding (?:assistants?|agents?|tools?)|enterprise AI (?:adoption|deployment)|weekly active users|\\bchatbots?\\b",
+   "kw": "orbital (?:data ?cent(?:er|re)s?|compute|computing)|data ?cent(?:er|re)s? (?:in|into|from) (?:space|orbit)|space-based (?:data|compute|computing|AI)|space data ?cent|Starmind|Kyber Galaxy|Suncatcher|datacenters? (?:in|into) space",
    "q": [
-    "ChatGPT OR Claude OR Gemini weekly users OR subscribers",
-    "Cursor OR Cognition OR Replit OR Lovable AI coding agents",
-    "Perplexity OR Harvey OR Glean OR Sierra enterprise AI agents",
-    "Doubao OR Qwen OR Yuanbao OR Kimi app users China"
+    "SpaceX Starmind orbital data center FCC",
+    "Starcloud OR \"Project Suncatcher\" OR \"Blue Origin\" orbital data center",
+    "orbital data center launch cost Starship"
    ],
-   "cx": "\\bAI\\b|agent|assistant|copilot|chatbot"
+   "cx": "orbit|satellite|Starmind|(?:in|into) space|space[- ]based|Kyber|Starship"
   }
  ]
 }

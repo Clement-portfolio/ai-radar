@@ -350,7 +350,8 @@ body{font-family:var(--ui);color:var(--ink);-webkit-font-smoothing:antialiased;l
 .fiche .ring .fg{stroke-width:14;stroke-linecap:round}
 .fiche .ring .rn{font-family:var(--display);font-weight:700}
 .fiche .ring .rd{font-family:var(--ui)}
-.fiche .ring.mid .fg{stroke:#FF9500}.fiche .ring.lo .fg{stroke:#34C759}
+/* cercle de tension : même couleur que le chiffre et le libellé */
+.fiche .ring.mid .fg{stroke:var(--warn)}.fiche .ring.lo .fg{stroke:var(--pos)}.fiche .ring.hi .fg{stroke:var(--neg)}
 .fiche .tv{font-family:var(--display);font-weight:700;font-size:19px}
 .fiche .why1{font-size:13px}
 .hint,.fiche .nb .st,.fiche .nb .rule,.fiche .nb .src,.fiche .nco,.fiche .wlr b{font-family:var(--ui)}
@@ -609,3 +610,23 @@ html.fin .fiche .donut .rt{stroke:rgba(255,255,255,.09)}
 .fiche .tcol .mb .tdl{margin-top:auto;padding-top:12px}
 .fiche .tdl li{grid-template-columns:10px minmax(0,1fr) auto auto}
 .fiche .tdl i{border-radius:50%}
+/* mode Finance : pastilles « Dépend de / Alimente » visibles sur la carte grise */
+html.fin .fzr .chip,html.fin .fzl .chip{background:#48484A;color:#F5F5F7}
+html.fin .fzr .chip:hover,html.fin .fzl .chip:hover{background:#636366;color:#fff}
+/* ---- interrupteur Campus / Orbite (bleu) ---- */
+.acts .seg{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.acts .seg button{border:0;background:transparent;color:var(--ink);font:500 13px var(--ui);height:30px;padding:0 16px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.acts .seg button:hover{background:#F0F0F3}
+.acts .seg button.on,.acts .seg button.on:hover{background:#0071E3;color:#fff}
+html.fin .acts .seg{background:#2C2C2E;box-shadow:none}
+html.fin .acts .seg button{color:#F5F5F7}
+html.fin .acts .seg button:hover{background:#3A3A3C}
+html.fin .acts .seg button.on,html.fin .acts .seg button.on:hover{background:#0071E3;color:#fff}
+@media(max-width:700px){.acts .seg button{height:28px;padding:0 12px;font-size:11.5px}}
+/* ---- scène « calcul en orbite » : fond d'espace, panneaux solaires ---- */
+.bx.ground.space{--c:#E8EEF8;--cs:#E8EEF8}
+.bx.ground.space i.t{background:radial-gradient(circle,#9FB2D1 0 1px,transparent 1.6px) 0 0/97px 83px,radial-gradient(circle,rgba(120,150,195,.6) 0 1px,transparent 1.6px) 31px 47px/131px 117px,radial-gradient(circle,rgba(0,113,227,.45) 0 1.2px,transparent 1.8px) 67px 11px/173px 151px,#E8EEF8}
+.bx.solar i.t{background:linear-gradient(#fff 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,#fff 1px,transparent 1px) 0 0/22px 22px,var(--c)}
+.bx.solar.ghost i.t{background:var(--c)}
+.shd .shm{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#0071E3;color:#fff;border-radius:999px;padding:7px 14px;font:600 13px var(--ui);box-shadow:none}
+.tcol .tv.em{font-size:20px;color:var(--ink2)}

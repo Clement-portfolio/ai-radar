@@ -15,7 +15,7 @@ var THIST={};
 var NEWEN={"Première mesure":"First reading","vs":"vs","stable":"unchanged","Évolution de la tension depuis la mesure précédente":"Change in tightness since the previous reading","Énergie":"Energy","Datacenters":"Data centers","Modèles":"Models","Fonderies":"Foundries","Salle":"Hall","Module":"Module","Tension":"Tightness","Critique":"Critical","Élevé":"High","Modéré":"Moderate","Faible":"Low",
 "Le courant qui alimente les datacenters : turbines à gaz sur site, transformateurs et, plus tard, petits réacteurs.":"The power that feeds the data centers: on-site gas turbines, transformers and, later, small reactors.",
 "Le bâtiment, son refroidissement et la fibre qui en sort. Double-cliquez le bâtiment pour entrer dans la salle.":"The building, its cooling and the fibre leaving it. Double-click the building to enter the hall.",
-"Les modèles tournent dans les datacenters ; les applications captent les usagers et l'argent.":"Models run in data centers; applications capture the users and the money.",
+"Entraînés et servis dans les datacenters, les grands modèles de langage (LLM) tirent la demande de calcul de toute la chaîne.":"Trained and served in data centers, large language models (LLMs) drive the demand for compute across the whole chain.","Calcul en orbite":"Computing in orbit","Émergent · à ses débuts":"Emerging · early stage","Un satellite d'essai (nov. 2025), une première autorisation (25 nov. 2026) : rien n'est encore en service.":"One test satellite (Nov. 2025), a first authorization (Nov. 25, 2026): nothing is in service yet.","Pas encore mesurable":"Not measurable yet","Émergent":"Emerging","Soleil presque continu, énergie gratuite à la source":"Near-continuous sun, free energy at the source","Lancement : le principal frein de coût":"Launch: the main cost barrier","Orbite":"Orbit",
 "ASML construit les machines de lithographie ; TSMC et les autres fonderies gravent les puces avec elles.":"ASML builds the lithography machines; TSMC and the other foundries etch the chips with them.",
 "Les racks de calcul, les liaisons et la boucle d'eau d'une salle.":"The compute racks, links and water loop of a hall.",
 "Un module de calcul : puce, mémoire, assemblage et liaisons.":"A compute module: chip, memory, packaging and links.",
@@ -34,9 +34,9 @@ var PARTS=CH.parts,U=CH.u,BMK=CH.bmk,DET=CH.det,FM=CH.fm,FMAP=CH.fmap,FMVIA=CH.f
 Object.keys(CH.mkt).forEach(function(k){var m=CH.mkt[k],o={};if(m.s)o.s=U[m.s];if(m.d)o.d=U[m.d];MKT[k]=o});
 
 var BY={};CH.blocks.forEach(function(b){BY[b.id]=b});
-var FAM={en:["Énergie","#0071E3"],cool:["Refroidissement","#4C9BFF"],st:["Structure (bâtiment, boîtier, carte)","#C9C9CF"],calc:["Calcul","#48484A"],mem:["Mémoire","#0071E3"],li:["Liaisons (électrique, cuivre, fibre, commutateurs)","#1D1D1F"],use:["Usages (modèles, applications)","#0058B0"]};
+var FAM={en:["Énergie","#0071E3"],cool:["Refroidissement","#4C9BFF"],st:["Structure (bâtiment, boîtier, carte)","#C9C9CF"],calc:["Calcul","#48484A"],mem:["Mémoire","#0071E3"],li:["Liaisons (électrique, cuivre, fibre, commutateurs)","#1D1D1F"],use:["Modèles (LLM)","#0058B0"]};
 var GRP={en:"en",cool:"cool",bld:"st",asm:"st",brd:"st",calc:"calc",mem:"mem",el:"li",cu:"li",op:"li",net:"li",use:"use",use2:"use"};
-var PF={smr:"en",gas:"en",trf:"en",bld:"bld",cool:"cool",fibc:"op",models:"use2",apps:"use",rack:"calc",bus:"en",loop:"cool",sw:"net",fib:"op",cu:"cu",cold:"cool",dies:"calc",fab:"calc",hbm:"mem",wires:"el",ip:"asm",cpo:"op",sub:"asm",pcb:"brd",power:"en",aec:"cu",mod:"op",las:"op",sw2:"net",euv:"calc",tsmc:"calc",fnd:"calc"};
+var PF={smr:"en",gas:"en",trf:"en",bld:"bld",cool:"cool",fibc:"op",models:"use2",osat:"calc",osol:"en",orad:"cool",olas:"op",olnc:"bld",rack:"calc",bus:"en",loop:"cool",sw:"net",fib:"op",cu:"cu",cold:"cool",dies:"calc",fab:"calc",hbm:"mem",wires:"el",ip:"asm",cpo:"op",sub:"asm",pcb:"brd",power:"en",aec:"cu",mod:"op",las:"op",sw2:"net",euv:"calc",tsmc:"calc",fnd:"calc"};
 var FC={en:"#0071E3",cool:"#4C9BFF",bld:"#C9C9CF",calc:"#48484A",mem:"#0071E3",asm:"#B4B4BB",brd:"#A9A9B0",cu:"#0071E3",op:"#4C9BFF",el:"#1D1D1F",net:"#0071E3",use:"#0071E3",use2:"#0058B0"};
 var ZOOM={bld:"hall",rack:"pkg"};
 function cap(s){s=String(s==null?"":s);return s.charAt(0).toUpperCase()+s.slice(1)}
@@ -82,12 +82,32 @@ function buildModeles(){
  h+=dc(-390,-70,150,110,34,"roof");
  h+=flat({c:"c-op",p:"models",x:-240,y:-18,w:140,h:6,b:1.5});
  h+=box({f:"use2",p:"models",x:-100,y:-70,w:110,h:110,d:130,b:1});
- h+=flat({c:"c-op",p:"apps",x:10,y:-18,w:110,h:6,b:1.5});
- [40,70,55,80,45,65].forEach(function(d,j){h+=box({f:"use",p:"apps",x:120+(j%3)*56,y:-62+Math.floor(j/3)*56,w:42,h:42,d:d,b:1})});
  return h;
 }
-var MOD_L=[["models",[-45,-15,131,0],0],["apps",[185,-15,70,0],1]];
+var MOD_L=[["models",[-45,-15,131,0],0]];
 var MOD_C=[["Calcul fourni par les datacenters",[-315,60,1]]];
+function sat(x,y,sc,ghost,pa){
+ var h="",k=ghost?"ghost":"",d=function(v){return Math.round(v*sc)};
+ h+=box({f:"asm",c:k,p:"osat",x:x-d(70),y:y-d(45),w:d(140),h:d(90),d:d(46),b:80});
+ if(!ghost)[-30,4,38].forEach(function(o){h+=box({f:"calc",p:"osat",x:x-d(52)+d(o)+30,y:y-d(22),w:d(26),h:d(44),d:d(16),b:80+d(46)})});
+ h+=box({f:"en",c:"solar "+k,p:"osol",x:x-d(330),y:y-d(55),w:d(250),h:d(110),d:3,b:100});
+ h+=box({f:"en",c:"solar "+k,p:"osol",x:x+d(80),y:y-d(55),w:d(250),h:d(110),d:3,b:100});
+ if(!ghost){h+=box({f:"cool",c:"cold",p:"orad",x:x-d(62),y:y-d(36),w:d(124),h:4,d:70,b:80+d(46)});h+=box({f:"cool",c:"cold",p:"orad",x:x-d(62),y:y+d(32),w:d(124),h:4,d:70,b:80+d(46)})}
+ else h+=box({f:"cool",c:"cold ghost",p:"orad",x:x-d(62),y:y-d(6),w:d(124),h:3,d:26,b:80+d(46)});
+ return h;
+}
+function buildOrbite(){
+ var h=G("ground space");
+ h+=sat(0,0,1,false);
+ h+=sat(0,-360,.42,true);h+=sat(0,360,.42,true);
+ h+=box({f:"op",c:"fib",p:"olas",x:-2,y:46,w:4,h:300,d:4,b:100,k:0});
+ h+=box({f:"op",c:"fib",p:"olas",x:-2,y:-346,w:4,h:300,d:4,b:100,k:0});
+ h+=box({f:"bld",p:"olnc",x:-470,y:150,w:44,h:44,d:230,b:1});
+ h+=box({f:"bld",p:"olnc",x:-480,y:140,w:64,h:64,d:10,b:1});
+ return h;
+}
+var ORB_L=[["osat",[0,0,142,0],0],["orad",[-30,-34,150,0],0],["olnc",[-448,172,235,0],0],["osol",[250,0,103,0],1],["olas",[0,-200,102,0],1]];
+var ORB_C=[["Soleil presque continu, énergie gratuite à la source",[190,-250,1]],["Lancement : le principal frein de coût",[-470,215,0]]];
 function buildFound(){
  var h=G();
  function pl(x,y,w,hh){return box({c:"plate",p:"deco",x:x,y:y,w:w,h:hh,d:4,b:0})}
@@ -158,22 +178,24 @@ var LV=[
  {id:"fonderies",name:"Fonderies",site:"fonderies",ww:900,cx:0,cy:0,zc:30,rx:56,rz:-24,build:buildFound,L:FND_L,caps:FND_C,lvZoom:""},
  {id:"energie",name:"Énergie",site:"energie",ww:680,cx:-5,cy:0,zc:30,rx:56,rz:-28,build:buildEnergie,L:ENERGIE_L,caps:ENERGIE_C,lvZoom:""},
  {id:"datacenter",name:"Datacenters",site:"datacenter",ww:780,cx:20,cy:20,zc:30,rx:56,rz:-28,build:buildDC,L:DC_L,zi:4,lvZoom:"Zoomer : Salle ▸"},
- {id:"modeles",name:"Modèles",site:"modeles",ww:700,cx:-55,cy:0,zc:30,rx:56,rz:-28,build:buildModeles,L:MOD_L,caps:MOD_C,lvZoom:""},
+ {id:"modeles",name:"Modèles",site:"modeles",ww:900,cx:-45,cy:0,zc:30,rx:56,rz:-28,build:buildModeles,L:MOD_L,caps:MOD_C,lvZoom:""},
  {id:"hall",name:"Salle",site:"datacenter",parent:2,zi:5,ww:610,cx:-10,cy:10,zc:50,rx:56,rz:-26,build:buildHall,L:HALL_L,lvZoom:"Zoomer : Module ▸"},
- {id:"pkg",name:"Module",site:"datacenter",parent:4,ww:820,cx:125,cy:70,zc:null,rx:58,rz:-35,build:buildPkg,L:PKG_L,lvZoom:""}
+ {id:"pkg",name:"Module",site:"datacenter",parent:4,ww:820,cx:125,cy:70,zc:null,rx:58,rz:-35,build:buildPkg,L:PKG_L,lvZoom:""},
+ {id:"orbite",name:"Calcul en orbite",site:"datacenter",orb:1,ww:900,cx:-60,cy:0,zc:30,rx:56,rz:-28,build:buildOrbite,L:ORB_L,caps:ORB_C,lvZoom:""}
 ];
 var SITES=[
  {id:"fonderies",n:"Fonderies",ly:"fonderie",b:"ASML construit les machines de lithographie ; TSMC et les autres fonderies gravent les puces avec elles.",ic:'<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>'},
  {id:"energie",n:"Énergie",ly:"energie",b:"Le courant qui alimente les datacenters : turbines à gaz sur site, transformateurs et, plus tard, petits réacteurs.",ic:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'},
  {id:"datacenter",n:"Datacenters",rl:"Campus",ly:"datacenters",b:"Le bâtiment, son refroidissement et la fibre qui en sort. Double-cliquez le bâtiment pour entrer dans la salle.",ic:'<rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/>'},
- {id:"modeles",n:"Modèles",ly:"modeles",b:"Les modèles tournent dans les datacenters ; les applications captent les usagers et l'argent.",ic:'<path d="M11 3l1.9 5.6L18.5 10.5l-5.6 1.9L11 18l-1.9-5.6L3.5 10.5l5.6-1.9z"/><path d="M19 15l.7 2.1 2.1.7-2.1.7L19 20.6l-.7-2.1-2.1-.7 2.1-.7z"/>'}
+ {id:"modeles",n:"Modèles",ly:"modeles",b:"Entraînés et servis dans les datacenters, les grands modèles de langage (LLM) tirent la demande de calcul de toute la chaîne.",ic:'<path d="M11 3l1.9 5.6L18.5 10.5l-5.6 1.9L11 18l-1.9-5.6L3.5 10.5l5.6-1.9z"/><path d="M19 15l.7 2.1 2.1.7-2.1.7L19 20.6l-.7-2.1-2.1-.7 2.1-.7z"/>'}
 ];
 function siteOf(i){for(var k=0;k<SITES.length;k++)if(SITES[k].id===LV[i].site)return k;return 0}
 function LVN(i){var v=LV[i];return v.parent!=null?SITES[siteOf(i)].n+" › "+v.name:v.name}
+function siteName(k){var S=SITES[k];return(k===siteOf(cur)&&LV[cur].orb)?LV[cur].name:S.n}
 function nearest(lv){var same=lv.filter(function(i){return LV[i].site===LV[cur].site});return same.length?same[0]:lv[0]}
 var cur=0,sel={part:null,block:null},gap=0,sg=0,moved=0;
 var sc=document.getElementById("sc"),ly=document.getElementById("ly"),sh=document.getElementById("shd"),dk=document.getElementById("dock"),bz=document.getElementById("bz"),rl=document.getElementById("rl"),exw=document.getElementById("bx");
-function tp(part){var ti=tensInfo(part);return ti?'<i class="lt '+cls(ti.t)+'" title="Tension '+ti.t+'/10">'+ti.t+'</i>':""}
+function tp(part){var ti=tensInfo(part);return ti&&ti.t!=null?'<i class="lt '+cls(ti.t)+'" title="Tension '+ti.t+'/10">'+ti.t+'</i>':""}
 function init(){
  BUILDING=true;
  LV.forEach(function(v,i){CURLV=i;v.rx0=v.rx;v.rz0=v.rz;
@@ -188,10 +210,12 @@ function init(){
  go(0,true);
 }
 function head(){
- var v=LV[cur],S=SITES[siteOf(cur)],deep=v.parent!=null,sid=v.site,ids=[];
- LV.forEach(function(u,j){if(u.site===sid)ids.push(j)});
- rl.innerHTML=ids.length>1?ids.map(function(j,n){return'<button type="button" class="btn'+(j===cur?" on":"")+'" data-lv="'+j+'">'+esc(n===0?(S.rl||S.n):LV[j].name)+'</button>'}).join(""):"";
- sh.innerHTML='<h2>'+esc(deep?v.name:S.n)+'</h2>';
+ var v=LV[cur],S=SITES[siteOf(cur)],deep=v.parent!=null,sid=v.site,ids=[],oi=-1;
+ LV.forEach(function(u,j){if(u.site===sid){if(u.orb)oi=j;else ids.push(j)}});
+ var bt=function(j,n){return'<button type="button" class="btn'+(j===cur?" on":"")+'" data-lv="'+j+'">'+esc(n===0?(S.rl||S.n):LV[j].name)+'</button>'};
+ if(oi>=0)rl.innerHTML='<span class="seg" role="group" aria-label="Campus ou orbite"><button type="button" data-lv="'+ids[0]+'" class="'+(v.orb?"":"on")+'">Campus</button><button type="button" data-lv="'+oi+'" class="'+(v.orb?"on":"")+'">Orbite</button></span>'+(v.orb?"":ids.slice(1).map(function(j){return bt(j,1)}).join(""));
+ else rl.innerHTML=ids.length>1?ids.map(bt).join(""):"";
+ sh.innerHTML='<h2>'+esc(v.orb?v.name:(deep?v.name:S.n))+'</h2>'+(v.orb?'<span class="shm">Émergent · à ses débuts</span><p class="shk">Un satellite d\'essai (nov. 2025), une première autorisation (25 nov. 2026) : rien n\'est encore en service.</p>':'');
 }
 function dockBuild(){
  var v=LV[cur],seen={},ps=[];v.L.forEach(function(l){if(!seen[l[0]]&&PARTS[l[0]]){seen[l[0]]=1;ps.push(l[0])}});
@@ -207,7 +231,7 @@ function go(i,quiet){
  head();chips();mark();view();
 }
 function chips(){
- ly.innerHTML=SITES.map(function(S,k){return'<button class="chip" data-site="'+k+'" title="'+esc(S.b)+'">'+esc(S.n)+'</button>'}).join("");
+ ly.innerHTML=SITES.map(function(S,k){return'<button class="chip" data-site="'+k+'" title="'+esc(S.b)+'">'+esc(siteName(k))+'</button>'}).join("");
  ly.querySelectorAll(".chip").forEach(function(e){e.classList.toggle("sel",+e.getAttribute("data-site")===siteOf(cur))});
  dockBuild();
 }
@@ -434,7 +458,7 @@ function lineChart(d){
 function revChart(c){
  /* même gabarit que les courbes de la page Marché : 340 × 196, grille légère, 5 repères, points seulement si peu nombreux */
  var W=340,H=196,L=40,R=10,T=10,B=24,n=c.x.length,mx=0;
- c.ser.forEach(function(s){s.v.forEach(function(v){if(v>mx)mx=v})});mx=nice(mx*1.04);
+ c.ser.forEach(function(s){s.v.forEach(function(v){if(v!=null&&v>mx)mx=v})});mx=nice(mx*1.04);
  function X(i){return L+(W-L-R)*i/(n-1)}function Y(v){return T+(H-T-B)*(1-v/mx)}
  var g='';
  var NT=2;[5,4,3,2].some(function(q){var r=mx/q*10;if(Math.abs(r-Math.round(r))<1e-6){NT=q;return true}});
@@ -442,11 +466,11 @@ function revChart(c){
  var every=n>6?2:1;
  c.x.forEach(function(x,i){if((n-1-i)%every)return;var xx=X(i).toFixed(1);g+='<line x1="'+xx+'" x2="'+xx+'" y1="'+(H-B)+'" y2="'+(H-B+3)+'" class="gl2"/><text x="'+xx+'" y="'+(H-6)+'" text-anchor="'+(i===n-1?'end':(i===0?'start':'middle'))+'" class="ax">'+esc(x)+'</text>'});
  c.ser.forEach(function(s,i){
-  var col=SH(s.n,i),d="";s.v.forEach(function(v,k){d+=(k?'L':'M')+X(k).toFixed(1)+' '+Y(v).toFixed(1)});
+  var col=SH(s.n,i),d="",pen=false;s.v.forEach(function(v,k){if(v==null){pen=false;return}d+=(pen?'L':'M')+X(k).toFixed(1)+' '+Y(v).toFixed(1);pen=true});
   g+='<path d="'+d+'" fill="none" style="stroke:'+col+'" stroke-width="1.7" stroke-linejoin="round"'+(s.dash?' stroke-dasharray="6 3"':'')+'/>';
-  s.v.forEach(function(v,k){var hol=(s.hol||[]).indexOf(k)>=0,last=k===n-1;if(n>12&&!last)return;g+='<circle cx="'+X(k).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="'+(last?2.8:2)+'" style="'+(hol?'fill:#fff;stroke:'+col+';stroke-width:1.4':'fill:'+col)+'"><title>'+esc(s.n+" · "+c.x[k]+" : "+fv(v)+(s.eur?" Md€":" Md$")+(hol?" (calculé)":""))+'</title></circle>'})});
+  var li=s.v.length-1;while(li>0&&s.v[li]==null)li--;s.v.forEach(function(v,k){if(v==null)return;var hol=(s.hol||[]).indexOf(k)>=0,last=k===li;if(n>12&&!last)return;g+='<circle cx="'+X(k).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="'+(last?2.8:2)+'" style="'+(hol?'fill:#fff;stroke:'+col+';stroke-width:1.4':'fill:'+col)+'"><title>'+esc(s.n+" · "+c.x[k]+" : "+fv(v)+(s.eur?" Md€":" Md$")+(hol?" (calculé)":""))+'</title></circle>'})});
  var leg=c.ser.map(function(s,i){
-  var a=s.v[n-1],b=s.v[n-5],hl=s.hol||[],gr=(b>0&&!(s.interp&&(hl.indexOf(n-1)>=0||hl.indexOf(n-5)>=0)))?Math.round((a/b-1)*100):null;
+  var ix=s.v.length-1;while(ix>0&&s.v[ix]==null)ix--;var a=s.v[ix],b=s.v[ix-4],hl=s.hol||[],gr=(b>0&&!(s.interp&&(hl.indexOf(ix)>=0||hl.indexOf(ix-4)>=0)))?Math.round((a/b-1)*100):null;
   return'<li><svg width="22" height="8" viewBox="0 0 22 8" aria-hidden="true"><path d="M0 4H22" style="stroke:'+SH(s.n,i)+'" stroke-width="2"'+(s.dash?' stroke-dasharray="6 4"':'')+' fill="none"/></svg><span>'+esc(s.n)+'</span><b>'+fv(a)+(s.eur?' Md€':' Md$')+'</b>'+(gr==null?'<em class="dl"></em>':'<em class="dl '+(gr>=0?'up':'dn')+'" title="Variation sur un an">'+(gr>=0?'▲ ':'▼ ')+Math.abs(gr)+' %</em>')+'</li>'}).join("");
  return'<svg class="lc" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Chiffre d\'affaires par trimestre">'+g+'</svg><ul class="cleg">'+leg+'</ul>'}
 function qIdx(l){var m=/^T([1-4]) (\d\d)$/.exec(l||"");return m?(2000+ +m[2])*4+(+m[1]-1):null}
@@ -471,6 +495,7 @@ function tensDelta(part,t,c){
  return'<ul class="cleg tdl"><li><i style="background:var(--tc)"></i><span>Tension</span><b>'+last[1]+'/10</b>'+txt+'</li></ul>'}
 function tensPanel(ti,part){
  if(!ti)return noViz();
+ if(ti.t==null)return mcol("Tension","Pas encore mesurable",'<div class="tr0"><div class="tl"><b class="tv em">Émergent</b></div></div>','<span class="why1">'+ti.why+'</span>',"tcol");
  var c=cls(ti.t);
  return mcol("Tension","Niveau de 0 à 10",'<div class="tr0">'+ringHtml(ti.t,c)+'<div class="tl"><b class="tv">'+tlab(ti.t)+'</b></div></div>'+tensDelta(part,ti.t,c),'<span class="why1">'+ti.why+'</span>',"tcol "+c)}
 function notesHtml(f,pie,ch,rv,ti){
@@ -596,7 +621,7 @@ init();setGap(0);
 if(qs.get("sel"))window.ChainFrame.select(qs.get("sel"));
 /* mode « zoom seul » (accueil) : n'affiche que la maquette d'un composant tiré au hasard et renvoie ses données à la page */
 if(qs.get("mini")){(function(){
- var q=qs.get("mini"),ok=Object.keys(PARTS).filter(function(k){return mini(k)&&tensInfo(k)});
+ var q=qs.get("mini"),ok=Object.keys(PARTS).filter(function(k){return mini(k)&&tensInfo(k)&&tensInfo(k).t!=null});
  var p=ok.indexOf(q)>=0?q:ok[Math.floor(Math.random()*ok.length)];if(!p)return;
  var P=PARTS[p],b=BY[P.b],ti=tensInfo(p),box=document.createElement("div");
  document.documentElement.classList.add("mmode");box.className="mini";box.innerHTML=mini(p);document.body.appendChild(box);
