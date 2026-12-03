@@ -1,4 +1,4 @@
-name: Revue des pages fixes (quotidienne)
+name: Revue quotidienne des pages fixes
 
 # Chaque jour, le robot relit Marché et Infrastructure à la lumière des articles collectés.
 # - Chiffres sûrs (source officielle ou deux médias, ordre de grandeur plausible) : appliqués automatiquement et journalisés dans revue.json.
@@ -13,7 +13,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: revue-hebdo
+  group: revue-quotidienne
   cancel-in-progress: false
 
 jobs:

@@ -7,4 +7,4 @@ compatibility_flags = ["nodejs_compat"]
 directory = "./public"
 binding = "ASSETS"
 # Ces chemins passent d'abord par le Worker ; le reste est servi directement (pages, scripts, images).
-run_worker_first = ["/data/*", "/go", "/healthz", "/img/actors/*"]
+run_worker_first = ["/data/*", "/go", "/healthz"]
