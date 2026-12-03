@@ -1647,3 +1647,13 @@ body.fin .row:hover .rtog,body.fin .vrow:hover .rtog,body.fin .lhead:hover .lgo,
 .etage>.cards3:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr));width:calc((100% - 32px)*2/3 + 16px);margin-inline:auto}
 .etage>.cards3:has(>:first-child:last-child){grid-template-columns:minmax(0,1fr);width:calc((100% - 32px)/3);margin-inline:auto}
 }
+/* Acteurs › Clients principaux : libellé et chiffre sur une ligne, note et source en pleine largeur dessous */
+#v-acteurs .clist li{grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:baseline}
+#v-acteurs .clist .cn{grid-column:1;min-width:0}
+#v-acteurs .clist .cv{grid-column:2;white-space:nowrap;text-align:right}
+#v-acteurs .clist .cnote{grid-column:1/-1;max-width:none;margin-top:2px}
+#v-acteurs .clist .csrc{grid-column:1/-1;text-align:left;margin-top:2px}
+@media(max-width:620px){#v-acteurs .clist li{grid-template-columns:1fr}#v-acteurs .clist .cv{grid-column:1;text-align:left;white-space:normal}}
+#v-acteurs .share.rwide:has(.clist){max-width:760px;width:100%;justify-self:center;box-sizing:border-box}
+#v-acteurs section.tile:has(.clist) .cards3{grid-template-columns:minmax(0,720px);justify-content:center}
+@media(max-width:760px){#v-acteurs section.tile:has(.clist) .cards3{grid-template-columns:minmax(0,1fr)}}
