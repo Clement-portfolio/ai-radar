@@ -93,5 +93,18 @@ for (const a of out.actors || []) {
 const lay = JSON.parse(read("layers")).layers;
 for (const l of lay) for (const h of l.history || []) if (!/^\d{4}-\d{2}-\d{2}$/.test(h.d)) ko(`layers : historique de « ${l.id} » mal daté`);
 if (lay.find((l) => l.emerging) && lay.find((l) => l.emerging).tension != null) ko("layers : une couche émergente ne doit pas avoir de note de tension");
+// Chaque fichier de données demandé par une page doit être servi par le Worker et par le serveur local (sinon 404 en production).
+{
+  const root = path.join(D, "..");
+  for (const srv of ["worker.js", "server.js"]) {
+    const src = fs.readFileSync(path.join(root, "..", srv), "utf8");
+    const list = new Set([...src.match(/DATA_FILES = new Set\(\[([^\]]*)\]/)[1].matchAll(/"([a-z0-9-]+\.json)"/g)].map((m) => m[1]));
+    for (const js of ["app.js", "chain.js", "carte.js"]) {
+      const code = fs.readFileSync(path.join(root, js), "utf8");
+      for (const m of code.matchAll(/data\/([a-z0-9-]+\.json)/g)) if (!list.has(m[1])) ko(`${srv} ne sert pas data/${m[1]} (demandé par ${js})`);
+    }
+    for (const f of list) if (!fs.existsSync(path.join(D, f))) ko(`${srv} déclare ${f}, qui n'existe pas`);
+  }
+}
 if (fails) { console.error(`test-data : ${fails} échec(s)`); process.exit(1); }
 console.log("test-data : OK");
