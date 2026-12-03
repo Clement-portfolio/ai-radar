@@ -1,0 +1,118 @@
+// Inventaire des fichiers de public/data : nature, producteur, sources et licences, fraîcheur attendue.
+// Génère public/data/manifest.json. Sert de base à la page Sources, aux alertes de fraîcheur et au futur catalogue d'API.
+// Règle : on n'affirme une licence que si elle est connue ; sinon « à vérifier ». Rien n'est supposé.
+import fs from "node:fs/promises"; import path from "node:path"; import { fileURLToPath } from "node:url";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const DATA = path.join(HERE, "..", "public", "data");
+
+// statut : domaine_public | libre | attribution | a_verifier. exposition : brut (republication possible) | lien_titre (lien et titre seulement).
+export const SOURCES = {
+  sec: { nom: "SEC EDGAR", url: "https://www.sec.gov", statut: "domaine_public", exposition: "brut", note: "Œuvre du gouvernement fédéral américain. Un User-Agent identifié est exigé (SEC_USER_AGENT)." },
+  federal_register: { nom: "Federal Register", url: "https://www.federalregister.gov", statut: "domaine_public", exposition: "brut", note: "Œuvre du gouvernement fédéral américain." },
+  census: { nom: "US Census Bureau", url: "https://www.census.gov", statut: "domaine_public", exposition: "brut", note: "Œuvre du gouvernement fédéral américain." },
+  arxiv: { nom: "arXiv", url: "https://arxiv.org", statut: "libre", exposition: "brut", note: "Métadonnées en CC0 ; les résumés restent la propriété de leurs auteurs. Ne republier que titre, auteurs et lien." },
+  biorxiv: { nom: "bioRxiv", url: "https://www.biorxiv.org", statut: "a_verifier", exposition: "lien_titre" },
+  huggingface: { nom: "Hugging Face", url: "https://huggingface.co", statut: "a_verifier", exposition: "lien_titre" },
+  epoch: { nom: "Epoch AI", url: "https://epoch.ai", statut: "attribution", exposition: "brut", note: "Attribution exigée, à confirmer sur les conditions du jeu de données utilisé (confiance moyenne)." },
+  osm: { nom: "OpenStreetMap (Nominatim)", url: "https://nominatim.openstreetmap.org", statut: "attribution", exposition: "brut", note: "Licence ODbL : attribution obligatoire ; politique d'usage du service de géocodage à respecter." },
+  gdelt: { nom: "GDELT", url: "https://www.gdeltproject.org", statut: "a_verifier", exposition: "lien_titre" },
+  google_news: { nom: "Google News (flux RSS)", url: "https://news.google.com", statut: "a_verifier", exposition: "lien_titre", note: "Ne jamais republier en données brutes." },
+  newsdata: { nom: "NewsData.io (palier gratuit)", url: "https://newsdata.io", statut: "a_verifier", exposition: "lien_titre", note: "Usage commercial à confirmer ; un palier payant est prévu." },
+  hn: { nom: "Hacker News (Algolia)", url: "https://hn.algolia.com", statut: "a_verifier", exposition: "lien_titre" },
+  rss_presse: { nom: "Flux RSS de la presse et des blogs (collector/sources.json)", statut: "a_verifier", exposition: "lien_titre", note: "Titre, courte synthèse produite par l'IA et lien vers l'original." },
+  x: { nom: "X (API)", url: "https://x.com", statut: "a_verifier", exposition: "lien_titre", note: "Conditions de l'API à respecter ; ne pas republier le contenu brut." },
+  youtube: { nom: "YouTube", url: "https://www.youtube.com", statut: "a_verifier", exposition: "lien_titre" },
+  polymarket: { nom: "Polymarket (API publique)", url: "https://polymarket.com", statut: "a_verifier", exposition: "brut", note: "Probabilités de marché utilisées pour le calendrier ; conditions d'usage à vérifier." },
+  fx: { nom: "Taux de change (jsDelivr)", url: "https://cdn.jsdelivr.net", statut: "a_verifier", exposition: "brut" },
+  analystes: { nom: "Counterpoint Research, TrendForce (parts de marché citées)", statut: "a_verifier", exposition: "lien_titre", note: "Chiffres cités avec leur source ; pas de republication de tableaux." },
+  editorial: { nom: "Rédaction du site", statut: "libre", exposition: "brut", note: "Texte propre au site, chaque chiffre est sourcé dans le fichier." },
+};
+
+// nature : collecte | calcul | editorial. max_age_h : âge au-delà duquel le fichier est jugé en retard (null : pas de cadence).
+// interne : non servi aux visiteurs.
+export const FILES = {
+  "feed.json": { nature: "collecte", producteur: "collect.mjs", cadence: "toutes les 3 h", max_age_h: 8, sources: ["rss_presse", "google_news", "gdelt", "newsdata", "hn", "huggingface", "arxiv", "sec", "federal_register"], note: "Actualités classées par l'IA (Gemini)." },
+  "fast-feed.json": { nature: "collecte", producteur: "fast.mjs", cadence: "toutes les 5 min", max_age_h: 3, sources: ["rss_presse"] },
+  "fast-translation.json": { nature: "calcul", producteur: "fast.mjs", cadence: "toutes les 5 min", max_age_h: null, sources: [], interne: true },
+  "recherche.json": { nature: "collecte", producteur: "recherche.mjs", cadence: "toutes les 3 h", max_age_h: 8, sources: ["arxiv", "biorxiv", "google_news"], note: "Papiers et laboratoires, sources dans collector/recherche-sources.json." },
+  "finance.json": { nature: "collecte", producteur: "finance.mjs", cadence: "toutes les 3 h", max_age_h: 8, sources: ["sec", "rss_presse", "google_news"], note: "Libellés et scénarios rédigés par l'IA ; ni prévision ni conseil." },
+  "voix.json": { nature: "collecte", producteur: "voix.mjs", cadence: "toutes les 3 h", max_age_h: 8, sources: ["google_news", "youtube"] },
+  "voix-fast.json": { nature: "collecte", producteur: "fast-voix.mjs", cadence: "toutes les 5 min", max_age_h: 3, sources: ["google_news"] },
+  "x.json": { nature: "collecte", producteur: "x.mjs", cadence: "deux fois par jour", max_age_h: 26, sources: ["x"] },
+  "stories.json": { nature: "calcul", producteur: "stories.mjs", cadence: "toutes les 5 min", max_age_h: 4, sources: ["rss_presse"] },
+  "resume.json": { nature: "calcul", producteur: "resume.mjs", cadence: "toutes les 3 h", max_age_h: 12, sources: ["rss_presse"] },
+  "focus.json": { nature: "calcul", producteur: "focus.mjs", cadence: "toutes les 3 h", max_age_h: 8, sources: ["rss_presse"] },
+  "brief.json": { nature: "calcul", producteur: "brief.mjs", cadence: "aucun workflow ne le lance", max_age_h: null, sources: ["rss_presse"] },
+  "watch.json": { nature: "collecte", producteur: "watch.mjs", cadence: "toutes les 3 h", max_age_h: 8, sources: ["rss_presse", "google_news"] },
+  "watchlist.json": { nature: "editorial", producteur: "à la main (complété par watch.mjs)", cadence: "manuelle", max_age_h: null, sources: ["editorial"] },
+  "sec.json": { nature: "collecte", producteur: "sec.mjs", cadence: "toutes les 3 h", max_age_h: 30, sources: ["sec"] },
+  "sec-acteurs.json": { nature: "collecte", producteur: "collect.mjs", cadence: "toutes les 3 h", max_age_h: 72, sources: ["sec"], interne: true },
+  "segments.json": { nature: "calcul", producteur: "segments.mjs", cadence: "toutes les 3 h", max_age_h: 72, sources: ["sec"], interne: true },
+  "chiffres.json": { nature: "calcul", producteur: "chiffres.mjs", cadence: "toutes les 3 h", max_age_h: 30, sources: ["sec", "rss_presse"] },
+  "chiffres-src.json": { nature: "calcul", producteur: "resultats.mjs", cadence: "toutes les 3 h", max_age_h: null, sources: ["sec"], interne: true },
+  "acteurs.json": { nature: "calcul", producteur: "acteurs.mjs", cadence: "toutes les 3 h", max_age_h: 8, sources: ["sec", "rss_presse", "editorial"] },
+  "chain.json": { nature: "editorial", producteur: "à la main (mis à jour par chainauto.mjs)", cadence: "manuelle", max_age_h: null, sources: ["editorial", "sec"] },
+  "datacenters.json": { nature: "collecte", producteur: "datacenters.mjs", cadence: "toutes les 3 h", max_age_h: 30, sources: ["epoch", "osm", "editorial"] },
+  "dc-extra.json": { nature: "editorial", producteur: "à la main", cadence: "manuelle", max_age_h: null, sources: ["editorial"] },
+  "fabs.json": { nature: "editorial", producteur: "à la main", cadence: "manuelle", max_age_h: null, sources: ["editorial"] },
+  "market.json": { nature: "editorial", producteur: "à la main, relu chaque jour (review.mjs)", cadence: "quotidienne (revue)", max_age_h: null, sources: ["editorial"] },
+  "layers.json": { nature: "editorial", producteur: "à la main, relu chaque jour (review.mjs)", cadence: "quotidienne (revue)", max_age_h: null, sources: ["editorial"] },
+  "series.json": { nature: "collecte", producteur: "evolution.mjs", cadence: "toutes les 3 h", max_age_h: 30, sources: ["epoch", "sec", "census", "editorial"] },
+  "shares.json": { nature: "editorial", producteur: "shares.mjs", cadence: "manuelle", max_age_h: null, sources: ["analystes", "editorial"] },
+  "indicators.json": { nature: "editorial", producteur: "collect.mjs", cadence: "manuelle", max_age_h: null, sources: ["editorial"] },
+  "outlook.json": { nature: "calcul", producteur: "calendar.mjs", cadence: "toutes les 3 h", max_age_h: null, sources: ["polymarket", "editorial"] },
+  "tension.json": { nature: "calcul", producteur: "tension.mjs", cadence: "toutes les 3 h", max_age_h: null, sources: ["editorial"] },
+  "tension-facts.json": { nature: "calcul", producteur: "tension.mjs", cadence: "toutes les 3 h", max_age_h: null, sources: ["editorial"], interne: true },
+  "tension-history.json": { nature: "calcul", producteur: "tension.mjs", cadence: "quotidienne", max_age_h: null, sources: ["editorial"] },
+  "fx.json": { nature: "collecte", producteur: "fx.mjs", cadence: "toutes les 3 h", max_age_h: null, sources: ["fx"], interne: true },
+  "en.json": { nature: "calcul", producteur: "translate.mjs / i18n.mjs", cadence: "toutes les 3 h", max_age_h: null, sources: [], note: "Traductions anglaises produites par l'IA." },
+  "status.json": { nature: "calcul", producteur: "collect.mjs", cadence: "toutes les 3 h", max_age_h: 8, sources: [], note: "Santé de la collecte et des sources." },
+  "state.json": { nature: "calcul", producteur: "collect.mjs", cadence: "toutes les 3 h", max_age_h: null, sources: [], interne: true },
+  "revue.json": { nature: "calcul", producteur: "review.mjs", cadence: "quotidienne", max_age_h: null, sources: [], note: "Journal des chiffres modifiés par la revue automatique." },
+};
+
+const DATE_KEYS = ["generated_at", "updated_at", "fetched_at"];
+
+export function describe(doc) {
+  const o = { date: null, as_of: null, count: null };
+  if (doc && typeof doc === "object" && !Array.isArray(doc)) {
+    for (const k of DATE_KEYS) if (typeof doc[k] === "string" && !isNaN(Date.parse(doc[k]))) { o.date = doc[k]; break; }
+    if (typeof doc.as_of === "string") o.as_of = doc.as_of;
+    if (!o.date && Array.isArray(doc.items) && doc.items.length) {
+      const t = doc.items.map((i) => Date.parse(i && i.ts)).filter((n) => !isNaN(n));
+      if (t.length) o.date = new Date(Math.max(...t)).toISOString();
+    }
+    for (const k of ["items", "people", "companies", "groups", "layers", "actors"]) if (Array.isArray(doc[k])) { o.count = doc[k].length; break; }
+  }
+  return o;
+}
+
+export async function build(dataDir = DATA) {
+  const files = {};
+  for (const [name, meta] of Object.entries(FILES)) {
+    let doc = null, bytes = null;
+    try { const txt = await fs.readFile(path.join(dataDir, name), "utf8"); bytes = Buffer.byteLength(txt); doc = JSON.parse(txt); } catch { /* absent : signalé par le test */ }
+    files[name] = { ...meta, taille: bytes, ...describe(doc) };
+  }
+  return {
+    v: 1,
+    note: "Inventaire généré par collector/manifest.mjs. date : dernière mise à jour lisible par machine ; as_of : date rédactionnelle. max_age_h : retard toléré avant alerte. statut « a_verifier » : licence non confirmée, ne pas republier en brut.",
+    sources: SOURCES,
+    files,
+  };
+}
+
+export async function write(dataDir = DATA) {
+  const doc = await build(dataDir);
+  const file = path.join(dataDir, "manifest.json");
+  let prev = ""; try { prev = await fs.readFile(file, "utf8"); } catch { /* première écriture */ }
+  const next = JSON.stringify(doc, null, 1) + "\n";
+  if (prev !== next) await fs.writeFile(file, next);
+  return prev !== next;
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  const changed = await write();
+  console.log(changed ? "manifest.json mis à jour" : "manifest.json inchangé");
+}

@@ -1,0 +1,654 @@
+{
+ "v": 1,
+ "note": "Inventaire généré par collector/manifest.mjs. date : dernière mise à jour lisible par machine ; as_of : date rédactionnelle. max_age_h : retard toléré avant alerte. statut « a_verifier » : licence non confirmée, ne pas republier en brut.",
+ "sources": {
+  "sec": {
+   "nom": "SEC EDGAR",
+   "url": "https://www.sec.gov",
+   "statut": "domaine_public",
+   "exposition": "brut",
+   "note": "Œuvre du gouvernement fédéral américain. Un User-Agent identifié est exigé (SEC_USER_AGENT)."
+  },
+  "federal_register": {
+   "nom": "Federal Register",
+   "url": "https://www.federalregister.gov",
+   "statut": "domaine_public",
+   "exposition": "brut",
+   "note": "Œuvre du gouvernement fédéral américain."
+  },
+  "census": {
+   "nom": "US Census Bureau",
+   "url": "https://www.census.gov",
+   "statut": "domaine_public",
+   "exposition": "brut",
+   "note": "Œuvre du gouvernement fédéral américain."
+  },
+  "arxiv": {
+   "nom": "arXiv",
+   "url": "https://arxiv.org",
+   "statut": "libre",
+   "exposition": "brut",
+   "note": "Métadonnées en CC0 ; les résumés restent la propriété de leurs auteurs. Ne republier que titre, auteurs et lien."
+  },
+  "biorxiv": {
+   "nom": "bioRxiv",
+   "url": "https://www.biorxiv.org",
+   "statut": "a_verifier",
+   "exposition": "lien_titre"
+  },
+  "huggingface": {
+   "nom": "Hugging Face",
+   "url": "https://huggingface.co",
+   "statut": "a_verifier",
+   "exposition": "lien_titre"
+  },
+  "epoch": {
+   "nom": "Epoch AI",
+   "url": "https://epoch.ai",
+   "statut": "attribution",
+   "exposition": "brut",
+   "note": "Attribution exigée, à confirmer sur les conditions du jeu de données utilisé (confiance moyenne)."
+  },
+  "osm": {
+   "nom": "OpenStreetMap (Nominatim)",
+   "url": "https://nominatim.openstreetmap.org",
+   "statut": "attribution",
+   "exposition": "brut",
+   "note": "Licence ODbL : attribution obligatoire ; politique d'usage du service de géocodage à respecter."
+  },
+  "gdelt": {
+   "nom": "GDELT",
+   "url": "https://www.gdeltproject.org",
+   "statut": "a_verifier",
+   "exposition": "lien_titre"
+  },
+  "google_news": {
+   "nom": "Google News (flux RSS)",
+   "url": "https://news.google.com",
+   "statut": "a_verifier",
+   "exposition": "lien_titre",
+   "note": "Ne jamais republier en données brutes."
+  },
+  "newsdata": {
+   "nom": "NewsData.io (palier gratuit)",
+   "url": "https://newsdata.io",
+   "statut": "a_verifier",
+   "exposition": "lien_titre",
+   "note": "Usage commercial à confirmer ; un palier payant est prévu."
+  },
+  "hn": {
+   "nom": "Hacker News (Algolia)",
+   "url": "https://hn.algolia.com",
+   "statut": "a_verifier",
+   "exposition": "lien_titre"
+  },
+  "rss_presse": {
+   "nom": "Flux RSS de la presse et des blogs (collector/sources.json)",
+   "statut": "a_verifier",
+   "exposition": "lien_titre",
+   "note": "Titre, courte synthèse produite par l'IA et lien vers l'original."
+  },
+  "x": {
+   "nom": "X (API)",
+   "url": "https://x.com",
+   "statut": "a_verifier",
+   "exposition": "lien_titre",
+   "note": "Conditions de l'API à respecter ; ne pas republier le contenu brut."
+  },
+  "youtube": {
+   "nom": "YouTube",
+   "url": "https://www.youtube.com",
+   "statut": "a_verifier",
+   "exposition": "lien_titre"
+  },
+  "polymarket": {
+   "nom": "Polymarket (API publique)",
+   "url": "https://polymarket.com",
+   "statut": "a_verifier",
+   "exposition": "brut",
+   "note": "Probabilités de marché utilisées pour le calendrier ; conditions d'usage à vérifier."
+  },
+  "fx": {
+   "nom": "Taux de change (jsDelivr)",
+   "url": "https://cdn.jsdelivr.net",
+   "statut": "a_verifier",
+   "exposition": "brut"
+  },
+  "analystes": {
+   "nom": "Counterpoint Research, TrendForce (parts de marché citées)",
+   "statut": "a_verifier",
+   "exposition": "lien_titre",
+   "note": "Chiffres cités avec leur source ; pas de republication de tableaux."
+  },
+  "editorial": {
+   "nom": "Rédaction du site",
+   "statut": "libre",
+   "exposition": "brut",
+   "note": "Texte propre au site, chaque chiffre est sourcé dans le fichier."
+  }
+ },
+ "files": {
+  "feed.json": {
+   "nature": "collecte",
+   "producteur": "collect.mjs",
+   "cadence": "toutes les 3 h",
+   "max_age_h": 8,
+   "sources": [
+    "rss_presse",
+    "google_news",
+    "gdelt",
+    "newsdata",
+    "hn",
+    "huggingface",
+    "arxiv",
+    "sec",
+    "federal_register"
+   ],
+   "note": "Actualités classées par l'IA (Gemini).",
+   "taille": 1752008,
+   "date": "2026-12-03T11:58:56.000Z",
+   "as_of": null,
+   "count": 1500
+  },
+  "fast-feed.json": {
+   "nature": "collecte",
+   "producteur": "fast.mjs",
+   "cadence": "toutes les 5 min",
+   "max_age_h": 3,
+   "sources": [
+    "rss_presse"
+   ],
+   "taille": 476270,
+   "date": "2026-12-03T14:47:15.740Z",
+   "as_of": null,
+   "count": 400
+  },
+  "fast-translation.json": {
+   "nature": "calcul",
+   "producteur": "fast.mjs",
+   "cadence": "toutes les 5 min",
+   "max_age_h": null,
+   "sources": [],
+   "interne": true,
+   "taille": 145,
+   "date": null,
+   "as_of": null,
+   "count": null
+  },
+  "recherche.json": {
+   "nature": "collecte",
+   "producteur": "recherche.mjs",
+   "cadence": "toutes les 3 h",
+   "max_age_h": 8,
+   "sources": [
+    "arxiv",
+    "biorxiv",
+    "google_news"
+   ],
+   "note": "Papiers et laboratoires, sources dans collector/recherche-sources.json.",
+   "taille": 1145457,
+   "date": "2026-12-03T12:00:41.302Z",
+   "as_of": null,
+   "count": 1200
+  },
+  "finance.json": {
+   "nature": "collecte",
+   "producteur": "finance.mjs",
+   "cadence": "toutes les 3 h",
+   "max_age_h": 8,
+   "sources": [
+    "sec",
+    "rss_presse",
+    "google_news"
+   ],
+   "note": "Libellés et scénarios rédigés par l'IA ; ni prévision ni conseil.",
+   "taille": 797924,
+   "date": "2026-12-03T12:00:41.302Z",
+   "as_of": null,
+   "count": 48
+  },
+  "voix.json": {
+   "nature": "collecte",
+   "producteur": "voix.mjs",
+   "cadence": "toutes les 3 h",
+   "max_age_h": 8,
+   "sources": [
+    "google_news",
+    "youtube"
+   ],
+   "taille": 427607,
+   "date": "2026-12-03T12:00:41.302Z",
+   "as_of": null,
+   "count": 100
+  },
+  "voix-fast.json": {
+   "nature": "collecte",
+   "producteur": "fast-voix.mjs",
+   "cadence": "toutes les 5 min",
+   "max_age_h": 3,
+   "sources": [
+    "google_news"
+   ],
+   "taille": 18997,
+   "date": "2026-12-03T13:00:46.379Z",
+   "as_of": null,
+   "count": 16
+  },
+  "x.json": {
+   "nature": "collecte",
+   "producteur": "x.mjs",
+   "cadence": "deux fois par jour",
+   "max_age_h": 26,
+   "sources": [
+    "x"
+   ],
+   "taille": 179857,
+   "date": "2026-12-03T06:31:00.876Z",
+   "as_of": null,
+   "count": 153
+  },
+  "stories.json": {
+   "nature": "calcul",
+   "producteur": "stories.mjs",
+   "cadence": "toutes les 5 min",
+   "max_age_h": 4,
+   "sources": [
+    "rss_presse"
+   ],
+   "taille": 45793,
+   "date": "2026-12-03T14:47:16.478Z",
+   "as_of": null,
+   "count": null
+  },
+  "resume.json": {
+   "nature": "calcul",
+   "producteur": "resume.mjs",
+   "cadence": "toutes les 3 h",
+   "max_age_h": 12,
+   "sources": [
+    "rss_presse"
+   ],
+   "taille": 1386,
+   "date": "2026-12-03T10:18:19.709Z",
+   "as_of": null,
+   "count": null
+  },
+  "focus.json": {
+   "nature": "calcul",
+   "producteur": "focus.mjs",
+   "cadence": "toutes les 3 h",
+   "max_age_h": 8,
+   "sources": [
+    "rss_presse"
+   ],
+   "taille": 5920,
+   "date": "2026-12-03T11:49:05.647Z",
+   "as_of": null,
+   "count": null
+  },
+  "brief.json": {
+   "nature": "calcul",
+   "producteur": "brief.mjs",
+   "cadence": "aucun workflow ne le lance",
+   "max_age_h": null,
+   "sources": [
+    "rss_presse"
+   ],
+   "taille": 1942,
+   "date": "2026-11-16T19:26:05.677Z",
+   "as_of": null,
+   "count": null
+  },
+  "watch.json": {
+   "nature": "collecte",
+   "producteur": "watch.mjs",
+   "cadence": "toutes les 3 h",
+   "max_age_h": 8,
+   "sources": [
+    "rss_presse",
+    "google_news"
+   ],
+   "taille": 273375,
+   "date": "2026-12-03T12:00:41.302Z",
+   "as_of": null,
+   "count": 287
+  },
+  "watchlist.json": {
+   "nature": "editorial",
+   "producteur": "à la main (complété par watch.mjs)",
+   "cadence": "manuelle",
+   "max_age_h": null,
+   "sources": [
+    "editorial"
+   ],
+   "taille": 52350,
+   "date": null,
+   "as_of": "2026-11-21",
+   "count": 19
+  },
+  "sec.json": {
+   "nature": "collecte",
+   "producteur": "sec.mjs",
+   "cadence": "toutes les 3 h",
+   "max_age_h": 30,
+   "sources": [
+    "sec"
+   ],
+   "taille": 4515,
+   "date": "2026-12-03T02:04:44.997Z",
+   "as_of": null,
+   "count": 5
+  },
+  "sec-acteurs.json": {
+   "nature": "collecte",
+   "producteur": "collect.mjs",
+   "cadence": "toutes les 3 h",
+   "max_age_h": 72,
+   "sources": [
+    "sec"
+   ],
+   "interne": true,
+   "taille": 67975,
+   "date": "2026-12-02T15:27:59.019Z",
+   "as_of": null,
+   "count": 33
+  },
+  "segments.json": {
+   "nature": "calcul",
+   "producteur": "segments.mjs",
+   "cadence": "toutes les 3 h",
+   "max_age_h": 72,
+   "sources": [
+    "sec"
+   ],
+   "interne": true,
+   "taille": 17819,
+   "date": "2026-12-02T15:27:59.019Z",
+   "as_of": null,
+   "count": null
+  },
+  "chiffres.json": {
+   "nature": "calcul",
+   "producteur": "chiffres.mjs",
+   "cadence": "toutes les 3 h",
+   "max_age_h": 30,
+   "sources": [
+    "sec",
+    "rss_presse"
+   ],
+   "taille": 2624,
+   "date": "2026-12-03T02:04:44.997Z",
+   "as_of": null,
+   "count": null
+  },
+  "chiffres-src.json": {
+   "nature": "calcul",
+   "producteur": "resultats.mjs",
+   "cadence": "toutes les 3 h",
+   "max_age_h": null,
+   "sources": [
+    "sec"
+   ],
+   "interne": true,
+   "taille": 13241,
+   "date": "2026-11-17T21:20:51.000Z",
+   "as_of": null,
+   "count": 5
+  },
+  "acteurs.json": {
+   "nature": "calcul",
+   "producteur": "acteurs.mjs",
+   "cadence": "toutes les 3 h",
+   "max_age_h": 8,
+   "sources": [
+    "sec",
+    "rss_presse",
+    "editorial"
+   ],
+   "taille": 182509,
+   "date": "2026-12-03T12:00:41.302Z",
+   "as_of": null,
+   "count": 48
+  },
+  "chain.json": {
+   "nature": "editorial",
+   "producteur": "à la main (mis à jour par chainauto.mjs)",
+   "cadence": "manuelle",
+   "max_age_h": null,
+   "sources": [
+    "editorial",
+    "sec"
+   ],
+   "taille": 132890,
+   "date": null,
+   "as_of": "18 nov. 2026",
+   "count": null
+  },
+  "datacenters.json": {
+   "nature": "collecte",
+   "producteur": "datacenters.mjs",
+   "cadence": "toutes les 3 h",
+   "max_age_h": 30,
+   "sources": [
+    "epoch",
+    "osm",
+    "editorial"
+   ],
+   "taille": 62714,
+   "date": "2026-12-03T02:04:44.997Z",
+   "as_of": "2026-12-03",
+   "count": null
+  },
+  "dc-extra.json": {
+   "nature": "editorial",
+   "producteur": "à la main",
+   "cadence": "manuelle",
+   "max_age_h": null,
+   "sources": [
+    "editorial"
+   ],
+   "taille": 45341,
+   "date": null,
+   "as_of": "2026-11-20",
+   "count": null
+  },
+  "fabs.json": {
+   "nature": "editorial",
+   "producteur": "à la main",
+   "cadence": "manuelle",
+   "max_age_h": null,
+   "sources": [
+    "editorial"
+   ],
+   "taille": 22266,
+   "date": null,
+   "as_of": "2026-11-19",
+   "count": null
+  },
+  "market.json": {
+   "nature": "editorial",
+   "producteur": "à la main, relu chaque jour (review.mjs)",
+   "cadence": "quotidienne (revue)",
+   "max_age_h": null,
+   "sources": [
+    "editorial"
+   ],
+   "taille": 8548,
+   "date": null,
+   "as_of": "9 nov. 2026",
+   "count": 13
+  },
+  "layers.json": {
+   "nature": "editorial",
+   "producteur": "à la main, relu chaque jour (review.mjs)",
+   "cadence": "quotidienne (revue)",
+   "max_age_h": null,
+   "sources": [
+    "editorial"
+   ],
+   "taille": 10997,
+   "date": null,
+   "as_of": "9 nov. 2026",
+   "count": 8
+  },
+  "series.json": {
+   "nature": "collecte",
+   "producteur": "evolution.mjs",
+   "cadence": "toutes les 3 h",
+   "max_age_h": 30,
+   "sources": [
+    "epoch",
+    "sec",
+    "census",
+    "editorial"
+   ],
+   "taille": 46493,
+   "date": "2026-12-03T02:04:44.997Z",
+   "as_of": "16 nov. 2026",
+   "count": null
+  },
+  "shares.json": {
+   "nature": "editorial",
+   "producteur": "shares.mjs",
+   "cadence": "manuelle",
+   "max_age_h": null,
+   "sources": [
+    "analystes",
+    "editorial"
+   ],
+   "taille": 9683,
+   "date": null,
+   "as_of": "16 nov. 2026",
+   "count": null
+  },
+  "indicators.json": {
+   "nature": "editorial",
+   "producteur": "collect.mjs",
+   "cadence": "manuelle",
+   "max_age_h": null,
+   "sources": [
+    "editorial"
+   ],
+   "taille": 4005,
+   "date": null,
+   "as_of": "17 nov. 2026",
+   "count": null
+  },
+  "outlook.json": {
+   "nature": "calcul",
+   "producteur": "calendar.mjs",
+   "cadence": "toutes les 3 h",
+   "max_age_h": null,
+   "sources": [
+    "polymarket",
+    "editorial"
+   ],
+   "taille": 19644,
+   "date": null,
+   "as_of": "17 nov. 2026",
+   "count": 6
+  },
+  "tension.json": {
+   "nature": "calcul",
+   "producteur": "tension.mjs",
+   "cadence": "toutes les 3 h",
+   "max_age_h": null,
+   "sources": [
+    "editorial"
+   ],
+   "taille": 29787,
+   "date": null,
+   "as_of": null,
+   "count": null
+  },
+  "tension-facts.json": {
+   "nature": "calcul",
+   "producteur": "tension.mjs",
+   "cadence": "toutes les 3 h",
+   "max_age_h": null,
+   "sources": [
+    "editorial"
+   ],
+   "interne": true,
+   "taille": 20227,
+   "date": null,
+   "as_of": null,
+   "count": null
+  },
+  "tension-history.json": {
+   "nature": "calcul",
+   "producteur": "tension.mjs",
+   "cadence": "quotidienne",
+   "max_age_h": null,
+   "sources": [
+    "editorial"
+   ],
+   "taille": 1665,
+   "date": null,
+   "as_of": null,
+   "count": null
+  },
+  "fx.json": {
+   "nature": "collecte",
+   "producteur": "fx.mjs",
+   "cadence": "toutes les 3 h",
+   "max_age_h": null,
+   "sources": [
+    "fx"
+   ],
+   "interne": true,
+   "taille": 383,
+   "date": null,
+   "as_of": null,
+   "count": null
+  },
+  "en.json": {
+   "nature": "calcul",
+   "producteur": "translate.mjs / i18n.mjs",
+   "cadence": "toutes les 3 h",
+   "max_age_h": null,
+   "sources": [],
+   "note": "Traductions anglaises produites par l'IA.",
+   "taille": 336449,
+   "date": null,
+   "as_of": null,
+   "count": null
+  },
+  "status.json": {
+   "nature": "calcul",
+   "producteur": "collect.mjs",
+   "cadence": "toutes les 3 h",
+   "max_age_h": 8,
+   "sources": [],
+   "note": "Santé de la collecte et des sources.",
+   "taille": 34202,
+   "date": "2026-12-03T12:14:08.164Z",
+   "as_of": null,
+   "count": null
+  },
+  "state.json": {
+   "nature": "calcul",
+   "producteur": "collect.mjs",
+   "cadence": "toutes les 3 h",
+   "max_age_h": null,
+   "sources": [],
+   "interne": true,
+   "taille": 37278,
+   "date": null,
+   "as_of": null,
+   "count": null
+  },
+  "revue.json": {
+   "nature": "calcul",
+   "producteur": "review.mjs",
+   "cadence": "quotidienne",
+   "max_age_h": null,
+   "sources": [],
+   "note": "Journal des chiffres modifiés par la revue automatique.",
+   "taille": 97,
+   "date": null,
+   "as_of": null,
+   "count": null
+  }
+ }
+}
