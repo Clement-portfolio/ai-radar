@@ -1,0 +1,17 @@
+/* What's Going On? — variables communes aux 3 pages (accueil, schéma, carte).
+   Une seule source pour les neutres, les couleurs sémantiques et les polices. */
+@font-face{font-family:"Inter";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/inter-Regular.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/inter-Medium.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/inter-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/inter-Bold.woff2) format("woff2")}
+:root{
+  --bg:#F5F5F7; --card:#FFFFFF; --ink:#1D1D1F; --ink2:#424245; --mute:#636366; --hair:rgba(0,0,0,.08);
+  --fill:#F5F5F7; --pill:#F0F0F3;
+  --accent:#0071E3; --accent-ink:#0066CC;
+  --pos:#1A7F37; --neg:#D70015; --warn:#C25E00;
+  --ui:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --display:var(--ui);
+  --mono:var(--ui);
+  --ease:cubic-bezier(.32,.72,0,1);
+}
+html{color-scheme:light}

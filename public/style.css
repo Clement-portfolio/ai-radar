@@ -1,10 +1,4 @@
-/* AI Radar — rendu sobre (noir, blanc, filets fins, chiffres en mono) */
-:root{
-  --bg:#FFFFFF; --ink:#000000; --ink2:#333333; --mute:#767676; --hair:#D9D9D9; --fill:#F4F4F4; --pos:#0A7A3D; --neg:#C11414; --warn:#D9730D; --c1:#2F5BEA; --c2:#E8830C; --c3:#0E9F8E; --c4:#8A5CD6; --c5:#D6457B; --c6:#6B7A1E; --cg:#C4C4C4;
-  --rule:var(--hair); --display:"Bricolage Grotesque","Archivo",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; --serif:var(--display);
-  --ui:"Archivo",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-}
-@media(prefers-color-scheme:dark){:root{--bg:#000000;--ink:#FFFFFF;--ink2:#CCCCCC;--mute:#8A8A8A;--hair:#333333;--fill:#141414;--pos:#3DDC84;--neg:#FF6B6B;--warn:#FFB347;--c1:#6C8CFF;--c2:#FFA03A;--c3:#35D0BA;--c4:#B391FF;--c5:#FF7AA8;--c6:#B5C84A;--cg:#5A5A5A}}
+/* What's Going On? — page d'accueil. Variables communes : tokens.css */
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.5}
@@ -536,15 +530,10 @@ html{overscroll-behavior-y:contain}
    police système (SF Pro sur Apple, Inter ailleurs), liens bleus
    ================================================================ */
 :root{
-  --bg:#F5F5F7; --card:#FFFFFF; --ink:#1D1D1F; --ink2:#424245; --mute:#636366; --hair:rgba(0,0,0,.08); --fill:#F5F5F7; --pill:#F0F0F3;
-  --accent:#0071E3; --accent-ink:#0066CC; --pos:#1A7F37; --neg:#D70015; --warn:#C25E00; --cg:#D1D1D6;
-  --c1:#0071E3; --c2:#636366; --c3:#8E8E93; --c4:#AEAEB2; --c5:#C7C7CC; --c6:#E5E5EA;
-  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;
-  --ui:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;
-  --mono:var(--ui); --body:var(--ui);
-  --r-xl:32px; --r-l:22px; --ease:cubic-bezier(.32,.72,0,1);
+  --c1:#0071E3; --c2:#636366; --c3:#8E8E93; --c4:#AEAEB2; --c5:#C7C7CC; --c6:#E5E5EA; --cg:#D1D1D6;
+  --rule:var(--hair); --serif:var(--display); --body:var(--ui);
+  --r-xl:32px; --r-l:22px;
 }
-@media(prefers-color-scheme:dark){:root{--bg:#F5F5F7;--card:#FFFFFF;--ink:#1D1D1F;--ink2:#424245;--mute:#636366;--hair:rgba(0,0,0,.08);--fill:#F5F5F7;--pos:#1A7F37;--neg:#D70015;--warn:#C25E00;--c1:#0071E3;--c2:#636366;--c3:#8E8E93;--c4:#AEAEB2;--c5:#C7C7CC;--c6:#E5E5EA;--cg:#D1D1D6}}
 html{color-scheme:light}
 body{background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:var(--accent-ink)}
