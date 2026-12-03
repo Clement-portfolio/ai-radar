@@ -4,13 +4,15 @@
 var qs=new URLSearchParams(location.search),LANG=qs.get("lang")==="en"?"en":"fr";
 function get(u){return fetch(u,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(u+" "+r.status);return r.json()})}
 function fail(e){var s=document.getElementById("sc");if(s)s.innerHTML='<p class="hint" style="padding:24px">Le schéma n\'a pas pu être chargé. Rechargez la page.</p>';try{console.error(e)}catch(x){}}
-Promise.all([get("data/chain.json"),get("data/layers.json"),get("data/en.json").catch(function(){return {}}),get("data/watch.json").catch(function(){return null})]).then(function(r){
+Promise.all([get("data/chain.json"),get("data/layers.json"),get("data/en.json").catch(function(){return {}}),get("data/watch.json").catch(function(){return null}),get("data/tension-history.json").catch(function(){return null})]).then(function(r){
+  THIST=r[4]&&r[4].parts||{};
   var ten={};(r[1].layers||[]).forEach(function(l){ten[l.id]={t:l.tension,lab:l.tension_label,key:l.key_stat,note:l.note,leaders:l.leaders,src:l.sources}});
   run(r[0],ten,r[3]);
   if(window.I18N){I18N.extra(Object.assign({},NEWEN,r[2]));I18N.set(LANG)}
   report();
 }).catch(fail);
-var NEWEN={"Énergie":"Energy","Datacenters":"Data centers","Modèles":"Models","Fonderies":"Foundries","Salle":"Hall","Module":"Module","Tension":"Tightness","Critique":"Critical","Élevé":"High","Modéré":"Moderate","Faible":"Low",
+var THIST={};
+var NEWEN={"Première mesure":"First reading","vs":"vs","stable":"unchanged","Évolution de la tension depuis la mesure précédente":"Change in tightness since the previous reading","Énergie":"Energy","Datacenters":"Data centers","Modèles":"Models","Fonderies":"Foundries","Salle":"Hall","Module":"Module","Tension":"Tightness","Critique":"Critical","Élevé":"High","Modéré":"Moderate","Faible":"Low",
 "Le courant qui alimente les datacenters : turbines à gaz sur site, transformateurs et, plus tard, petits réacteurs.":"The power that feeds the data centers: on-site gas turbines, transformers and, later, small reactors.",
 "Le bâtiment, son refroidissement et la fibre qui en sort. Double-cliquez le bâtiment pour entrer dans la salle.":"The building, its cooling and the fibre leaving it. Double-click the building to enter the hall.",
 "Les modèles tournent dans les datacenters ; les applications captent les usagers et l'argent.":"Models run in data centers; applications capture the users and the money.",
@@ -393,18 +395,21 @@ if(f&&f.ten)return{t:f.ten.t,why:sp(f.ten.why),ev:f.evid||[],basis:f.ten.basis,r
  if(f&&(f.gap||f.lead)){var ev=(f.evid||[]);return{t:tens(f),why:sp(f.why)+(f.leadTxt?" <span>Délai :</span> "+sp(f.leadTxt)+".":""),ev:ev,basis:"Déduite des écarts et délais documentés",rule:RULE}}
  if(l&&l.t!=null)return{t:l.t,why:((l.key?sp(l.key.replace(/\.$/,""))+".":"")+(l.note?" "+sp(l.note):"")).trim(),ev:[],links:(l.src||[]).slice(0,3),basis:"Niveau de la couche",rule:""};
  return null}
+/* niveau de tension de chaque composant (lu par le relevé quotidien de data/tension-history.json) */
+window.chainTension=function(){var o={};Object.keys(PARTS).forEach(function(k){var ti=tensInfo(k);if(ti&&ti.t!=null)o[k]=ti.t});return o};
 var SH=function(c,i){return/^(autres?|other)/i.test(c||"")?"var(--cg)":"var(--c"+(Math.min(i,5)+1)+")"};
 function fmtPct(v){return String(v).replace(".",",")+" %"}
 function nice(v){var p=Math.pow(10,Math.floor(Math.log10(v))),a=[1,1.5,2,2.5,3,4,5,6,8,10];for(var i=0;i<a.length;i++)if(a[i]*p>=v)return a[i]*p;return 10*p}
 function fv(v){return fmt(v>=10?Math.round(v*10)/10:Math.round(v*100)/100)}
 function donut2(items){
- var tot=items.reduce(function(a,x){return a+x.v},0),R=52,r=32,c=60,a0=-Math.PI/2,out="";
+ /* même anneau que partout ailleurs : piste grise, arcs arrondis séparés par un petit vide */
+ var tot=items.reduce(function(a,x){return a+x.v},0),C=2*Math.PI*44,CAP=9,GAP=3,a=0,out='<circle class="rt" cx="50" cy="50" r="44"/>';
  items.forEach(function(x,i){
-  var a1=a0+x.v/tot*2*Math.PI,big=(a1-a0)>Math.PI?1:0;
-  var P=function(rad,a){return(c+rad*Math.cos(a)).toFixed(2)+" "+(c+rad*Math.sin(a)).toFixed(2)};
-  var d=items.length===1?"M"+(c-R)+" "+c+" A"+R+" "+R+" 0 1 1 "+(c+R)+" "+c+" A"+R+" "+R+" 0 1 1 "+(c-R)+" "+c+" Z":"M"+P(R,a0)+" A"+R+" "+R+" 0 "+big+" 1 "+P(R,a1)+" L"+P(r,a1)+" A"+r+" "+r+" 0 "+big+" 0 "+P(r,a0)+" Z";
-  out+='<path d="'+d+'" style="fill:'+SH(x.n,i)+'" stroke="#fff" stroke-width="1.5"><title>'+esc(x.n)+' : '+fmtPct(fmt(Math.round(x.v/tot*1000)/10))+'</title></path>';a0=a1});
- return'<svg class="donut" viewBox="0 0 120 120" role="img" aria-label="Camembert">'+out+'</svg>'}
+  var len=x.v/tot*C,col=SH(x.n,i),ti='<title>'+esc(x.n)+' : '+fmtPct(fmt(Math.round(x.v/tot*1000)/10))+'</title>';
+  if(items.length===1)out+='<circle cx="50" cy="50" r="44" style="stroke:'+col+'" transform="rotate(-90 50 50)">'+ti+'</circle>';
+  else out+='<circle cx="50" cy="50" r="44" style="stroke:'+col+'" stroke-dasharray="'+Math.max(.01,len-CAP-GAP).toFixed(2)+' '+C.toFixed(2)+'" stroke-dashoffset="'+(-(a+(CAP+GAP)/2)).toFixed(2)+'" transform="rotate(-90 50 50)">'+ti+'</circle>';
+  a+=len});
+ return'<svg class="donut" viewBox="0 0 100 100" role="img" aria-label="Répartition">'+out+'</svg>'}
 /* camembert issu d'une ancienne série de parts (%) : on complète à 100 % quand le total est inférieur */
 function sPie(s){
  if(!s||!s.items||!s.items.length||s.su!=="%")return null;
@@ -455,10 +460,19 @@ function chartPanel(ch,rv){
 function ringHtml(t,c){
  var R=42,C=2*Math.PI*R;
  return'<svg class="ring '+c+'" viewBox="0 0 120 120" role="img" aria-label="Tension '+t+' sur 10"><circle cx="60" cy="60" r="'+R+'" class="bg"/><circle cx="60" cy="60" r="'+R+'" class="fg" stroke-dasharray="'+(C*t/10).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 60 60)"/><text x="60" y="64" text-anchor="middle" class="rn">'+t+'</text><text x="60" y="82" text-anchor="middle" class="rd">/10</text></svg>'}
-function tensPanel(ti){
+function dshort(d){var t=new Date(d+"T12:00:00Z");return isNaN(t)?d:t.toLocaleDateString(LANG==="en"?"en-GB":"fr-FR",{day:"numeric",month:"short",timeZone:"UTC"})}
+/* progression de la tension : écart entre les deux dernières mesures datées (data/tension-history.json), sur la même ligne que la légende de la courbe */
+function tensDelta(part,t,c){
+ var h=(THIST[part]||[]).slice().sort(function(a,b){return a[0]<b[0]?-1:1}),last=h[h.length-1],prev=h[h.length-2],txt,cl="",tip="Évolution de la tension depuis la mesure précédente";
+ if(!last)return"";
+ if(!prev)txt='<em class="dl" title="'+tip+'">Première mesure · '+dshort(last[0])+'</em>';
+ else{var d=last[1]-prev[1];cl=d>0?" dn":(d<0?" up":"");/* plus de tension = mauvais signal : rouge */
+  txt='<em class="dl'+cl+'" title="'+tip+'">'+(d>0?"▲ +"+d:(d<0?"▼ −"+Math.abs(d):"= stable"))+' · vs '+dshort(prev[0])+'</em>'}
+ return'<ul class="cleg tdl"><li><i style="background:var(--tc)"></i><span>Tension</span><b>'+last[1]+'/10</b>'+txt+'</li></ul>'}
+function tensPanel(ti,part){
  if(!ti)return noViz();
  var c=cls(ti.t);
- return mcol("Tension","Niveau de 0 à 10",'<div class="tr0">'+ringHtml(ti.t,c)+'<div class="tl"><b class="tv">'+tlab(ti.t)+'</b></div></div>','<span class="why1">'+ti.why+'</span>',"tcol "+c)}
+ return mcol("Tension","Niveau de 0 à 10",'<div class="tr0">'+ringHtml(ti.t,c)+'<div class="tl"><b class="tv">'+tlab(ti.t)+'</b></div></div>'+tensDelta(part,ti.t,c),'<span class="why1">'+ti.why+'</span>',"tcol "+c)}
 function notesHtml(f,pie,ch,rv,ti){
  var h="";
  if(pie){h+='<div class="nb"><div class="st">Camembert</div>'+(pie.note?'<p>'+esc(pie.note)+'</p>':'')+'<div class="src">'+esc(pie.as_of)+' · <a href="'+esc(pie.u)+'" target="_blank" rel="noopener">'+esc(pie.src)+' ↗</a></div></div>'}
@@ -526,7 +540,7 @@ function mkHtml(part){
  var P=PARTS[part],key=FMAP[part],f=key&&FM[key],m=MKT[part]||{},nm=f?f.name:P.n;
  var pie=f?f.pie:sPie(m.s),ch=f?(f.chart||null):null,rv=f?(f.rev||null):(m.d||null),ti=tensInfo(part);
  return'<div class="fmh"><span class="kicker">Fiche marché</span>'+(FMVIA[part]?'<span class="via">'+esc(FMVIA[part])+'</span>':'')+'</div>'+
-  '<div class="g3">'+piePanel(pie)+chartPanel(ch,rv)+tensPanel(ti)+'</div>'+HINT+
+  '<div class="g3">'+piePanel(pie)+chartPanel(ch,rv)+tensPanel(ti,part)+'</div>'+HINT+
   notesHtml(f,pie,ch,rv,ti)+'</section>'+(WT?'<section class="tile nwt"><details class="nwd" id="nw"'+(nwDetOpen?' open':'')+'>'+newsHtml()+'</details></section>':'')}
 var nwDetOpen=false,lastPart=null;
 

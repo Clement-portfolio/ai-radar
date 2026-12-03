@@ -600,3 +600,12 @@ details.nwd>summary em{display:block}
 .nwb .row:hover .rtog{background:#000;color:#fff}
 
 .fiche .mc:has(.cleg) .lc .ax{font-size:9.5px}
+/* anneau de répartition : notre style (piste grise, arcs arrondis) */
+.fiche .donut circle{fill:none;stroke-width:9;stroke-linecap:round}
+.fiche .donut .rt{stroke:var(--pill,#F0F0F3)}
+html.fin .fiche .donut .rt{stroke:rgba(255,255,255,.09)}
+/* tension : ligne de progression alignée sur la légende de la courbe (bas du corps de la carte) */
+.fiche .tcol .mb{display:flex;flex-direction:column}
+.fiche .tcol .mb .tdl{margin-top:auto;padding-top:12px}
+.fiche .tdl li{grid-template-columns:10px minmax(0,1fr) auto auto}
+.fiche .tdl i{border-radius:50%}
