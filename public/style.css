@@ -1646,3 +1646,44 @@ body.fin .row:hover .rtog,body.fin .vrow:hover .rtog,body.fin .lhead:hover .lgo,
 #v-acteurs .share.rwide:has(.clist){max-width:760px;width:100%;justify-self:center;box-sizing:border-box}
 #v-acteurs section.tile:has(.clist) .cards3{grid-template-columns:minmax(0,720px);justify-content:center}
 @media(max-width:760px){#v-acteurs section.tile:has(.clist) .cards3{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== Harmonisation : un seul gabarit pour tout le site (déc. 2026) =====
+   Mêmes espaces, mêmes coins, mêmes anneaux et mêmes légendes sur toutes les pages. */
+:root{--r-l:22px;--pad-c:24px;--gap-c:16px;--gap-t:32px;--ring:120px}
+/* tuiles : 32 px entre le titre et le contenu, partout */
+.tile,.etage,.tile.half,.duo .tile.half,.duo .tile.half.hpf,.duo .tile.half.fdt{gap:var(--gap-t)!important}
+#v-acteurs .tile .cards3{margin-top:0}
+.fcring,.hpm .fcring,.fdt .fcring,.fcring.in{margin:0}
+.frks{margin-top:0}
+/* grilles de cartes : 16 px entre cartes */
+.cards3,.tgrid3,.tnums,.shares,.fmks,.fmks.one{gap:var(--gap-c)}
+/* un encadré seul garde la largeur de la tuile (plus de colonne étroite centrée) */
+#v-acteurs section.tile:has(.clist) .cards3{grid-template-columns:minmax(0,1fr)}
+/* cartes : mêmes coins, même marge intérieure */
+.share,.actor,.stat1,.tcard,.tnum,.fmk,.fbox,body.fin .fmk,body.fin .fbox{border-radius:var(--r-l);padding:var(--pad-c)}
+.frk,body.fin .frk,body.fin .lyall .layer{border-radius:var(--r-l)}
+.fmk{padding:var(--pad-c)}
+/* anneaux de répartition : même taille, même épaisseur, même chiffre central */
+.hpring.fring,.hpring.fring.big,.hpring.donut,.hpbody .donut{width:var(--ring);height:var(--ring);flex:none}
+.hpring circle,.hpring.donut circle{stroke-width:9}
+.hpring.hpring .rn b{font-size:28px;font-weight:600;letter-spacing:-.03em}
+.hpring.hpring .rn i{font-size:13px;margin-left:2px}
+.pring{width:var(--ring);height:var(--ring)}
+.pring circle{stroke-width:10.8}
+/* légendes d'anneau : même point, même corps de texte, même chiffre */
+.leg:not(.lg) li{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:center;padding:4px 0;font-size:14px}
+.leg:not(.lg) i{width:10px;height:10px;border:0;border-radius:50%}
+.leg:not(.lg) b,.fmk .leg b,.hpbody .leg b{font-family:var(--ui);font-size:14px;font-weight:500}
+.fmk .leg,.hpbody .leg,.share .leg{font-size:14px}
+.fmk .leg{margin-top:12px}
+/* anneau au-dessus de sa légende (comme en Finance) : même disposition dans tous les encadrés */
+.share .sbody,.hpf .sbody{flex-direction:column;align-items:stretch;gap:14px}
+.share .sbody>.hpring,.share .sbody>.donut{align-self:center}
+.share .sbody .leg{width:100%;flex:none}
+.share.rwide,.stat1.rwide{max-width:none}
+/* Méthode et sources : mêmes tuiles que les autres pages */
+.tile .steps{columns:2;column-gap:40px;border-top:0}
+.tile .steps li{break-inside:avoid}
+.tile .src-list{columns:3;column-gap:28px;margin-top:0}
+.tile>.lede{text-align:center;max-width:none}
+@media(max-width:900px){.tile .steps,.tile .src-list{columns:1}}
