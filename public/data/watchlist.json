@@ -299,8 +299,7 @@
    "id": "grid",
    "name": "Réseau électrique et transformateurs",
    "parts": [
-    "trf",
-    "power"
+    "trf"
    ],
    "scope": "Raccordement au réseau, transformateurs, appareillage haute tension",
    "cos": [
@@ -1383,7 +1382,9 @@
    "id": "foundry",
    "name": "Fabrication : fonderies, lithographie, conception",
    "parts": [
-    "fab"
+    "tsmc",
+    "fnd",
+    "euv"
    ],
    "scope": "Conception (EDA), machines de gravure, fonderies avancées",
    "cos": [
@@ -2735,8 +2736,7 @@
    "id": "network",
    "name": "Réseau : commutateurs et interconnexions",
    "parts": [
-    "sw",
-    "sw2"
+    "sw"
    ],
    "scope": "Commutateurs Ethernet/InfiniBand, interconnexion entre racks et entre sites",
    "cos": [
@@ -3201,6 +3201,11 @@
     {
      "n": "Aethero",
      "c": "US",
+     "k": "e"
+    },
+    {
+     "n": "Kepler Communications",
+     "c": "OTHER",
      "k": "e"
     }
    ],

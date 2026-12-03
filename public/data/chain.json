@@ -1163,13 +1163,6 @@
    "s": -1,
    "r": "Les dés gravés en fonderie avancée qui font les calculs. Ici deux dés côte à côte sur le même interposeur ; ce peut être un GPU généraliste ou une puce sur mesure (ASIC)."
   },
-  "fab": {
-   "n": "Gravés en fonderie",
-   "c": "lithographie EUV",
-   "b": "fabrication",
-   "s": -1,
-   "r": "Ces dés sortent d'une fonderie avancée, avec des machines de lithographie EUV et des logiciels de conception (EDA) : c'est l'étage qui précède tout le reste."
-  },
   "hbm": {
    "n": "Mémoire HBM",
    "c": "DRAM empilée",
@@ -1212,13 +1205,6 @@
    "s": 0,
    "r": "La carte apporte le courant (régulateurs de tension à côté de la puce) et porte les pistes électriques vers les connecteurs. Le courant arrive du datacenter."
   },
-  "power": {
-   "n": "Courant entrant",
-   "c": "depuis l'énergie",
-   "b": "energie",
-   "s": -1,
-   "r": "Tout ce schéma tire du courant : il arrive de la salle, des transformateurs et des turbines. L'électricité disponible conditionne le nombre de puces installables."
-  },
   "aec": {
    "n": "Câble cuivre actif",
    "c": "liaison courte (AEC)",
@@ -1239,13 +1225,6 @@
    "b": "optique",
    "s": 0,
    "r": "La source de lumière, modulée à haute vitesse. Les lasers en phosphure d'indium sont peu produits : c'est une pénurie documentée."
-  },
-  "sw2": {
-   "n": "Vers le commutateur",
-   "c": "réseau",
-   "b": "reseau",
-   "s": -1,
-   "r": "Les liaisons (cuivre ou fibre) aboutissent à un commutateur Ethernet ou InfiniBand, qui relie les racks entre eux."
   },
   "euv": {
    "n": "Lithographie EUV",
@@ -1504,13 +1483,6 @@
     "op",
     "Fibre",
     "sortie des données vers les utilisateurs"
-   ]
-  ],
-  "sw2": [
-   [
-    "net",
-    "Commutateur",
-    "relie les racks entre eux"
    ]
   ],
   "euv": [
@@ -2657,204 +2629,6 @@
     }
    ]
   },
-  "fab": {
-   "name": "Fonderies de puces et lithographie",
-   "pie": {
-    "t": "Chiffre d'affaires des fonderies",
-    "m": "T2 2026 · 53,5 Md$ pour les dix premières fonderies mondiales",
-    "items": [
-     {
-      "n": "TSMC",
-      "v": 40.2
-     },
-     {
-      "n": "Samsung",
-      "v": 3.26
-     },
-     {
-      "n": "SMIC",
-      "v": 3.01
-     },
-     {
-      "n": "UMC",
-      "v": 2.18
-     },
-     {
-      "n": "GlobalFoundries",
-      "v": 1.79
-     },
-     {
-      "n": "Autres du top 10",
-      "v": 3.05
-     }
-    ],
-    "as_of": "9 sept. 2026",
-    "src": "TrendForce (classement des fonderies, T2 2026)",
-    "u": "https://www.trendforce.com/presscenter/news/20260909-13225.html",
-    "note": "Camembert : les cinq grandes fonderies nommées (Samsung : sa seule activité de fonderie) et, en gris, le reste du top 10 (calculé : 53,49 Md$ moins les cinq). ASML n'y figure pas : c'est un fabricant de machines de lithographie, qui vend à ces fonderies ; l'ajouter compterait deux fois le même argent. Intel Foundry n'est pas dans ce classement. Le classement du T3 2026 (TrendForce) n'est pas encore sorti ; les chiffres du T3 des fonderies cotées sont dans le graphique.",
-    "indep": true
-   },
-   "chart": {
-    "t": "Chiffre d'affaires trimestriel des fonderies et d'ASML",
-    "u": "Md$ par trimestre (ASML : Md€, en pointillés)",
-    "x": [
-     "T4 24",
-     "T1 25",
-     "T2 25",
-     "T3 25",
-     "T4 25",
-     "T1 26",
-     "T2 26",
-     "T3 26"
-    ],
-    "ser": [
-     {
-      "n": "TSMC",
-      "v": [
-       26.85,
-       25.5,
-       30.24,
-       33.063,
-       33.723,
-       35.855,
-       40.2,
-       46.72
-      ]
-     },
-     {
-      "n": "SMIC",
-      "v": [
-       2.2,
-       2.25,
-       2.21,
-       2.383,
-       2.489,
-       2.505,
-       3.01,
-       3.19
-      ]
-     },
-     {
-      "n": "UMC",
-      "v": [
-       1.87,
-       1.76,
-       1.9,
-       1.975,
-       1.993,
-       1.93,
-       2.18,
-       2.32
-      ],
-      "hol": [
-       1
-      ]
-     },
-     {
-      "n": "GlobalFoundries",
-      "v": [
-       1.83,
-       1.59,
-       1.69,
-       1.66,
-       1.8,
-       1.634,
-       1.79,
-       1.899
-      ],
-      "hol": [
-       1,
-       3
-      ]
-     },
-     {
-      "n": "ASML (Md€)",
-      "v": [
-       9.263,
-       7.742,
-       7.692,
-       7.516,
-       9.718,
-       8.767,
-       9.326,
-       11.662
-      ],
-      "dash": 1,
-      "eur": 1
-     }
-    ],
-    "as_of": "14 nov. 2026",
-    "srcs": [
-     [
-      "TSMC T3 2026 (SEC)",
-      "https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000726/a3q26e_withguidancexfinal.htm"
-     ],
-     [
-      "SMIC T3 2026 (TechNode)",
-      "https://technode.global/?p=997555"
-     ],
-     [
-      "GlobalFoundries T3 2026 (SEC)",
-      "https://www.sec.gov/Archives/edgar/data/0001709048/000170904826000259/globalfoundries3q2026earni.htm"
-     ],
-     [
-      "UMC T3 2026 (Business Wire)",
-      "https://www.financialcontent.com/article/bizwire-2026-10-28-umc-reports-third-quarter-2026-results"
-     ],
-     [
-      "ASML T3 2026",
-      "https://investor.asml.com/news-releases/news-release-details/asml-reports-eu11.7-billion-total-net-sales-and-eu5.0-billion-net-income-q3-2026"
-     ],
-     [
-      "TrendForce T2 2026",
-      "https://www.trendforce.com/presscenter/news/20260909-13225.html"
-     ],
-     [
-      "TrendForce T1 2026",
-      "https://www.trendforce.com/presscenter/news/20260612-13095.html"
-     ],
-     [
-      "TrendForce T4 2025 (Evertiq)",
-      "https://evertiq.com/news/2026-03-12-ai-demand-lifts-top-foundries-q4-revenue-samsung-gains-share"
-     ],
-     [
-      "TrendForce T4 2024",
-      "https://www.trendforce.com/presscenter/news/20250310-12510.html"
-     ],
-     [
-      "GlobalFoundries T1 2026",
-      "https://anysilicon.com/?p=111612"
-     ],
-     [
-      "ASML T4 2024",
-      "https://www.asml.com/news/press-releases/2025/q4-2024-financial-results"
-     ],
-     [
-      "ASML T1 2025",
-      "https://www.asml.com/news/press-releases/2025/q1-2025-financial-results"
-     ],
-     [
-      "ASML T3 2025",
-      "https://www.asml.com/news/press-releases/2025/q3-2025-financial-results"
-     ],
-     [
-      "ASML T2 2026",
-      "https://www.asml.com/news/press-releases/2026/q2-2026-financial-results"
-     ]
-    ],
-    "note": "Chiffres de TrendForce (classement trimestriel des fonderies) ; ASML : ventes nettes publiées, en millions d'euros convertis en milliards, non convertis en dollars. Points creux : le chiffre est calculé à partir de la croissance annoncée ou du total annuel, pas publié tel quel. Samsung Foundry (hors System LSI) n'est pas tracé : son chiffre du T3 2026 n'est pas encore publié (classement TrendForce attendu en décembre). L'axe est linéaire : les petites fonderies sont écrasées par TSMC, d'où les valeurs en légende.",
-    "proj": [],
-    "oth": [
-     {
-      "v": "3,26 Md$",
-      "l": "Samsung Foundry (hors System LSI) au T2 2026 : dernier chiffre publié, le T3 n'est pas encore sorti, donc absent des courbes",
-      "as_of": "9 sept. 2026",
-      "src": "TrendForce",
-      "u": "https://www.trendforce.com/presscenter/news/20260909-13225.html"
-     }
-    ]
-   }
-  },
   "dc": {
    "name": "Datacenters : qui investit",
    "pie": {
@@ -3518,7 +3292,29 @@
      }
     },
     "lag": 75
-   }
+   },
+   "ten": {
+    "t": null,
+    "lab": "Non mesurable",
+    "why": "Aucun délai, prix ni rupture documenté pour les câbles cuivre actifs. Signaux seulement généraux : commandes supérieures aux livraisons sur les connecteurs (Edgewater, oct. 2026) ; Credo se disait confiant en mars 2026.",
+    "basis": "Non mesurable : la grille exige un fait daté de moins de 180 jours propre au composant"
+   },
+   "evid": [
+    {
+     "v": "> 1",
+     "l": "book-to-bill des composants d'interconnexion, passifs et électromécaniques : les commandes dépassent les livraisons (pas de chiffre propre aux câbles cuivre actifs)",
+     "as_of": "29 oct. 2026",
+     "src": "Edgewater Research (Global Sources)",
+     "u": "https://www.globalsources.com/sourcing-digest/edgewater-research-forecasts-tighter-ip-e-supply-and-higher-pricing-into-2027/"
+    },
+    {
+     "v": "Offre couverte",
+     "l": "Credo se disait confiant de couvrir la demande sur toutes ses gammes (hors grille : fait de plus de 180 jours)",
+     "as_of": "2 mars 2026",
+     "src": "Credo (Motley Fool)",
+     "u": "https://www.fool.com/earnings/call-transcripts/2026/03/02/credo-tech-crdo-q3-2026-earnings-call-transcript"
+    }
+   ]
   },
   "models": {
    "name": "Modèles : qui gagne l'argent",
@@ -4318,7 +4114,6 @@
   "gas": "gas",
   "trf": "trf",
   "fib": "opt",
-  "fab": "fab",
   "bld": "dc",
   "cool": "cool",
   "loop": "cool",
@@ -4326,7 +4121,6 @@
   "bus": "dc",
   "pcb": "dc",
   "sw": "net",
-  "sw2": "net",
   "fibc": "net",
   "smr": "smr",
   "cu": "cu",
@@ -4352,7 +4146,6 @@
   "bld": "Les datacenters sont financés par les hyperscalers : voici qui investit.",
   "fib": "Les fibres relient des modules optiques : voici le marché de l'optique.",
   "sw": "Les commutateurs sont vendus par Nvidia, Arista et d'autres : voici le marché du réseau.",
-  "sw2": "Ces liaisons aboutissent à des commutateurs : voici le marché du réseau.",
   "fibc": "Ces fibres relient le datacenter au réseau : voici le marché du réseau.",
   "aec": "Les câbles cuivre actifs sont vendus par Credo : voici la fiche cuivre et connectique.",
   "euv": "Ces machines sont vendues aux fonderies : voici la fiche de leur fabricant (chiffres propres, hors fonderies).",
@@ -4377,21 +4170,11 @@
  "dep": {
   "smr": {
    "n": [],
-   "f": [
-    [
-     "power",
-     "Source de courant continue et sans carbone, pas encore en service"
-    ]
-   ]
+   "f": []
   },
   "gas": {
    "n": [],
-   "f": [
-    [
-     "power",
-     "Courant produit sur site quand le réseau n'est pas prêt"
-    ]
-   ]
+   "f": []
   },
   "trf": {
    "n": [
@@ -4401,45 +4184,10 @@
      1
     ]
    ],
-   "f": [
-    [
-     "power",
-     "Abaisse la tension avant l'entrée dans le campus"
-    ]
-   ]
-  },
-  "power": {
-   "n": [
-    [
-     "trf",
-     "Courant du réseau, une fois abaissé"
-    ],
-    [
-     "gas",
-     "Courant produit sur site"
-    ],
-    [
-     "smr",
-     "Courant nucléaire, à venir"
-    ]
-   ],
-   "f": [
-    [
-     "bus",
-     "Amène le courant jusqu'aux racks"
-    ],
-    [
-     "cool",
-     "Alimente aussi les groupes froids"
-    ]
-   ]
+   "f": []
   },
   "bld": {
    "n": [
-    [
-     "power",
-     "Tout le bâtiment tire du courant"
-    ],
     [
      "cool",
      "Doit évacuer la chaleur produite"
@@ -4453,12 +4201,7 @@
    ]
   },
   "bus": {
-   "n": [
-    [
-     "power",
-     "Reçoit le courant du campus"
-    ]
-   ],
+   "n": [],
    "f": [
     [
      "rack",
@@ -4471,12 +4214,7 @@
    ]
   },
   "cool": {
-   "n": [
-    [
-     "power",
-     "Les groupes froids consomment du courant"
-    ]
-   ],
+   "n": [],
    "f": [
     [
      "loop",
@@ -4563,10 +4301,6 @@
   "dies": {
    "n": [
     [
-     "fab",
-     "Gravées en fonderie avancée"
-    ],
-    [
      "hbm",
      "Besoin de mémoire à très haut débit"
     ],
@@ -4587,24 +4321,6 @@
     [
      "models",
      "Entraînent et exécutent les modèles"
-    ]
-   ]
-  },
-  "fab": {
-   "n": [
-    [
-     "tsmc",
-     "Quasi-monopole des puces IA de pointe"
-    ],
-    [
-     "euv",
-     "Sans EUV, pas de gravure avancée"
-    ]
-   ],
-   "f": [
-    [
-     "dies",
-     "Livre les puces de calcul"
     ]
    ]
   },
@@ -4636,10 +4352,6 @@
    ],
    "f": [
     [
-     "fab",
-     "Grave la quasi-totalité des puces IA de pointe"
-    ],
-    [
      "ip",
      "Fabrique aussi les interposeurs"
     ]
@@ -4652,12 +4364,7 @@
      "Machines de lithographie"
     ]
    ],
-   "f": [
-    [
-     "fab",
-     "Alternatives à TSMC, surtout pour le moins avancé"
-    ]
-   ]
+   "f": []
   },
   "hbm": {
    "n": [
@@ -4762,10 +4469,6 @@
     [
      "fib",
      "Envoie le signal en lumière"
-    ],
-    [
-     "sw2",
-     "Se branche en face avant du commutateur"
     ]
    ]
   },
@@ -4816,12 +4519,7 @@
      "Câbles branchés sur les serveurs"
     ]
    ],
-   "f": [
-    [
-     "sw2",
-     "Liaisons courtes jusqu'au commutateur"
-    ]
-   ]
+   "f": []
   },
   "aec": {
    "n": [
@@ -4830,44 +4528,13 @@
      "Branchés sur les serveurs voisins"
     ]
    ],
-   "f": [
-    [
-     "sw2",
-     "Liaisons courtes vers le commutateur"
-    ]
-   ]
-  },
-  "sw2": {
-   "n": [
-    [
-     "aec",
-     "Liaison cuivre"
-    ],
-    [
-     "mod",
-     "Ou liaison fibre"
-    ]
-   ],
-   "f": [
-    [
-     "sw",
-     "Aboutit au commutateur"
-    ]
-   ]
+   "f": []
   },
   "sw": {
    "n": [
     [
-     "sw2",
-     "Reçoit les liaisons"
-    ],
-    [
      "fib",
      "Et les fibres"
-    ],
-    [
-     "power",
-     "Les commutateurs consomment du courant"
     ]
    ],
    "f": [

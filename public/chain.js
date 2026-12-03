@@ -78,13 +78,17 @@ function buildDC(){
 }
 var DC_L=[["bld",[0,-10,61,0],1],["cool",[0,160,27,0],0],["fibc",[386,-17,35,0],1]];
 function buildModeles(){
- var h=G();
+ /* plusieurs petits pavés, chacun un grand modèle de langage, tous branchés sur le datacenter */
+ var h=G(),R=[-120,-15,90],X=[-115,-35,45],D=[[22,40,30],[36,24,46],[28,34,20]];
  h+=dc(-390,-70,150,110,34,"roof");
- h+=flat({c:"c-op",p:"models",x:-240,y:-18,w:140,h:6,b:1.5});
- h+=box({f:"use2",p:"models",x:-100,y:-70,w:110,h:110,d:130,b:1});
+ h+=flat({c:"c-op",p:"models",x:-240,y:-18,w:96,h:6,b:1.5});
+ h+=flat({c:"c-op",p:"models",x:-153,y:R[0]-3,w:6,h:R[2]-R[0]+6,b:1.5});
+ R.forEach(function(y,i){
+  h+=flat({c:"c-op",p:"models",x:-150,y:y-3,w:215,h:6,b:1.5});
+  X.forEach(function(x,j){h+=box({f:"use2",p:"models",x:x,y:y-13,w:26,h:26,d:D[i][j],b:1})})});
  return h;
 }
-var MOD_L=[["models",[-45,-15,131,0],0]];
+var MOD_L=[["models",[58,-15,25,0],1]];
 var MOD_C=[["Calcul fourni par les datacenters",[-315,60,1]]];
 function sat(x,y,sc,ghost,pa){
  var h="",k=ghost?"ghost":"",d=function(v){return Math.round(v*sc)};
@@ -173,7 +177,7 @@ function buildPkg(){
  h+=box({f:"op",c:"fib",p:"cpo",x:-300,y:50,w:134,h:3,d:3,b:20,k:2});
  return h;
 }
-var PKG_L=[["cold",[0,0,52,4]],["dies",[-42,-30,33,3]],["fab",[42,30,33,3]],["hbm",[116,-70,34,3]],["wires",[-92,40,24,2]],["ip",[0,100,24,2]],["cpo",[156,-50,30,2]],["sub",[0,-170,18,1]],["pcb",[-160,160,8,0]],["power",[-250,0,8,0]],["aec",[290,-100,24,1]],["mod",[285,100,32,1]],["las",[272,100,38,2]],["sw2",[500,0,12,1]]];
+var PKG_L=[["cold",[0,0,52,4]],["dies",[-42,-30,33,3]],["hbm",[116,-70,34,3]],["wires",[-92,40,24,2]],["ip",[0,100,24,2]],["cpo",[156,-50,30,2]],["sub",[0,-170,18,1]],["pcb",[-160,160,8,0]],["aec",[290,-100,24,1]],["mod",[285,100,32,1]],["las",[272,100,38,2]]];
 var LV=[
  {id:"fonderies",name:"Fonderies",site:"fonderies",ww:900,cx:0,cy:0,zc:30,rx:56,rz:-24,build:buildFound,L:FND_L,caps:FND_C,lvZoom:""},
  {id:"energie",name:"Énergie",site:"energie",ww:680,cx:-5,cy:0,zc:30,rx:56,rz:-28,build:buildEnergie,L:ENERGIE_L,caps:ENERGIE_C,lvZoom:""},
@@ -432,7 +436,7 @@ function tensCalc(o,f){
 function tensInfo(part){
  var P=PARTS[part],key=FMAP[part],f=key&&FM[key],b=BY[P.b],l=b.layer&&LY[b.layer];
  if(key&&TENS[key]&&TENS[key].t!=null)return tensCalc(TENS[key],f);
-if(f&&f.ten)return{t:f.ten.t,why:sp(f.ten.why),ev:f.evid||[],basis:f.ten.basis,rule:RULE};
+if(f&&f.ten)return{t:f.ten.t,why:sp(f.ten.why),ev:f.evid||[],basis:f.ten.basis,rule:RULE,lab:f.ten.lab};
  if(f&&(f.gap||f.lead)){var ev=(f.evid||[]);return{t:tens(f),why:sp(f.why)+(f.leadTxt?" <span>Délai :</span> "+sp(f.leadTxt)+".":""),ev:ev,basis:"Déduite des écarts et délais documentés",rule:RULE}}
  if(l&&l.t!=null)return{t:l.t,why:((l.key?sp(l.key.replace(/\.$/,""))+".":"")+(l.note?" "+sp(l.note):"")).trim(),ev:[],links:(l.src||[]).slice(0,3),basis:"Niveau de la couche",rule:""};
  return null}
@@ -518,7 +522,7 @@ function confHtml(ti){
  return'<span class="tconf '+k+'" title="'+esc(tx("Niveau de fiabilité de la note : nombre de faits datés, sources indépendantes, fraîcheur, cohérence entre les faits","Reliability of the score: number of dated facts, independent sources, freshness, consistency between facts"))+'">'+esc(lab)+'</span>'+(ti.easing?'<span class="tconf ease" title="'+esc(tx("Au moins un fait daté et sourcé détend la contrainte (réutilisation réussie, autorisation accordée), sans que le prix ait encore baissé en proportion","At least one dated, sourced fact eases the constraint (successful reuse, authorization granted), without the price having fallen accordingly"))+'">▼ '+esc(tx("Se détend","Easing"))+'</span>':"")+(ti.stale?'<span class="tconf lo">'+esc(tx("À actualiser","Needs updating"))+'</span>':"")}
 function tensPanel(ti,part){
  if(!ti)return noViz();
- if(ti.t==null)return mcol("Tension","Pas encore mesurable",'<div class="tr0"><div class="tl"><b class="tv em">Émergent</b></div></div>','<span class="why1">'+ti.why+'</span>',"tcol");
+ if(ti.t==null)return mcol("Tension",ti.lab?"Pas mesurable aujourd'hui":"Pas encore mesurable",'<div class="tr0"><div class="tl"><b class="tv em">'+esc(ti.lab||"Émergent")+'</b></div></div>','<span class="why1">'+ti.why+'</span>',"tcol");
  var c=cls(ti.t);
  return mcol("Tension","Niveau de 0 à 10",'<div class="tr0">'+ringHtml(ti.t,c)+'<div class="tl"><b class="tv">'+tlab(ti.t)+'</b>'+confHtml(ti)+'</div></div>'+tensDelta(part,ti.t,c),'<span class="why1">'+ti.why+'</span>',"tcol "+c)}
 function notesHtml(f,pie,ch,rv,ti){
