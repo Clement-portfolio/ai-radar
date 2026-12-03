@@ -1,0 +1,71 @@
+/* =====================================================================
+   forme.css — LES RÈGLES DE FORME DU SITE, À UN SEUL ENDROIT
+   Chargé par les trois pages (accueil, schéma, carte), après leur feuille propre.
+   Toute règle de forme nouvelle se pose ici (et les couleurs/polices dans tokens.css) :
+   elle s'applique alors à tout le site, iframes comprises.
+   ===================================================================== */
+
+/* 1. Gabarit : espaces, coins, anneaux, légendes */
+:root{--r-l:22px;--pad-c:24px;--gap-c:16px;--gap-t:32px;--ring:120px}
+/* tuiles : 32 px entre le titre et le contenu, partout */
+.tile,.etage,.tile.half,.duo .tile.half,.duo .tile.half.hpf,.duo .tile.half.fdt{gap:var(--gap-t)!important}
+#v-acteurs .tile .cards3{margin-top:0}
+.fcring,.hpm .fcring,.fdt .fcring,.fcring.in{margin:0}
+.frks{margin-top:0}
+/* grilles de cartes : 16 px entre cartes */
+.cards3,.tgrid3,.tnums,.shares,.fmks,.fmks.one{gap:var(--gap-c)}
+/* un encadré seul garde la largeur de la tuile (plus de colonne étroite centrée) */
+#v-acteurs section.tile:has(.clist) .cards3{grid-template-columns:minmax(0,1fr)}
+/* cartes : mêmes coins, même marge intérieure */
+.share,.actor,.stat1,.tcard,.tnum,.fmk,.fbox,body.fin .fmk,body.fin .fbox{border-radius:var(--r-l);padding:var(--pad-c)}
+.frk,body.fin .frk,body.fin .lyall .layer{border-radius:var(--r-l)}
+.fmk{padding:var(--pad-c)}
+/* anneaux de répartition : même taille, même épaisseur, même chiffre central */
+.hpring.fring,.hpring.fring.big,.hpring.donut,.hpbody .donut{width:var(--ring);height:var(--ring);flex:none}
+.hpring circle,.hpring.donut circle{stroke-width:9}
+.hpring.hpring .rn b{font-size:28px;font-weight:600;letter-spacing:-.03em}
+.hpring.hpring .rn i{font-size:13px;margin-left:2px}
+.pring{width:var(--ring);height:var(--ring)}
+.pring circle{stroke-width:10.8}
+/* légendes d'anneau : même point, même corps de texte, même chiffre */
+.leg:not(.lg) li{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:center;padding:4px 0;font-size:14px}
+.leg:not(.lg) i{width:10px;height:10px;border:0;border-radius:50%}
+.leg:not(.lg) li b,.fmk .leg b,.hpbody .leg b{font-family:var(--ui);font-size:14px;font-weight:500}
+.fmk .leg,.hpbody .leg,.share .leg{font-size:14px}
+.fmk .leg{margin-top:12px}
+/* anneau au-dessus de sa légende (comme en Finance) : même disposition dans tous les encadrés */
+.share .sbody,.hpf .sbody{flex-direction:column;align-items:stretch;gap:14px}
+.share .sbody>.hpring,.share .sbody>.donut{align-self:center}
+.share .sbody .leg{width:100%;flex:none}
+.share.rwide,.stat1.rwide{max-width:none}
+
+/* 2. Chiffres en cartes : même modèle que « Chiffres du jour » (accueil), repris tel quel ailleurs */
+.tnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap-c)}
+.tnums.n5{grid-template-columns:repeat(6,minmax(0,1fr))}
+.tnums.n5 .tnum:nth-child(-n+3){grid-column:span 2}
+.tnums.n5 .tnum:nth-child(n+4){grid-column:span 3}
+.tnum{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;text-align:center;padding:var(--pad-c);border:0;border-radius:var(--r-l);background:var(--fill)}
+.tnum .v{font:600 clamp(30px,3.4vw,44px)/1 var(--display);letter-spacing:-.05em}
+.tnum .l{font-size:15px}
+.tnum .s{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.tnums.n5{grid-template-columns:repeat(2,minmax(0,1fr))}.tnums.n5 .tnum:nth-child(n){grid-column:auto}.tnums.n5 .tnum:last-child{grid-column:1/-1}}
+
+/* 3. Flèches et boutons ronds : au survol de la ligne, le rond passe en noir (blanc en mode Finance), partout */
+.row:hover .arw,button.row:hover .arw,.nsb:hover .nsp{background:#000;color:#fff;transform:scale(1.06)}
+
+/* 4. Mode Finance dans les pages intégrées : mêmes gris foncés que l'accueil (plus d'inversion de couleurs, qui virait au marron) */
+html.fin{color-scheme:dark;--card:#1C1C1E;--ink:#F5F5F7;--ink2:#D1D1D6;--mute:#9A9AA0;--hair:rgba(255,255,255,.14);--fill:#2C2C2E;--pill:#2C2C2E;--accent-ink:#6CB4FF}
+html.fin .tile,html.fin .tnum{color:var(--ink)}
+html.fin .row:hover .arw,html.fin button.row:hover .arw,html.fin .nsb:hover .nsp{background:#fff;color:#000}
+html.fin .pg-carte .chip:hover,html.fin .pg-carte .rb:hover{background:#3A3A3C}
+html.fin .pg-carte .rb,html.fin .pg-carte .zb{background:#3A3A3C;color:var(--ink);box-shadow:none}
+html.fin .pg-carte .rb.on,html.fin .pg-carte .rb.on:hover{background:#F5F5F7;color:#000}
+html.fin .pg-carte .chip.on,html.fin .pg-carte .chip.on:hover{background:#F5F5F7;color:#000}
+html.fin .pg-carte .mapbox{background:#2C2C2E}
+html.fin .pg-carte canvas{filter:invert(1) hue-rotate(180deg)}
+html.fin .pg-carte .alx{background:rgba(255,255,255,.1)}
+html.fin .pg-carte .alin b,html.fin .pg-carte .alin svg{color:#FF453A}
+html.fin .pg-carte .alin b{color:#FF453A}
+html.fin .pg-carte .alert>.alin{box-shadow:inset 0 0 0 1px #FF453A}
+html.fin .pg-carte .nsp{background:#2C2C2E}
+html.fin .pg-carte .row .arw{background:#2C2C2E}
