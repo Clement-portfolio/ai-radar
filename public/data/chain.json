@@ -2648,7 +2648,7 @@
     "lo": 30,
     "hi": 30
    },
-   "why": "Déficit de 30 % en 2025 et délais de livraison de 128 semaines (≈ 2,5 ans) ; la demande a plus que doublé depuis 2019.",
+   "why": "Déficit de 30 % en 2025 ; délais de plus de 160 semaines (≈ 3 ans) au T1 2026 pour les transformateurs de centrale, jusqu'à quatre ans pour certains ; la demande a plus que doublé depuis 2019.",
    "evid": [
     {
      "v": "128 sem.",
@@ -4280,5 +4280,5 @@
   "modeles": "models",
   "orbite": "osat"
  },
- "rule": "Échelle éditoriale déduite des chiffres ci-dessus, pas une mesure : écart documenté inférieur à 10 % → 1 à 5 ; 10 à 19 % → 6 ou 7 ; 20 à 29 % → 8 ; 30 % et plus, ou délai de livraison de 3 ans et plus → 9 ; 10 = rupture avérée (livraisons impossibles)."
+ "rule": "Grille unique et publique (data/tension.json), appliquée à chaque composant : chaque fait daté est converti en sous-note de 1 à 9 (écart offre-demande, délai de livraison, durée déjà vendue, taux d'utilisation, prix), puis les sous-notes sont moyennées avec un poids lié à la fraîcheur (plein poids jusqu'à 90 jours, décroissant ensuite, exclu au-delà de 180 jours). La note ne bouge que d'un point par semaine ; 10 = rupture avérée (livraisons impossibles), jamais déduit."
 }

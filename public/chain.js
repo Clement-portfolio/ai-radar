@@ -4,14 +4,14 @@
 var qs=new URLSearchParams(location.search),LANG=qs.get("lang")==="en"?"en":"fr";
 function get(u){return fetch(u,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(u+" "+r.status);return r.json()})}
 function fail(e){var s=document.getElementById("sc");if(s)s.innerHTML='<p class="hint" style="padding:24px">Le schéma n\'a pas pu être chargé. Rechargez la page.</p>';try{console.error(e)}catch(x){}}
-Promise.all([get("data/chain.json"),get("data/layers.json"),get("data/en.json").catch(function(){return {}}),get("data/watch.json").catch(function(){return null}),get("data/tension-history.json").catch(function(){return null})]).then(function(r){
-  THIST=r[4]&&r[4].parts||{};
+Promise.all([get("data/chain.json"),get("data/layers.json"),get("data/en.json").catch(function(){return {}}),get("data/watch.json").catch(function(){return null}),get("data/tension-history.json").catch(function(){return null}),get("data/tension.json").catch(function(){return null})]).then(function(r){
+  THIST=r[4]&&r[4].parts||{};TENS=r[5]&&r[5].keys||{};
   var ten={};(r[1].layers||[]).forEach(function(l){ten[l.id]={t:l.tension,lab:l.tension_label,key:l.key_stat,note:l.note,leaders:l.leaders,src:l.sources}});
   run(r[0],ten,r[3]);
   if(window.I18N){I18N.extra(Object.assign({},NEWEN,r[2]));I18N.set(LANG)}
   report();
 }).catch(fail);
-var THIST={};
+var THIST={},TENS={};
 var NEWEN={"Première mesure":"First reading","vs":"vs","stable":"unchanged","Évolution de la tension depuis la mesure précédente":"Change in tightness since the previous reading","Énergie":"Energy","Datacenters":"Data centers","Modèles":"Models","Fonderies":"Foundries","Salle":"Hall","Module":"Module","Tension":"Tightness","Critique":"Critical","Élevé":"High","Modéré":"Moderate","Faible":"Low",
 "Le courant qui alimente les datacenters : turbines à gaz sur site, transformateurs et, plus tard, petits réacteurs.":"The power that feeds the data centers: on-site gas turbines, transformers and, later, small reactors.",
 "Le bâtiment, son refroidissement et la fibre qui en sort. Double-cliquez le bâtiment pour entrer dans la salle.":"The building, its cooling and the fibre leaving it. Double-click the building to enter the hall.",
@@ -413,8 +413,17 @@ function mini(part){
 /* ---------- fiche marché unifiée : camembert | chiffre d'affaires | tension (chiffres datés et sourcés) ---------- */
 function tens(f){var g=f.gap?f.gap.hi:0,t=g>=30?9:(g>=20?8:(g>=10?6:3));if(f.lead&&f.lead>=36)t=Math.max(t,9);return t}
 function tlab(t){return t>=8?"Critique":(t>=6?"Élevé":(t>=4?"Modéré":"Faible"))}
+/* note calculée (data/tension.json, collector/tension.mjs) : faits datés, sous-notes, poids de fraîcheur, confiance */
+var CONF={"élevée":"high","moyenne":"medium","faible":"low"};
+function tensCalc(o,f){
+ var en=LANG==="en",ev=o.facts.map(function(x){return{v:x.v,l:en?x.l_en:x.l,as_of:en?x.as_of_en:x.as_of,src:x.src,u:x.u}});
+ var base=f&&f.ten?f.ten.why:(f&&f.why?f.why+(f.leadTxt?" Délai : "+f.leadTxt+".":""):"");
+ var basis=tx("Note calculée : moyenne de "+o.n_used+" fait"+(o.n_used>1?"s":"")+" daté"+(o.n_used>1?"s":"")+" pondérée par la fraîcheur"+(o.latest?" · plus récent : "+dshort(o.latest):"")+(o.n_stale?" · "+o.n_stale+" fait"+(o.n_stale>1?"s":"")+" exclu"+(o.n_stale>1?"s":"")+" (trop ancien"+(o.n_stale>1?"s":"")+")":"")+(o.divergence?" · faits divergents":"")+".",
+  "Computed score: average of "+o.n_used+" dated fact"+(o.n_used>1?"s":"")+" weighted by freshness"+(o.latest?" · latest: "+dshort(o.latest):"")+(o.n_stale?" · "+o.n_stale+" fact"+(o.n_stale>1?"s":"")+" excluded (too old)":"")+(o.divergence?" · facts diverge":"")+".");
+ return{t:o.t,why:sp(base),ev:ev,basis:basis,rule:RULE,conf:o.conf,stale:o.stale,raw:o.raw}}
 function tensInfo(part){
  var P=PARTS[part],key=FMAP[part],f=key&&FM[key],b=BY[P.b],l=b.layer&&LY[b.layer];
+ if(key&&TENS[key]&&TENS[key].t!=null)return tensCalc(TENS[key],f);
 if(f&&f.ten)return{t:f.ten.t,why:sp(f.ten.why),ev:f.evid||[],basis:f.ten.basis,rule:RULE};
  if(f&&(f.gap||f.lead)){var ev=(f.evid||[]);return{t:tens(f),why:sp(f.why)+(f.leadTxt?" <span>Délai :</span> "+sp(f.leadTxt)+".":""),ev:ev,basis:"Déduite des écarts et délais documentés",rule:RULE}}
  if(l&&l.t!=null)return{t:l.t,why:((l.key?sp(l.key.replace(/\.$/,""))+".":"")+(l.note?" "+sp(l.note):"")).trim(),ev:[],links:(l.src||[]).slice(0,3),basis:"Niveau de la couche",rule:""};
@@ -493,11 +502,15 @@ function tensDelta(part,t,c){
  else{var d=last[1]-prev[1];cl=d>0?" dn":(d<0?" up":"");/* plus de tension = mauvais signal : rouge */
   txt='<em class="dl'+cl+'" title="'+tip+'">'+(d>0?"▲ +"+d:(d<0?"▼ −"+Math.abs(d):"= stable"))+' · vs '+dshort(prev[0])+'</em>'}
  return'<ul class="cleg tdl"><li><i style="background:var(--tc)"></i><span>Tension</span><b>'+last[1]+'/10</b>'+txt+'</li></ul>'}
+function confHtml(ti){
+ if(!ti.conf)return"";
+ var lab=LANG==="en"?"Confidence: "+CONF[ti.conf]:"Confiance "+ti.conf,k=ti.conf==="élevée"?"hi":(ti.conf==="moyenne"?"mid":"lo");
+ return'<span class="tconf '+k+'" title="'+esc(tx("Niveau de fiabilité de la note : nombre de faits datés, sources indépendantes, fraîcheur, cohérence entre les faits","Reliability of the score: number of dated facts, independent sources, freshness, consistency between facts"))+'">'+esc(lab)+'</span>'+(ti.stale?'<span class="tconf lo">'+esc(tx("À actualiser","Needs updating"))+'</span>':"")}
 function tensPanel(ti,part){
  if(!ti)return noViz();
  if(ti.t==null)return mcol("Tension","Pas encore mesurable",'<div class="tr0"><div class="tl"><b class="tv em">Émergent</b></div></div>','<span class="why1">'+ti.why+'</span>',"tcol");
  var c=cls(ti.t);
- return mcol("Tension","Niveau de 0 à 10",'<div class="tr0">'+ringHtml(ti.t,c)+'<div class="tl"><b class="tv">'+tlab(ti.t)+'</b></div></div>'+tensDelta(part,ti.t,c),'<span class="why1">'+ti.why+'</span>',"tcol "+c)}
+ return mcol("Tension","Niveau de 0 à 10",'<div class="tr0">'+ringHtml(ti.t,c)+'<div class="tl"><b class="tv">'+tlab(ti.t)+'</b>'+confHtml(ti)+'</div></div>'+tensDelta(part,ti.t,c),'<span class="why1">'+ti.why+'</span>',"tcol "+c)}
 function notesHtml(f,pie,ch,rv,ti){
  var h="";
  if(pie){h+='<div class="nb"><div class="st">Camembert</div>'+(pie.note?'<p>'+esc(pie.note)+'</p>':'')+'<div class="src">'+esc(pie.as_of)+' · <a href="'+esc(pie.u)+'" target="_blank" rel="noopener">'+esc(pie.src)+' ↗</a></div></div>'}

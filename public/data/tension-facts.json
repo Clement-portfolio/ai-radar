@@ -1,0 +1,643 @@
+{
+ "v": 1,
+ "updated": "2026-12-03",
+ "maps": {
+  "gap": {
+   "unit": "% de la demande non couverte",
+   "pts": [
+    [
+     0,
+     1
+    ],
+    [
+     10,
+     6
+    ],
+    [
+     20,
+     8
+    ],
+    [
+     30,
+     9
+    ],
+    [
+     50,
+     9.5
+    ]
+   ]
+  },
+  "lead": {
+   "unit": "semaines de délai de livraison",
+   "pts": [
+    [
+     13,
+     2
+    ],
+    [
+     26,
+     3.5
+    ],
+    [
+     52,
+     5.5
+    ],
+    [
+     104,
+     7.5
+    ],
+    [
+     156,
+     9
+    ],
+    [
+     208,
+     9.6
+    ]
+   ]
+  },
+  "ratio": {
+   "unit": "délai actuel ÷ délai d'un marché équilibré",
+   "pts": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     8.3
+    ],
+    [
+     5,
+     9
+    ]
+   ]
+  },
+  "sold": {
+   "unit": "mois de production déjà vendus ou d'offre jugée insuffisante",
+   "pts": [
+    [
+     0,
+     4
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     12,
+     7.5
+    ],
+    [
+     24,
+     8.5
+    ],
+    [
+     36,
+     9.2
+    ],
+    [
+     48,
+     9.6
+    ]
+   ]
+  },
+  "util": {
+   "unit": "% de taux d'utilisation des usines",
+   "pts": [
+    [
+     70,
+     2
+    ],
+    [
+     85,
+     4.5
+    ],
+    [
+     92,
+     6.5
+    ],
+    [
+     97,
+     8
+    ],
+    [
+     100,
+     9
+    ]
+   ]
+  },
+  "price": {
+   "unit": "% de hausse annuelle du prix",
+   "pts": [
+    [
+     0,
+     2
+    ],
+    [
+     20,
+     4.5
+    ],
+    [
+     50,
+     6.5
+    ],
+    [
+     100,
+     8.5
+    ],
+    [
+     150,
+     9.3
+    ]
+   ]
+  },
+  "flag": {
+   "unit": "déclaration qualitative documentée",
+   "vals": {
+    "booked": 8,
+    "bottleneck": 7.5,
+    "soldout": 9
+   }
+  }
+ },
+ "fresh": {
+  "full_days": 90,
+  "valid_days": 180,
+  "min_weight": 0.5
+ },
+ "keys": {
+  "dies": {
+   "rupture": false
+  },
+  "hbm": {
+   "rupture": false
+  },
+  "ip": {
+   "rupture": false
+  },
+  "sub": {
+   "rupture": false
+  },
+  "opt": {
+   "rupture": false
+  },
+  "gas": {
+   "rupture": false
+  },
+  "trf": {
+   "rupture": false
+  },
+  "euv": {
+   "rupture": false
+  },
+  "tsmc": {
+   "rupture": false
+  },
+  "fnd": {
+   "rupture": false
+  }
+ },
+ "facts": [
+  {
+   "id": "cowos-gap-aug",
+   "keys": [
+    "dies",
+    "ip"
+   ],
+   "kind": "gap",
+   "l": "écart offre-demande attendu sur le CoWoS en 2026",
+   "l_en": "expected CoWoS supply-demand gap in 2026",
+   "as_of": "2026-08-05",
+   "src": "TrendForce (rapport ETNews)",
+   "u": "https://www.trendforce.com/news/2026/08/05/news-tsmc-reportedly-expands-outsourcing-of-key-cowos-front-end-step-to-osats-amid-rising-nvidia-asic-demand/",
+   "group": "etnews",
+   "value": 20,
+   "disp": "≈ 20 %"
+  },
+  {
+   "id": "cowos-gap-jun",
+   "keys": [
+    "dies",
+    "ip"
+   ],
+   "kind": "gap",
+   "l": "écart CoWoS attendu à environ 10 % fin 2026 (projection, contre 20 % alors)",
+   "l_en": "CoWoS gap expected near 10% by end-2026 (projection, from 20% then)",
+   "as_of": "2026-06-15",
+   "src": "TrendForce News (Economic Daily News)",
+   "u": "https://www.trendforce.com/news/2026/06/15/news-tsmc-cowos-supply-demand-gap-reportedly-seen-narrowing-from-20-to-10-by-end-2026-as-capacity-expands",
+   "group": "edn",
+   "value": 10,
+   "disp": "≈ 10 %",
+   "superseded_by": "cowos-gap-aug"
+  },
+  {
+   "id": "cowos-price",
+   "keys": [
+    "dies",
+    "ip"
+   ],
+   "kind": "flag",
+   "l": "capacité CoWoS toujours tendue : TSMC viserait une hausse de 20 % de ses prix",
+   "l_en": "CoWoS capacity still tight: TSMC reportedly eyes a 20% price hike",
+   "as_of": "2026-10-27",
+   "src": "TrendForce News (Commercial Times)",
+   "u": "https://www.trendforce.com/news/2026/10/27/news-tsmc-reportedly-eyes-20-cowos-price-hike-skips-equipment-price-renegotiations-amid-ai-demand-surge",
+   "group": "commercialtimes",
+   "disp": "+ 20 % de prix",
+   "flag": "bottleneck",
+   "w": 0.8
+  },
+  {
+   "id": "hbm-samsung",
+   "keys": [
+    "hbm"
+   ],
+   "kind": "sold",
+   "l": "offre HBM 2027 de Samsung déjà vendue (clients demandant encore des volumes)",
+   "l_en": "Samsung's 2027 HBM supply already sold out (customers still asking for more)",
+   "as_of": "2026-10-29",
+   "src": "Samsung (résultats T3), via eWeek / Reuters",
+   "u": "https://www.eweek.com/news/samsung-ai-memory-chip-shortage-2027-apac/",
+   "group": "samsung",
+   "value": 14,
+   "primary": true,
+   "disp": "jusqu'à fin 2027"
+  },
+  {
+   "id": "hbm-skhynix",
+   "keys": [
+    "hbm"
+   ],
+   "kind": "sold",
+   "l": "DRAM et HBM de SK hynix « effectivement vendues » jusqu'en 2029 (inclut des volumes en discussion)",
+   "l_en": "SK hynix DRAM and HBM \"effectively sold out\" through 2029 (includes volumes under discussion)",
+   "as_of": "2026-10-28",
+   "src": "SK hynix (résultats T3), via FourWeekMBA",
+   "u": "https://fourweekmba.com/ai-sk-hynix-says-memory-is-sold-out-to-2029-micron-says-75/",
+   "group": "skhynix",
+   "value": 38,
+   "primary": true,
+   "w": 0.7,
+   "disp": "jusqu'à fin 2029"
+  },
+  {
+   "id": "hbm-price",
+   "keys": [
+    "hbm"
+   ],
+   "kind": "price",
+   "l": "prix moyen de vente de la HBM attendu en 2027",
+   "l_en": "expected HBM average selling price in 2027",
+   "as_of": "2026-09-29",
+   "src": "TrendForce",
+   "u": "https://www.trendforce.com/presscenter/news/20260929-13255.html",
+   "group": "trendforce",
+   "value": 121,
+   "w": 0.6,
+   "disp": "+ 121 %"
+  },
+  {
+   "id": "hbm-micron",
+   "keys": [
+    "hbm"
+   ],
+   "kind": "note",
+   "l": "Micron : 75 % de son offre 2027 déjà vendue, discussions ouvertes pour 2028",
+   "l_en": "Micron: 75% of its 2027 supply already sold, talks open for 2028",
+   "as_of": "2026-11-18",
+   "src": "Micron (CEO), via FourWeekMBA",
+   "u": "https://fourweekmba.com/ai-sk-hynix-says-memory-is-sold-out-to-2029-micron-says-75/",
+   "group": "micron",
+   "disp": "75 %"
+  },
+  {
+   "id": "abf-ratio",
+   "keys": [
+    "sub"
+   ],
+   "kind": "ratio",
+   "l": "délai des substrats ABF : 48–56 semaines contre 12 en marché équilibré (« très tendu »)",
+   "l_en": "ABF substrate lead time: 48–56 weeks vs 12 in a balanced market (\"very tight\")",
+   "as_of": "2026-11-02",
+   "src": "TrendForce Weekly Radar 008, via FourWeekMBA",
+   "u": "https://fourweekmba.com/ai-server-parts-wait-up-to-4-3x-longer-as-nvidia-gpus-tighten/",
+   "group": "trendforce",
+   "value": 4.333333333333333,
+   "disp": "× 4,3"
+  },
+  {
+   "id": "sub-gap-mar",
+   "keys": [
+    "sub"
+   ],
+   "kind": "gap",
+   "l": "écart offre-demande de 10 à 40 % (milieu de fourchette), plus de 40 % sur le haut de gamme",
+   "l_en": "supply-demand gap of 10–40% (midpoint), over 40% at the high end",
+   "as_of": "2026-03-24",
+   "src": "TrendForce",
+   "u": "https://www.trendforce.com/research/download/RP260324EB",
+   "group": "trendforce",
+   "value": 25,
+   "disp": "10–40 %"
+  },
+  {
+   "id": "sub-nittobo",
+   "keys": [
+    "sub"
+   ],
+   "kind": "note",
+   "l": "nouvelle capacité de Nittobo (tissu de verre T-glass) : mi-2027 au plus tôt",
+   "l_en": "new Nittobo (T-glass cloth) capacity: mid-2027 at the earliest",
+   "as_of": "2026-03-24",
+   "src": "TrendForce",
+   "u": "https://www.trendforce.com/research/download/RP260324EB",
+   "group": "trendforce",
+   "disp": "mi-2027"
+  },
+  {
+   "id": "opt-gap-aug",
+   "keys": [
+    "opt"
+   ],
+   "kind": "gap",
+   "l": "livraisons de lasers EML de Lumentum à plus de 30 % sous la demande",
+   "l_en": "Lumentum EML laser shipments more than 30% below demand",
+   "as_of": "2026-08-06",
+   "src": "TrendForce News (RAISE Summit, PDG de Lumentum)",
+   "u": "https://www.trendforce.com/news/2026/08/06/news-inp-shortage-emerges-as-ai-optical-interconnect-bottleneck/",
+   "group": "lumentum",
+   "value": 30,
+   "primary": true,
+   "disp": "> 30 %"
+  },
+  {
+   "id": "opt-sold",
+   "keys": [
+    "opt"
+   ],
+   "kind": "sold",
+   "l": "composants optoélectroniques de Lumentum vendus jusqu'à presque 2029 (contre 2028 en avril)",
+   "l_en": "Lumentum optoelectronic parts sold out to nearly 2029 (2028 in April)",
+   "as_of": "2026-10-15",
+   "src": "Lumentum, via Crypto Briefing",
+   "u": "https://cryptobriefing.com/lumentum-optoelectronic-parts-sold-out-2029/",
+   "group": "lumentum",
+   "value": 26,
+   "primary": true,
+   "w": 0.6,
+   "valid_days": 180,
+   "disp": "jusqu'à ≈ 2029",
+   "approx": true
+  },
+  {
+   "id": "opt-gap-ti",
+   "keys": [
+    "opt"
+   ],
+   "kind": "gap",
+   "l": "demande de lasers InP supérieure d'environ 30 % à la production de Lumentum en 2025",
+   "l_en": "InP laser demand about 30% above Lumentum's output in 2025",
+   "as_of": "2026-04-28",
+   "src": "TechInsights",
+   "u": "https://techinsights.com/zh-cn/node/61482",
+   "group": "techinsights",
+   "value": 30,
+   "w": 0.7,
+   "valid_days": 270,
+   "disp": "≈ 30 %"
+  },
+  {
+   "id": "opt-nvidia",
+   "keys": [
+    "opt"
+   ],
+   "kind": "note",
+   "l": "Nvidia a investi 2 Md$ dans Lumentum et 2 Md$ dans Coherent pour sécuriser les lasers",
+   "l_en": "Nvidia invested $2bn each in Lumentum and Coherent to secure lasers",
+   "as_of": "2026-03-31",
+   "src": "Tom's Hardware",
+   "u": "https://www.tomshardware.com/tech-industry/semiconductors/lumentum-ceo-says-the-indium-phosphide-shortage-will-become-worse-than-memory",
+   "group": "tomshardware",
+   "disp": "2 Md$ × 2",
+   "approx": true
+  },
+  {
+   "id": "opt-eml-2027",
+   "keys": [
+    "opt"
+   ],
+   "kind": "note",
+   "l": "délais de livraison des EML supérieurs à 2027 chez les fournisseurs clés",
+   "l_en": "EML lead times beyond 2027 at key suppliers",
+   "as_of": "2025-12-09",
+   "src": "TrendForce, via LEDinside",
+   "u": "https://m.ledinside.com/node/view/35680.html",
+   "group": "trendforce",
+   "disp": "> 2027"
+  },
+  {
+   "id": "gas-slot",
+   "keys": [
+    "gas"
+   ],
+   "kind": "lead",
+   "l": "une turbine commandée aujourd'hui arrive en 2031 (créneaux vendus par GE Vernova)",
+   "l_en": "a turbine ordered today arrives in 2031 (slots sold by GE Vernova)",
+   "as_of": "2026-10-28",
+   "src": "GE Vernova, via Turbomachinery",
+   "u": "https://www.turbomachinerymag.com/view/ge-vernova-q3-2026-gas-power-backlog-122-gw-trench-acquisition",
+   "group": "gevernova",
+   "value": 208,
+   "primary": true,
+   "disp": "≈ 4 ans"
+  },
+  {
+   "id": "gas-backlog",
+   "keys": [
+    "gas"
+   ],
+   "kind": "sold",
+   "l": "carnet de 122 GW, soit près de deux ans de production mondiale",
+   "l_en": "122 GW backlog, nearly two years of global output",
+   "as_of": "2026-10-28",
+   "src": "GE Vernova, via Turbomachinery",
+   "u": "https://www.turbomachinerymag.com/view/ge-vernova-q3-2026-gas-power-backlog-122-gw-trench-acquisition",
+   "group": "gevernova",
+   "value": 24,
+   "primary": true,
+   "w": 0.8,
+   "disp": "≈ 2 ans"
+  },
+  {
+   "id": "gas-goldman",
+   "keys": [
+    "gas"
+   ],
+   "kind": "note",
+   "l": "ajouts attendus de 36,3 GW dans les datacenters américains en 2027, plus que la production annuelle des trois constructeurs",
+   "l_en": "36.3 GW expected in US datacenters in 2027, more than the three makers' annual output",
+   "as_of": "2026-05-15",
+   "src": "Goldman Sachs, via OilPrice",
+   "u": "https://oilprice.com/Energy/Energy-General/The-Gas-Turbine-Shortage-Just-Became-AIs-Biggest-Constraint.html",
+   "group": "goldman",
+   "disp": "36,3 GW",
+   "approx": true
+  },
+  {
+   "id": "trf-gsu",
+   "keys": [
+    "trf"
+   ],
+   "kind": "lead",
+   "l": "délai des transformateurs élévateurs de centrale au T1 2026 (143 semaines en 2024)",
+   "l_en": "generator step-up transformer lead time in Q1 2026 (143 weeks in 2024)",
+   "as_of": "2026-03-31",
+   "src": "Wood Mackenzie, via Reuters",
+   "u": "https://coloradobiz.com/us-power-companies-transformer-waits-data-center-demand/",
+   "group": "woodmac",
+   "value": 160,
+   "valid_days": 270,
+   "disp": "> 160 sem."
+  },
+  {
+   "id": "trf-queue",
+   "keys": [
+    "trf"
+   ],
+   "kind": "lead",
+   "l": "files d'attente jusqu'à quatre ans pour certains transformateurs de forte puissance",
+   "l_en": "queues of up to four years for some high-capacity transformers",
+   "as_of": "2026-05-11",
+   "src": "PwC, via Reuters (Kitco)",
+   "u": "https://www.kitco.com/news/off-the-wire/2026-05-11/us-power-transformer-buyers-scramble-imports-factory-slots",
+   "group": "pwc",
+   "value": 208,
+   "w": 0.7,
+   "valid_days": 270,
+   "disp": "jusqu'à 4 ans"
+  },
+  {
+   "id": "trf-gap25",
+   "keys": [
+    "trf"
+   ],
+   "kind": "gap",
+   "l": "déficit de 30 % des transformateurs de puissance américains en 2025",
+   "l_en": "30% US power transformer shortfall in 2025",
+   "as_of": "2025-08-27",
+   "src": "Wood Mackenzie, via Power Magazine",
+   "u": "https://powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis/",
+   "group": "woodmac",
+   "value": 30,
+   "disp": "30 %"
+  },
+  {
+   "id": "euv-short",
+   "keys": [
+    "euv"
+   ],
+   "kind": "sold",
+   "l": "ASML : l'offre prévue en 2027 et 2028 ne couvrira pas la demande",
+   "l_en": "ASML: planned 2027 and 2028 supply will not meet demand",
+   "as_of": "2026-10-14",
+   "src": "ASML (résultats T3 2026), via InvestingLive",
+   "u": "https://investinglive.com/stocks/asml-says-2027-and-2028-supply-will-fall-short-of-demand-as-q3-sales-hit-a-record/",
+   "group": "asml",
+   "value": 26,
+   "primary": true,
+   "disp": "jusqu'à fin 2028"
+  },
+  {
+   "id": "euv-orders",
+   "keys": [
+    "euv"
+   ],
+   "kind": "sold",
+   "l": "des clients veulent commander pour 2029 et 2030 (réservation possible plutôt que commande ferme)",
+   "l_en": "customers want to order for 2029 and 2030 (possibly reservation rather than firm orders)",
+   "as_of": "2026-10-14",
+   "src": "ASML (résultats T3 2026), via InvestingLive",
+   "u": "https://investinglive.com/stocks/asml-says-2027-and-2028-supply-will-fall-short-of-demand-as-q3-sales-hit-a-record/",
+   "group": "asml",
+   "value": 50,
+   "primary": true,
+   "w": 0.5,
+   "disp": "2029–2030"
+  },
+  {
+   "id": "tsmc-booked",
+   "keys": [
+    "tsmc"
+   ],
+   "kind": "flag",
+   "l": "capacités 3 nm et 5 nm complètement réservées ; la demande IA dépasse l'offre",
+   "l_en": "3 nm and 5 nm capacity fully booked; AI demand exceeds supply",
+   "as_of": "2026-10-15",
+   "src": "TSMC (T3 2026), via CRN Asia",
+   "u": "https://www.crnasia.com/news/2026/components-and-peripherals/tsmc-third-quarter-revenue-tops-guidance-as-ceo-says-ai-dema",
+   "group": "tsmc",
+   "flag": "booked",
+   "primary": true,
+   "disp": "complet"
+  },
+  {
+   "id": "tsmc-tf",
+   "keys": [
+    "tsmc"
+   ],
+   "kind": "flag",
+   "l": "goulots d'étranglement sur les plaquettes 3 à 2 nm et l'assemblage 2,5D/3D",
+   "l_en": "bottlenecks in 3–2 nm wafers and 2.5D/3D packaging",
+   "as_of": "2026-04-30",
+   "src": "TrendForce",
+   "u": "https://www.trendforce.com/presscenter/news/20260430-13028.html",
+   "group": "trendforce",
+   "flag": "bottleneck",
+   "w": 0.7,
+   "valid_days": 270,
+   "disp": "goulot"
+  },
+  {
+   "id": "fnd-smic",
+   "keys": [
+    "fnd"
+   ],
+   "kind": "util",
+   "l": "taux d'utilisation de SMIC au T3 2026",
+   "l_en": "SMIC utilization rate in Q3 2026",
+   "as_of": "2026-11-12",
+   "src": "TechNode",
+   "u": "https://technode.global/?p=997555",
+   "group": "smic",
+   "value": 97.3,
+   "primary": true,
+   "disp": "97,3 %"
+  },
+  {
+   "id": "fnd-umc",
+   "keys": [
+    "fnd"
+   ],
+   "kind": "util",
+   "l": "taux d'utilisation d'UMC au T3 2026 (85 % au T2)",
+   "l_en": "UMC utilization rate in Q3 2026 (85% in Q2)",
+   "as_of": "2026-10-28",
+   "src": "UMC (Business Wire)",
+   "u": "https://www.financialcontent.com/article/bizwire-2026-10-28-umc-reports-third-quarter-2026-results",
+   "group": "umc",
+   "value": 92,
+   "primary": true,
+   "disp": "92 %"
+  }
+ ]
+}
