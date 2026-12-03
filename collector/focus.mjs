@@ -8,7 +8,9 @@ import { foreignScript } from "./translate.mjs";
 const H = 3600e3, DAY = 24 * H;
 
 /** Règles du briefing, appliquées par le code (et non seulement demandées au modèle). */
-export const FOCUS_RULES = { stories: 3, candidates: 8, minBullets: 2, maxBullets: 4, kinds: ["detail", "contexte", "explication"], distinctOverlap: 0.22, headOverlap: 0.3 };
+export const FOCUS_RULES = { stories: 3, candidates: 8, minBullets: 2, maxBullets: 4, kinds: ["detail", "contexte", "explication"], distinctOverlap: 0.22, headOverlap: 0.3, matchOverlap: 0.6, titledOverlap: 0.4 };
+/** Version du format du briefing (3 : historique des titres déjà publiés). Un document d'une version plus ancienne est régénéré. */
+const FV = 3, WORN = 24 * H, HIST_KEEP = 21 * DAY, HIST_MAX = 60;
 
 export function tokens(t) {
   // mots de plus de 3 lettres, et noms propres courts (Xi, Hu, Li : majuscule puis minuscule ; « IA », « US », « UE » restent exclus)
@@ -80,10 +82,33 @@ export function relatedFor(story, items, now, max = 3) {
   return out.sort((a, b) => a.ts.localeCompare(b.ts));
 }
 
-export const FOCUS_SYSTEM = `Tu rédiges le « Briefing du jour » d'un site d'actualité sur l'intelligence artificielle et son économie, pour un lecteur non spécialiste qui lit vite. On te donne jusqu'à 6 histoires numérotées (i) ; chacune regroupe des articles récents sur le même sujet (articles : a, title, summary, why = pourquoi c'est important, déjà rédigé, source, date) et parfois des articles plus anciens (background : j).
+/** Titres déjà publiés (avec leur date de première parution) : l'historique du document, plus les titres d'un document plus ancien qui n'en a pas. */
+export function headHistory(base, now) {
+  const out = [];
+  for (const h of Array.isArray(base.heads) ? base.heads : []) { const t = Date.parse(h?.t); if (h?.head && t > now - HIST_KEEP) out.push({ head: h.head, t, seeded: false }); }
+  const t0 = Date.parse(base.generated_at);
+  if (t0) for (const s of base.stories || []) if (s?.head && !out.some((h) => h.head === s.head)) out.push({ head: s.head, t: t0, seeded: !Array.isArray(base.heads) });
+  return out;
+}
+/**
+ * Ce qu'on sait d'une histoire par rapport aux titres déjà publiés : null si elle n'a jamais fait de titre.
+ * `constrained` : le nouveau titre ne doit pas reprendre un titre déjà publié (des articles sont parus depuis, ou le titre date d'avant) ;
+ * `worn` : rien de neuf depuis plus de 24 h, l'histoire est déjà passée en titre : elle ne passe qu'après les autres.
+ */
+export function titledFor(story, hist, now) {
+  const st = tokens(story.items.map((a) => a.title + " " + (a.summary || "")).join(" "));
+  const m = hist.filter((h) => overlap(tokens(h.head), st) >= FOCUS_RULES.matchOverlap);
+  if (!m.length) return null;
+  const t = Math.max(...m.map((h) => h.t)), t0 = Math.min(...m.map((h) => h.t));
+  const newer = new Set(story.items.filter((a) => Date.parse(a.ts) > t).map((a) => a.id));
+  const worn = !newer.size && now - t >= WORN;
+  return { heads: [...new Set(m.map((h) => h.head))], t0, newer, worn, constrained: newer.size > 0 || worn || m.some((h) => h.seeded) };
+}
+
+export const FOCUS_SYSTEM = `Tu rédiges le « Briefing du jour » d'un site d'actualité sur l'intelligence artificielle et son économie, pour un lecteur non spécialiste qui lit vite. On te donne jusqu'à 6 histoires numérotées (i) ; chacune regroupe des articles récents sur le même sujet (articles classés du PLUS RÉCENT au plus ancien : a, title, summary, why = pourquoi c'est important, déjà rédigé, source, date, new = paru depuis le dernier titre publié sur ce sujet) et parfois des articles plus anciens (background : j).
 ÉTAPE 1. Classe les histoires de la plus importante à la moins importante et renvoie les 5 meilleures (toutes s'il y en a moins), qui racontent des événements DIFFÉRENTS. Deux histoires du même dossier comptent pour une seule (par exemple une mesure et la réaction à cette mesure, ou la même affaire vue sous deux angles) : n'en garde qu'une et ignore l'autre. Le site n'en publiera que 3, les premières qui sont valides : les suivantes servent de réserve.
 ÉTAPE 2. Pour chaque histoire renvoyée, renvoie, en français :
-- head : le titre, une phrase d'actualité claire, 110 caractères maximum, sans point final. C'est lui, et lui seul, qui dit l'événement. Ne cite JAMAIS un média ou une source (pas de « selon Bloomberg », « d'après Reuters »).
+- head : le titre, une phrase d'actualité claire, 110 caractères maximum, sans point final. C'est lui, et lui seul, qui dit l'événement. Il annonce le développement le PLUS RÉCENT et le plus important de l'histoire (celui des articles les plus récents, en priorité ceux marqués new) ; un fait plus ancien, que le lecteur connaît déjà, n'est JAMAIS le titre : il passe en puce. already_titled, s'il est présent, liste les titres déjà publiés sur ce sujet : ton titre annonce un fait DIFFÉRENT, sans reprendre leur événement ni leurs mots. Si l'information principale est dans une puce que tu écris, c'est elle qui devient le titre. Ne cite JAMAIS un média ou une source (pas de « selon Bloomberg », « d'après Reuters »).
 - bullets : de 2 à 4 puces. Chaque puce apporte une information NOUVELLE, que ni le titre ni les autres puces ne donnent, et appartient à l'un de ces trois types (champ kind) :
   • "detail" : un fait précis de l'événement qui n'est pas dans le titre (chiffre, montant, date, nom, lieu, condition, calendrier).
   • "contexte" : ce qui s'est passé avant, d'après UNIQUEMENT le background (indique les numéros j utilisés dans ctx). Sans background, pas de puce de ce type.
@@ -96,6 +121,7 @@ Règles impératives :
 - N'utilise AUCUN chiffre, date, nom propre ou fait absent des articles fournis. N'invente rien, ne complète pas avec tes connaissances.
 - Écris tous les nombres en chiffres, jamais en toutes lettres.
 - Pas d'opinion politique, pas de prédiction, aucun conseil d'investissement : décris les positions des acteurs sans prendre parti.
+Si un champ consigne est présent, applique-le en priorité.
 Réponds uniquement par un tableau JSON, un objet par histoire retenue, avec le même champ i que l'histoire.`;
 
 export const FOCUS_SCHEMA = {
@@ -143,6 +169,8 @@ export function validateStories(arr, inputs, diag = []) {
     const okText = (x) => !hasNumberWords(x) && !foreignScript(x) && digitsOf(x).every((d) => pool.has(d));
     const head = stripAttribution(clean(r.head));
     if (!head || head.length > LIM.head || FILLER.test(head) || !okText(head)) { diag.push(`histoire ${inp.i} : titre vide, trop long, creux ou non conforme`); continue; }
+    const dup = (inp.already_titled || []).find((h) => overlap(tokens(h), tokens(head)) >= FOCUS_RULES.titledOverlap);
+    if (dup) { diag.push(`histoire ${inp.i} : titre déjà publié (« ${dup.slice(0, 50)} »)`); continue; }
     let seenTok = tokens(head), seenAn = anchors(head);
     const kept = [];
     for (const b of Array.isArray(r.bullets) ? r.bullets : []) {
@@ -194,25 +222,38 @@ export async function makeFocus({ items, now, prev, generate, modelName }) {
   const sig = stories.map((s) => s.items.map((a) => a.id).sort().join("+"));
   const base = prev && Array.isArray(prev.stories) ? prev : { v: 2, generated_at: null, model: null, sig: [], stories: [] };
   const good = base.v === 2 && base.stories.length === FOCUS_RULES.stories;
+  const hist = headHistory(base, now);
   if (!stories.length) return { doc: base, regenerated: false, reason: "aucune histoire importante" };
   const same = good && Array.isArray(base.sig) && sig.length === base.sig.length && sig.every((x, k) => base.sig[k] === x);
   const age = base.generated_at ? now - Date.parse(base.generated_at) : Infinity;
-  if (same && age <= 6 * H) return { doc: base, regenerated: false, reason: "histoires retenues inchangées" };
+  if (same && age <= 6 * H && base.fv === FV) return { doc: base, regenerated: false, reason: "histoires retenues inchangées" };
   if (!generate) return { doc: base, regenerated: false, reason: "Gemini indisponible : dernier briefing conservé" };
+  // histoires déjà passées en titre sans rien de neuf depuis : après les autres (sans changer l'ordre sinon)
+  const tfAll = new Map(stories.map((s) => [s, titledFor(s, hist, now)]));
+  stories.sort((a, b) => (tfAll.get(a)?.worn ? 1 : 0) - (tfAll.get(b)?.worn ? 1 : 0));
+  const tfs = stories.map((s) => tfAll.get(s));
   const inputs = stories.map((s, k) => ({
     i: k + 1,
-    articles: s.items.slice(0, 8).map((a, m) => ({ a: m + 1, title: a.title, summary: a.summary || "", why: a.why || "", source: a.source, date: a.ts.slice(0, 10) })),
+    // les articles les plus récents d'abord : le titre porte sur le dernier développement, pas sur l'article le plus important mais ancien
+    articles: s.items.slice(0, 8).sort((a, b) => Date.parse(b.ts) - Date.parse(a.ts)).map((a, m) => ({ a: m + 1, title: a.title, summary: a.summary || "", why: a.why || "", source: a.source, date: a.ts.slice(0, 10), ...(tfs[k]?.constrained && tfs[k].newer.has(a.id) ? { new: true } : {}) })),
+    ...(tfs[k]?.constrained ? { already_titled: tfs[k].heads } : {}),
     background: relatedFor(s, items, now).map((o, m) => ({ j: m + 1, id: o.id, date: o.ts.slice(0, 10), title: o.title, summary: o.summary || "", source: o.source })),
   }));
   // une requête par histoire, dans l'ordre : le modèle ne choisit plus, chaque histoire est jugée seule ; on s'arrête dès que 3 sont valides et distinctes
   const diag = [], valid = [];
   let keep = [], answered = false;
   for (const inp of inputs) {
-    let res = null;
-    try { res = await generate([{ ...inp, background: inp.background.map(({ id, ...b }) => b) }]); } catch { res = null; }
+    const ask = async (consigne) => { try { return await generate([{ ...inp, ...(consigne ? { consigne } : {}), background: inp.background.map(({ id, ...b }) => b) }]); } catch { return null; } };
+    let res = await ask();
     if (!res) { if (!answered) break; continue; }
     answered = true;
-    const v = validateStories(res, [inp], diag);
+    let d2 = [], v = validateStories(res, [inp], d2);
+    // titre qui reprend un titre déjà publié : une seconde demande, avec la consigne explicite
+    if (!v && d2.some((x) => /titre déjà publié/.test(x))) {
+      const res2 = await ask("Ton titre répète un titre déjà publié (already_titled). Annonce le fait le plus récent et différent, et écris les puces en conséquence.");
+      if (res2) { d2 = []; v = validateStories(res2, [inp], d2); }
+    }
+    diag.push(...d2);
     if (v) valid.push(...v);
     keep = selectDistinct(valid, stories, FOCUS_RULES.stories, []);
     if (keep.length >= FOCUS_RULES.stories) break;
@@ -223,13 +264,16 @@ export async function makeFocus({ items, now, prev, generate, modelName }) {
   // un briefing complet encore récent est conservé ; au-delà de 18 h, 2 histoires fraîches valent mieux que 3 histoires de la veille
   if (keep.length < FOCUS_RULES.stories && good && !(keep.length >= 2 && age > 18 * H)) return { doc: base, regenerated: false, diag, reason: `moins de ${FOCUS_RULES.stories} histoires distinctes et valides (${keep.length}) : dernier briefing conservé` };
   if (!keep.length) return { doc: base, regenerated: false, diag, reason: "briefing rejeté : " + (diag.slice(0, 3).join(" ; ") || "aucune histoire distincte") };
+  const heads = hist.map((h) => ({ head: h.head, t: new Date(h.t).toISOString() }));
+  for (const r of keep) if (!heads.some((h) => h.head === r.head)) { const tf = tfs[r.i - 1]; heads.push({ head: r.head, t: new Date(tf && !tf.constrained ? tf.t0 : now).toISOString() }); }
+  heads.sort((a, b) => b.t.localeCompare(a.t));
   return {
     doc: {
-      v: 2, rules: { stories: FOCUS_RULES.stories, min_bullets: FOCUS_RULES.minBullets, max_bullets: FOCUS_RULES.maxBullets },
-      generated_at: new Date(now).toISOString(), model: modelName ? modelName() : null, sig,
+      v: 2, fv: FV, rules: { stories: FOCUS_RULES.stories, min_bullets: FOCUS_RULES.minBullets, max_bullets: FOCUS_RULES.maxBullets },
+      generated_at: new Date(now).toISOString(), model: modelName ? modelName() : null, sig, heads: heads.slice(0, HIST_MAX),
       stories: keep.map((r) => {
         const s = stories[r.i - 1], inp = inputs[r.i - 1], media = new Set(), ids = [];
-        for (const a of s.items) { if (media.has(a.source)) continue; media.add(a.source); ids.push(a.id); if (ids.length >= 4) break; }
+        for (const a of s.items.slice().sort((x, y) => Date.parse(y.ts) - Date.parse(x.ts))) { if (media.has(a.source)) continue; media.add(a.source); ids.push(a.id); if (ids.length >= 4) break; }
         return { ids, head: r.head, bullets: r.bullets, kinds: r.kinds, head_en: r.head_en, bullets_en: r.bullets_en, ctx_ids: r.ctx.map((j) => inp.background.find((b) => b.j === j).id), ts: new Date(s.newest).toISOString() };
       }),
     },

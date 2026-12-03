@@ -1,6 +1,6 @@
 // Tests du « Briefing du jour » (hors réseau).
 import assert from "node:assert/strict";
-import { pickStories, relatedFor, validateStories, selectDistinct, makeFocus, FOCUS_RULES } from "./focus.mjs";
+import { pickStories, relatedFor, validateStories, selectDistinct, makeFocus, headHistory, titledFor, FOCUS_RULES } from "./focus.mjs";
 
 const now = Date.parse("2026-11-16T12:00:00Z");
 const H = 3600e3, D = 24 * H;
@@ -148,4 +148,51 @@ assert.equal(r7.regenerated, true, "ancien format de document : remplacé");
 const legacy = { generated_at: new Date(now).toISOString(), sig: r1.doc.sig, stories: Array.from({ length: 5 }, () => ({ ids: ["a"], head: "h", bullets: ["b", "c"] })) };
 const r10 = await makeFocus({ items, now: now + H, prev: legacy, generate: gen });
 assert.equal(r10.regenerated, true); assert.equal(r10.doc.stories.length, 3, "5 anciennes histoires remplacées par 3");
+
+// titre déjà publié : le titre périmé n'est jamais republié, le fait le plus récent devient le titre
+{
+  const OLD = "Le président Trump impose le retour de Jensen Huang à la tête de Nvidia";
+  const hs = [
+    mk("h1", 50, "Trump force Nvidia à réintégrer Jensen Huang à la tête de Nvidia", "Le président Trump impose le retour de Jensen Huang.", { category: "regul", layer: "Autre" }),
+    mk("h2", 52, "Jensen Huang fait face au Congrès après le retour imposé par Trump chez Nvidia", "Huang doit comparaître devant le Congrès, Nvidia a versé 25 millions de dollars pour une salle de bal.", { category: "regul", layer: "Autre" }),
+  ];
+  const prevDoc = { v: 2, generated_at: new Date(now - 30 * H).toISOString(), sig: ["x"], stories: [{ ids: ["h1"], head: OLD, bullets: ["a", "b"] }, { ids: ["u"], head: "Autre titre sans rapport", bullets: ["a", "b"] }, { ids: ["w"], head: "Encore un autre sujet", bullets: ["a", "b"] }] };
+  const hist = headHistory(prevDoc, now);
+  assert.equal(hist.length, 3, "titres d'un ancien document repris dans l'historique"); assert.ok(hist.every((h) => h.seeded));
+  const story = pickStories(hs, now, 1, 2)[0];
+  const tf = titledFor(story, hist, now);
+  assert.ok(tf && tf.constrained && tf.heads.includes(OLD), "histoire déjà passée en titre : reconnue");
+  assert.equal(titledFor(story, [{ head: "Rien à voir avec le sujet", t: now - 40 * H }], now), null, "sujet jamais titré : aucune contrainte");
+  // paru depuis le dernier titre : marqué new ; rien de neuf depuis plus de 24 h : « worn »
+  const hNew = [{ head: OLD, t: now - 40 * H, seeded: false }];
+  assert.equal(titledFor(story, hNew, now).worn, true, "rien de neuf depuis plus de 24 h");
+  assert.equal(titledFor(story, [{ head: OLD, t: now - 60 * H, seeded: false }], now).constrained, true, "des articles sont parus depuis le titre");
+  assert.equal(titledFor(story, [{ head: OLD, t: now - 1 * H, seeded: false }], now).constrained, false, "titre récent, rien de neuf : pas de contrainte");
+
+  // validation : un titre qui reprend un titre déjà publié est rejeté, un autre fait est accepté
+  const inp = [{ i: 1, already_titled: [OLD], articles: hs.map((a, m) => ({ a: m + 1, title: a.title, summary: a.summary })), background: [] }];
+  const bl = [B("detail", "Huang doit comparaître devant le Congrès cette semaine.", "x"), B("explication", "Les élus interrogent les liens entre Nvidia et la Maison Blanche.", "y")];
+  const dg = [];
+  assert.equal(validateStories([{ i: 1, head: "Trump impose le retour de Jensen Huang à la tête de Nvidia", head_en: "", bullets: bl }], inp, dg), null, "titre périmé rejeté");
+  assert.match(dg[0], /titre déjà publié/);
+  const okv = validateStories([{ i: 1, head: "Nvidia a versé 25 millions de dollars pour une salle de bal", head_en: "", bullets: bl }], inp);
+  assert.ok(okv && okv[0].head.includes("salle de bal"), "le fait le plus récent peut devenir le titre");
+
+  // génération : articles du plus récent au plus ancien, historique transmis, nouvelle demande avec consigne si le titre est périmé
+  const seen = [];
+  const g2 = (inpt) => { seen.push(inpt[0]); const x = inpt[0], tit = (x.already_titled || []).length && !x.consigne;
+    return [{ i: x.i, head: tit ? OLD : (x.already_titled ? "Nvidia a versé 25 millions de dollars pour une salle de bal" : "Titre " + ["zero", "alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf"][x.i]), head_en: "", bullets: bl.map((b, k) => ({ ...b, text: b.text + " " + ["alpha", "bravo", "charlie", "delta"][k] + ["Uno", "Dos", "Tres", "Cuatro"][x.i % 4] })) }]; };
+  const all3 = [...hs.map((a, k) => ({ ...a, ts: new Date(now - (2 + k) * H).toISOString() })), ...items];
+  const rr = await makeFocus({ items: all3, now, prev: prevDoc, generate: g2, modelName: () => "m" });
+  const first = seen.find((x) => x.already_titled);
+  assert.ok(first, "historique transmis au modèle " + JSON.stringify(seen.map((x) => [x.i, x.articles.map((a) => a.title.slice(0, 25))])) + rr.reason);
+  assert.ok(first.articles.every((a, k, arr) => k === 0 || arr[k - 1].date >= a.date), "articles du plus récent au plus ancien");
+  assert.ok(seen.some((x) => x.consigne), "titre périmé : seconde demande avec consigne");
+  assert.ok(rr.doc.stories.every((s) => s.head !== OLD), "titre périmé jamais republié: " + JSON.stringify(rr.doc.stories.map((s) => s.head)) + JSON.stringify(rr.diag));
+  assert.ok(rr.doc.stories.some((s) => s.head.includes("salle de bal")), "le fait le plus récent devient le titre");
+  assert.equal(rr.doc.fv, 3); assert.ok(rr.doc.heads.some((h) => h.head === OLD) && rr.doc.heads.some((h) => h.head.includes("salle de bal")), "historique des titres conservé");
+  // les titres d'un document sans historique sont régénérés (document d'ancienne version)
+  const rs = await makeFocus({ items: all3, now: now + H, prev: { ...rr.doc, fv: undefined }, generate: g2 });
+  assert.equal(rs.regenerated, true, "ancienne version du document : régénéré même si les histoires n'ont pas changé");
+}
 console.log("Tests « Briefing du jour » : OK");

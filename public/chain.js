@@ -540,8 +540,8 @@ function duo(){
  lastPart=part;
  var P=PARTS[part],b=BY[P.b],fam=PF[part],dt=DET[part]||[],mh=mini(part);
  function chs(a){return a.map(function(id){return'<button class="chip" data-block="'+id+'">'+esc(BY[id].name)+'</button>'}).join("")}
- var det=dt.length?'<div class="det">'+dt.map(function(r){return'<div><i style="background:'+FC[r[0]]+'"></i><p><b>'+esc(r[1])+'</b> <span>'+esc(r[2])+'</span></p></div>'}).join("")+'</div>':(mh?'<div class="det"><div><i style="background:'+FC[fam]+'"></i><p><span>'+esc(P.r)+'</span></p></div></div>':'');
- var left='<div class="fzl"><span class="kicker">Zoom sur le composant</span>'+(mh?'<div class="mini">'+mh+'</div><p class="mlg"><i class="mk1" style="background:'+FC[fam]+'"></i>Coloré : le composant <i class="mk2"></i>Gris : son environnement direct</p>':'<p class="big">'+esc(P.r)+'</p>')+det+'</div>';
+ var det=dt.length?'<div class="det">'+dt.map(function(r){return'<div><i style="background:#0071E3"></i><p><b>'+esc(r[1])+'</b> <span>'+esc(r[2])+'</span></p></div>'}).join("")+'</div>':(mh?'<div class="det"><div><i style="background:#0071E3"></i><p><span>'+esc(P.r)+'</span></p></div></div>':'');
+ var left='<div class="fzl"><span class="kicker">Zoom sur le composant</span>'+(mh?'<div class="mini">'+mh+'</div><p class="mlg"><i class="mk1" style="background:#0071E3"></i>Coloré : le composant <i class="mk2"></i>Gris : son environnement direct</p>':'<p class="big">'+esc(P.r)+'</p>')+det+'</div>';
  var right='<div class="fzr"><span class="kicker">Fiche technique</span><div class="ft">'+
   '<div class="blk"><div class="st">Ce que c\'est</div><p>'+esc(P.r)+'</p></div>'+
   '<div class="blk"><div class="st">À quoi ça sert dans l\'infrastructure</div><p>'+esc(b.why)+'</p></div>'+
