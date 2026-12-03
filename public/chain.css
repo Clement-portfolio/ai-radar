@@ -614,18 +614,16 @@ html.fin .fiche .donut .rt{stroke:rgba(255,255,255,.09)}
 html.fin .fzr .chip,html.fin .fzl .chip{background:#48484A;color:#F5F5F7}
 html.fin .fzr .chip:hover,html.fin .fzl .chip:hover{background:#636366;color:#fff}
 /* ---- interrupteur Campus / Orbite (bleu) ---- */
-.acts .seg{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.acts .seg button{border:0;background:transparent;color:var(--ink);font:500 13px var(--ui);height:30px;padding:0 16px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.acts .seg{display:inline-flex;align-items:center;gap:2px;box-sizing:border-box;height:40px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.acts .seg button{border:0;background:transparent;color:var(--ink);font:500 14px var(--ui);height:32px;padding:0 18px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
 .acts .seg button:hover{background:#F0F0F3}
 .acts .seg button.on,.acts .seg button.on:hover{background:#0071E3;color:#fff}
 html.fin .acts .seg{background:#2C2C2E;box-shadow:none}
 html.fin .acts .seg button{color:#F5F5F7}
 html.fin .acts .seg button:hover{background:#3A3A3C}
 html.fin .acts .seg button.on,html.fin .acts .seg button.on:hover{background:#0071E3;color:#fff}
-@media(max-width:700px){.acts .seg button{height:28px;padding:0 12px;font-size:11.5px}}
+
 /* ---- scène « calcul en orbite » : fond d'espace, panneaux solaires ---- */
-.bx.ground.space{--c:#E8EEF8;--cs:#E8EEF8}
-.bx.ground.space i.t{background:radial-gradient(circle,#9FB2D1 0 1px,transparent 1.6px) 0 0/97px 83px,radial-gradient(circle,rgba(120,150,195,.6) 0 1px,transparent 1.6px) 31px 47px/131px 117px,radial-gradient(circle,rgba(0,113,227,.45) 0 1.2px,transparent 1.8px) 67px 11px/173px 151px,#E8EEF8}
 .bx.solar i.t{background:linear-gradient(#fff 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,#fff 1px,transparent 1px) 0 0/22px 22px,var(--c)}
 .bx.solar.ghost i.t{background:var(--c)}
 .shd .shm{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#0071E3;color:#fff;border-radius:999px;padding:7px 14px;font:600 13px var(--ui);box-shadow:none}
@@ -634,3 +632,36 @@ html.fin .acts .seg button.on,html.fin .acts .seg button.on:hover{background:#00
 .tcol .tconf{display:inline-block;margin:6px 6px 0 0;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:600;line-height:1.5;background:#E5E5EA;color:#3A3A3C}
 .tcol .tconf.hi{background:#D6F0DD;color:#1E6B34}.tcol .tconf.mid{background:#FFF1CC;color:#7A5600}.tcol .tconf.lo{background:#FFE0DD;color:#9A2B21}
 html.fin .tcol .tconf{background:#3A3A3C;color:#E5E5EA}html.fin .tcol .tconf.hi{background:#1F3D2A;color:#8FDBA6}html.fin .tcol .tconf.mid{background:#4A3B12;color:#F3CF6B}html.fin .tcol .tconf.lo{background:#4D2320;color:#FFA9A1}
+/* ---- calcul en orbite : même fond que le mode Finance (gris foncé + quadrillage), dans les deux modes ---- */
+.scene.orbd{--ink:#F5F5F7;--ink2:#D1D1D6;--mute:#9A9AA0;--hair:rgba(255,255,255,.14);--pill:#2C2C2E;--stage:#2C2C2E;background:#2C2C2E;color:#F5F5F7}
+.scene.orbd{background:#2C2C2E}
+.scene.orbd .chip,.scene.orbd .lay .chip,.scene.orbd .btn,.scene.orbd .acts .btn,.scene.orbd .nwb .btn{background:#2C2C2E;color:#F5F5F7;box-shadow:none}
+.scene.orbd .chip:hover,.scene.orbd .btn:hover,.scene.orbd .acts .btn:hover,.scene.orbd .nwb .btn:hover{background:#3A3A3C;color:#F5F5F7}
+.scene.orbd .chip.sel,.scene.orbd .lay .chip.sel,.scene.orbd .btn.on,.scene.orbd .btn.on:hover{background:#fff;color:#000}
+.scene.orbd .lb{background:#3A3A3C;color:#F5F5F7;box-shadow:none}
+.scene.orbd .lb.sel{background:#fff;color:#000}.scene.orbd .lb.sel small{color:rgba(0,0,0,.55)}
+.scene.orbd .lb{text-shadow:none}
+.scene.orbd .zc{text-shadow:0 0 4px #2C2C2E,0 0 4px #2C2C2E}
+.scene.orbd .bx.ground i.t,.scene.orbd .bx.floor i.t{background:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px) 0 0/48px 48px,#2C2C2E}
+.scene.orbd .bx.plate{--c:#1C1C1E;--cs:#101012}.scene.orbd .bx.plate i{border-color:rgba(255,255,255,.08)}
+.scene.orbd .dock{background:rgba(28,28,30,.88);box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.scene.orbd .dock button:hover{background:rgba(255,255,255,.08)}
+.scene.orbd .dock button.on{background:#fff;color:#000}.scene.orbd .dock button.on .dt{box-shadow:0 0 0 2px #fff}
+.scene.orbd .dock .in:hover{background:rgba(255,255,255,.14)}.scene.orbd .dock button.on .in:hover{background:rgba(0,0,0,.12)}
+.scene.orbd .shd .shm{background:#3A3A3C;color:#F5F5F7;box-shadow:none}
+.scene.orbd .lt{background:rgba(142,142,147,.28);color:#D1D1D6}.scene.orbd .lt.hi{background:rgba(255,59,48,.22);color:#FF8A84}.scene.orbd .lt.mid{background:rgba(255,149,0,.22);color:#FFB454}
+.scene.orbd .shd .crumb button{color:#6CB0FF}
+.scene.orbd .chip.sel,.scene.orbd .lay .chip.sel,.scene.orbd .btn.on,.scene.orbd .btn.on:hover,.scene.orbd .dock button.on{background:#0071E3;color:#fff}
+.scene.orbd .dock button.on .dt{box-shadow:0 0 0 2px #0071E3}.scene.orbd .dock button.on .in:hover{background:rgba(255,255,255,.2)}
+.scene.orbd .lb,.scene.orbd .lb:hover,.scene.orbd .lb.fc{background:transparent;box-shadow:none;color:#F5F5F7}
+.scene.orbd .lb small{color:#9A9AA0}
+.scene.orbd .lb:hover,.scene.orbd .lb.sel{background:transparent;color:#2997FF}.scene.orbd .lb.sel small{color:#9A9AA0}
+.scene.orbd .acts .seg{background:#2C2C2E;box-shadow:none}
+.scene.orbd .acts .seg button{color:#F5F5F7}
+.scene.orbd .acts .seg button:hover{background:#3A3A3C}
+.scene.orbd .acts .seg button.on,.scene.orbd .acts .seg button.on:hover{background:#0071E3;color:#fff}
+/* le sélecteur Campus / Orbite suit la hauteur des boutons Salle et Module à chaque largeur d'écran */
+@media(max-width:900px){.acts .seg{height:34px;padding:3px}.acts .seg button{height:28px;font-size:12px;padding:0 12px}}
+@media(max-width:700px){.acts .seg{height:32px}.acts .seg button{height:26px;font-size:11.5px;padding:0 10px}}
+/* calcul en orbite : une pièce estompée garde son volume (l'opacité aplatit les faces en 3D) */
+.scene.orbd .bx.dim{opacity:1}

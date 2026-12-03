@@ -1268,6 +1268,13 @@
    "s": -1,
    "r": "Les fonderies derrière TSMC : Samsung pour le très avancé, SMIC pour la Chine, UMC et GlobalFoundries surtout pour des puces matures (capteurs, auto, réseau). Elles pèsent un quart du marché des dix premières."
   },
+  "olnc": {
+   "n": "Lancement",
+   "c": "Starship, SpaceX",
+   "b": "orbite",
+   "s": 0,
+   "r": "Tout part d'une fusée. Le coût du kilo envoyé en orbite décide de la rentabilité, et la fusée visée, Starship, est toujours en développement."
+  },
   "osat": {
    "n": "Satellite de calcul",
    "c": "puces IA en orbite",
@@ -1275,19 +1282,12 @@
    "s": 0,
    "r": "Un satellite qui embarque des puces d'IA : il calcule en orbite et renvoie les résultats vers la Terre. Starcloud-1 a emporté en novembre 2025 une puce NVIDIA H100, la première puce de datacenter en orbite."
   },
-  "osol": {
-   "n": "Panneaux solaires",
-   "c": "énergie du soleil",
+  "oen": {
+   "n": "Énergie et chaleur",
+   "c": "panneaux solaires et radiateurs",
    "b": "orbite",
    "s": 0,
-   "r": "En orbite, le soleil brille presque sans interruption et aucun réseau électrique n'est nécessaire. L'énergie est gratuite à la source, mais les panneaux doivent être très grands et il faut les lancer."
-  },
-  "orad": {
-   "n": "Radiateurs",
-   "c": "évacuent la chaleur",
-   "b": "orbite",
-   "s": 0,
-   "r": "Dans le vide, il n'y a ni air ni eau pour refroidir : la chaleur ne part que par rayonnement, grâce à de grands panneaux radiateurs. C'est l'une des difficultés techniques majeures du calcul en orbite."
+   "r": "Les panneaux solaires captent un soleil presque continu, sans réseau électrique : l'énergie est gratuite à la source, mais les panneaux doivent être très grands et il faut les lancer. Dans le vide, la chaleur ne part que par rayonnement, grâce à de grands radiateurs : c'est l'une des difficultés techniques majeures du calcul en orbite."
   },
   "olas": {
    "n": "Liaisons laser",
@@ -1295,13 +1295,6 @@
    "b": "orbite",
    "s": 0,
    "r": "Les satellites se parlent par laser et renvoient les résultats vers le sol. SpaceX relie son projet au réseau de liaisons optiques de Starlink, déjà en service."
-  },
-  "olnc": {
-   "n": "Lancement",
-   "c": "Starship, SpaceX",
-   "b": "orbite",
-   "s": 0,
-   "r": "Tout part d'une fusée. Le coût du kilo envoyé en orbite décide de la rentabilité, et la fusée visée, Starship, est toujours en développement."
   }
  },
  "det": {
@@ -1573,20 +1566,6 @@
     "porte les puces, l'énergie et les antennes"
    ]
   ],
-  "osol": [
-   [
-    "en",
-    "Panneaux solaires",
-    "produisent le courant en continu, sans réseau électrique"
-   ]
-  ],
-  "orad": [
-   [
-    "cool",
-    "Radiateurs",
-    "évacuent la chaleur par rayonnement, faute d'air et d'eau"
-   ]
-  ],
   "olas": [
    [
     "op",
@@ -1599,6 +1578,18 @@
     "st",
     "Fusée de lancement",
     "amène chaque satellite en orbite"
+   ]
+  ],
+  "oen": [
+   [
+    "en",
+    "Panneaux solaires",
+    "produisent le courant en continu, sans réseau électrique"
+   ],
+   [
+    "cool",
+    "Radiateurs",
+    "évacuent la chaleur par rayonnement, faute d'air et d'eau"
    ]
   ]
  },
@@ -4137,25 +4128,25 @@
     "indep": true
    },
    "rev": {
-    "t": "Coût de lancement vers l'orbite",
-    "u": "dollars par kilo envoyé en orbite (le second point est un seuil visé, pas une mesure)",
+    "t": "Coût d'un datacenter de 1 GW sur cinq ans",
+    "u": "milliards de dollars, lancement et exploitation compris",
+    "bars": true,
     "pts": [
      {
-      "x": "2026",
-      "v": 3600,
-      "l": "≈ 3 600"
+      "x": "Sol",
+      "v": 15.9,
+      "l": "15,9"
      },
      {
-      "x": "mi-années 2030",
-      "v": 200,
-      "l": "≈ 200",
-      "proj": 1
+      "x": "Orbite",
+      "v": 51.1,
+      "l": "51,1"
      }
     ],
-    "as_of": "11 févr. 2026",
-    "src": "TechCrunch",
-    "url": "https://techcrunch.com/2026/02/11/why-the-economics-of-orbital-ai-are-so-brutal",
-    "note": "Premier point : coût actuel d'un lancement Falcon 9 réutilisable, ≈ 3 600 $/kg (TechCrunch). Second point (creux) : seuil de ≈ 200 $/kg que Google (projet Suncatcher) juge nécessaire et plausible vers le milieu des années 2030 ; c'est une projection, pas une mesure. Starcloud dit viser ≈ 500 $/kg pour être compétitif (TechCrunch, 30 mars 2026). Bain estime que le calcul orbital pourrait monter en charge au début des années 2030 et que le coût de lancement par unité de calcul pourrait baisser de 80 % d'ici 2035. Projections d'acteurs : SpaceX parle de déplacer jusqu'à 100 GW de calcul hors de la Terre, Starcloud vise 20 GW. Starship, nécessaire à ces projets, est toujours en développement."
+    "as_of": "20 juil. 2026",
+    "src": "TechTarget (modèle d'Andrew McCalip)",
+    "url": "https://www.techtarget.com/ai/feature/When-orbital-AI-data-centers-become-business-reality",
+    "note": "Modèle ouvert d'Andrew McCalip (Varda Space Industries) : 1 GW sur cinq ans coûterait ≈ 51,1 Md$ en orbite contre ≈ 15,9 Md$ au sol, soit environ 3 fois plus, surtout à cause du lancement et du matériel (TechTarget, 20 juil. 2026). Sa première estimation (février 2026) donnait 42,4 Md$ (TechCrunch). Autres estimations : surcoût de 2,5 à 3 fois aujourd'hui, ramené à environ 1,5 fois d'ici dix ans (BCG) ; + 50 % par kilowatt pour 100 MW (Bain) ; 4,5 fois hors calcul (Futurum). Google chiffre l'énergie orbitale à ≈ 14 700 $ par kW et par an contre 570 à 3 000 $ au sol, et ≈ 810 $ si le lancement tombe à 200 $/kg (papier de juin 2026). Ce sont des modèles, pas des mesures : aucun datacenter orbital de cette taille n'existe."
    },
    "ten": {
     "t": null,
@@ -4186,13 +4177,6 @@
      "u": "https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/"
     },
     {
-     "v": "≈ 1 000",
-     "l": "lancements de Falcon 9 par an pour 1 GW de calcul, avec le poids actuel des satellites : bien au-delà de la cadence d'aujourd'hui",
-     "as_of": "2026",
-     "src": "Bain & Company",
-     "u": "https://www.bain.com/insights/orbital-data-centers-beyond-the-grid"
-    },
-    {
      "v": "+ 50 %",
      "l": "surcoût par kilowatt d'une constellation orbitale de 100 MW face à un site terrestre comparable, aujourd'hui",
      "as_of": "2026",
@@ -4200,11 +4184,115 @@
      "u": "https://www.bain.com/insights/orbital-data-centers-beyond-the-grid"
     },
     {
-     "v": "42,4 Md$",
-     "l": "coût estimé d'un datacenter orbital de 1 GW, presque 3 fois son équivalent au sol (modèle ouvert d'Andrew McCalip)",
+     "v": "≈ 40",
+     "l": "puces NVIDIA Orin sur 10 satellites Kepler reliés par laser : le plus gros groupe de calcul en orbite, lancé en janvier 2026",
+     "as_of": "13 avr. 2026",
+     "src": "TechCrunch",
+     "u": "https://techcrunch.com/2026/04/13/the-largest-orbital-compute-cluster-is-open-for-business/"
+    },
+    {
+     "v": "51,1 Md$",
+     "l": "coût estimé d'un datacenter orbital de 1 GW sur cinq ans, environ 3 fois son équivalent au sol (15,9 Md$)",
+     "as_of": "20 juil. 2026",
+     "src": "TechTarget",
+     "u": "https://www.techtarget.com/ai/feature/When-orbital-AI-data-centers-become-business-reality"
+    }
+   ]
+  },
+  "olnc": {
+   "name": "Lancement : le frein de coût du calcul en orbite",
+   "pie": {
+    "t": "Satellites en orbite aujourd'hui et satellites de calcul demandés",
+    "m": "Nombre de satellites · actifs au 26 nov. 2026, contre demandes déposées à la FCC",
+    "items": [
+     {
+      "n": "Starlink (en orbite, sans calcul d'IA)",
+      "v": 11177
+     },
+     {
+      "n": "Autres satellites actifs",
+      "v": 6139
+     },
+     {
+      "n": "Calcul orbital demandé (pas lancé)",
+      "v": 1139600
+     }
+    ],
+    "as_of": "26 nov. 2026",
+    "src": "McDowell (via AeroCorner) ; Satellite Today ; SiliconAngle",
+    "u": "https://aerocorner.com/blog/how-many-starlink-satellites-are-there/",
+    "note": "Aujourd'hui : 17 316 satellites actifs au 26 nov. 2026 (catalogue de Jonathan McDowell), dont 11 177 Starlink ; les 6 139 autres sont les satellites actifs hors Starlink. Demandé : projets de calcul orbital déposés à la FCC, soit 1 000 000 pour SpaceX (Starmind, autorisé), 88 000 pour Starcloud et 51 600 pour Blue Origin, au total 1 139 600. Ce sont des demandes : aucun de ces satellites n'est lancé. Le plus gros groupe de calcul en orbite reste celui de Kepler (environ 40 puces NVIDIA Orin sur 10 satellites, TechCrunch, 13 avr. 2026). Lancer ce qui est demandé multiplierait par plus de 60 le nombre de satellites actifs aujourd'hui.",
+    "indep": true
+   },
+   "rev": {
+    "t": "Coût de lancement vers l'orbite",
+    "u": "dollars par kilo envoyé en orbite (le second point est une cible, pas une mesure)",
+    "pts": [
+     {
+      "x": "2026",
+      "v": 3600,
+      "l": "≈ 3 600"
+     },
+     {
+      "x": "≈ 2030",
+      "v": 100,
+      "l": "≈ 100",
+      "proj": 1
+     }
+    ],
+    "as_of": "11 févr. 2026 ; 10 août 2026",
+    "src": "TechCrunch ; SatNews",
+    "url": "https://techcrunch.com/2026/02/11/why-the-economics-of-orbital-ai-are-so-brutal",
+    "note": "Premier point : coût actuel d'un lancement Falcon 9 réutilisable, ≈ 3 600 $/kg (TechCrunch) ; d'autres estimations donnent ≈ 1 500 $/kg (BCG) ou ≈ 2 700 $/kg (SatNews), selon la façon de compter. Second point : cible de ≈ 100 $/kg avec Starship d'ici 2030, selon des projections de banques d'investissement (SatNews, 10 août 2026) et d'analystes (Futurum) ; c'est une projection, pas une mesure, et Starship est toujours en développement. Seuil de rentabilité : ≈ 200 $/kg selon Google (projet Suncatcher), jugé plausible vers le milieu des années 2030. Starcloud dit viser ≈ 500 $/kg pour être compétitif (TechCrunch, 30 mars 2026)."
+   },
+   "ten": {
+    "t": null,
+    "em": true,
+    "why": "Pas de tension mesurable : aucun datacenter orbital ne vend de calcul à grande échelle, donc il n'y a ni offre ni demande à comparer. Le verrou est le coût de lancement : ≈ 3 600 $/kg aujourd'hui contre ≈ 200 $/kg nécessaires.",
+    "basis": "Couche émergente : l'échelle de tension (écart documenté entre offre et demande) ne s'applique pas encore"
+   },
+   "evid": [
+    {
+     "v": "≈ 18×",
+     "l": "baisse du coût de lancement nécessaire (de ≈ 3 600 à ≈ 200 $/kg) pour que l'énergie d'un satellite rivalise avec celle d'un datacenter au sol",
      "as_of": "11 févr. 2026",
      "src": "TechCrunch",
      "u": "https://techcrunch.com/2026/02/11/why-the-economics-of-orbital-ai-are-so-brutal"
+    },
+    {
+     "v": "≈ 100 $/kg",
+     "l": "coût visé avec Starship (contre ≈ 2 700 $/kg sur Falcon 9) selon des projections de banques d'investissement",
+     "as_of": "10 août 2026",
+     "src": "SatNews",
+     "u": "https://satnews.com/2026/08/10/projected-starship-cost-collapse-redefines-low-earth-orbit-infrastructure-economics/"
+    },
+    {
+     "v": "≈ 1 000",
+     "l": "lancements de Falcon 9 par an pour 1 GW de calcul, avec le poids actuel des satellites : bien au-delà de la cadence d'aujourd'hui",
+     "as_of": "2026",
+     "src": "Bain & Company",
+     "u": "https://www.bain.com/insights/orbital-data-centers-beyond-the-grid"
+    },
+    {
+     "v": "≈ 30 Md$",
+     "l": "coût du seul lancement d'1 GW de calcul vers l'orbite à ≈ 1 500 $/kg",
+     "as_of": "2026",
+     "src": "BCG",
+     "u": "https://www.bcg.com/publications/2026/space-based-data-centers-cost-outlook"
+    },
+    {
+     "v": "30 à 50",
+     "l": "satellites Starmind par lancement de Falcon 9 (de 4 à 6 MW de calcul), contre 1 million de satellites demandés",
+     "as_of": "2026",
+     "src": "ABI Research",
+     "u": "https://www.abiresearch.com/market-research/insight/7788470-spacex-just-solved-starmind-and-the-space-?hsLang=en"
+    },
+    {
+     "v": "1 million",
+     "l": "de satellites autorisés à SpaceX (Starmind) : première autorisation américaine d'un datacenter orbital, accordée en partie et assortie d'échéances",
+     "as_of": "25 nov. 2026",
+     "src": "Satellite Today",
+     "u": "https://satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation"
     }
    ]
   }
@@ -4240,10 +4328,9 @@
   "tsmc": "tsmc",
   "fnd": "fnd",
   "osat": "osat",
-  "osol": "osat",
-  "orad": "osat",
   "olas": "osat",
-  "olnc": "osat"
+  "olnc": "olnc",
+  "oen": "osat"
  },
  "fmvia": {
   "rack": "Les racks empilent des puces IA : voici le chiffre d'affaires de leurs vendeurs.",
@@ -4262,10 +4349,8 @@
   "aec": "Les câbles cuivre actifs sont vendus par Credo : voici la fiche cuivre et connectique.",
   "euv": "Ces machines sont vendues aux fonderies : voici la fiche de leur fabricant (chiffres propres, hors fonderies).",
   "fnd": "Les fonderies hors pointe : voici leur marché (le leader est dans sa propre fiche).",
-  "osol": "Les panneaux solaires alimentent les satellites : voici la fiche du calcul en orbite.",
-  "orad": "Les radiateurs évacuent la chaleur des puces : voici la fiche du calcul en orbite.",
   "olas": "Les liaisons laser relient la constellation : voici la fiche du calcul en orbite.",
-  "olnc": "Le lancement est le principal frein de coût : voici la fiche du calcul en orbite."
+  "oen": "L'énergie et la chaleur des satellites : voici la fiche du calcul en orbite."
  },
  "bmk": {
   "fabrication": "tsmc",

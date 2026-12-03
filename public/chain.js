@@ -36,7 +36,7 @@ Object.keys(CH.mkt).forEach(function(k){var m=CH.mkt[k],o={};if(m.s)o.s=U[m.s];i
 var BY={};CH.blocks.forEach(function(b){BY[b.id]=b});
 var FAM={en:["Énergie","#0071E3"],cool:["Refroidissement","#4C9BFF"],st:["Structure (bâtiment, boîtier, carte)","#C9C9CF"],calc:["Calcul","#48484A"],mem:["Mémoire","#0071E3"],li:["Liaisons (électrique, cuivre, fibre, commutateurs)","#1D1D1F"],use:["Modèles (LLM)","#0058B0"]};
 var GRP={en:"en",cool:"cool",bld:"st",asm:"st",brd:"st",calc:"calc",mem:"mem",el:"li",cu:"li",op:"li",net:"li",use:"use",use2:"use"};
-var PF={smr:"en",gas:"en",trf:"en",bld:"bld",cool:"cool",fibc:"op",models:"use2",osat:"calc",osol:"en",orad:"cool",olas:"op",olnc:"bld",rack:"calc",bus:"en",loop:"cool",sw:"net",fib:"op",cu:"cu",cold:"cool",dies:"calc",fab:"calc",hbm:"mem",wires:"el",ip:"asm",cpo:"op",sub:"asm",pcb:"brd",power:"en",aec:"cu",mod:"op",las:"op",sw2:"net",euv:"calc",tsmc:"calc",fnd:"calc"};
+var PF={smr:"en",gas:"en",trf:"en",bld:"bld",cool:"cool",fibc:"op",models:"use2",osat:"calc",oen:"en",olas:"op",olnc:"bld",rack:"calc",bus:"en",loop:"cool",sw:"net",fib:"op",cu:"cu",cold:"cool",dies:"calc",fab:"calc",hbm:"mem",wires:"el",ip:"asm",cpo:"op",sub:"asm",pcb:"brd",power:"en",aec:"cu",mod:"op",las:"op",sw2:"net",euv:"calc",tsmc:"calc",fnd:"calc"};
 var FC={en:"#0071E3",cool:"#4C9BFF",bld:"#C9C9CF",calc:"#48484A",mem:"#0071E3",asm:"#B4B4BB",brd:"#A9A9B0",cu:"#0071E3",op:"#4C9BFF",el:"#1D1D1F",net:"#0071E3",use:"#0071E3",use2:"#0058B0"};
 var ZOOM={bld:"hall",rack:"pkg"};
 function cap(s){s=String(s==null?"":s);return s.charAt(0).toUpperCase()+s.slice(1)}
@@ -90,24 +90,24 @@ function sat(x,y,sc,ghost,pa){
  var h="",k=ghost?"ghost":"",d=function(v){return Math.round(v*sc)};
  h+=box({f:"asm",c:k,p:"osat",x:x-d(70),y:y-d(45),w:d(140),h:d(90),d:d(46),b:80});
  if(!ghost)[-30,4,38].forEach(function(o){h+=box({f:"calc",p:"osat",x:x-d(52)+d(o)+30,y:y-d(22),w:d(26),h:d(44),d:d(16),b:80+d(46)})});
- h+=box({f:"en",c:"solar "+k,p:"osol",x:x-d(330),y:y-d(55),w:d(250),h:d(110),d:3,b:100});
- h+=box({f:"en",c:"solar "+k,p:"osol",x:x+d(80),y:y-d(55),w:d(250),h:d(110),d:3,b:100});
- if(!ghost){h+=box({f:"cool",c:"cold",p:"orad",x:x-d(62),y:y-d(36),w:d(124),h:4,d:70,b:80+d(46)});h+=box({f:"cool",c:"cold",p:"orad",x:x-d(62),y:y+d(32),w:d(124),h:4,d:70,b:80+d(46)})}
- else h+=box({f:"cool",c:"cold ghost",p:"orad",x:x-d(62),y:y-d(6),w:d(124),h:3,d:26,b:80+d(46)});
+ h+=box({f:"en",c:"solar "+k,p:"oen",x:x-d(330),y:y-d(55),w:d(250),h:d(110),d:3,b:100});
+ h+=box({f:"en",c:"solar "+k,p:"oen",x:x+d(80),y:y-d(55),w:d(250),h:d(110),d:3,b:100});
+ if(!ghost){h+=box({f:"cool",c:"cold",p:"oen",x:x-d(62),y:y-d(36),w:d(124),h:4,d:70,b:80+d(46)});h+=box({f:"cool",c:"cold",p:"oen",x:x-d(62),y:y+d(32),w:d(124),h:4,d:70,b:80+d(46)})}
+ else h+=box({f:"cool",c:"cold ghost",p:"oen",x:x-d(62),y:y-d(6),w:d(124),h:3,d:26,b:80+d(46)});
  return h;
 }
 function buildOrbite(){
  var h=G("ground space");
  h+=sat(0,0,1,false);
  h+=sat(0,-360,.42,true);h+=sat(0,360,.42,true);
- h+=box({f:"op",c:"fib",p:"olas",x:-2,y:46,w:4,h:300,d:4,b:100,k:0});
- h+=box({f:"op",c:"fib",p:"olas",x:-2,y:-346,w:4,h:300,d:4,b:100,k:0});
- h+=box({f:"bld",p:"olnc",x:-470,y:150,w:44,h:44,d:230,b:1});
- h+=box({f:"bld",p:"olnc",x:-480,y:140,w:64,h:64,d:10,b:1});
+ /* liaisons laser : traits discontinus (une lumière qui saute d'un satellite à l'autre), pas un câble */
+ for(var yy=46;yy<346;yy+=34){h+=box({f:"op",c:"fib",p:"olas",x:-2,y:yy,w:4,h:20,d:4,b:100,k:0});h+=box({f:"op",c:"fib",p:"olas",x:-2,y:-yy-20,w:4,h:20,d:4,b:100,k:0})}
+ h+=box({f:"bld",p:"olnc",x:-590,y:170,w:44,h:44,d:230,b:1});
+ h+=box({f:"bld",p:"olnc",x:-600,y:160,w:64,h:64,d:10,b:1});
  return h;
 }
-var ORB_L=[["osat",[0,0,142,0],0],["orad",[-30,-34,150,0],0],["olnc",[-448,172,235,0],0],["osol",[250,0,103,0],1],["olas",[0,-200,102,0],1]];
-var ORB_C=[["Soleil presque continu, énergie gratuite à la source",[190,-250,1]],["Lancement : le principal frein de coût",[-470,215,0]]];
+var ORB_L=[["olnc",[-568,192,235,0],0],["osat",[0,0,142,0],0],["oen",[250,0,103,0],1],["olas",[0,-200,102,0],1]];
+var ORB_C=[["Lancement : le principal frein de coût",[-590,235,0]]];
 function buildFound(){
  var h=G();
  function pl(x,y,w,hh){return box({c:"plate",p:"deco",x:x,y:y,w:w,h:hh,d:4,b:0})}
@@ -181,7 +181,7 @@ var LV=[
  {id:"modeles",name:"Modèles",site:"modeles",ww:900,cx:-45,cy:0,zc:30,rx:56,rz:-28,build:buildModeles,L:MOD_L,caps:MOD_C,lvZoom:""},
  {id:"hall",name:"Salle",site:"datacenter",parent:2,zi:5,ww:610,cx:-10,cy:10,zc:50,rx:56,rz:-26,build:buildHall,L:HALL_L,lvZoom:"Zoomer : Module ▸"},
  {id:"pkg",name:"Module",site:"datacenter",parent:4,ww:820,cx:125,cy:70,zc:null,rx:58,rz:-35,build:buildPkg,L:PKG_L,lvZoom:""},
- {id:"orbite",name:"Calcul en orbite",site:"datacenter",orb:1,ww:900,cx:-60,cy:0,zc:30,rx:56,rz:-28,build:buildOrbite,L:ORB_L,caps:ORB_C,lvZoom:""}
+ {id:"orbite",name:"Calcul en orbite",site:"datacenter",orb:1,ww:980,cx:-95,cy:0,zc:30,rx:56,rz:-28,build:buildOrbite,L:ORB_L,caps:ORB_C,lvZoom:""}
 ];
 var SITES=[
  {id:"fonderies",n:"Fonderies",ly:"fonderie",b:"ASML construit les machines de lithographie ; TSMC et les autres fonderies gravent les puces avec elles.",ic:'<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>'},
@@ -215,7 +215,7 @@ function head(){
  var bt=function(j,n){return'<button type="button" class="btn'+(j===cur?" on":"")+'" data-lv="'+j+'">'+esc(n===0?(S.rl||S.n):LV[j].name)+'</button>'};
  if(oi>=0)rl.innerHTML='<span class="seg" role="group" aria-label="Campus ou orbite"><button type="button" data-lv="'+ids[0]+'" class="'+(v.orb?"":"on")+'">Campus</button><button type="button" data-lv="'+oi+'" class="'+(v.orb?"on":"")+'">Orbite</button></span>'+(v.orb?"":ids.slice(1).map(function(j){return bt(j,1)}).join(""));
  else rl.innerHTML=ids.length>1?ids.map(bt).join(""):"";
- sh.innerHTML='<h2>'+esc(v.orb?v.name:(deep?v.name:S.n))+'</h2>'+(v.orb?'<span class="shm">Émergent · à ses débuts</span><p class="shk">Un satellite d\'essai (nov. 2025), une première autorisation (25 nov. 2026) : rien n\'est encore en service.</p>':'');
+ sh.innerHTML='<h2>'+esc(v.orb?v.name:(deep?v.name:S.n))+'</h2>';
 }
 function dockBuild(){
  var v=LV[cur],seen={},ps=[];v.L.forEach(function(l){if(!seen[l[0]]&&PARTS[l[0]]){seen[l[0]]=1;ps.push(l[0])}});
@@ -224,6 +224,7 @@ function dockBuild(){
  dk.querySelectorAll("button").forEach(function(e){e.classList.toggle("on",e.getAttribute("data-dp")===sel.part)})}
 function go(i,quiet){
  cur=i;var past={},k;for(k=LV[i].parent;k!=null;k=LV[k].parent)past[k]=1;
+ sc.classList.toggle("orbd",!!LV[i].orb);
  LV.forEach(function(v,j){v.el.className="lvl "+(v.parent!=null?"deep":"site")+(j===i?" on":(past[j]?" past":""))});
  bz.classList.toggle("hide",LV[i].zi==null);bz.textContent=LV[i].lvZoom;
  exw.classList.toggle("hide",LV[i].id!=="pkg");
@@ -458,9 +459,10 @@ function piePanel(p){
  var leg=p.items.map(function(it,i){var pc=Math.round(it.v/tot*1000)/10;return'<li><i style="background:'+SH(it.n,i)+'"></i><span>'+esc(it.n)+'</span><b>'+(it.min?'> ':(it.ap?'≈ ':''))+fmtPct(fmt(pc))+'</b></li>'}).join("");
  return mcol(esc(p.t),esc(p.m),'<div class="pie">'+donut2(p.items)+'<ul class="pleg">'+leg+'</ul></div>','<a href="'+esc(p.u)+'" target="_blank" rel="noopener">'+esc(p.src)+' ↗</a> · '+esc(p.as_of))}
 function lineChart(d){
- var W=560,H=170,pl=30,pr=30,pt=26,pb=30,n=d.pts.length,mx=0;d.pts.forEach(function(p){mx=Math.max(mx,p.v)});mx*=1.18;
+ var W=560,H=170,pl=64,pr=64,pt=30,pb=34,n=d.pts.length,mx=0;d.pts.forEach(function(p){mx=Math.max(mx,p.v)});mx*=1.18;
  function X(i){return n===1?W/2:pl+(W-pl-pr)*i/(n-1)}function Y(v){return pt+(H-pt-pb)*(1-v/mx)}
  var C='var(--c1)',g='<line x1="'+pl+'" y1="'+(H-pb)+'" x2="'+(W-pr)+'" y2="'+(H-pb)+'" class="gl2"/><line x1="'+pl+'" y1="'+pt+'" x2="'+(W-pr)+'" y2="'+pt+'" class="gl"/>';
+ if(d.bars){var bw=Math.min(120,(W-pl-pr)/n*.5);d.pts.forEach(function(p,i){var x=n===1?W/2:pl+(W-pl-pr)*(i+.5)/n,y=Y(p.v);g+='<rect x="'+(x-bw/2).toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(H-pb-y).toFixed(1)+'" rx="4" style="fill:'+(i?C:'var(--cg)')+'"/><text class="vl" x="'+x.toFixed(1)+'" y="'+(y-8).toFixed(1)+'" text-anchor="middle">'+esc(p.l||fmt(p.v))+'</text><text class="ax" x="'+x.toFixed(1)+'" y="'+(H-pb+17)+'" text-anchor="middle">'+esc(p.x)+'</text>'});return'<svg class="lc" viewBox="0 0 '+W+' '+H+'">'+g+'</svg>'}
  for(var i=0;i<n-1;i++){var a=d.pts[i],b=d.pts[i+1],dash=(b.proj||b.calc||a.calc)?' stroke-dasharray="5 4"':'';g+='<line x1="'+X(i)+'" y1="'+Y(a.v)+'" x2="'+X(i+1)+'" y2="'+Y(b.v)+'" style="stroke:'+C+'" stroke-width="1.8"'+dash+'/>'}
  d.pts.forEach(function(p,i){var hollow=p.calc||p.proj;g+='<circle cx="'+X(i)+'" cy="'+Y(p.v)+'" r="3.6" style="fill:'+(hollow?'#fff':C)+';stroke:'+C+'" stroke-width="1.8"/><text class="vl" x="'+X(i)+'" y="'+(Y(p.v)-10)+'" text-anchor="middle">'+(p.min&&!p.l?'> ':'')+esc(p.l||fmt(p.v))+'</text><text class="ax" x="'+X(i)+'" y="'+(H-pb+17)+'" text-anchor="middle">'+esc(p.x)+'</text>'});
  return'<svg class="lc" viewBox="0 0 '+W+' '+H+'">'+g+'</svg>'}
