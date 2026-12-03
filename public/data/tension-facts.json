@@ -165,8 +165,42 @@
    "vals": {
     "booked": 8,
     "bottleneck": 7.5,
-    "soldout": 9
+    "soldout": 9,
+    "easing": 5
    }
+  },
+  "kgcost": {
+   "unit": "$ par kilo envoyé en orbite basse (seuil de rentabilité du calcul orbital ≈ 200 $/kg selon Google)",
+   "pts": [
+    [
+     100,
+     2
+    ],
+    [
+     200,
+     3
+    ],
+    [
+     500,
+     5
+    ],
+    [
+     1000,
+     6.5
+    ],
+    [
+     2000,
+     8
+    ],
+    [
+     3600,
+     9
+    ],
+    [
+     5000,
+     9.5
+    ]
+   ]
   }
  },
  "fresh": {
@@ -203,6 +237,12 @@
    "rupture": false
   },
   "fnd": {
+   "rupture": false
+  },
+  "olnc": {
+   "rupture": false
+  },
+  "osat": {
    "rupture": false
   }
  },
@@ -638,6 +678,116 @@
    "value": 92,
    "primary": true,
    "disp": "92 %"
+  },
+  {
+   "id": "lnc-f9-futurum",
+   "keys": [
+    "olnc",
+    "osat"
+   ],
+   "kind": "kgcost",
+   "l": "coût d'envoi d'un kilo en orbite sur un Falcon 9 réutilisable, aujourd'hui",
+   "l_en": "cost of sending one kilo to orbit on a reusable Falcon 9, today",
+   "as_of": "2026-09-25",
+   "src": "Futurum Group (d'après le papier de Google)",
+   "u": "https://futurumgroup.com/?p=95983",
+   "group": "google-paper",
+   "value": 3600,
+   "disp": "≈ 3 600 $/kg"
+  },
+  {
+   "id": "lnc-f9-satnews",
+   "keys": [
+    "olnc",
+    "osat"
+   ],
+   "kind": "kgcost",
+   "l": "autre calcul du coût d'envoi sur Falcon 9, selon la façon de compter",
+   "l_en": "alternative estimate of Falcon 9 launch cost per kilo, depending on how it is counted",
+   "as_of": "2026-08-10",
+   "src": "SatNews",
+   "u": "https://satnews.com/2026/08/10/projected-starship-cost-collapse-redefines-low-earth-orbit-infrastructure-economics/",
+   "group": "satnews",
+   "value": 2700,
+   "disp": "≈ 2 700 $/kg"
+  },
+  {
+   "id": "lnc-starship-farrar",
+   "keys": [
+    "olnc"
+   ],
+   "kind": "kgcost",
+   "l": "coût d'un lancement Starship sans réutilisation complète : jusqu'à 100 M$, soit ≈ 1 000 $/kg, selon l'analyste Tim Farrar (estimation, pas un prix)",
+   "l_en": "cost of a Starship launch without full reuse: up to $100M, about $1,000/kg, per analyst Tim Farrar (estimate, not a price)",
+   "as_of": "2026-05-26",
+   "src": "TechCrunch",
+   "u": "https://techcrunch.com/2026/05/26/starships-path-to-reusability-looks-murky-after-spacexs-s-1/",
+   "group": "farrar",
+   "value": 1000,
+   "disp": "≈ 1 000 $/kg",
+   "w": 0.6,
+   "valid_days": 300
+  },
+  {
+   "id": "lnc-starship-catch",
+   "keys": [
+    "olnc"
+   ],
+   "kind": "flag",
+   "l": "Starship : l'étage supérieur rattrapé par la tour au retour d'orbite, après trois rattrapages de booster réussis (le booster de ce vol a été perdu)",
+   "l_en": "Starship: upper stage caught by the tower on return from orbit, after three successful booster catches (this flight's booster was lost)",
+   "as_of": "2026-11-14",
+   "src": "NPR",
+   "u": "https://www.stlpr.org/npr/2026-11-14/spacex-successfully-catches-starship-and-makes-history",
+   "group": "npr",
+   "flag": "easing",
+   "disp": "1er rattrapage du vaisseau",
+   "w": 0.8
+  },
+  {
+   "id": "lnc-fcc-grant",
+   "keys": [
+    "osat"
+   ],
+   "kind": "flag",
+   "l": "première autorisation américaine d'une constellation de datacenters orbitaux (jusqu'à 1 million de satellites SpaceX), accordée en partie et assortie d'échéances jusqu'en 2040",
+   "l_en": "first US authorization of an orbital data center constellation (up to 1 million SpaceX satellites), granted in part with deadlines through 2040",
+   "as_of": "2026-11-25",
+   "src": "Satellite Today",
+   "u": "https://satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation",
+   "group": "satellitetoday",
+   "flag": "easing",
+   "disp": "autorisation FCC",
+   "w": 0.8
+  },
+  {
+   "id": "lnc-google-threshold",
+   "keys": [
+    "olnc",
+    "osat"
+   ],
+   "kind": "note",
+   "l": "seuil de rentabilité : sous ≈ 200 $/kg (visé pour le milieu des années 2030), l'énergie d'un satellite deviendrait comparable à celle d'un datacenter au sol",
+   "l_en": "break-even: below about $200/kg (targeted for the mid-2030s), a satellite's energy cost would become comparable to a ground data center's",
+   "as_of": "2026-09-25",
+   "src": "Google Research (Suncatcher)",
+   "u": "https://research.google/blog/exploring-a-space-based-scalable-ai-infrastructure-system-design/",
+   "group": "google-paper",
+   "disp": "≈ 200 $/kg"
+  },
+  {
+   "id": "lnc-cadence",
+   "keys": [
+    "olnc"
+   ],
+   "kind": "note",
+   "l": "atteindre ce seuil demanderait de l'ordre de 180 lancements Starship par an : la cadence reste le verrou",
+   "l_en": "reaching that threshold would take on the order of 180 Starship launches a year: cadence remains the bottleneck",
+   "as_of": "2026-09-25",
+   "src": "Futurum Group",
+   "u": "https://futurumgroup.com/?p=95983",
+   "group": "futurum-cadence",
+   "disp": "≈ 180 lancements/an"
   }
  ]
 }

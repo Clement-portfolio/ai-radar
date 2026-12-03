@@ -92,7 +92,7 @@ export function computeAll({ doc, prevDoc, today }) {
     const dated = res.rows.filter((r) => r.sub != null && r.state !== "stale").map((r) => r.f.as_of).sort();
     out[k] = {
       t: pub.t, target: pub.target, raw: res.raw == null ? null : r1(res.raw), conf: res.conf, stale: pub.stale || res.nStale > 0 && res.nUsed === 0,
-      n_used: res.nUsed, n_stale: res.nStale, spread: r1(res.spread), divergence: res.spread >= 4,
+      n_used: res.nUsed, n_stale: res.nStale, easing: res.rows.filter((r) => r.sub != null && r.w > 0 && r.f.kind === "flag" && r.f.flag === "easing").length, spread: r1(res.spread), divergence: res.spread >= 4,
       latest: dated.length ? dated[dated.length - 1] : null, changed: pub.changed, since: prev?.since || today,
       facts: res.rows.sort((a, b) => ((a.state === "stale" || a.state === "replaced") ? 1 : 0) - ((b.state === "stale" || b.state === "replaced") ? 1 : 0) || (b.w - a.w)).map(factRow),
     };

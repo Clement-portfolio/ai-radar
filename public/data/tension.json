@@ -1,6 +1,6 @@
 {
  "v": 1,
- "generated": "2026-12-03T11:07:31.671Z",
+ "generated": "2026-12-03T11:46:37.307Z",
  "today": "2026-12-03",
  "maps": {
   "gap": {
@@ -166,8 +166,42 @@
    "vals": {
     "booked": 8,
     "bottleneck": 7.5,
-    "soldout": 9
+    "soldout": 9,
+    "easing": 5
    }
+  },
+  "kgcost": {
+   "unit": "$ par kilo envoyé en orbite basse (seuil de rentabilité du calcul orbital ≈ 200 $/kg selon Google)",
+   "pts": [
+    [
+     100,
+     2
+    ],
+    [
+     200,
+     3
+    ],
+    [
+     500,
+     5
+    ],
+    [
+     1000,
+     6.5
+    ],
+    [
+     2000,
+     8
+    ],
+    [
+     3600,
+     9
+    ],
+    [
+     5000,
+     9.5
+    ]
+   ]
   }
  },
  "fresh": {
@@ -184,6 +218,7 @@
    "stale": false,
    "n_used": 2,
    "n_stale": 0,
+   "easing": 0,
    "spread": 0.5,
    "divergence": false,
    "latest": "2026-10-27",
@@ -242,6 +277,7 @@
    "stale": false,
    "n_used": 3,
    "n_stale": 0,
+   "easing": 0,
    "spread": 1.6,
    "divergence": false,
    "latest": "2026-10-29",
@@ -314,6 +350,7 @@
    "stale": false,
    "n_used": 2,
    "n_stale": 0,
+   "easing": 0,
    "spread": 0.5,
    "divergence": false,
    "latest": "2026-10-27",
@@ -372,6 +409,7 @@
    "stale": false,
    "n_used": 1,
    "n_stale": 1,
+   "easing": 0,
    "spread": 0,
    "divergence": false,
    "latest": "2026-11-02",
@@ -430,6 +468,7 @@
    "stale": false,
    "n_used": 3,
    "n_stale": 0,
+   "easing": 0,
    "spread": 0.4,
    "divergence": false,
    "latest": "2026-10-15",
@@ -516,6 +555,7 @@
    "stale": false,
    "n_used": 2,
    "n_stale": 0,
+   "easing": 0,
    "spread": 1.1,
    "divergence": false,
    "latest": "2026-10-28",
@@ -574,6 +614,7 @@
    "stale": false,
    "n_used": 2,
    "n_stale": 1,
+   "easing": 0,
    "spread": 0.6,
    "divergence": false,
    "latest": "2026-05-11",
@@ -632,6 +673,7 @@
    "stale": false,
    "n_used": 2,
    "n_stale": 0,
+   "easing": 0,
    "spread": 1,
    "divergence": false,
    "latest": "2026-10-14",
@@ -676,6 +718,7 @@
    "stale": false,
    "n_used": 2,
    "n_stale": 0,
+   "easing": 0,
    "spread": 0.5,
    "divergence": false,
    "latest": "2026-10-15",
@@ -720,6 +763,7 @@
    "stale": false,
    "n_used": 2,
    "n_stale": 0,
+   "easing": 0,
    "spread": 1.6,
    "divergence": false,
    "latest": "2026-11-12",
@@ -753,6 +797,180 @@
      "sub": 6.5,
      "w": 1,
      "age": 36
+    }
+   ]
+  },
+  "olnc": {
+   "t": 7,
+   "target": 7,
+   "raw": 7.5,
+   "conf": "faible",
+   "stale": false,
+   "n_used": 4,
+   "n_stale": 0,
+   "easing": 1,
+   "spread": 4,
+   "divergence": true,
+   "latest": "2026-11-14",
+   "changed": "2026-12-03",
+   "since": "2026-12-03",
+   "facts": [
+    {
+     "id": "lnc-f9-futurum",
+     "v": "≈ 3 600 $/kg",
+     "l": "coût d'envoi d'un kilo en orbite sur un Falcon 9 réutilisable, aujourd'hui — sous-note 9/10, poids 100 %",
+     "l_en": "cost of sending one kilo to orbit on a reusable Falcon 9, today — sub-score 9/10, weight 100%",
+     "as_of": "25 sept. 2026",
+     "as_of_en": "25 Sep 2026",
+     "src": "Futurum Group (d'après le papier de Google)",
+     "u": "https://futurumgroup.com/?p=95983",
+     "state": "used",
+     "sub": 9,
+     "w": 1,
+     "age": 69
+    },
+    {
+     "id": "lnc-google-threshold",
+     "v": "≈ 200 $/kg",
+     "l": "seuil de rentabilité : sous ≈ 200 $/kg (visé pour le milieu des années 2030), l'énergie d'un satellite deviendrait comparable à celle d'un datacenter au sol — contexte, hors calcul",
+     "l_en": "break-even: below about $200/kg (targeted for the mid-2030s), a satellite's energy cost would become comparable to a ground data center's — context, not in the score",
+     "as_of": "25 sept. 2026",
+     "as_of_en": "25 Sep 2026",
+     "src": "Google Research (Suncatcher)",
+     "u": "https://research.google/blog/exploring-a-space-based-scalable-ai-infrastructure-system-design/",
+     "state": "note",
+     "sub": null,
+     "w": 1,
+     "age": 69
+    },
+    {
+     "id": "lnc-cadence",
+     "v": "≈ 180 lancements/an",
+     "l": "atteindre ce seuil demanderait de l'ordre de 180 lancements Starship par an : la cadence reste le verrou — contexte, hors calcul",
+     "l_en": "reaching that threshold would take on the order of 180 Starship launches a year: cadence remains the bottleneck — context, not in the score",
+     "as_of": "25 sept. 2026",
+     "as_of_en": "25 Sep 2026",
+     "src": "Futurum Group",
+     "u": "https://futurumgroup.com/?p=95983",
+     "state": "note",
+     "sub": null,
+     "w": 1,
+     "age": 69
+    },
+    {
+     "id": "lnc-f9-satnews",
+     "v": "≈ 2 700 $/kg",
+     "l": "autre calcul du coût d'envoi sur Falcon 9, selon la façon de compter — sous-note 8,4/10, poids 86 %",
+     "l_en": "alternative estimate of Falcon 9 launch cost per kilo, depending on how it is counted — sub-score 8.4/10, weight 86%",
+     "as_of": "10 août 2026",
+     "as_of_en": "10 Aug 2026",
+     "src": "SatNews",
+     "u": "https://satnews.com/2026/08/10/projected-starship-cost-collapse-redefines-low-earth-orbit-infrastructure-economics/",
+     "state": "decayed",
+     "sub": 8.4,
+     "w": 0.86,
+     "age": 115
+    },
+    {
+     "id": "lnc-starship-catch",
+     "v": "1er rattrapage du vaisseau",
+     "l": "Starship : l'étage supérieur rattrapé par la tour au retour d'orbite, après trois rattrapages de booster réussis (le booster de ce vol a été perdu) — sous-note 5/10, poids 80 %",
+     "l_en": "Starship: upper stage caught by the tower on return from orbit, after three successful booster catches (this flight's booster was lost) — sub-score 5/10, weight 80%",
+     "as_of": "14 nov. 2026",
+     "as_of_en": "14 Nov 2026",
+     "src": "NPR",
+     "u": "https://www.stlpr.org/npr/2026-11-14/spacex-successfully-catches-starship-and-makes-history",
+     "state": "used",
+     "sub": 5,
+     "w": 0.8,
+     "age": 19
+    },
+    {
+     "id": "lnc-starship-farrar",
+     "v": "≈ 1 000 $/kg",
+     "l": "coût d'un lancement Starship sans réutilisation complète : jusqu'à 100 M$, soit ≈ 1 000 $/kg, selon l'analyste Tim Farrar (estimation, pas un prix) — sous-note 6,5/10, poids 46 %",
+     "l_en": "cost of a Starship launch without full reuse: up to $100M, about $1,000/kg, per analyst Tim Farrar (estimate, not a price) — sub-score 6.5/10, weight 46%",
+     "as_of": "26 mai 2026",
+     "as_of_en": "26 May 2026",
+     "src": "TechCrunch",
+     "u": "https://techcrunch.com/2026/05/26/starships-path-to-reusability-looks-murky-after-spacexs-s-1/",
+     "state": "decayed",
+     "sub": 6.5,
+     "w": 0.46,
+     "age": 191
+    }
+   ]
+  },
+  "osat": {
+   "t": 8,
+   "target": 8,
+   "raw": 7.6,
+   "conf": "faible",
+   "stale": false,
+   "n_used": 3,
+   "n_stale": 0,
+   "easing": 1,
+   "spread": 4,
+   "divergence": true,
+   "latest": "2026-11-25",
+   "changed": "2026-12-03",
+   "since": "2026-12-03",
+   "facts": [
+    {
+     "id": "lnc-f9-futurum",
+     "v": "≈ 3 600 $/kg",
+     "l": "coût d'envoi d'un kilo en orbite sur un Falcon 9 réutilisable, aujourd'hui — sous-note 9/10, poids 100 %",
+     "l_en": "cost of sending one kilo to orbit on a reusable Falcon 9, today — sub-score 9/10, weight 100%",
+     "as_of": "25 sept. 2026",
+     "as_of_en": "25 Sep 2026",
+     "src": "Futurum Group (d'après le papier de Google)",
+     "u": "https://futurumgroup.com/?p=95983",
+     "state": "used",
+     "sub": 9,
+     "w": 1,
+     "age": 69
+    },
+    {
+     "id": "lnc-google-threshold",
+     "v": "≈ 200 $/kg",
+     "l": "seuil de rentabilité : sous ≈ 200 $/kg (visé pour le milieu des années 2030), l'énergie d'un satellite deviendrait comparable à celle d'un datacenter au sol — contexte, hors calcul",
+     "l_en": "break-even: below about $200/kg (targeted for the mid-2030s), a satellite's energy cost would become comparable to a ground data center's — context, not in the score",
+     "as_of": "25 sept. 2026",
+     "as_of_en": "25 Sep 2026",
+     "src": "Google Research (Suncatcher)",
+     "u": "https://research.google/blog/exploring-a-space-based-scalable-ai-infrastructure-system-design/",
+     "state": "note",
+     "sub": null,
+     "w": 1,
+     "age": 69
+    },
+    {
+     "id": "lnc-f9-satnews",
+     "v": "≈ 2 700 $/kg",
+     "l": "autre calcul du coût d'envoi sur Falcon 9, selon la façon de compter — sous-note 8,4/10, poids 86 %",
+     "l_en": "alternative estimate of Falcon 9 launch cost per kilo, depending on how it is counted — sub-score 8.4/10, weight 86%",
+     "as_of": "10 août 2026",
+     "as_of_en": "10 Aug 2026",
+     "src": "SatNews",
+     "u": "https://satnews.com/2026/08/10/projected-starship-cost-collapse-redefines-low-earth-orbit-infrastructure-economics/",
+     "state": "decayed",
+     "sub": 8.4,
+     "w": 0.86,
+     "age": 115
+    },
+    {
+     "id": "lnc-fcc-grant",
+     "v": "autorisation FCC",
+     "l": "première autorisation américaine d'une constellation de datacenters orbitaux (jusqu'à 1 million de satellites SpaceX), accordée en partie et assortie d'échéances jusqu'en 2040 — sous-note 5/10, poids 80 %",
+     "l_en": "first US authorization of an orbital data center constellation (up to 1 million SpaceX satellites), granted in part with deadlines through 2040 — sub-score 5/10, weight 80%",
+     "as_of": "25 nov. 2026",
+     "as_of_en": "25 Nov 2026",
+     "src": "Satellite Today",
+     "u": "https://satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation",
+     "state": "used",
+     "sub": 5,
+     "w": 0.8,
+     "age": 8
     }
    ]
   }

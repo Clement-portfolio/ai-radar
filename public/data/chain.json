@@ -4150,9 +4150,8 @@
    },
    "ten": {
     "t": null,
-    "em": true,
-    "why": "Pas de tension mesurable : aucun datacenter orbital ne vend de calcul à grande échelle, donc il n'y a ni offre ni demande à comparer. Le verrou est le coût de lancement : ≈ 3 600 $/kg aujourd'hui contre ≈ 200 $/kg nécessaires.",
-    "basis": "Couche émergente : l'échelle de tension (écart documenté entre offre et demande) ne s'applique pas encore"
+    "why": "Mesurée sur ce qui freine le satellite : le coût d'envoi (≈ 3 600 $/kg contre ≈ 200 $ nécessaires) et l'autorisation, débloquée le 25 nov. 2026 pour jusqu'à 1 million de satellites SpaceX.",
+    "basis": "Mesurée sur le coût d'envoi en orbite et l'autorisation, pas sur un écart offre-demande"
    },
    "evid": [
     {
@@ -4206,7 +4205,7 @@
     "m": "Nombre de satellites · actifs au 26 nov. 2026, contre demandes déposées à la FCC",
     "items": [
      {
-      "n": "Starlink (en orbite, sans calcul d'IA)",
+      "n": "Starlink",
       "v": 11177
      },
      {
@@ -4214,7 +4213,7 @@
       "v": 6139
      },
      {
-      "n": "Calcul orbital demandé (pas lancé)",
+      "n": "Calcul orbital demandé, pas lancé",
       "v": 1139600
      }
     ],
@@ -4226,30 +4225,39 @@
    },
    "rev": {
     "t": "Coût de lancement vers l'orbite",
-    "u": "dollars par kilo envoyé en orbite (le second point est une cible, pas une mesure)",
+    "u": "dollars par kilo envoyé en orbite basse ; pointillés = estimation ou cible, pas une mesure",
     "pts": [
      {
-      "x": "2026",
+      "x": "Aujourd'hui",
       "v": 3600,
       "l": "≈ 3 600"
      },
      {
-      "x": "≈ 2030",
+      "x": "Starship estimé",
+      "v": 1000,
+      "l": "≈ 1 000",
+      "proj": 1
+     },
+     {
+      "x": "Cible 2030",
       "v": 100,
       "l": "≈ 100",
       "proj": 1
      }
     ],
-    "as_of": "11 févr. 2026 ; 10 août 2026",
-    "src": "TechCrunch ; SatNews",
+    "as_of": "11 févr. 2026 ; 26 mai 2026 ; 10 août 2026",
+    "src": "TechCrunch ; SatNews ; Google Research",
     "url": "https://techcrunch.com/2026/02/11/why-the-economics-of-orbital-ai-are-so-brutal",
-    "note": "Premier point : coût actuel d'un lancement Falcon 9 réutilisable, ≈ 3 600 $/kg (TechCrunch) ; d'autres estimations donnent ≈ 1 500 $/kg (BCG) ou ≈ 2 700 $/kg (SatNews), selon la façon de compter. Second point : cible de ≈ 100 $/kg avec Starship d'ici 2030, selon des projections de banques d'investissement (SatNews, 10 août 2026) et d'analystes (Futurum) ; c'est une projection, pas une mesure, et Starship est toujours en développement. Seuil de rentabilité : ≈ 200 $/kg selon Google (projet Suncatcher), jugé plausible vers le milieu des années 2030. Starcloud dit viser ≈ 500 $/kg pour être compétitif (TechCrunch, 30 mars 2026)."
+    "note": "Aujourd'hui : coût d'un lancement Falcon 9 réutilisable, ≈ 3 600 $/kg (TechCrunch, 11 févr. 2026, confirmé par Futurum en sept. 2026) ; d'autres estimations donnent ≈ 1 500 $/kg (BCG) ou ≈ 2 700 $/kg (SatNews), selon la façon de compter. Starship estimé : jusqu'à 100 M$ par lancement sans réutilisation complète, soit ≈ 1 000 $/kg, selon l'analyste Tim Farrar (TechCrunch, 26 mai 2026) : une estimation, pas un prix. Cible 2030 : ≈ 100 $/kg avec Starship, selon des projections de banques d'investissement (SatNews, 10 août 2026) ; c'est une projection, pas une mesure. Seuil de rentabilité : ≈ 200 $/kg selon Google (projet Suncatcher), jugé plausible vers le milieu des années 2030. Starcloud dit viser ≈ 500 $/kg pour être compétitif (TechCrunch, 30 mars 2026).",
+    "ref": {
+     "v": 200,
+     "l": "Seuil de rentabilité ≈ 200"
+    }
    },
    "ten": {
     "t": null,
-    "em": true,
-    "why": "Pas de tension mesurable : aucun datacenter orbital ne vend de calcul à grande échelle, donc il n'y a ni offre ni demande à comparer. Le verrou est le coût de lancement : ≈ 3 600 $/kg aujourd'hui contre ≈ 200 $/kg nécessaires.",
-    "basis": "Couche émergente : l'échelle de tension (écart documenté entre offre et demande) ne s'applique pas encore"
+    "why": "Élevée mais qui se détend : ≈ 3 600 $ par kilo sur Falcon 9, soit ≈ 18 fois le seuil de ≈ 200 $. SpaceX a rattrapé un étage de Starship au retour d'orbite (14 nov. 2026) : la réutilisation avance.",
+    "basis": "Mesurée sur le coût d'envoi en orbite et l'autorisation, pas sur un écart offre-demande"
    },
    "evid": [
     {
@@ -4365,5 +4373,629 @@
   "modeles": "models",
   "orbite": "osat"
  },
- "rule": "Grille unique et publique (data/tension.json), appliquée à chaque composant : chaque fait daté est converti en sous-note de 1 à 9 (écart offre-demande, délai de livraison, durée déjà vendue, taux d'utilisation, prix), puis les sous-notes sont moyennées avec un poids lié à la fraîcheur (plein poids jusqu'à 90 jours, décroissant ensuite, exclu au-delà de 180 jours). La note ne bouge que d'un point par semaine ; 10 = rupture avérée (livraisons impossibles), jamais déduit."
+ "rule": "Grille unique et publique (data/tension.json), appliquée à chaque composant : chaque fait daté est converti en sous-note de 1 à 9 (écart offre-demande, délai de livraison, durée déjà vendue, taux d'utilisation, prix, coût d'envoi en orbite, ou étape documentée qui détend la contrainte), puis les sous-notes sont moyennées avec un poids lié à la fraîcheur (plein poids jusqu'à 90 jours, décroissant ensuite, exclu au-delà de 180 jours). La note ne bouge que d'un point par semaine ; 10 = rupture avérée (livraisons impossibles), jamais déduit.",
+ "dep": {
+  "smr": {
+   "n": [],
+   "f": [
+    [
+     "power",
+     "Source de courant continue et sans carbone, pas encore en service"
+    ]
+   ]
+  },
+  "gas": {
+   "n": [],
+   "f": [
+    [
+     "power",
+     "Courant produit sur site quand le réseau n'est pas prêt"
+    ]
+   ]
+  },
+  "trf": {
+   "n": [
+    [
+     "Réseau haute tension",
+     "Le courant arrive à très haute tension",
+     1
+    ]
+   ],
+   "f": [
+    [
+     "power",
+     "Abaisse la tension avant l'entrée dans le campus"
+    ]
+   ]
+  },
+  "power": {
+   "n": [
+    [
+     "trf",
+     "Courant du réseau, une fois abaissé"
+    ],
+    [
+     "gas",
+     "Courant produit sur site"
+    ],
+    [
+     "smr",
+     "Courant nucléaire, à venir"
+    ]
+   ],
+   "f": [
+    [
+     "bus",
+     "Amène le courant jusqu'aux racks"
+    ],
+    [
+     "cool",
+     "Alimente aussi les groupes froids"
+    ]
+   ]
+  },
+  "bld": {
+   "n": [
+    [
+     "power",
+     "Tout le bâtiment tire du courant"
+    ],
+    [
+     "cool",
+     "Doit évacuer la chaleur produite"
+    ]
+   ],
+   "f": [
+    [
+     "rack",
+     "Abrite les racks de calcul"
+    ]
+   ]
+  },
+  "bus": {
+   "n": [
+    [
+     "power",
+     "Reçoit le courant du campus"
+    ]
+   ],
+   "f": [
+    [
+     "rack",
+     "Distribue le courant à chaque rack"
+    ],
+    [
+     "pcb",
+     "Jusqu'à la carte et à la puce"
+    ]
+   ]
+  },
+  "cool": {
+   "n": [
+    [
+     "power",
+     "Les groupes froids consomment du courant"
+    ]
+   ],
+   "f": [
+    [
+     "loop",
+     "Envoie l'eau refroidie vers les CDU"
+    ]
+   ]
+  },
+  "loop": {
+   "n": [
+    [
+     "cool",
+     "Reçoit l'eau refroidie"
+    ]
+   ],
+   "f": [
+    [
+     "cold",
+     "Alimente les plaques froides"
+    ]
+   ]
+  },
+  "cold": {
+   "n": [
+    [
+     "loop",
+     "Le liquide arrive par la boucle d'eau"
+    ]
+   ],
+   "f": [
+    [
+     "dies",
+     "Évacue la chaleur des puces"
+    ]
+   ]
+  },
+  "pcb": {
+   "n": [
+    [
+     "bus",
+     "Courant venu du rack"
+    ],
+    [
+     "sub",
+     "Reçoit les contacts du substrat"
+    ]
+   ],
+   "f": [
+    [
+     "dies",
+     "Régule le courant au plus près de la puce"
+    ]
+   ]
+  },
+  "rack": {
+   "n": [
+    [
+     "bus",
+     "Alimentation électrique"
+    ],
+    [
+     "loop",
+     "Refroidissement liquide"
+    ],
+    [
+     "dies",
+     "Serveurs remplis de puces de calcul"
+    ],
+    [
+     "cu",
+     "Câbles courts entre serveurs"
+    ]
+   ],
+   "f": [
+    [
+     "sw",
+     "Reliés entre eux par les commutateurs"
+    ],
+    [
+     "models",
+     "Le calcul fait tourner les modèles"
+    ]
+   ]
+  },
+  "dies": {
+   "n": [
+    [
+     "fab",
+     "Gravées en fonderie avancée"
+    ],
+    [
+     "hbm",
+     "Besoin de mémoire à très haut débit"
+    ],
+    [
+     "ip",
+     "Posées sur l'interposeur"
+    ],
+    [
+     "cold",
+     "Refroidies par la plaque froide"
+    ]
+   ],
+   "f": [
+    [
+     "rack",
+     "Donnent leur puissance aux racks"
+    ],
+    [
+     "models",
+     "Entraînent et exécutent les modèles"
+    ]
+   ]
+  },
+  "fab": {
+   "n": [
+    [
+     "tsmc",
+     "Quasi-monopole des puces IA de pointe"
+    ],
+    [
+     "euv",
+     "Sans EUV, pas de gravure avancée"
+    ]
+   ],
+   "f": [
+    [
+     "dies",
+     "Livre les puces de calcul"
+    ]
+   ]
+  },
+  "euv": {
+   "n": [
+    [
+     "ASML (machines)",
+     "Une seule entreprise fabrique ces machines",
+     1
+    ]
+   ],
+   "f": [
+    [
+     "tsmc",
+     "Condition de la gravure la plus fine"
+    ],
+    [
+     "fnd",
+     "Utilisée aussi par les autres fonderies"
+    ]
+   ]
+  },
+  "tsmc": {
+   "n": [
+    [
+     "euv",
+     "Machines de lithographie EUV"
+    ]
+   ],
+   "f": [
+    [
+     "fab",
+     "Grave la quasi-totalité des puces IA de pointe"
+    ],
+    [
+     "ip",
+     "Fabrique aussi les interposeurs"
+    ]
+   ]
+  },
+  "fnd": {
+   "n": [
+    [
+     "euv",
+     "Machines de lithographie"
+    ]
+   ],
+   "f": [
+    [
+     "fab",
+     "Alternatives à TSMC, surtout pour le moins avancé"
+    ]
+   ]
+  },
+  "hbm": {
+   "n": [
+    [
+     "Usines de DRAM",
+     "SK hynix, Samsung, Micron empilent les puces",
+     1
+    ],
+    [
+     "ip",
+     "Posée sur l'interposeur, à côté du calcul"
+    ]
+   ],
+   "f": [
+    [
+     "dies",
+     "Fournit les données à très haut débit"
+    ]
+   ]
+  },
+  "ip": {
+   "n": [
+    [
+     "tsmc",
+     "Fabriqué par la fonderie de pointe"
+    ]
+   ],
+   "f": [
+    [
+     "dies",
+     "Porte le calcul"
+    ],
+    [
+     "hbm",
+     "Porte les piles de mémoire"
+    ],
+    [
+     "wires",
+     "Contient les pistes puce ↔ mémoire"
+    ]
+   ]
+  },
+  "wires": {
+   "n": [
+    [
+     "ip",
+     "Gravées dans l'interposeur"
+    ]
+   ],
+   "f": [
+    [
+     "dies",
+     "Relient le calcul à la mémoire"
+    ],
+    [
+     "hbm",
+     "Relient chaque pile HBM"
+    ]
+   ]
+  },
+  "sub": {
+   "n": [
+    [
+     "ip",
+     "Reçoit l'interposeur sur ses contacts"
+    ]
+   ],
+   "f": [
+    [
+     "pcb",
+     "Redistribue les contacts vers la carte"
+    ]
+   ]
+  },
+  "las": {
+   "n": [
+    [
+     "Phosphure d'indium",
+     "Matériau rare, peu de producteurs",
+     1
+    ]
+   ],
+   "f": [
+    [
+     "mod",
+     "Source de lumière du module enfichable"
+    ],
+    [
+     "cpo",
+     "Source de lumière des moteurs CPO"
+    ]
+   ]
+  },
+  "mod": {
+   "n": [
+    [
+     "las",
+     "Source de lumière"
+    ]
+   ],
+   "f": [
+    [
+     "fib",
+     "Envoie le signal en lumière"
+    ],
+    [
+     "sw2",
+     "Se branche en face avant du commutateur"
+    ]
+   ]
+  },
+  "cpo": {
+   "n": [
+    [
+     "las",
+     "Source de lumière"
+    ],
+    [
+     "ip",
+     "Posé au bord du package"
+    ]
+   ],
+   "f": [
+    [
+     "fib",
+     "Convertit le signal en lumière au plus près de la puce"
+    ]
+   ]
+  },
+  "fib": {
+   "n": [
+    [
+     "mod",
+     "Reçoit la lumière des modules"
+    ],
+    [
+     "cpo",
+     "Ou des moteurs CPO"
+    ]
+   ],
+   "f": [
+    [
+     "sw",
+     "Relie racks et commutateurs"
+    ],
+    [
+     "fibc",
+     "Part vers l'extérieur du campus"
+    ]
+   ]
+  },
+  "cu": {
+   "n": [
+    [
+     "rack",
+     "Câbles branchés sur les serveurs"
+    ]
+   ],
+   "f": [
+    [
+     "sw2",
+     "Liaisons courtes jusqu'au commutateur"
+    ]
+   ]
+  },
+  "aec": {
+   "n": [
+    [
+     "rack",
+     "Branchés sur les serveurs voisins"
+    ]
+   ],
+   "f": [
+    [
+     "sw2",
+     "Liaisons courtes vers le commutateur"
+    ]
+   ]
+  },
+  "sw2": {
+   "n": [
+    [
+     "aec",
+     "Liaison cuivre"
+    ],
+    [
+     "mod",
+     "Ou liaison fibre"
+    ]
+   ],
+   "f": [
+    [
+     "sw",
+     "Aboutit au commutateur"
+    ]
+   ]
+  },
+  "sw": {
+   "n": [
+    [
+     "sw2",
+     "Reçoit les liaisons"
+    ],
+    [
+     "fib",
+     "Et les fibres"
+    ],
+    [
+     "power",
+     "Les commutateurs consomment du courant"
+    ]
+   ],
+   "f": [
+    [
+     "rack",
+     "Relie les racks en une seule machine"
+    ],
+    [
+     "fibc",
+     "Ouvre vers l'extérieur"
+    ]
+   ]
+  },
+  "fibc": {
+   "n": [
+    [
+     "sw",
+     "Sort du réseau interne"
+    ],
+    [
+     "fib",
+     "Même technologie optique"
+    ]
+   ],
+   "f": [
+    [
+     "models",
+     "Les résultats rejoignent les utilisateurs"
+    ]
+   ]
+  },
+  "models": {
+   "n": [
+    [
+     "rack",
+     "Tournent dans les racks"
+    ],
+    [
+     "dies",
+     "Besoin de puissance de calcul"
+    ],
+    [
+     "hbm",
+     "Et de mémoire"
+    ],
+    [
+     "fibc",
+     "Servis par le réseau"
+    ]
+   ],
+   "f": [
+    [
+     "Utilisateurs et entreprises",
+     "Reçoivent les réponses",
+     1
+    ]
+   ]
+  },
+  "olnc": {
+   "n": [
+    [
+     "Lanceur réutilisable",
+     "Starship, Falcon 9 : le prix du kilo en dépend",
+     1
+    ]
+   ],
+   "f": [
+    [
+     "osat",
+     "Met le satellite en orbite"
+    ]
+   ]
+  },
+  "osat": {
+   "n": [
+    [
+     "olnc",
+     "Doit être lancé"
+    ],
+    [
+     "oen",
+     "Courant solaire et dissipation de la chaleur"
+    ],
+    [
+     "dies",
+     "Embarque des puces d'IA"
+    ]
+   ],
+   "f": [
+    [
+     "olas",
+     "Renvoie les résultats par laser"
+    ],
+    [
+     "models",
+     "Exécute les modèles en orbite"
+    ]
+   ]
+  },
+  "oen": {
+   "n": [
+    [
+     "Soleil",
+     "Presque continu, hors atmosphère",
+     1
+    ]
+   ],
+   "f": [
+    [
+     "osat",
+     "Courant des puces, chaleur évacuée par rayonnement"
+    ]
+   ]
+  },
+  "olas": {
+   "n": [
+    [
+     "osat",
+     "Relie les satellites entre eux"
+    ]
+   ],
+   "f": [
+    [
+     "Stations au sol",
+     "Renvoient les résultats vers la Terre",
+     1
+    ]
+   ]
+  }
+ }
 }

@@ -51,9 +51,13 @@ assert.equal(publish(res(8.2), { t: 8, changed: "2026-11-01" }, T, false).change
 const st = publish(res(null), { t: 8, changed: "2026-11-01" }, T, false); assert.equal(st.t, 8); assert.equal(st.stale, true);
 assert.equal(publish(res(null), null, T, false).t, null);
 
+// coût d'envoi : plus le prix au kilo est haut, plus la note est haute ; une étape qui détend est comptée et signalée
+assert.equal(subScore({ kind: "kgcost", value: 3600 }, M), 9); assert.ok(subScore({ kind: "kgcost", value: 200 }, M) <= 3.01);
+assert.equal(subScore({ kind: "flag", flag: "easing" }, M), 5);
 // calcul complet sur le fichier de faits : chaque composant prioritaire a une note entière entre 1 et 9, des faits sourcés et datés
 const all = computeAll({ doc, prevDoc: null, today: T });
-assert.deepEqual(Object.keys(all).sort(), ["dies", "euv", "fnd", "gas", "hbm", "ip", "opt", "sub", "tsmc", "trf"].sort());
+assert.deepEqual(Object.keys(all).sort(), ["dies", "euv", "fnd", "gas", "hbm", "ip", "olnc", "opt", "osat", "sub", "tsmc", "trf"].sort());
+assert.ok(all.olnc.easing >= 1 && all.osat.easing >= 1 && all.dies.easing === 0, "détente comptée là où un fait la documente");
 for (const [k, o] of Object.entries(all)) {
   assert.ok(Number.isInteger(o.t) && o.t >= 1 && o.t <= 9, k + " : note entière 1 à 9");
   assert.ok(["élevée", "moyenne", "faible"].includes(o.conf), k + " : confiance");
