@@ -11,7 +11,7 @@ export const SOURCES = {
   sec: { nom: "SEC EDGAR", url: "https://www.sec.gov", statut: "domaine_public", exposition: "brut", note: "Œuvre du gouvernement fédéral américain. Un User-Agent identifié est exigé (SEC_USER_AGENT)." },
   federal_register: { nom: "Federal Register", url: "https://www.federalregister.gov", statut: "domaine_public", exposition: "brut", note: "Œuvre du gouvernement fédéral américain." },
   census: { nom: "US Census Bureau", url: "https://www.census.gov", statut: "domaine_public", exposition: "brut", note: "Œuvre du gouvernement fédéral américain." },
-  arxiv: { nom: "arXiv", url: "https://arxiv.org", statut: "libre", exposition: "brut", note: "Métadonnées en CC0 ; les résumés restent la propriété de leurs auteurs. Ne republier que titre, auteurs et lien." },
+  arxiv: { nom: "arXiv", url: "https://arxiv.org", statut: "libre", exposition: "brut", note: "Métadonnées descriptives (titre, résumé, auteurs, catégories) en CC0 selon les conditions de l'API ; le texte intégral des articles reste soumis à la licence choisie par leurs auteurs. Mention demandée : « Thank you to arXiv for use of its open access interoperability »." },
   biorxiv: { nom: "bioRxiv", url: "https://www.biorxiv.org", statut: "a_verifier", exposition: "lien_titre" },
   huggingface: { nom: "Hugging Face", url: "https://huggingface.co", statut: "a_verifier", exposition: "lien_titre" },
   epoch: { nom: "Epoch AI", url: "https://epoch.ai", statut: "attribution", exposition: "brut", note: "Attribution exigée, à confirmer sur les conditions du jeu de données utilisé (confiance moyenne)." },
