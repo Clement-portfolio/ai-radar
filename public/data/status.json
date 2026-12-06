@@ -1,31 +1,31 @@
 {
- "updated_at": "2026-12-06T00:10:54.864Z",
+ "updated_at": "2026-12-06T07:33:55.466Z",
  "mode": "live",
  "last_run": {
-  "started_at": "2026-12-05T23:59:28.977Z",
-  "duration_s": 686,
-  "candidates": 2726,
-  "new_unique": 108,
-  "queued": 180,
+  "started_at": "2026-12-06T07:25:06.966Z",
+  "duration_s": 528,
+  "candidates": 2767,
+  "new_unique": 106,
+  "queued": 120,
   "classified_calls": 3,
   "model": "gemini-3.5-flash-lite",
-  "added": 161,
-  "fallback": 17,
+  "added": 119,
+  "fallback": 0,
   "watch": {
-   "total": 295,
+   "total": 298,
    "counts": {
     "smr": 20,
     "gas": 18,
     "grid": 23,
     "dcbuild": 26,
     "cooling": 20,
-    "elec": 29,
-    "chips": 60,
-    "foundry": 57,
+    "elec": 31,
+    "chips": 59,
+    "foundry": 58,
     "litho": 21,
-    "leadfab": 38,
+    "leadfab": 39,
     "otherfab": 20,
-    "memory": 21,
+    "memory": 22,
     "packaging": 22,
     "substrate": 14,
     "optics": 24,
@@ -35,31 +35,32 @@
     "orbit": 20
    }
   },
-  "rejected": 6,
+  "rejected": 1,
   "total_items": 1500,
   "errors": [],
-  "stories": "82 histoire(s) ; 2 histoire(s) rédigée(s)",
+  "stories": "77 histoire(s) ; 4 histoire(s) rédigée(s)",
   "translate": {
-   "changed": 32,
-   "reason": "32 articles traduits",
-   "left": 10
+   "changed": 59,
+   "reason": "59 articles traduits",
+   "left": 12
   },
   "gnews": {
    "changed": 0,
    "failed": 0,
-   "left": 666,
+   "left": 682,
    "reason": "rien à faire"
   },
   "i18n": {
-   "added": 80,
+   "added": 44,
    "left": 23,
-   "reason": "80 textes traduits"
+   "reason": "44 textes traduits"
   },
   "focus": {
    "regenerated": true,
    "reason": "briefing régénéré",
    "diag": [
-    "histoire 3 : titre déjà publié (« Le PDG de Nvidia Jensen Huang entame une série d'a »)",
+    "histoire 1 : titre déjà publié (« Donald Trump aurait exigé 50 % des revenus des ven »)",
+    "histoire 3 : puce retirée (aucun fait nouveau)",
     "histoire 4 : puce retirée (aucun fait nouveau)"
    ]
   },
@@ -69,17 +70,17 @@
    "results": "0 communiqué(s) ajouté(s)"
   },
   "sec": {
-   "refreshed": false,
-   "ok": 0,
-   "skipped": 5,
+   "refreshed": true,
+   "ok": 5,
+   "skipped": 0,
    "ko": []
   },
   "acteurs": {
    "n": 48,
    "sec": {
-    "refreshed": true,
-    "ok": 33,
-    "skipped": 0,
+    "refreshed": false,
+    "ok": 0,
+    "skipped": 33,
     "ko": [
      "GlobalFoundries : aucune donnée XBRL exploitable",
      "Anthropic : aucune donnée XBRL exploitable"
@@ -87,7 +88,7 @@
    }
   },
   "voix": {
-   "added": 72,
+   "added": 71,
    "failed": 0,
    "total": 550,
    "reason": "",
@@ -113,25 +114,25 @@
    "stale": []
   },
   "shares": {
-   "refreshed": false,
+   "refreshed": true,
    "charts": {
-    "hbm": "ignoré (lu récemment)",
-    "foundry": "ignoré (lu récemment)"
+    "hbm": "ok : T2 2026",
+    "foundry": "pas de nouvelle publication"
    }
   },
   "evolution": {
-   "refreshed": false,
+   "refreshed": true,
    "tasks": {
-    "ownersShare": "déjà à jour",
-    "owners": "déjà à jour",
-    "designers": "déjà à jour",
-    "sales": "déjà à jour",
-    "capex": "déjà à jour",
-    "hbm": "déjà à jour",
-    "train": "déjà à jour",
-    "eci_gap": "déjà à jour",
-    "price_perf": "déjà à jour",
-    "btos": "déjà à jour"
+    "ownersShare": "ok",
+    "owners": "ok",
+    "designers": "ok",
+    "sales": "ok",
+    "capex": "ok",
+    "hbm": "ok",
+    "train": "ok",
+    "eci_gap": "ok",
+    "price_perf": "ok",
+    "btos": "ok"
    }
   },
   "gemini": [
@@ -142,12 +143,12 @@
   "yield": [
    {
     "name": "googlenews · US",
-    "k": 12771,
+    "k": 12838,
     "r": 6
    },
    {
     "name": "OpenAI",
-    "k": 370,
+    "k": 371,
     "r": 0
    },
    {
@@ -157,7 +158,7 @@
    },
    {
     "name": "googlenews · SA",
-    "k": 260,
+    "k": 264,
     "r": 2
    },
    {
@@ -167,12 +168,12 @@
    },
    {
     "name": "googlenews · GB",
-    "k": 234,
+    "k": 237,
     "r": 7
    },
    {
     "name": "arxiv",
-    "k": 236,
+    "k": 244,
     "r": 0
    },
    {
@@ -182,12 +183,12 @@
    },
    {
     "name": "Hugging Face blog",
-    "k": 180,
+    "k": 181,
     "r": 0
    },
    {
     "name": "googlenews · SG",
-    "k": 166,
+    "k": 168,
     "r": 2
    },
    {
@@ -198,16 +199,16 @@
    {
     "name": "edgar",
     "k": 127,
-    "r": 6
+    "r": 7
    },
    {
     "name": "CNBC Tech",
-    "k": 127,
+    "k": 128,
     "r": 0
    },
    {
     "name": "TechCrunch IA",
-    "k": 124,
+    "k": 125,
     "r": 3
    },
    {
@@ -217,7 +218,7 @@
    },
    {
     "name": "AWS Machine Learning",
-    "k": 121,
+    "k": 122,
     "r": 1
    },
    {
@@ -241,14 +242,14 @@
     "r": 4
    },
    {
+    "name": "newsdata · IN",
+    "k": 91,
+    "r": 2
+   },
+   {
     "name": "Wired IA",
     "k": 86,
     "r": 6
-   },
-   {
-    "name": "newsdata · IN",
-    "k": 90,
-    "r": 2
    },
    {
     "name": "newsdata · SG",
@@ -257,17 +258,17 @@
    },
    {
     "name": "newsdata · AE",
-    "k": 89,
+    "k": 90,
     "r": 0
    },
    {
     "name": "googlenews · IN",
-    "k": 84,
+    "k": 86,
     "r": 0
    },
    {
     "name": "googlenews · JP",
-    "k": 80,
+    "k": 81,
     "r": 3
    },
    {
@@ -302,12 +303,17 @@
    },
    {
     "name": "The National",
-    "k": 58,
+    "k": 60,
     "r": 9
    },
    {
     "name": "Nikkei Asia",
     "k": 66,
+    "r": 1
+   },
+   {
+    "name": "googlenews · DE",
+    "k": 61,
     "r": 1
    },
    {
@@ -321,27 +327,28 @@
     "r": 0
    },
    {
-    "name": "googlenews · DE",
-    "k": 60,
-    "r": 1
-   },
-   {
     "name": "newsdata · TW",
     "k": 61,
     "r": 0
    },
    {
+    "name": "googlenews · KR",
+    "k": 55,
+    "r": 4
+   },
+   {
     "name": "Arab News",
     "k": 45,
     "r": 13
-   },
-   {
-    "name": "googlenews · KR",
-    "k": 54,
-    "r": 4
    }
   ],
   "rejected_samples": [
+   {
+    "ti": "Amazon files 8-K — FORM 8-K",
+    "s": "SEC EDGAR (Amazon)",
+    "r": "Dépôt réglementaire sans information IA spécifique.",
+    "d": "2026-12-06"
+   },
    {
     "ti": "Isack Hadjar credits mid-season break for maiden pole in Abu Dhabi",
     "s": "Arab News",
@@ -515,20 +522,20 @@
     "s": "Semiconductor Engineering",
     "r": "Sécurité des réseaux automobiles sans rapport avec l'IA",
     "d": "2026-12-03"
-   },
-   {
-    "ti": "Engineering The Software-Defined Vehicle (SDV) From Silicon to Systems",
-    "s": "Semiconductor Engineering",
-    "r": "Ingénierie automobile générale sans lien direct avec l'IA",
-    "d": "2026-12-03"
    }
   ],
   "sources": [
    {
-    "name": "OpenAI",
+    "name": "NVIDIA blog",
     "kind": "rss",
     "ok": true,
-    "n": 25
+    "n": 18
+   },
+   {
+    "name": "AWS Machine Learning",
+    "kind": "rss",
+    "ok": true,
+    "n": 20
    },
    {
     "name": "Google DeepMind",
@@ -537,22 +544,10 @@
     "n": 25
    },
    {
-    "name": "NVIDIA blog",
-    "kind": "rss",
-    "ok": true,
-    "n": 18
-   },
-   {
     "name": "Hugging Face blog",
     "kind": "rss",
     "ok": true,
     "n": 25
-   },
-   {
-    "name": "AWS Machine Learning",
-    "kind": "rss",
-    "ok": true,
-    "n": 20
    },
    {
     "name": "TechCrunch IA",
@@ -573,10 +568,10 @@
     "n": 20
    },
    {
-    "name": "Google AI",
+    "name": "OpenAI",
     "kind": "rss",
     "ok": true,
-    "n": 20
+    "n": 25
    },
    {
     "name": "MIT Technology Review IA",
@@ -585,13 +580,19 @@
     "n": 10
    },
    {
+    "name": "Google AI",
+    "kind": "rss",
+    "ok": true,
+    "n": 20
+   },
+   {
     "name": "Wired IA",
     "kind": "rss",
     "ok": true,
     "n": 10
    },
    {
-    "name": "CNBC Tech",
+    "name": "Tom's Hardware",
     "kind": "rss",
     "ok": true,
     "n": 25
@@ -609,7 +610,7 @@
     "n": 10
    },
    {
-    "name": "Tom's Hardware",
+    "name": "CNBC Tech",
     "kind": "rss",
     "ok": true,
     "n": 25
@@ -619,12 +620,6 @@
     "kind": "rss",
     "ok": true,
     "n": 10
-   },
-   {
-    "name": "The Next Platform",
-    "kind": "rss",
-    "ok": true,
-    "n": 25
    },
    {
     "name": "The Register IA",
@@ -639,16 +634,16 @@
     "n": 20
    },
    {
+    "name": "The Next Platform",
+    "kind": "rss",
+    "ok": true,
+    "n": 25
+   },
+   {
     "name": "Sifted",
     "kind": "rss",
     "ok": true,
     "n": 24
-   },
-   {
-    "name": "SCMP Tech",
-    "kind": "rss",
-    "ok": true,
-    "n": 25
    },
    {
     "name": "Euractiv",
@@ -657,10 +652,16 @@
     "n": 25
    },
    {
-    "name": "Semiconductor Engineering",
+    "name": "SemiAnalysis",
     "kind": "rss",
     "ok": true,
-    "n": 10
+    "n": 20
+   },
+   {
+    "name": "Import AI",
+    "kind": "rss",
+    "ok": true,
+    "n": 20
    },
    {
     "name": "Interconnects",
@@ -669,17 +670,16 @@
     "n": 20
    },
    {
-    "name": "VentureBeat IA",
-    "kind": "rss",
-    "ok": false,
-    "n": 0,
-    "err": "HTTP 429"
-   },
-   {
     "name": "ChinaTalk",
     "kind": "rss",
     "ok": true,
     "n": 20
+   },
+   {
+    "name": "SCMP Tech",
+    "kind": "rss",
+    "ok": true,
+    "n": 25
    },
    {
     "name": "Microsoft News (IA)",
@@ -700,17 +700,16 @@
     "n": 10
    },
    {
-    "name": "Mistral AI",
+    "name": "The National",
     "kind": "rss",
     "ok": true,
     "n": 25
    },
    {
-    "name": "TechNode",
+    "name": "Mistral AI",
     "kind": "rss",
-    "ok": false,
-    "n": 0,
-    "err": "HTTP 403"
+    "ok": true,
+    "n": 25
    },
    {
     "name": "Arab News",
@@ -725,43 +724,29 @@
     "n": 25
    },
    {
-    "name": "The National",
-    "kind": "rss",
-    "ok": true,
-    "n": 25
-   },
-   {
     "name": "Digitimes",
     "kind": "rss",
     "ok": true,
     "n": 25
    },
    {
-    "name": "Rest of World",
+    "name": "Semiconductor Engineering",
+    "kind": "rss",
+    "ok": true,
+    "n": 10
+   },
+   {
+    "name": "VentureBeat IA",
     "kind": "rss",
     "ok": false,
     "n": 0,
-    "err": "HTTP 403"
+    "err": "HTTP 429"
    },
    {
     "name": "IEEE Spectrum",
     "kind": "rss",
     "ok": true,
     "n": 25
-   },
-   {
-    "name": "SemiAnalysis",
-    "kind": "rss",
-    "ok": false,
-    "n": 0,
-    "err": "HTTP 403"
-   },
-   {
-    "name": "Import AI",
-    "kind": "rss",
-    "ok": false,
-    "n": 0,
-    "err": "HTTP 403"
    },
    {
     "name": "ZDNet IA",
@@ -776,10 +761,24 @@
     "n": 6
    },
    {
+    "name": "TechNode",
+    "kind": "rss",
+    "ok": false,
+    "n": 0,
+    "err": "HTTP 403"
+   },
+   {
     "name": "Data Center Knowledge",
     "kind": "rss",
     "ok": true,
     "n": 25
+   },
+   {
+    "name": "Rest of World",
+    "kind": "rss",
+    "ok": false,
+    "n": 0,
+    "err": "HTTP 403"
    },
    {
     "name": "TrendForce",
@@ -794,13 +793,13 @@
     "n": 12
    },
    {
-    "name": "Google News États-Unis · AI chips Nvidia data center",
+    "name": "Google News États-Unis · AI data center electricity power",
     "kind": "googlenews",
     "ok": true,
     "n": 12
    },
    {
-    "name": "Google News États-Unis · AI data center electricity power",
+    "name": "Google News États-Unis · AI chips Nvidia data center",
     "kind": "googlenews",
     "ok": true,
     "n": 12
@@ -842,13 +841,13 @@
     "n": 12
    },
    {
-    "name": "Google News États-Unis · White House AI policy",
+    "name": "Google News États-Unis · Jensen Huang Trump",
     "kind": "googlenews",
     "ok": true,
     "n": 12
    },
    {
-    "name": "Google News États-Unis · Jensen Huang Trump",
+    "name": "Google News États-Unis · White House AI policy",
     "kind": "googlenews",
     "ok": true,
     "n": 12
@@ -878,19 +877,25 @@
     "n": 12
    },
    {
-    "name": "Google News Royaume-Uni · OpenAI Anthropic Google Gemini",
-    "kind": "googlenews",
-    "ok": true,
-    "n": 12
-   },
-   {
     "name": "Google News Royaume-Uni · artificial intelligence",
     "kind": "googlenews",
     "ok": true,
     "n": 12
    },
    {
+    "name": "Google News Royaume-Uni · OpenAI Anthropic Google Gemini",
+    "kind": "googlenews",
+    "ok": true,
+    "n": 12
+   },
+   {
     "name": "Google News Royaume-Uni · AI data center electricity power",
+    "kind": "googlenews",
+    "ok": true,
+    "n": 12
+   },
+   {
+    "name": "Google News Royaume-Uni · Trump AI chips Nvidia China",
     "kind": "googlenews",
     "ok": true,
     "n": 12
@@ -908,16 +913,10 @@
     "n": 12
    },
    {
-    "name": "Google News Royaume-Uni · Trump AI chips Nvidia China",
-    "kind": "googlenews",
-    "ok": true,
-    "n": 12
-   },
-   {
     "name": "Google News France · IA puces datacenter",
     "kind": "googlenews",
     "ok": true,
-    "n": 10
+    "n": 9
    },
    {
     "name": "Google News France · intelligence artificielle",
@@ -927,6 +926,12 @@
    },
    {
     "name": "Google News Allemagne · künstliche Intelligenz",
+    "kind": "googlenews",
+    "ok": true,
+    "n": 12
+   },
+   {
+    "name": "Google News Émirats · artificial intelligence",
     "kind": "googlenews",
     "ok": true,
     "n": 12
@@ -944,13 +949,7 @@
     "n": 12
    },
    {
-    "name": "Google News Émirats · artificial intelligence",
-    "kind": "googlenews",
-    "ok": true,
-    "n": 12
-   },
-   {
-    "name": "Google News Arabie saoudite · الذكاء الاصطناعي",
+    "name": "Google News Taïwan · 人工智慧 晶片",
     "kind": "googlenews",
     "ok": true,
     "n": 12
@@ -962,7 +961,7 @@
     "n": 12
    },
    {
-    "name": "Google News Taïwan · 人工智慧 晶片",
+    "name": "Google News Arabie saoudite · الذكاء الاصطناعي",
     "kind": "googlenews",
     "ok": true,
     "n": 12
@@ -980,13 +979,13 @@
     "n": 12
    },
    {
-    "name": "Google News Inde · artificial intelligence",
+    "name": "Google News Inde · OpenAI Anthropic Google Gemini",
     "kind": "googlenews",
     "ok": true,
     "n": 12
    },
    {
-    "name": "Google News Inde · OpenAI Anthropic Google Gemini",
+    "name": "Google News Inde · artificial intelligence",
     "kind": "googlenews",
     "ok": true,
     "n": 12
@@ -998,13 +997,13 @@
     "n": 12
    },
    {
-    "name": "Google News Singapour · OpenAI Anthropic Google Gemini",
+    "name": "Google News Singapour · AI chips Nvidia data center",
     "kind": "googlenews",
     "ok": true,
     "n": 12
    },
    {
-    "name": "Google News Singapour · AI chips Nvidia data center",
+    "name": "Google News Singapour · OpenAI Anthropic Google Gemini",
     "kind": "googlenews",
     "ok": true,
     "n": 12
@@ -1016,13 +1015,13 @@
     "n": 25
    },
    {
-    "name": "Watchlist gas · \"GE Vernova\" OR \"Siemens Energy\" OR \"Mitsubishi ",
+    "name": "Watchlist smr · small modular reactor data center",
     "kind": "watchlist",
     "ok": true,
     "n": 30
    },
    {
-    "name": "Watchlist smr · small modular reactor data center",
+    "name": "Watchlist gas · \"GE Vernova\" OR \"Siemens Energy\" OR \"Mitsubishi ",
     "kind": "watchlist",
     "ok": true,
     "n": 30
@@ -1037,16 +1036,16 @@
     "name": "Watchlist gas · gas turbine shortage backlog",
     "kind": "watchlist",
     "ok": true,
-    "n": 5
+    "n": 4
    },
    {
-    "name": "Watchlist grid · \"Hitachi Energy\" OR \"Siemens Energy\" OR \"Hyundai",
+    "name": "Watchlist gas · \"Bloom Energy\" OR Caterpillar OR Wärtsilä on-sit",
     "kind": "watchlist",
     "ok": true,
     "n": 30
    },
    {
-    "name": "Watchlist gas · \"Bloom Energy\" OR Caterpillar OR Wärtsilä on-sit",
+    "name": "Watchlist grid · \"Hitachi Energy\" OR \"Siemens Energy\" OR \"Hyundai",
     "kind": "watchlist",
     "ok": true,
     "n": 30
@@ -1064,6 +1063,12 @@
     "n": 25
    },
    {
+    "name": "Watchlist dcbuild · Stargate OR Humain OR G42 OR Khazna data center ",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 20
+   },
+   {
     "name": "Watchlist dcbuild · CoreWeave OR Nebius OR IREN OR Nscale OR Crusoe ",
     "kind": "watchlist",
     "ok": true,
@@ -1074,12 +1079,6 @@
     "kind": "watchlist",
     "ok": true,
     "n": 30
-   },
-   {
-    "name": "Watchlist dcbuild · Stargate OR Humain OR G42 OR Khazna data center ",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 19
    },
    {
     "name": "Watchlist cooling · Vertiv OR nVent OR CoolIT OR LiquidStack OR Acce",
@@ -1106,16 +1105,16 @@
     "n": 10
    },
    {
-    "name": "Watchlist elec · solid-state transformer data center",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 17
-   },
-   {
     "name": "Watchlist elec · \"Delta Electronics\" OR Legrand OR \"Monolithic Po",
     "kind": "watchlist",
     "ok": true,
     "n": 30
+   },
+   {
+    "name": "Watchlist elec · solid-state transformer data center",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 17
    },
    {
     "name": "Watchlist chips · Nvidia OR AMD OR Broadcom OR Marvell AI accelera",
@@ -1130,12 +1129,6 @@
     "n": 30
    },
    {
-    "name": "Watchlist foundry · TSMC OR \"Samsung Foundry\" OR \"Intel Foundry\" OR ",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 19
-   },
-   {
     "name": "Watchlist chips · Huawei Ascend OR Cambricon OR \"Moore Threads\" OR",
     "kind": "watchlist",
     "ok": true,
@@ -1146,6 +1139,12 @@
     "kind": "watchlist",
     "ok": true,
     "n": 30
+   },
+   {
+    "name": "Watchlist foundry · TSMC OR \"Samsung Foundry\" OR \"Intel Foundry\" OR ",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 20
    },
    {
     "name": "Watchlist foundry · ASML OR \"Applied Materials\" OR \"Lam Research\" OR",
@@ -1166,19 +1165,13 @@
     "n": 10
    },
    {
-    "name": "Watchlist litho · Zeiss SMT OR TRUMPF OR Lasertec OR Canon OR Niko",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 1
-   },
-   {
     "name": "Watchlist foundry · Synopsys OR Cadence OR \"Siemens EDA\" AI chip des",
     "kind": "watchlist",
     "ok": true,
     "n": 30
    },
    {
-    "name": "Watchlist litho · SMEE OR Naura OR SiCarrier OR Xlight lithography",
+    "name": "Watchlist litho · Zeiss SMT OR TRUMPF OR Lasertec OR Canon OR Niko",
     "kind": "watchlist",
     "ok": true,
     "n": 1
@@ -1190,22 +1183,28 @@
     "n": 9
    },
    {
+    "name": "Watchlist litho · SMEE OR Naura OR SiCarrier OR Xlight lithography",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 1
+   },
+   {
     "name": "Watchlist leadfab · Samsung Foundry OR \"Intel Foundry\" OR Rapidus 2n",
     "kind": "watchlist",
     "ok": true,
-    "n": 4
+    "n": 5
    },
    {
     "name": "Watchlist leadfab · TSMC 2nm 3nm production capacity",
     "kind": "watchlist",
     "ok": true,
-    "n": 8
+    "n": 9
    },
    {
     "name": "Watchlist otherfab · SMIC OR \"Hua Hong\" foundry capacity utilization",
     "kind": "watchlist",
     "ok": true,
-    "n": 7
+    "n": 8
    },
    {
     "name": "Watchlist otherfab · mature node foundry China legacy chips",
@@ -1217,16 +1216,10 @@
     "name": "Watchlist otherfab · UMC OR GlobalFoundries OR \"Tower Semiconductor\" ",
     "kind": "watchlist",
     "ok": true,
-    "n": 25
+    "n": 24
    },
    {
     "name": "Watchlist leadfab · TSMC Arizona OR Japan OR Germany fab",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 30
-   },
-   {
-    "name": "Watchlist memory · \"SK hynix\" OR Micron OR \"Samsung\" HBM4",
     "kind": "watchlist",
     "ok": true,
     "n": 30
@@ -1236,6 +1229,18 @@
     "kind": "watchlist",
     "ok": true,
     "n": 4
+   },
+   {
+    "name": "Watchlist memory · \"SK hynix\" OR Micron OR \"Samsung\" HBM4",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 30
+   },
+   {
+    "name": "Watchlist memory · CXMT OR YMTC OR Kioxia OR SanDisk memory",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 30
    },
    {
     "name": "Watchlist memory · DRAM shortage OR supercycle AI memory",
@@ -1250,16 +1255,10 @@
     "n": 18
    },
    {
-    "name": "Watchlist memory · CXMT OR YMTC OR Kioxia OR SanDisk memory",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 30
-   },
-   {
     "name": "Watchlist packaging · hybrid bonding OR \"panel-level packaging\" OR gla",
     "kind": "watchlist",
     "ok": true,
-    "n": 6
+    "n": 7
    },
    {
     "name": "Watchlist packaging · Amkor OR \"ASE Technology\" OR JCET OR Powertech p",
@@ -1277,7 +1276,7 @@
     "name": "Watchlist substrate · glass substrate OR \"glass core\" AI chip Intel OR",
     "kind": "watchlist",
     "ok": true,
-    "n": 8
+    "n": 7
    },
    {
     "name": "Watchlist optics · \"Ayar Labs\" OR Lightmatter OR \"Celestial AI\" OR ",
@@ -1289,7 +1288,7 @@
     "name": "Watchlist substrate · T-glass shortage",
     "kind": "watchlist",
     "ok": true,
-    "n": 0
+    "n": 1
    },
    {
     "name": "Watchlist optics · Coherent OR Lumentum OR Innolight OR Eoptolink O",
@@ -1307,7 +1306,7 @@
     "name": "Watchlist optics · Corning OR Prysmian OR Fujikura OR YOFC optical ",
     "kind": "watchlist",
     "ok": true,
-    "n": 24
+    "n": 22
    },
    {
     "name": "Watchlist copper · Credo OR Amphenol OR \"TE Connectivity\" OR Molex ",
@@ -1319,19 +1318,13 @@
     "name": "Watchlist copper · \"Astera Labs\" OR Marvell OR Semtech retimer OR A",
     "kind": "watchlist",
     "ok": true,
-    "n": 9
+    "n": 8
    },
    {
     "name": "Watchlist network · Ciena OR Nokia OR Infinera data center interconn",
     "kind": "watchlist",
     "ok": true,
     "n": 8
-   },
-   {
-    "name": "Watchlist network · Nvidia Spectrum-X OR InfiniBand OR NVLink OR \"Ul",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 30
    },
    {
     "name": "Watchlist copper · copper demand AI data center",
@@ -1346,19 +1339,25 @@
     "n": 30
    },
    {
+    "name": "Watchlist network · Nvidia Spectrum-X OR InfiniBand OR NVLink OR \"Ul",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 30
+   },
+   {
     "name": "Watchlist models · OpenAI OR Anthropic OR \"Google DeepMind\" OR xAI ",
     "kind": "watchlist",
     "ok": true,
     "n": 30
    },
    {
-    "name": "Watchlist models · DeepSeek OR Qwen OR Moonshot OR Kimi OR Zhipu OR",
+    "name": "Watchlist models · Mistral OR Cohere OR \"Safe Superintelligence\" OR",
     "kind": "watchlist",
     "ok": true,
     "n": 30
    },
    {
-    "name": "Watchlist models · Mistral OR Cohere OR \"Safe Superintelligence\" OR",
+    "name": "Watchlist models · DeepSeek OR Qwen OR Moonshot OR Kimi OR Zhipu OR",
     "kind": "watchlist",
     "ok": true,
     "n": 30
@@ -1399,7 +1398,7 @@
     "kind": "gdelt",
     "ok": false,
     "n": 0,
-    "err": "fetch failed"
+    "err": "HTTP 429"
    },
    {
     "name": "GDELT Chine (zh)",
@@ -1625,5 +1624,5 @@
    }
   ]
  },
- "last_attempt": "2026-12-06T00:10:54.864Z"
+ "last_attempt": "2026-12-06T07:33:55.466Z"
 }
