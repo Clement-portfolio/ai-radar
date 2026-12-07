@@ -1,0 +1,32 @@
+{
+ "v": 1,
+ "note": "Registre des collectes : une entrée par script producteur. Les sources et les onglets de chaque collecte sont DÉDUITS (voir index.mjs) des fichiers produits (collector/manifest.mjs, onglets.json), jamais saisis ici. logique : 1 = automatise ce qui existe, 2 = repère et propose ce qu'il vaut la peine d'ajouter. mode : auto | semi | manuel. etat : actif | a_construire.",
+ "collectes": {
+  "collect":     { "script": "collect.mjs",     "lance_par": "collect.yml", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["feed.json", "sec-acteurs.json", "indicators.json", "status.json", "state.json"], "note": "Lance aussi, dans le même run : sec, segments, chiffres, resultats, acteurs, chainauto, datacenters, evolution, shares, fx, finance, watch, stories, focus, resume, recherche, voix." },
+  "fast":        { "script": "fast.mjs",        "lance_par": "fast-collect.yml", "cadence": "toutes les 5 min", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["fast-feed.json", "fast-translation.json"] },
+  "fast-voix":   { "script": "fast-voix.mjs",   "lance_par": "fast-collect.yml", "cadence": "toutes les 5 min", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["voix-fast.json"] },
+  "recherche":   { "script": "recherche.mjs",   "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["recherche.json"] },
+  "voix":        { "script": "voix.mjs",        "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["voix.json"] },
+  "x":           { "script": "x.mjs",           "lance_par": "x-daily.yml", "cadence": "deux fois par jour", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["x.json"] },
+  "finance":     { "script": "finance.mjs",     "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["finance.json"] },
+  "stories":     { "script": "stories.mjs",     "lance_par": "collect.mjs", "cadence": "toutes les 5 min", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["stories.json"] },
+  "resume":      { "script": "resume.mjs",      "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["resume.json"] },
+  "focus":       { "script": "focus.mjs",       "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["focus.json"] },
+  "watch":       { "script": "watch.mjs",       "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["watch.json"] },
+  "sec":         { "script": "sec.mjs",         "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["sec.json"] },
+  "segments":    { "script": "segments.mjs",    "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["segments.json"] },
+  "chiffres":    { "script": "chiffres.mjs",    "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["chiffres.json"] },
+  "resultats":   { "script": "resultats.mjs",   "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["chiffres-src.json"] },
+  "acteurs":     { "script": "acteurs.mjs",     "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["acteurs.json"] },
+  "datacenters": { "script": "datacenters.mjs", "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["datacenters.json"] },
+  "evolution":   { "script": "evolution.mjs",   "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["series.json"] },
+  "shares":      { "script": "shares.mjs",      "lance_par": "collect.mjs", "cadence": "manuelle", "logique": 1, "mode": "manuel", "etat": "actif", "sorties": ["shares.json"] },
+  "fx":          { "script": "fx.mjs",          "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["fx.json"] },
+  "calendar":    { "script": "calendar.mjs",    "lance_par": "collect.yml", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["outlook.json"] },
+  "tension":     { "script": "modele/tension.mjs", "lance_par": "collect.yml", "cadence": "toutes les 3 h", "logique": 1, "mode": "semi", "etat": "actif", "sorties": ["tension.json", "tension-facts.json", "tension-history.json"], "note": "Lit des faits écrits à la main (tension-facts.json) ; aucune collecte réseau." },
+  "review":      { "script": "review.mjs",      "lance_par": "weekly-review.yml", "cadence": "quotidienne", "logique": 1, "mode": "semi", "etat": "actif", "sorties": ["revue.json", "market.json", "layers.json"], "note": "Applique seules les modifications sûres ; le reste va dans l'issue du lundi." },
+  "manifest":    { "script": "manifest.mjs",    "lance_par": "collect.yml", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": [], "note": "Produit manifest.json, qui décrit les autres fichiers et n'est donc pas inventorié lui-même." },
+  "modele-collecte": { "script": null, "lance_par": null, "cadence": "à définir", "logique": 1, "mode": "auto", "etat": "a_construire", "sorties": [], "note": "Lira les sources « modele » du registre (twse_mops, edinet, eia, semi…) pour alimenter la tension. Aucune n'est collectée avant confirmation de licence." },
+  "decouverte-marche": { "script": null, "lance_par": null, "cadence": "à définir", "logique": 2, "mode": "semi", "etat": "a_construire", "sorties": [], "note": "Repère de nouvelles informations pertinentes pour Marché (calcul, etc.) et les propose ; validation le lundi avant automatisation." }
+ }
+}

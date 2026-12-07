@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { pickDay, dayPlan, buildQuery, collectX, applyRow, pressRelay, silentAccounts, chunkList, X_RULES, matchRelevance, sourceClass, scorePost } from "./x.mjs";
 
-const cfg = JSON.parse(fs.readFileSync(new URL("./x-accounts.json", import.meta.url), "utf8"));
+const cfg = JSON.parse(fs.readFileSync(new URL("./listes/comptes-x.json", import.meta.url), "utf8"));
 const now = Date.parse("2026-11-21T18:00:00Z");
 
 // plan : plafond de 100 posts, requêtes sous la limite de X, rotation de l'étage 2, filtre IA sur le flux

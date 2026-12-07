@@ -211,7 +211,7 @@ export function pickDay(rows, n = X_RULES.perRun) {
 /* ---------- collecte ---------- */
 /**
  * @param {object} o
- *  cfg        contenu de x-accounts.json
+ *  cfg        contenu de listes/comptes-x.json
  *  fetchImpl  fetch
  *  token      Bearer token X
  *  generate   generate(inputs) → tableau ou null ; absent = posts publiés sans tri (étage 1 seulement, « non classé »)
@@ -380,7 +380,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const dir = path.dirname(fileURLToPath(import.meta.url));
   const DATA = process.env.DATA_DIR || path.join(dir, "..", "public", "data");
   const readJ = async (f, d) => { try { return JSON.parse(await fs.readFile(path.join(DATA, f), "utf8")); } catch { return d; } };
-  const cfg = JSON.parse(await fs.readFile(path.join(dir, "x-accounts.json"), "utf8"));
+  const cfg = JSON.parse(await fs.readFile(path.join(dir, "listes", "comptes-x.json"), "utf8"));
   const prev = await readJ("x.json", null);
   const feed = (await readJ("feed.json", { items: [] })).items || [];
   const state = await readJ("state.json", {});

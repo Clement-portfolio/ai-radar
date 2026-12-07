@@ -47,7 +47,7 @@ await fs.rm(path.join(dir, "state.json"), { force: true }); // test hermétique 
 { const fp = path.join(dir, "feed.json"); const fd = JSON.parse(await fs.readFile(fp, "utf8")); fd.items = fd.items.slice(0, 20); await fs.writeFile(fp, JSON.stringify(fd)); } // flux réduit : le plafond de 1 500 articles ne fausse pas le test
 const before = JSON.parse(await fs.readFile(path.join(dir, "feed.json"), "utf8")).items.length;
 const cfgFile = path.join(dir, "src.json");
-const cfg = JSON.parse(await fs.readFile(new URL("./sources.json", import.meta.url), "utf8"));
+const cfg = JSON.parse(await fs.readFile(new URL("./listes/flux-rss.json", import.meta.url), "utf8"));
 cfg.gdelt.queries = cfg.gdelt.queries.slice(0, 1); cfg.newsdata.countries = ["ae"]; cfg.hackernews.queries = ["AI"]; cfg.edgar.companies = cfg.edgar.companies.slice(0, 1);
 cfg.googleNews.editions = cfg.googleNews.editions.slice(0, 1); cfg.googleNews.queries = ["artificial intelligence"]; delete cfg.googleNews.editions[0].queries;
 await fs.writeFile(cfgFile, JSON.stringify(cfg));

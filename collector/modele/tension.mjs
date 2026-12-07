@@ -1,5 +1,5 @@
 // Notation de la tension /10 de chaque composant prioritaire.
-// Entrée : data/tension-facts.json (faits datés et sourcés, grille de conversion). Sortie : data/tension.json + data/tension-history.json.
+// Entrée : public/data/tension-facts.json (faits datés et sourcés, grille de conversion). Sortie : data/tension.json + data/tension-history.json.
 // Même grille pour tous, publiée dans la sortie ; aucun appel réseau. Le calcul est rejoué à chaque collecte : les faits vieillissent seuls.
 import fs from "node:fs/promises"; import path from "node:path"; import { fileURLToPath } from "node:url";
 
@@ -134,6 +134,6 @@ export async function main({ dir, today = new Date().toISOString().slice(0, 10),
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "public", "data");
+  const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "public", "data");
   await main({ dir, today: process.env.TENSION_TODAY });
 }

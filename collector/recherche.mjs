@@ -194,7 +194,7 @@ export function applyRow(r, inp) {
 /* ---------- collecte ---------- */
 /**
  * @param {object} o
- *  sources   liste de sources (recherche-sources.json)
+ *  sources   liste de sources (listes/recherche-sources.json)
  *  http      http(url, {json, retries}) → texte ou JSON
  *  generate  generate(inputs) → tableau (ou null) ; absent = classement de secours
  *  prev      document précédent

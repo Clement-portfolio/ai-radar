@@ -465,7 +465,7 @@ export async function run(opts = {}) {
   const fetchImpl = opts.fetchImpl || fetch;
   const log = opts.log || ((m) => console.log(m));
   const dataDir = opts.dataDir || path.join(HERE, "..", "public", "data");
-  const cfg = JSON.parse(await fs.readFile(opts.sourcesFile || path.join(HERE, "sources.json"), "utf8"));
+  const cfg = JSON.parse(await fs.readFile(opts.sourcesFile || path.join(HERE, "listes", "flux-rss.json"), "utf8"));
   const nowMs = opts.now || Date.now();
   const started = Date.now();
   const http = makeHttp(fetchImpl);
@@ -703,7 +703,7 @@ export async function run(opts = {}) {
   catch (e) { seg.reason = String(e.message || e).slice(0, 120); }
   log("Revenus par activité : " + seg.reason);
   // Taux de change du jour de clôture des revenus en devise locale ; ne bloque jamais la collecte
-  const revEd = JSON.parse(await fs.readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "revenus-editorial.json"), "utf8"));
+  const revEd = JSON.parse(await fs.readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "listes", "revenus-editorial.json"), "utf8"));
   const fxPrev = await readJson("fx.json", null);
   let fxRes = { doc: fxPrev, reason: "erreur" };
   try {
@@ -711,7 +711,7 @@ export async function run(opts = {}) {
     fxRes = await collectFx({ http, dates: ends, prev: fxPrev, log });
   } catch (e) { fxRes.reason = String(e.message || e).slice(0, 120); }
   log("Taux de change : " + fxRes.reason);
-  try { if (chainRes.chain) acteurs = buildActeurs({ chain: chainRes.chain, feed: { items: keep }, sec: secAct.doc, segments: seg.doc, releases: (resSrc.doc && resSrc.doc.items) || [], fiches: JSON.parse(await fs.readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "acteurs-fiches.json"), "utf8")).actors, revenus: revEd, fx: fxRes.doc, now: nowMs }); }
+  try { if (chainRes.chain) acteurs = buildActeurs({ chain: chainRes.chain, feed: { items: keep }, sec: secAct.doc, segments: seg.doc, releases: (resSrc.doc && resSrc.doc.items) || [], fiches: JSON.parse(await fs.readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "listes", "acteurs-fiches.json"), "utf8")).actors, revenus: revEd, fx: fxRes.doc, now: nowMs }); }
   catch (e) { log("Fiches acteurs : " + String(e.message || e).slice(0, 120)); }
   log(`Fiches acteurs : ${acteurs ? acteurs.actors.length : 0} fiche(s)`);
   // Voix : ce que disent les dirigeants (presse et vidéos), titres traduits ; ne bloque jamais la collecte
@@ -752,7 +752,7 @@ export async function run(opts = {}) {
   const rechPrev = await readJson("recherche.json", null);
   let rech = { doc: rechPrev, summary: { total: 0, added: 0, reason: "erreur" } };
   try {
-    const rsrc = opts.rechercheSources || JSON.parse(await fs.readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "recherche-sources.json"), "utf8")).sources;
+    const rsrc = opts.rechercheSources || JSON.parse(await fs.readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "listes", "recherche-sources.json"), "utf8")).sources;
     rech = await collectRecherche({ sources: rsrc, http: (u, o = {}) => http(u, { ...o, retries: 0 }), generate: mkGen(RECH_SYSTEM, RECH_SCHEMA), translate: mkGen(VOIX_SYSTEM, VOIX_SCHEMA), prev: rechPrev, now: nowMs, log, batch: +env.RECH_BATCH || 20, rounds: +env.RECH_ROUNDS || 2, ...(opts.sleep ? { sleep: opts.sleep } : {}) });
     await resolveGoogleLinks({ items: rech.doc.items, fetchImpl, max: +env.GNEWS_MAX || 0, log });
   } catch (e) { rech.summary.reason = String(e.message || e).slice(0, 120); }
@@ -762,7 +762,7 @@ export async function run(opts = {}) {
   const dcPrev = await readJson("datacenters.json", null);
   let dcRes = { doc: null, summary: { reason: "erreur" } };
   try {
-    const seed = JSON.parse(await fs.readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "geo-seed.json"), "utf8"));
+    const seed = JSON.parse(await fs.readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "listes", "geo-seed.json"), "utf8"));
     dcRes = await collectDatacenters({ fetchImpl, prev: dcPrev, seed, now: nowMs, log, ...(opts.sleep ? { sleep: opts.sleep } : {}) });
   } catch (e) { dcRes.summary.reason = String(e.message || e).slice(0, 120); }
   log(`Datacenters : ${dcRes.doc ? dcRes.summary.sites + " site(s) localisé(s), " + dcRes.summary.unplaced + " sans coordonnées" : "carte précédente gardée — " + dcRes.summary.reason}`);

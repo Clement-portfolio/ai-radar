@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { interp, subScore, freshWeight, scoreKey, publish, computeAll, updateHistory, dayNum, frDate } from "./tension.mjs";
 import fs from "node:fs";
 
-const doc = JSON.parse(fs.readFileSync(new URL("../public/data/tension-facts.json", import.meta.url), "utf8"));
+const doc = JSON.parse(fs.readFileSync(new URL("../../public/data/tension-facts.json", import.meta.url), "utf8"));
 const M = doc.maps, FR = doc.fresh;
 
 // grille de conversion : points d'ancrage et bornes
