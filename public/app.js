@@ -137,11 +137,24 @@ function rUne(){
   var el=$("v-une"),byId={};
   S.feed.forEach(function(x){byId[x.id]=x});
   var u=S.status&&S.status.updated_at,en=isEn();
-  var F=S.focus,st=((F&&F.stories)||[]).map(function(s){
+  var F=S.focus,st=((F&&F.stories)||[]).filter(function(s){
+    /* un briefing de plus de 48 h n'est plus « du jour » : les places libres sont comblées par les articles les plus importants du fil */
+    var t=Date.parse(s.ts);return !isFinite(t)||Date.now()-t<48*36e5;
+  }).map(function(s){
     var arts=(s.ids||[]).map(function(id){return byId[id]}).filter(Boolean);
     return arts.length?{s:s,arts:arts}:null;
   }).filter(Boolean).slice(0,3);
-  if(!st.length)st=S.feed.filter(function(x){return!x.pending}).slice().sort(function(a,b){return (b.importance-a.importance)||b.ts.localeCompare(a.ts)}).slice(0,3).map(function(it){return{s:{head:tx(it,'title'),bullets:it.summary?[tx(it,'summary')]:[]},arts:[it]}});
+  if(st.length<3){
+    var used={};st.forEach(function(o){o.arts.forEach(function(a){used[a.id]=1})});
+    var tk=function(x){return String(x||"").toLowerCase().split(/[^a-z0-9àâçéèêëîïôûùüÿœ]+/).filter(function(w){return w.length>3})},chosen=[];
+    S.feed.filter(function(x){return!x.pending&&!used[x.id]&&Date.now()-Date.parse(x.ts)<72*36e5}).slice().sort(function(a,b){return (b.importance-a.importance)||b.ts.localeCompare(a.ts)}).forEach(function(it){
+      if(st.length>=3)return;
+      /* deux articles du même dossier ne comptent que pour une histoire (au moins 3 mots de titre communs) */
+      var w=tk(it.title+" "+(it.title_fr||"")+" "+(it.title_en||""));
+      if(chosen.some(function(c){return w.filter(function(z){return c.indexOf(z)>-1}).length>=3}))return;
+      chosen.push(w);st.push({s:{head:tx(it,'title'),bullets:it.summary?[tx(it,'summary')]:[]},arts:[it]});
+    });
+  }
   var h='<section class="hero"><span class="hdate">'+esc(fmtDay(u||new Date().toISOString()))+'</span><h1>'+(en?'AI, today':'L’IA, aujourd’hui')+'</h1><p>'+(en?'What’s happening, what’s being said, and what the numbers show.':'Ce qu’il se passe, ce qu’il se dit, et ce que les chiffres montrent.')+'</p></section>';
   var RS=S.resume,rtx=RS&&((en&&RS.text_en)||RS.text);
   if(rtx&&Date.now()-Date.parse(RS.generated_at)<30*36e5)h+='<section class="tile resume">'+tHead(en?'Summary':'Résumé du jour',en?'The essentials, in one paragraph':'L’essentiel, en un paragraphe')+'<p class="rtext">'+esc(rtx)+'</p><span class="rmeta">'+(en?'Written by AI from today’s stories · updated ':'Rédigé par IA à partir des actualités du jour · mis à jour ')+esc(ago(RS.generated_at))+'</span></section>';

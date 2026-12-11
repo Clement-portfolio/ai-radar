@@ -261,8 +261,8 @@ export async function makeFocus({ items, now, prev, generate, modelName }) {
   keep = selectDistinct(valid, stories, FOCUS_RULES.stories, diag);
   if (!answered) return { doc: base, regenerated: false, diag, reason: "Gemini indisponible : dernier briefing conservé" };
   if (!valid.length) return { doc: base, regenerated: false, diag, reason: "briefing rejeté : " + (diag.slice(0, 3).join(" ; ") || "réponse vide") };
-  // un briefing complet encore récent est conservé ; au-delà de 18 h, 2 histoires fraîches valent mieux que 3 histoires de la veille
-  if (keep.length < FOCUS_RULES.stories && good && !(keep.length >= 2 && age > 18 * H)) return { doc: base, regenerated: false, diag, reason: `moins de ${FOCUS_RULES.stories} histoires distinctes et valides (${keep.length}) : dernier briefing conservé` };
+  // un briefing complet de moins de 18 h est conservé ; au-delà, même une seule histoire fraîche vaut mieux que 3 histoires de la veille (le site comble les places libres avec les articles les plus importants du fil)
+  if (keep.length < FOCUS_RULES.stories && good && !(keep.length >= 1 && age > 18 * H)) return { doc: base, regenerated: false, diag, reason: `moins de ${FOCUS_RULES.stories} histoires distinctes et valides (${keep.length}) : dernier briefing conservé` };
   if (!keep.length) return { doc: base, regenerated: false, diag, reason: "briefing rejeté : " + (diag.slice(0, 3).join(" ; ") || "aucune histoire distincte") };
   const heads = hist.map((h) => ({ head: h.head, t: new Date(h.t).toISOString() }));
   for (const r of keep) if (!heads.some((h) => h.head === r.head)) { const tf = tfs[r.i - 1]; heads.push({ head: r.head, t: new Date(tf && !tf.constrained ? tf.t0 : now).toISOString() }); }

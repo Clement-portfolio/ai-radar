@@ -1,6 +1,6 @@
 // Tests : revenus par activité IA lus dans les communiqués de résultats (phrases réelles, copiées des communiqués du T3 2026).
 import assert from "node:assert/strict";
-import { PARSERS, quarterEnd, collectSegments, WHOLE } from "./segments.mjs";
+import { PARSERS, quarterEnd, collectSegments, WHOLE, plausibleEnd, endFromText } from "./segments.mjs";
 
 const NV = "NVIDIA (NASDAQ: NVDA) today reported revenue for the third quarter ended October 25, 2026. Highlights Data Center • Third-quarter revenue was $107.6 billion, up 21% from the previous quarter and up 110% from a year ago.";
 assert.deepEqual(PARSERS.Nvidia(NV), { value: 107.6e9, qoq: 21, yoy: 110 });
@@ -33,6 +33,8 @@ assert.equal(cumul12([q("2026-09-30", 40), q("2026-06-30", 30), q("2026-03-31", 
 assert.equal(cumul12([q("2026-09-30", 40), q("2026-03-31", 25), q("2025-12-31", 20), q("2025-09-30", 18)]), null, "trimestre manquant : pas de cumul");
 assert.equal(cumul12([q("2026-09-30", 40, 10), q("2026-06-30", 30), q("2026-03-31", 25), q("2025-12-31", 20)]), null, "variation incohérente : pas de cumul");
 assert.deepEqual(PARSERS["Intel Foundry"]("Intel Foundry 5.8 billion up 31% All other"), { value: 5.8e9, qoq: null, yoy: 31 });
+// T4 FY2026 (communiqué du 9 déc. 2026) : le verbe est « increased », et non « grew »
+assert.deepEqual(PARSERS.Broadcom("In Q4, AI semiconductor revenue of $22.3 billion increased 245% year-over-year,” said Hock Tan. We expect AI semiconductor revenue of $26.0 billion."), { value: 22.3e9, qoq: null, yoy: 245 });
 assert.equal(PARSERS.Broadcom("Q2 semiconductor revenue from AI of $10.8 billion grew 143% year-over-year, above our forecast").value, 10.8e9);
 assert.equal(PARSERS.AMD("Data Center segment revenue in the quarter was a record $5.4 billion, up 39% year-over-year").value, 5.4e9);
 assert.ok(WHOLE.includes("Arista") && !WHOLE.includes("Nvidia"));
@@ -58,4 +60,21 @@ r = await collectSegments({ http: bad, ua: "test", now: NOW + 50 * 3600000, prev
 assert.equal(r.failed, 1); assert.equal(r.doc.items.Nvidia.value, 107.6e9, "la valeur précédente est gardée");
 r = await collectSegments({ http, ua: "", now: NOW, companies: co, pause: 0 });
 assert.match(r.reason, /SEC_USER_AGENT/);
+// passerelle : un communiqué plus récent mais illisible est signalé, la fiche garde le trimestre précédent
+const http2 = async (url) => {
+  if (url.includes("submissions")) return { filings: { recent: { form: ["8-K", "8-K"], items: ["2.02", "2.02"], filingDate: ["2026-11-25", "2026-11-17"], accessionNumber: ["0001045810-26-000099", "0001045810-26-000088"], primaryDocument: ["new.htm", "8k.htm"] } } };
+  if (url.endsWith("new.htm")) return '<a href="/Archives/edgar/data/1045810/000104581026000099/new-pr.htm">Press release 99.1</a>';
+  if (url.endsWith("8k.htm")) return '<a href="/Archives/edgar/data/1045810/000104581026000088/pr.htm">Press release 99.1</a>';
+  if (url.includes("new-pr")) return "<html><body>Results with a wording the parser does not know.</body></html>";
+  return `<html><body>${NV}</body></html>`;
+};
+const logs = [];
+r = await collectSegments({ http: http2, ua: "test", now: NOW, companies: co, pause: 0, log: (m) => logs.push(m) });
+assert.equal(r.doc.items.Nvidia.value, 107.6e9, "le trimestre lisible est conservé");
+assert.equal(r.unread.length, 1); assert.equal(r.unread[0].acc, "0001045810-26-000099"); assert.equal(r.doc.items.Nvidia.unread.filed, "2026-11-25");
+assert.ok(logs.some((m) => /non lu/.test(m)), "l'échec est journalisé");
+// fin de trimestre : une date de l'exercice précédent n'est pas retenue, la plus récente plausible l'emporte
+assert.ok(plausibleEnd("2026-11-01", "2026-12-09") && !plausibleEnd("2026-01-31", "2026-12-01") && !plausibleEnd("2026-12-01", "2026-12-01"));
+const MV = "Marvell reported results for the third quarter of fiscal 2027. Balance sheet as of January 31, 2026. Three Months Ended Nov 1, 2026 Aug 2, 2026 Guidance for the quarter ending January 30, 2027.";
+assert.equal(endFromText(MV, "2026-12-01"), "2026-11-01", "ni l'exercice précédent ni la date de prévision");
 console.log("test-segments : OK");

@@ -137,6 +137,9 @@ assert.equal(r9.regenerated, true); assert.equal(r9.doc.stories.length, 2);
 // 2 histoires valides et un briefing de plus de 18 h : on publie les 2 fraîches plutôt que 3 de la veille
 const r11 = await makeFocus({ items, now: now + 20 * H, prev: r1.doc, generate: (inp) => (inp[0].i <= 2 ? gen(inp) : []) });
 assert.equal(r11.regenerated, true); assert.equal(r11.doc.stories.length, 2, "briefing périmé remplacé par 2 histoires");
+// 1 seule histoire valide et un briefing de plus de 18 h : on publie la fraîche, l'ancien briefing ne reste plus figé
+const r13 = await makeFocus({ items, now: now + 20 * H, prev: r1.doc, generate: (inp) => (inp[0].i === 1 ? gen(inp) : []) });
+assert.equal(r13.regenerated, true); assert.equal(r13.doc.stories.length, 1, "briefing périmé remplacé par l'histoire fraîche, pas conservé");
 // le modèle renvoie plus d'histoires que nécessaire : les 3 premières valides sont retenues, les suivantes servent de réserve
 const r12 = await makeFocus({ items, now: now + 20 * H, prev: r1.doc, generate: (inp) => (inp[0].i === 1 ? [{ i: 1, head: "", head_en: "", bullets: [] }] : gen(inp)) });
 assert.equal(r12.doc.stories.length, 3, "une histoire invalide ne bloque plus le briefing");
