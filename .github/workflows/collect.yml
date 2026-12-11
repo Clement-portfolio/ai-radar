@@ -41,6 +41,7 @@ jobs:
           node collector/test-resume.mjs
           node collector/test-finance.mjs
           node collector/modele/test-tension.mjs
+          node collector/modele/test-moteur.mjs
           node collector/test-manifest.mjs
           node collector/test-registry.mjs
 
@@ -69,6 +70,9 @@ jobs:
       - name: Notation de la tension
         continue-on-error: true
         run: node collector/modele/tension.mjs
+      - name: Tension v2 (en parallèle, non affichée)
+        continue-on-error: true
+        run: node collector/modele/moteur.mjs
       - name: Inventaire des données
         continue-on-error: true
         run: node collector/manifest.mjs

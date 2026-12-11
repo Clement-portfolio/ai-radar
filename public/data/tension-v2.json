@@ -1,0 +1,1478 @@
+{
+ "v": 2,
+ "methode": "v0-provisoire",
+ "today": "2026-12-11",
+ "generated": "2026-12-11T17:36:27.389Z",
+ "affiche": false,
+ "keys": {
+  "dies": {
+   "t": 7.9,
+   "target": 7.9,
+   "raw": 7.9,
+   "lo": 6.3,
+   "hi": 9.4,
+   "level90": true,
+   "conf": "faible",
+   "c": 0.38,
+   "zone": "rouge",
+   "stale": false,
+   "pub_day": "2026-12-11",
+   "since": "2026-12-11",
+   "n_used": 2,
+   "n_stale": 0,
+   "spread": 0.5,
+   "v1_t": 8,
+   "ecart_v1": -0.1,
+   "familles": {
+    "T1": {
+     "n": 1,
+     "masse": 0.5,
+     "note": 8,
+     "poids": 0.2
+    },
+    "T2": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.18
+    },
+    "T3": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.14
+    },
+    "T4": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.14
+    },
+    "T5": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.1
+    },
+    "T6": {
+     "n": 1,
+     "masse": 0.45,
+     "note": 7.5,
+     "poids": 0.08
+    },
+    "T7": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.16
+    }
+   },
+   "non_couvertes": [
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T7"
+   ],
+   "faits": [
+    {
+     "id": "cowos-gap-aug",
+     "famille": "T1",
+     "etat": "used",
+     "sous_note": 8,
+     "age": 128,
+     "S": 0.8,
+     "F": 0.79,
+     "C": 0.8,
+     "P": 1,
+     "dir": 1,
+     "fiabilite": 0.5,
+     "poids": 0.5,
+     "plafonne": false
+    },
+    {
+     "id": "cowos-gap-jun",
+     "famille": "T1",
+     "etat": "replaced",
+     "sous_note": 6,
+     "age": 179,
+     "S": 0.8,
+     "F": 0.51,
+     "C": 1,
+     "P": 1,
+     "dir": 1,
+     "fiabilite": 0,
+     "poids": 0,
+     "plafonne": false
+    },
+    {
+     "id": "cowos-price",
+     "famille": "T6",
+     "etat": "used",
+     "sous_note": 7.5,
+     "age": 45,
+     "S": 0.8,
+     "F": 1,
+     "C": 0.8,
+     "P": 1,
+     "dir": 0.7,
+     "fiabilite": 0.64,
+     "poids": 0.45,
+     "plafonne": false
+    }
+   ]
+  },
+  "hbm": {
+   "t": 8.6,
+   "target": 8.6,
+   "raw": 8.6,
+   "lo": 6.9,
+   "hi": 10,
+   "level90": true,
+   "conf": "moyenne",
+   "c": 0.52,
+   "zone": "rouge",
+   "stale": false,
+   "pub_day": "2026-12-11",
+   "since": "2026-12-11",
+   "n_used": 3,
+   "n_stale": 0,
+   "spread": 1.6,
+   "v1_t": 8,
+   "ecart_v1": 0.6,
+   "familles": {
+    "T1": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.2
+    },
+    "T2": {
+     "n": 2,
+     "masse": 1.62,
+     "note": 8.5,
+     "poids": 0.18
+    },
+    "T3": {
+     "n": 1,
+     "masse": 0.58,
+     "note": 8.8,
+     "poids": 0.14
+    },
+    "T4": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.14
+    },
+    "T5": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.1
+    },
+    "T6": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.08
+    },
+    "T7": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.16
+    }
+   },
+   "non_couvertes": [
+    "T1",
+    "T4",
+    "T5",
+    "T6",
+    "T7"
+   ],
+   "faits": [
+    {
+     "id": "hbm-samsung",
+     "famille": "T2",
+     "etat": "used",
+     "sous_note": 7.7,
+     "age": 43,
+     "S": 1,
+     "F": 1,
+     "C": 0.9,
+     "P": 1,
+     "dir": 0.9,
+     "fiabilite": 0.9,
+     "poids": 0.81,
+     "plafonne": false
+    },
+    {
+     "id": "hbm-skhynix",
+     "famille": "T2",
+     "etat": "used",
+     "sous_note": 9.3,
+     "age": 44,
+     "S": 1,
+     "F": 1,
+     "C": 0.9,
+     "P": 1,
+     "dir": 0.9,
+     "fiabilite": 0.9,
+     "poids": 0.81,
+     "plafonne": false
+    },
+    {
+     "id": "hbm-price",
+     "famille": "T3",
+     "etat": "used",
+     "sous_note": 8.8,
+     "age": 73,
+     "S": 0.9,
+     "F": 1,
+     "C": 0.8,
+     "P": 1,
+     "dir": 0.8,
+     "fiabilite": 0.72,
+     "poids": 0.58,
+     "plafonne": false
+    },
+    {
+     "id": "hbm-micron",
+     "famille": null,
+     "etat": "note",
+     "sous_note": null,
+     "age": 23,
+     "S": 0.8,
+     "F": 1,
+     "C": 1,
+     "P": 1,
+     "dir": null,
+     "fiabilite": 0,
+     "poids": 0,
+     "plafonne": false
+    }
+   ]
+  },
+  "ip": {
+   "t": 7.9,
+   "target": 7.9,
+   "raw": 7.9,
+   "lo": 6.3,
+   "hi": 9.4,
+   "level90": true,
+   "conf": "faible",
+   "c": 0.38,
+   "zone": "rouge",
+   "stale": false,
+   "pub_day": "2026-12-11",
+   "since": "2026-12-11",
+   "n_used": 2,
+   "n_stale": 0,
+   "spread": 0.5,
+   "v1_t": 8,
+   "ecart_v1": -0.1,
+   "familles": {
+    "T1": {
+     "n": 1,
+     "masse": 0.5,
+     "note": 8,
+     "poids": 0.2
+    },
+    "T2": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.18
+    },
+    "T3": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.14
+    },
+    "T4": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.14
+    },
+    "T5": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.1
+    },
+    "T6": {
+     "n": 1,
+     "masse": 0.45,
+     "note": 7.5,
+     "poids": 0.08
+    },
+    "T7": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.16
+    }
+   },
+   "non_couvertes": [
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T7"
+   ],
+   "faits": [
+    {
+     "id": "cowos-gap-aug",
+     "famille": "T1",
+     "etat": "used",
+     "sous_note": 8,
+     "age": 128,
+     "S": 0.8,
+     "F": 0.79,
+     "C": 0.8,
+     "P": 1,
+     "dir": 1,
+     "fiabilite": 0.5,
+     "poids": 0.5,
+     "plafonne": false
+    },
+    {
+     "id": "cowos-gap-jun",
+     "famille": "T1",
+     "etat": "replaced",
+     "sous_note": 6,
+     "age": 179,
+     "S": 0.8,
+     "F": 0.51,
+     "C": 1,
+     "P": 1,
+     "dir": 1,
+     "fiabilite": 0,
+     "poids": 0,
+     "plafonne": false
+    },
+    {
+     "id": "cowos-price",
+     "famille": "T6",
+     "etat": "used",
+     "sous_note": 7.5,
+     "age": 45,
+     "S": 0.8,
+     "F": 1,
+     "C": 0.8,
+     "P": 1,
+     "dir": 0.7,
+     "fiabilite": 0.64,
+     "poids": 0.45,
+     "plafonne": false
+    }
+   ]
+  },
+  "sub": {
+   "t": 8.5,
+   "target": 8.5,
+   "raw": 8.5,
+   "lo": 7.3,
+   "hi": 9.8,
+   "level90": true,
+   "conf": "moyenne",
+   "c": 0.5,
+   "zone": "rouge",
+   "stale": false,
+   "pub_day": "2026-12-11",
+   "since": "2026-12-11",
+   "n_used": 1,
+   "n_stale": 1,
+   "spread": 0,
+   "v1_t": 9,
+   "ecart_v1": -0.5,
+   "familles": {
+    "T1": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.2
+    },
+    "T2": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.18
+    },
+    "T3": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.14
+    },
+    "T4": {
+     "n": 1,
+     "masse": 0.65,
+     "note": 8.5,
+     "poids": 0.14
+    },
+    "T5": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.1
+    },
+    "T6": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.08
+    },
+    "T7": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.16
+    }
+   },
+   "non_couvertes": [
+    "T1",
+    "T2",
+    "T3",
+    "T5",
+    "T6",
+    "T7"
+   ],
+   "faits": [
+    {
+     "id": "abf-ratio",
+     "famille": "T4",
+     "etat": "used",
+     "sous_note": 8.5,
+     "age": 39,
+     "S": 0.9,
+     "F": 1,
+     "C": 0.8,
+     "P": 1,
+     "dir": 0.9,
+     "fiabilite": 0.72,
+     "poids": 0.65,
+     "plafonne": false
+    },
+    {
+     "id": "sub-gap-mar",
+     "famille": "T1",
+     "etat": "stale",
+     "sous_note": 8.5,
+     "age": 262,
+     "S": 0.9,
+     "F": 0,
+     "C": 1,
+     "P": 1,
+     "dir": 1,
+     "fiabilite": 0,
+     "poids": 0,
+     "plafonne": false
+    },
+    {
+     "id": "sub-nittobo",
+     "famille": null,
+     "etat": "note",
+     "sous_note": null,
+     "age": 262,
+     "S": 0.9,
+     "F": 0,
+     "C": 1,
+     "P": 1,
+     "dir": null,
+     "fiabilite": 0,
+     "poids": 0,
+     "plafonne": false
+    }
+   ]
+  },
+  "opt": {
+   "t": 8.9,
+   "target": 8.9,
+   "raw": 8.9,
+   "lo": 7.6,
+   "hi": 10,
+   "level90": true,
+   "conf": "faible",
+   "c": 0.5,
+   "zone": "rouge",
+   "stale": false,
+   "pub_day": "2026-12-11",
+   "since": "2026-12-11",
+   "n_used": 3,
+   "n_stale": 0,
+   "spread": 0.4,
+   "v1_t": 9,
+   "ecart_v1": -0.1,
+   "familles": {
+    "T1": {
+     "n": 2,
+     "masse": 1.08,
+     "note": 9,
+     "poids": 0.2
+    },
+    "T2": {
+     "n": 1,
+     "masse": 0.49,
+     "note": 8.6,
+     "poids": 0.18
+    },
+    "T3": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.14
+    },
+    "T4": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.14
+    },
+    "T5": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.1
+    },
+    "T6": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.08
+    },
+    "T7": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.16
+    }
+   },
+   "non_couvertes": [
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7"
+   ],
+   "faits": [
+    {
+     "id": "opt-gap-aug",
+     "famille": "T1",
+     "etat": "used",
+     "sous_note": 9,
+     "age": 127,
+     "S": 1,
+     "F": 0.79,
+     "C": 0.9,
+     "P": 1,
+     "dir": 1,
+     "fiabilite": 0.72,
+     "poids": 0.58,
+     "plafonne": true
+    },
+    {
+     "id": "opt-sold",
+     "famille": "T2",
+     "etat": "used",
+     "sous_note": 8.6,
+     "age": 57,
+     "S": 1,
+     "F": 1,
+     "C": 0.8,
+     "P": 0.85,
+     "dir": 0.9,
+     "fiabilite": 0.68,
+     "poids": 0.49,
+     "plafonne": true
+    },
+    {
+     "id": "opt-gap-ti",
+     "famille": "T1",
+     "etat": "used",
+     "sous_note": 9,
+     "age": 227,
+     "S": 0.9,
+     "F": 0.62,
+     "C": 0.9,
+     "P": 1,
+     "dir": 1,
+     "fiabilite": 0.5,
+     "poids": 0.5,
+     "plafonne": false
+    },
+    {
+     "id": "opt-nvidia",
+     "famille": null,
+     "etat": "note",
+     "sous_note": null,
+     "age": 255,
+     "S": 0.8,
+     "F": 0,
+     "C": 1,
+     "P": 0.85,
+     "dir": null,
+     "fiabilite": 0,
+     "poids": 0,
+     "plafonne": false
+    },
+    {
+     "id": "opt-eml-2027",
+     "famille": null,
+     "etat": "note",
+     "sous_note": null,
+     "age": 367,
+     "S": 0.9,
+     "F": 0,
+     "C": 1,
+     "P": 1,
+     "dir": null,
+     "fiabilite": 0,
+     "poids": 0,
+     "plafonne": false
+    }
+   ]
+  },
+  "gas": {
+   "t": 9,
+   "target": 9,
+   "raw": 9,
+   "lo": 7.6,
+   "hi": 10,
+   "level90": true,
+   "conf": "moyenne",
+   "c": 0.57,
+   "zone": "rouge",
+   "stale": false,
+   "pub_day": "2026-12-11",
+   "since": "2026-12-11",
+   "n_used": 2,
+   "n_stale": 0,
+   "spread": 1.1,
+   "v1_t": 9,
+   "ecart_v1": 0,
+   "familles": {
+    "T1": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.2
+    },
+    "T2": {
+     "n": 1,
+     "masse": 0.57,
+     "note": 8.5,
+     "poids": 0.18
+    },
+    "T3": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.14
+    },
+    "T4": {
+     "n": 1,
+     "masse": 0.63,
+     "note": 9.6,
+     "poids": 0.14
+    },
+    "T5": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.1
+    },
+    "T6": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.08
+    },
+    "T7": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.16
+    }
+   },
+   "non_couvertes": [
+    "T1",
+    "T3",
+    "T5",
+    "T6",
+    "T7"
+   ],
+   "faits": [
+    {
+     "id": "gas-slot",
+     "famille": "T4",
+     "etat": "used",
+     "sous_note": 9.6,
+     "age": 44,
+     "S": 1,
+     "F": 1,
+     "C": 0.8,
+     "P": 1,
+     "dir": 1,
+     "fiabilite": 0.8,
+     "poids": 0.63,
+     "plafonne": true
+    },
+    {
+     "id": "gas-backlog",
+     "famille": "T2",
+     "etat": "used",
+     "sous_note": 8.5,
+     "age": 44,
+     "S": 1,
+     "F": 1,
+     "C": 0.8,
+     "P": 1,
+     "dir": 0.9,
+     "fiabilite": 0.8,
+     "poids": 0.57,
+     "plafonne": true
+    },
+    {
+     "id": "gas-goldman",
+     "famille": null,
+     "etat": "note",
+     "sous_note": null,
+     "age": 210,
+     "S": 0.7,
+     "F": 0,
+     "C": 1,
+     "P": 0.85,
+     "dir": null,
+     "fiabilite": 0,
+     "poids": 0,
+     "plafonne": false
+    }
+   ]
+  },
+  "trf": {
+   "t": 9.3,
+   "target": 9.3,
+   "raw": 9.3,
+   "lo": 7.7,
+   "hi": 10,
+   "level90": true,
+   "conf": "faible",
+   "c": 0.35,
+   "zone": "rouge",
+   "stale": false,
+   "pub_day": "2026-12-11",
+   "since": "2026-12-11",
+   "n_used": 2,
+   "n_stale": 1,
+   "spread": 0.6,
+   "v1_t": 9,
+   "ecart_v1": 0.3,
+   "familles": {
+    "T1": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.2
+    },
+    "T2": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.18
+    },
+    "T3": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.14
+    },
+    "T4": {
+     "n": 2,
+     "masse": 0.97,
+     "note": 9.3,
+     "poids": 0.14
+    },
+    "T5": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.1
+    },
+    "T6": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.08
+    },
+    "T7": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.16
+    }
+   },
+   "non_couvertes": [
+    "T1",
+    "T2",
+    "T3",
+    "T5",
+    "T6",
+    "T7"
+   ],
+   "faits": [
+    {
+     "id": "trf-gsu",
+     "famille": "T4",
+     "etat": "used",
+     "sous_note": 9,
+     "age": 255,
+     "S": 0.9,
+     "F": 0.54,
+     "C": 0.9,
+     "P": 1,
+     "dir": 1,
+     "fiabilite": 0.44,
+     "poids": 0.44,
+     "plafonne": false
+    },
+    {
+     "id": "trf-queue",
+     "famille": "T4",
+     "etat": "used",
+     "sous_note": 9.6,
+     "age": 214,
+     "S": 0.9,
+     "F": 0.66,
+     "C": 0.9,
+     "P": 1,
+     "dir": 1,
+     "fiabilite": 0.53,
+     "poids": 0.53,
+     "plafonne": false
+    },
+    {
+     "id": "trf-gap25",
+     "famille": "T1",
+     "etat": "stale",
+     "sous_note": 9,
+     "age": 471,
+     "S": 0.9,
+     "F": 0,
+     "C": 1,
+     "P": 1,
+     "dir": 1,
+     "fiabilite": 0,
+     "poids": 0,
+     "plafonne": false
+    }
+   ]
+  },
+  "euv": {
+   "t": 9.1,
+   "target": 9.1,
+   "raw": 9.1,
+   "lo": 7.6,
+   "hi": 10,
+   "level90": true,
+   "conf": "moyenne",
+   "c": 0.5,
+   "zone": "rouge",
+   "stale": false,
+   "pub_day": "2026-12-11",
+   "since": "2026-12-11",
+   "n_used": 2,
+   "n_stale": 0,
+   "spread": 1,
+   "v1_t": 9,
+   "ecart_v1": 0.1,
+   "familles": {
+    "T1": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.2
+    },
+    "T2": {
+     "n": 2,
+     "masse": 1.08,
+     "note": 9.1,
+     "poids": 0.18
+    },
+    "T3": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.14
+    },
+    "T4": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.14
+    },
+    "T5": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.1
+    },
+    "T6": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.08
+    },
+    "T7": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.16
+    }
+   },
+   "non_couvertes": [
+    "T1",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7"
+   ],
+   "faits": [
+    {
+     "id": "euv-short",
+     "famille": "T2",
+     "etat": "used",
+     "sous_note": 8.6,
+     "age": 58,
+     "S": 1,
+     "F": 1,
+     "C": 0.8,
+     "P": 1,
+     "dir": 0.9,
+     "fiabilite": 0.8,
+     "poids": 0.54,
+     "plafonne": true
+    },
+    {
+     "id": "euv-orders",
+     "famille": "T2",
+     "etat": "used",
+     "sous_note": 9.6,
+     "age": 58,
+     "S": 1,
+     "F": 1,
+     "C": 0.8,
+     "P": 1,
+     "dir": 0.9,
+     "fiabilite": 0.8,
+     "poids": 0.54,
+     "plafonne": true
+    }
+   ]
+  },
+  "tsmc": {
+   "t": 7.8,
+   "target": 7.8,
+   "raw": 7.8,
+   "lo": 6.2,
+   "hi": 9.4,
+   "level90": true,
+   "conf": "faible",
+   "c": 0.36,
+   "zone": "rouge",
+   "stale": false,
+   "pub_day": "2026-12-11",
+   "since": "2026-12-11",
+   "n_used": 2,
+   "n_stale": 0,
+   "spread": 0.5,
+   "v1_t": 8,
+   "ecart_v1": -0.2,
+   "familles": {
+    "T1": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.2
+    },
+    "T2": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.18
+    },
+    "T3": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.14
+    },
+    "T4": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.14
+    },
+    "T5": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.1
+    },
+    "T6": {
+     "n": 2,
+     "masse": 0.98,
+     "note": 7.8,
+     "poids": 0.08
+    },
+    "T7": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.16
+    }
+   },
+   "non_couvertes": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T7"
+   ],
+   "faits": [
+    {
+     "id": "tsmc-booked",
+     "famille": "T6",
+     "etat": "used",
+     "sous_note": 8,
+     "age": 57,
+     "S": 1,
+     "F": 1,
+     "C": 0.9,
+     "P": 1,
+     "dir": 0.7,
+     "fiabilite": 0.9,
+     "poids": 0.63,
+     "plafonne": false
+    },
+    {
+     "id": "tsmc-tf",
+     "famille": "T6",
+     "etat": "used",
+     "sous_note": 7.5,
+     "age": 225,
+     "S": 0.9,
+     "F": 0.63,
+     "C": 0.9,
+     "P": 1,
+     "dir": 0.7,
+     "fiabilite": 0.51,
+     "poids": 0.35,
+     "plafonne": false
+    }
+   ]
+  },
+  "fnd": {
+   "t": 7.3,
+   "target": 7.3,
+   "raw": 7.3,
+   "lo": 5.6,
+   "hi": 9,
+   "level90": true,
+   "conf": "moyenne",
+   "c": 0.59,
+   "zone": "orange",
+   "stale": false,
+   "pub_day": "2026-12-11",
+   "since": "2026-12-11",
+   "n_used": 2,
+   "n_stale": 0,
+   "spread": 1.6,
+   "v1_t": 7,
+   "ecart_v1": 0.3,
+   "familles": {
+    "T1": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.2
+    },
+    "T2": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.18
+    },
+    "T3": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.14
+    },
+    "T4": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.14
+    },
+    "T5": {
+     "n": 2,
+     "masse": 1.8,
+     "note": 7.3,
+     "poids": 0.1
+    },
+    "T6": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.08
+    },
+    "T7": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.16
+    }
+   },
+   "non_couvertes": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T6",
+    "T7"
+   ],
+   "faits": [
+    {
+     "id": "fnd-smic",
+     "famille": "T5",
+     "etat": "used",
+     "sous_note": 8.1,
+     "age": 29,
+     "S": 1,
+     "F": 1,
+     "C": 0.9,
+     "P": 1,
+     "dir": 1,
+     "fiabilite": 0.9,
+     "poids": 0.9,
+     "plafonne": false
+    },
+    {
+     "id": "fnd-umc",
+     "famille": "T5",
+     "etat": "used",
+     "sous_note": 6.5,
+     "age": 44,
+     "S": 1,
+     "F": 1,
+     "C": 0.9,
+     "P": 1,
+     "dir": 1,
+     "fiabilite": 0.9,
+     "poids": 0.9,
+     "plafonne": false
+    }
+   ]
+  },
+  "olnc": {
+   "t": 7.4,
+   "target": 7.4,
+   "raw": 7.4,
+   "lo": 4.4,
+   "hi": 10,
+   "level90": true,
+   "conf": "faible",
+   "c": 0.21,
+   "zone": "orange",
+   "stale": false,
+   "pub_day": "2026-12-11",
+   "since": "2026-12-11",
+   "n_used": 4,
+   "n_stale": 0,
+   "spread": 4,
+   "v1_t": 7,
+   "ecart_v1": 0.4,
+   "familles": {
+    "T1": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.2
+    },
+    "T2": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.18
+    },
+    "T3": {
+     "n": 3,
+     "masse": 1.18,
+     "note": 8.2,
+     "poids": 0.14
+    },
+    "T4": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.14
+    },
+    "T5": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.1
+    },
+    "T6": {
+     "n": 1,
+     "masse": 0.45,
+     "note": 5,
+     "poids": 0.08
+    },
+    "T7": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.16
+    }
+   },
+   "non_couvertes": [
+    "T1",
+    "T2",
+    "T4",
+    "T5",
+    "T7"
+   ],
+   "faits": [
+    {
+     "id": "lnc-f9-futurum",
+     "famille": "T3",
+     "etat": "used",
+     "sous_note": 9,
+     "age": 77,
+     "S": 0.8,
+     "F": 1,
+     "C": 1,
+     "P": 1,
+     "dir": 0.6,
+     "fiabilite": 0.8,
+     "poids": 0.48,
+     "plafonne": false
+    },
+    {
+     "id": "lnc-f9-satnews",
+     "famille": "T3",
+     "etat": "used",
+     "sous_note": 8.4,
+     "age": 123,
+     "S": 0.8,
+     "F": 0.82,
+     "C": 1,
+     "P": 1,
+     "dir": 0.6,
+     "fiabilite": 0.65,
+     "poids": 0.39,
+     "plafonne": false
+    },
+    {
+     "id": "lnc-starship-farrar",
+     "famille": "T3",
+     "etat": "used",
+     "sous_note": 6.5,
+     "age": 199,
+     "S": 0.7,
+     "F": 0.74,
+     "C": 1,
+     "P": 1,
+     "dir": 0.6,
+     "fiabilite": 0.52,
+     "poids": 0.31,
+     "plafonne": false
+    },
+    {
+     "id": "lnc-starship-catch",
+     "famille": "T6",
+     "etat": "used",
+     "sous_note": 5,
+     "age": 27,
+     "S": 0.8,
+     "F": 1,
+     "C": 0.8,
+     "P": 1,
+     "dir": 0.7,
+     "fiabilite": 0.64,
+     "poids": 0.45,
+     "plafonne": false
+    },
+    {
+     "id": "lnc-google-threshold",
+     "famille": null,
+     "etat": "note",
+     "sous_note": null,
+     "age": 77,
+     "S": 0.8,
+     "F": 1,
+     "C": 1,
+     "P": 1,
+     "dir": null,
+     "fiabilite": 0,
+     "poids": 0,
+     "plafonne": false
+    },
+    {
+     "id": "lnc-cadence",
+     "famille": null,
+     "etat": "note",
+     "sous_note": null,
+     "age": 77,
+     "S": 0.8,
+     "F": 1,
+     "C": 1,
+     "P": 1,
+     "dir": null,
+     "fiabilite": 0,
+     "poids": 0,
+     "plafonne": false
+    }
+   ]
+  },
+  "osat": {
+   "t": 7.8,
+   "target": 7.8,
+   "raw": 7.8,
+   "lo": 4.8,
+   "hi": 10,
+   "level90": true,
+   "conf": "faible",
+   "c": 0.21,
+   "zone": "rouge",
+   "stale": false,
+   "pub_day": "2026-12-11",
+   "since": "2026-12-11",
+   "n_used": 3,
+   "n_stale": 0,
+   "spread": 4,
+   "v1_t": 8,
+   "ecart_v1": -0.2,
+   "familles": {
+    "T1": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.2
+    },
+    "T2": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.18
+    },
+    "T3": {
+     "n": 2,
+     "masse": 0.78,
+     "note": 8.7,
+     "poids": 0.14
+    },
+    "T4": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.14
+    },
+    "T5": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.1
+    },
+    "T6": {
+     "n": 1,
+     "masse": 0.45,
+     "note": 5,
+     "poids": 0.08
+    },
+    "T7": {
+     "n": 0,
+     "masse": 0,
+     "note": null,
+     "poids": 0.16
+    }
+   },
+   "non_couvertes": [
+    "T1",
+    "T2",
+    "T4",
+    "T5",
+    "T7"
+   ],
+   "faits": [
+    {
+     "id": "lnc-f9-futurum",
+     "famille": "T3",
+     "etat": "used",
+     "sous_note": 9,
+     "age": 77,
+     "S": 0.8,
+     "F": 1,
+     "C": 0.9,
+     "P": 1,
+     "dir": 0.6,
+     "fiabilite": 0.72,
+     "poids": 0.43,
+     "plafonne": false
+    },
+    {
+     "id": "lnc-f9-satnews",
+     "famille": "T3",
+     "etat": "used",
+     "sous_note": 8.4,
+     "age": 123,
+     "S": 0.8,
+     "F": 0.82,
+     "C": 0.9,
+     "P": 1,
+     "dir": 0.6,
+     "fiabilite": 0.59,
+     "poids": 0.35,
+     "plafonne": false
+    },
+    {
+     "id": "lnc-fcc-grant",
+     "famille": "T6",
+     "etat": "used",
+     "sous_note": 5,
+     "age": 16,
+     "S": 0.8,
+     "F": 1,
+     "C": 0.8,
+     "P": 1,
+     "dir": 0.7,
+     "fiabilite": 0.64,
+     "poids": 0.45,
+     "plafonne": false
+    },
+    {
+     "id": "lnc-google-threshold",
+     "famille": null,
+     "etat": "note",
+     "sous_note": null,
+     "age": 77,
+     "S": 0.8,
+     "F": 1,
+     "C": 1,
+     "P": 1,
+     "dir": null,
+     "fiabilite": 0,
+     "poids": 0,
+     "plafonne": false
+    }
+   ]
+  }
+ }
+}

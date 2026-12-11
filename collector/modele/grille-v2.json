@@ -1,0 +1,36 @@
+{
+  "version": "v0-provisoire",
+  "note": "Réglages provisoires du moteur v2 (note actuelle). Chaque valeur est à caler par backtest ; rien ici n'est une mesure.",
+  "familles": {
+    "T1": { "l": "Écart offre / demande", "poids": 0.20 },
+    "T2": { "l": "Carnet de commandes et ventes d'avance", "poids": 0.18 },
+    "T3": { "l": "Prix (niveau et évolution)", "poids": 0.14 },
+    "T4": { "l": "Délais de livraison", "poids": 0.14 },
+    "T5": { "l": "Utilisation des capacités", "poids": 0.10 },
+    "T6": { "l": "Déclarations documentées", "poids": 0.08 },
+    "T7": { "l": "Demande en aval", "poids": 0.16 }
+  },
+  "kind_famille": { "gap": "T1", "sold": "T2", "price": "T3", "kgcost": "T3", "lead": "T4", "ratio": "T4", "util": "T5", "flag": "T6" },
+  "directivite": {
+    "niveaux": [0.5, 0.6, 0.7, 0.8, 0.9, 1],
+    "par_type": { "gap": 1, "sold": 0.9, "price": 0.8, "kgcost": 0.6, "lead": 1, "ratio": 0.9, "util": 1, "flag": 0.7 }
+  },
+  "source": {
+    "classes": { "primaire": 1, "institut": 0.9, "presse": 0.8, "analyste": 0.7 },
+    "groupes": { "trendforce": "institut", "techinsights": "institut", "woodmac": "institut", "pwc": "institut", "goldman": "analyste", "farrar": "analyste" },
+    "defaut": "presse"
+  },
+  "confirmation": { "1": 0.8, "2": 0.9, "3": 1 },
+  "precision": { "exacte": 1, "approx": 0.85 },
+  "plafond_emetteur": 1.5,
+  "masse_pleine": 0.8,
+  "lissage_par_semaine": 0.5,
+  "intervalle": { "z": 1.645, "sigma0": 1.5, "max": 3 },
+  "confiance": {
+    "accord_ecart_max": 5,
+    "couverture_min": 0.7,
+    "familles_pour_pleine": 4,
+    "seuils": { "elevee": 0.72, "moyenne": 0.5 }
+  },
+  "zones": { "orange_des": 5, "rouge_des": 7.5 }
+}
