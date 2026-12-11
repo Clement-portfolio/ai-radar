@@ -810,7 +810,7 @@ function aFinCards(a){
     var vs=[];if(q.qoq!=null)vs.push(aSigned(q.qoq)+" sur le trimestre précédent");if(q.yoy!=null)vs.push(aSigned(q.yoy)+" sur un an");
     h+='<div class="share stat1"><h4>Chiffre d\'affaires du trimestre</h4><div class="bigv">'+esc(aMd(q.value))+'</div><div class="sm2">'+esc(vs.join(" · ")||"Variation non disponible")+'</div>'+
      '<div class="sf">'+aLink(q.url,q.src)+(q.calc?' <span class="small">variations calculées</span>':'')+'</div><div class="fr"><span class="small">Trimestre clos le '+esc(fmtD(q.end))+'</span></div>'+
-     (f.pending?'<div class="sm2" style="margin-top:6px">Des résultats plus récents sont publiés par communiqué ; ils seront ajoutés avec le dépôt SEC.</div>':'')+'</div>';
+     (f.pending?'<div class="sm2" style="margin-top:6px">Des résultats plus récents sont publiés par communiqué ; ils seront ajoutés avec le dépôt SEC.</div>':'')+(f.sec_lag?'<div class="sm2" style="margin-top:6px">Investissement, carnet de commandes et cumul 12 mois : dernier dépôt SEC (trimestre clos le '+esc(fmtD(f.sec_lag.end))+'), mis à jour avec le prochain dépôt.</div>':'')+'</div>';
   }else if(f.foreign&&f.foreign.revenue){
     var fr=f.foreign.revenue;
     h+='<div class="share stat1"><h4>Chiffre d\'affaires de l\'exercice</h4><div class="bigv">'+esc(aMc(fr.value,f.foreign.cur))+'</div><div class="sm2">Dernier exercice annuel publié, en devise d\'origine (aucune conversion en dollars).</div>'+

@@ -179,7 +179,11 @@ export function buildActeurs({ chain, feed, sec, releases = [], fiches = {}, seg
     if (rel && (!fin.quarter || Date.parse(rel.ts) > Date.parse(fin.quarter.filed) + 864e5)) {
       const pr = parseRelease(rel.summary || "");
       const ok = pr && (!fin.quarter || (pr.value / fin.quarter.value > 0.5 && pr.value / fin.quarter.value < 2));
-      if (ok) fin.quarter = { end: pr.end, value: pr.value, qoq: pr.qoq, yoy: pr.yoy, prev: null, form: "communiqué", filed: rel.ts.slice(0, 10), url: rel.url, src: "Communiqué de résultats (SEC)", calc: false };
+      if (ok) {
+        const prevEnd = fin.ttm?.end || fin.capex?.end || fin.backlog?.end || null; // dernier dépôt SEC : le cumul 12 mois, l'investissement et le carnet de commandes en viennent encore
+        fin.quarter = { end: pr.end, value: pr.value, qoq: pr.qoq, yoy: pr.yoy, prev: null, form: "communiqué", filed: rel.ts.slice(0, 10), url: rel.url, src: "Communiqué de résultats (SEC)", calc: false };
+        if (prevEnd && pr.end && prevEnd < pr.end) fin.sec_lag = { end: prevEnd };
+      }
       else fin.pending = { ts: rel.ts, url: rel.url };
     }
     // Revenu dans le secteur de l'acteur (infrastructure IA) : activité lue dans son communiqué ; sinon chiffre d'affaires total si toute son activité est dans ce secteur
