@@ -141,7 +141,7 @@ export async function collectSegments({ http, ua, now = Date.now(), prev = null,
   let changed = 0, failed = 0, fresh = 0; const unread = [];
   for (const c of companies) {
     const old = doc.items[c.name];
-    if (old?.checked_at && now - Date.parse(old.checked_at) < maxAgeH * 3600000) { fresh++; continue; }
+    if (old?.checked_at && now - Date.parse(old.checked_at) < maxAgeH * 3600000 && !(old.hist || []).some((h) => h.end && !plausibleEnd(h.end, h.filed))) { fresh++; continue; }
     try {
       const j = await http(`https://data.sec.gov/submissions/CIK${String(c.cik).padStart(10, "0")}.json`, { json: true, headers: { ...hdr, accept: "application/json" } });
       const r = j.filings?.recent || {};
