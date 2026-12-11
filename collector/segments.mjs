@@ -152,7 +152,7 @@ export async function collectSegments({ http, ua, now = Date.now(), prev = null,
         if (day >= now - lookbackDays * DAY && day <= now + DAY) hits.push(i);
       }
       if (!hits.length) { if (old) old.checked_at = new Date(now).toISOString(); continue; }
-      if (old?.acc && old.hist?.length && String(r.accessionNumber[hits[0]]) === old.acc) { old.checked_at = new Date(now).toISOString(); continue; }
+      if (old?.acc && old.hist?.length && String(r.accessionNumber[hits[0]]) === old.acc && !old.hist.some((h) => h.end && !plausibleEnd(h.end, h.filed))) { old.checked_at = new Date(now).toISOString(); continue; }
       // un communiqué par trimestre : ceux déjà lus sont repris tels quels, seuls les nouveaux sont téléchargés
       const entries = [], miss = [];
       for (const i of hits) {

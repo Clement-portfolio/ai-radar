@@ -11,6 +11,8 @@ assert.equal(slug("SK Hynix"), "sk-hynix");
 // communiqué de résultats
 const r = parseRelease("NVIDIA today reported revenue for the quarter ended October 25, 2026, of $115.8 billion, up 20% from the previous quarter and up 103% from a year ago.");
 assert.ok(r, "communiqué lu"); assert.deepEqual([r.value, r.qoq, r.yoy, r.end], [115.8e9, 20, 103, "2026-10-25"]);
+// Broadcom, T4 de l'exercice 2026 : pas de variation sur le trimestre, « percent » écrit en toutes lettres
+assert.deepEqual(parseRelease("Broadcom Inc. Announces Fourth Quarter and Fiscal Year 2026 Financial Results • Revenue of $35.4 billion for the fourth quarter, up 97 percent from the prior year period • GAAP operating income of $19.4 billion for the fourth quarter. PALO ALTO – Broadcom today reported financial results for its fourth quarter and fiscal year ended November 1, 2026"), { value: 35.4e9, qoq: null, yoy: 97, end: "2026-11-01" });
 assert.equal(parseRelease("Rien de chiffré ici."), null, "texte sans chiffre : rien d'inventé");
 
 // seed : cohérence de chaque fiche

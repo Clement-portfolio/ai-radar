@@ -67,14 +67,23 @@ export function parseActor(raw) {
 
 /** Chiffre d'affaires du trimestre, variation sur le trimestre précédent et sur un an, tels qu'écrits dans un communiqué en anglais (« revenue … of $115.8 billion, up 20% from the previous quarter and up 103% from a year ago »). */
 export function parseRelease(text) {
-  const m = String(text).match(/revenue[^.$]{0,100}?of \$\s?([\d.,]+)\s*(billion|million)[^.]{0,40}?up (\d+(?:\.\d+)?)%\s+from the (?:previous|prior) quarter and up (\d+(?:\.\d+)?)%\s+from a year ago/i);
-  if (!m) return null;
-  const num = parseFloat(m[1].replace(/,/g, ""));
+  const T = String(text);
+  // forme 1 (Nvidia) : « revenue … of $115.8 billion, up 20% from the previous quarter and up 103% from a year ago »
+  let m = T.match(/revenue[^.$]{0,100}?of \$\s?([\d.,]+)\s*(billion|million)[^.]{0,40}?up (\d+(?:\.\d+)?)%\s+from the (?:previous|prior) quarter and up (\d+(?:\.\d+)?)%\s+from a year ago/i);
+  let qoq = null, yoy = null, g = null;
+  if (m) { qoq = +m[3]; yoy = +m[4]; g = m; }
+  else {
+    // forme 2 (Broadcom) : « Revenue of $35.4 billion for the fourth quarter, up 97 percent from the prior year period » (pas de variation sur le trimestre)
+    m = T.match(/\brevenue of \$\s?([\d.,]+)\s*(billion|million) for (?:the|its) (?:first|second|third|fourth) (?:fiscal )?quarter,? (?:up|increased|grew) (\d+(?:\.\d+)?)\s?(?:%|percent)\s+(?:from|over) (?:the prior year period|a year ago|the year-ago quarter)/i);
+    if (m) { yoy = +m[3]; g = m; }
+  }
+  if (!g) return null;
+  const num = parseFloat(g[1].replace(/,/g, ""));
   if (!(num > 0)) return null;
-  const value = Math.round(num * (/billion/i.test(m[2]) ? 1e9 : 1e6));
-  const e = String(text).match(/quarter ended ([A-Z][a-z]+ \d{1,2}, \d{4})/);
+  const value = Math.round(num * (/billion/i.test(g[2]) ? 1e9 : 1e6));
+  const e = T.match(/(?:quarter and (?:fiscal )?year|quarter|period) ended ([A-Z][a-z]+ \d{1,2}, \d{4})/);
   const end = e ? new Date(e[1] + " UTC").toISOString().slice(0, 10) : "";
-  return { value, qoq: +m[3], yoy: +m[4], end };
+  return { value, qoq, yoy, end };
 }
 
 const fmtPct = (x) => (Math.round(x * 10) / 10).toString().replace(".", ",");
