@@ -2,14 +2,16 @@
  "v": 2,
  "methode": "v0-provisoire",
  "today": "2026-12-12",
- "generated": "2026-12-12T16:18:24.510Z",
+ "generated": "2026-12-12T17:01:06.295Z",
  "affiche": false,
  "faits_auto": [
   "p-broadcom-rpo",
   "p-micron-rpo",
   "p-gevernova-rpo"
  ],
- "faits_lus": [],
+ "faits_lus": [
+  "l-lumentum-opt-flag-booked"
+ ],
  "faits_auto_ignores": [],
  "keys": {
   "dies": {
@@ -557,32 +559,32 @@
   },
   "opt": {
    "t": 8.9,
-   "target": 8.9,
-   "raw": 8.9,
-   "lo": 7.6,
+   "target": 8.8,
+   "raw": 8.8,
+   "lo": 7.4,
    "hi": 10,
    "level90": true,
-   "conf": "faible",
-   "c": 0.5,
+   "conf": "moyenne",
+   "c": 0.52,
    "zone": "rouge",
    "stale": false,
    "pub_day": "2026-12-12",
    "since": "2026-12-11",
-   "n_used": 3,
+   "n_used": 4,
    "n_stale": 0,
-   "spread": 0.4,
+   "spread": 1,
    "v1_t": 9,
    "ecart_v1": -0.1,
    "familles": {
     "T1": {
      "n": 2,
-     "masse": 1.07,
+     "masse": 0.87,
      "note": 9,
      "poids": 0.2
     },
     "T2": {
      "n": 1,
-     "masse": 0.49,
+     "masse": 0.32,
      "note": 8.6,
      "poids": 0.18
     },
@@ -605,9 +607,9 @@
      "poids": 0.1
     },
     "T6": {
-     "n": 0,
-     "masse": 0,
-     "note": null,
+     "n": 1,
+     "masse": 0.37,
+     "note": 8,
      "poids": 0.08
     },
     "T7": {
@@ -621,7 +623,6 @@
     "T3",
     "T4",
     "T5",
-    "T6",
     "T7"
    ],
    "faits": [
@@ -639,7 +640,7 @@
      "P": 1,
      "dir": 1,
      "fiabilite": 0.71,
-     "poids": 0.57,
+     "poids": 0.37,
      "plafonne": true
     },
     {
@@ -656,7 +657,7 @@
      "P": 0.85,
      "dir": 0.9,
      "fiabilite": 0.68,
-     "poids": 0.49,
+     "poids": 0.32,
      "plafonne": true
     },
     {
@@ -709,6 +710,23 @@
      "fiabilite": 0,
      "poids": 0,
      "plafonne": false
+    },
+    {
+     "id": "l-lumentum-opt-flag-booked",
+     "auto": true,
+     "lu": true,
+     "famille": "T6",
+     "etat": "used",
+     "sous_note": 8,
+     "age": 40,
+     "S": 1,
+     "F": 1,
+     "C": 1,
+     "P": 1,
+     "dir": 0.7,
+     "fiabilite": 1,
+     "poids": 0.37,
+     "plafonne": true
     }
    ]
   },
