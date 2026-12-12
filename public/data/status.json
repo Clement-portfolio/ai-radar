@@ -1,83 +1,82 @@
 {
- "updated_at": "2026-12-12T02:34:24.997Z",
+ "updated_at": "2026-12-12T16:23:02.874Z",
  "mode": "live",
  "last_run": {
-  "started_at": "2026-12-12T02:25:26.524Z",
-  "duration_s": 538,
-  "candidates": 2773,
-  "new_unique": 143,
-  "queued": 137,
+  "started_at": "2026-12-12T15:59:49.492Z",
+  "duration_s": 1393,
+  "candidates": 2799,
+  "new_unique": 142,
+  "queued": 140,
   "classified_calls": 3,
   "model": "gemini-3.5-flash-lite",
-  "added": 136,
+  "added": 135,
   "fallback": 0,
   "watch": {
-   "total": 301,
+   "total": 302,
    "counts": {
     "smr": 20,
     "gas": 19,
     "grid": 27,
     "dcbuild": 26,
     "cooling": 20,
-    "elec": 27,
-    "chips": 62,
-    "foundry": 57,
-    "litho": 22,
-    "leadfab": 42,
+    "elec": 28,
+    "chips": 60,
+    "foundry": 56,
+    "litho": 21,
+    "leadfab": 41,
     "otherfab": 19,
     "memory": 22,
     "packaging": 22,
-    "substrate": 16,
+    "substrate": 17,
     "optics": 24,
     "copper": 6,
     "network": 16,
-    "models": 24,
+    "models": 23,
     "orbit": 20
    }
   },
-  "rejected": 1,
+  "rejected": 5,
   "total_items": 1500,
   "errors": [
+   "Évolution « Parts du marché HBM, cinq trimestres » : lecture impossible, ancien résultat conservé (HTTP 403)",
    "Parts de marché « Qui fabrique les puces » : lecture impossible, ancien chiffre conservé (part de UMC introuvable ou ambiguë)"
   ],
-  "stories": "39 histoire(s) ; 2 histoire(s) rédigée(s)",
+  "stories": "34 histoire(s) ; 6 histoire(s) rédigée(s)",
   "translate": {
-   "changed": 30,
-   "reason": "30 articles traduits",
-   "left": 9
+   "changed": 33,
+   "reason": "33 articles traduits",
+   "left": 8
   },
   "gnews": {
    "changed": 0,
    "failed": 0,
-   "left": 688,
+   "left": 682,
    "reason": "rien à faire"
   },
   "i18n": {
-   "added": 65,
+   "added": 84,
    "left": 22,
-   "reason": "65 textes traduits"
+   "reason": "84 textes traduits"
   },
   "focus": {
    "regenerated": true,
    "reason": "briefing régénéré",
    "diag": [
     "histoire 1 : titre déjà publié (« Jensen Huang annonce le renforcement des contrôles »)",
-    "histoire 2 : puce retirée (aucun fait nouveau)",
-    "histoire 2 : puce retirée (aucun fait nouveau)",
-    "histoire 2 : moins de 2 puces utiles",
-    "histoire 3 : puce retirée (nombre ou écriture non conforme)",
-    "histoire 4 : puce retirée (aucun fait nouveau)"
+    "histoire 3 : puce retirée (aucun fait nouveau)",
+    "histoire 4 : titre déjà publié (« OpenAI lance le nouveau modèle d'intelligence arti »)",
+    "histoire 5 : puce retirée (aucun fait nouveau)"
    ]
   },
   "figures": {
-   "regenerated": true,
-   "reason": "chiffres régénérés",
+   "regenerated": false,
+   "reason": "chiffres du jour déjà publiés",
    "results": "0 communiqué(s) ajouté(s)"
   },
   "sec": {
-   "refreshed": false,
-   "ok": 0,
-   "skipped": 5,
+   "refreshed": true,
+   "ok": 5,
+   "skipped": 0,
    "ko": []
   },
   "acteurs": {
@@ -93,7 +92,7 @@
    }
   },
   "voix": {
-   "added": 79,
+   "added": 81,
    "failed": 0,
    "total": 557,
    "reason": "",
@@ -119,37 +118,62 @@
    "stale": []
   },
   "shares": {
-   "refreshed": false,
+   "refreshed": true,
    "charts": {
-    "hbm": "ignoré (lu récemment)",
+    "hbm": "ok : T3 2026",
     "foundry": "erreur : part de UMC introuvable ou ambiguë"
    }
   },
   "evolution": {
-   "refreshed": false,
+   "refreshed": true,
    "tasks": {
-    "ownersShare": "déjà à jour",
-    "owners": "déjà à jour",
-    "designers": "déjà à jour",
-    "sales": "déjà à jour",
-    "capex": "déjà à jour",
-    "hbm": "déjà à jour",
-    "train": "déjà à jour",
-    "eci_gap": "déjà à jour",
-    "price_perf": "déjà à jour",
-    "btos": "déjà à jour"
+    "ownersShare": "ok",
+    "owners": "ok",
+    "designers": "ok",
+    "sales": "ok",
+    "capex": "ok",
+    "hbm": "échec : HTTP 403",
+    "train": "ok",
+    "eci_gap": "ok",
+    "price_perf": "ok",
+    "btos": "ok"
    }
   },
   "gemini": [
    "modèles disponibles : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-3.5-flash-lite, gemini-3.1-flash-lite, gemini-3.1-flash-lite-preview, gemini-3-flash-preview, gemini-2.5-flash, gemini-2.5-flash-lite",
-   "écartés aujourd'hui (quota ou retirés) : gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-3.8-flash",
-   "gemini-3.5-flash-lite : réseau (The operation was aborted due to timeout)"
+   "gemini-3.8-flash : HTTP 503 { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try a",
+   "gemini-3.7-flash : HTTP 503 { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try a",
+   "gemini-3.6-flash : réseau (The operation was aborted due to timeout)",
+   "gemini-3.5-flash : réseau (The operation was aborted due to timeout)",
+   "gemini-3.5-flash-lite : réseau (The operation was aborted due to timeout)",
+   "gemini-3.8-flash : HTTP 503 { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try a",
+   "gemini-3.7-flash : HTTP 503 { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try a",
+   "gemini-3.6-flash : réseau (The operation was aborted due to timeout)",
+   "gemini-3.5-flash : réseau (The operation was aborted due to timeout)",
+   "gemini-3.8-flash : HTTP 503 { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try a",
+   "gemini-3.7-flash : HTTP 503 { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try a",
+   "gemini-3.6-flash : réseau (The operation was aborted due to timeout)",
+   "gemini-3.5-flash : réseau (The operation was aborted due to timeout)",
+   "gemini-3.8-flash : réseau (The operation was aborted due to timeout)",
+   "gemini-3.7-flash : HTTP 503 { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try a",
+   "gemini-3.8-flash : réseau (The operation was aborted due to timeout)",
+   "gemini-3.7-flash : HTTP 503 { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try a",
+   "gemini-3.8-flash : HTTP 503 { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try a",
+   "gemini-3.7-flash : HTTP 503 { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try a",
+   "gemini-3.8-flash : HTTP 503 { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try a",
+   "gemini-3.7-flash : HTTP 503 { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try a",
+   "gemini-3.8-flash : HTTP 429 { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests ",
+   "gemini-3.7-flash : HTTP 429 { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests ",
+   "gemini-3.6-flash : HTTP 429 { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests ",
+   "gemini-3.5-flash : HTTP 429 { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests ",
+   "gemini-3.5-flash-lite : HTTP 503 { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try a",
+   "gemini-3.5-flash-lite : HTTP 503 { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try a"
   ],
   "yield": [
    {
     "name": "googlenews · US",
-    "k": 13759,
-    "r": 10
+    "k": 13849,
+    "r": 12
    },
    {
     "name": "OpenAI",
@@ -158,23 +182,23 @@
    },
    {
     "name": "Digitimes",
-    "k": 358,
-    "r": 3
+    "k": 365,
+    "r": 4
    },
    {
     "name": "googlenews · SA",
-    "k": 284,
+    "k": 287,
     "r": 2
    },
    {
-    "name": "googlenews · GB",
-    "k": 258,
-    "r": 9
+    "name": "newsdata · KR",
+    "k": 268,
+    "r": 3
    },
    {
-    "name": "newsdata · KR",
-    "k": 263,
-    "r": 3
+    "name": "googlenews · GB",
+    "k": 260,
+    "r": 10
    },
    {
     "name": "arxiv",
@@ -193,7 +217,7 @@
    },
    {
     "name": "googlenews · SG",
-    "k": 186,
+    "k": 187,
     "r": 2
    },
    {
@@ -203,7 +227,7 @@
    },
    {
     "name": "CNBC Tech",
-    "k": 138,
+    "k": 139,
     "r": 0
    },
    {
@@ -217,6 +241,11 @@
     "r": 7
    },
    {
+    "name": "Tom's Hardware",
+    "k": 114,
+    "r": 21
+   },
+   {
     "name": "AWS Machine Learning",
     "k": 130,
     "r": 2
@@ -225,11 +254,6 @@
     "name": "Google AI",
     "k": 127,
     "r": 3
-   },
-   {
-    "name": "Tom's Hardware",
-    "k": 108,
-    "r": 20
    },
    {
     "name": "Data Center Knowledge",
@@ -243,7 +267,7 @@
    },
    {
     "name": "newsdata · AE",
-    "k": 99,
+    "k": 101,
     "r": 0
    },
    {
@@ -258,18 +282,18 @@
    },
    {
     "name": "googlenews · JP",
-    "k": 89,
+    "k": 90,
     "r": 5
    },
    {
-    "name": "newsdata · SG",
-    "k": 93,
-    "r": 1
+    "name": "Wired IA",
+    "k": 89,
+    "r": 6
    },
    {
-    "name": "Wired IA",
-    "k": 87,
-    "r": 6
+    "name": "newsdata · SG",
+    "k": 94,
+    "r": 1
    },
    {
     "name": "googlenews · IN",
@@ -277,24 +301,24 @@
     "r": 0
    },
    {
+    "name": "SCMP Tech",
+    "k": 81,
+    "r": 2
+   },
+   {
     "name": "The Verge IA",
-    "k": 80,
+    "k": 81,
     "r": 1
    },
    {
     "name": "Nikkei Asia",
-    "k": 80,
+    "k": 81,
     "r": 1
    },
    {
     "name": "newsdata · FR",
     "k": 78,
     "r": 3
-   },
-   {
-    "name": "SCMP Tech",
-    "k": 77,
-    "r": 2
    },
    {
     "name": "MIT Technology Review IA",
@@ -317,24 +341,24 @@
     "r": 2
    },
    {
+    "name": "googlenews · KR",
+    "k": 64,
+    "r": 4
+   },
+   {
     "name": "Arab News",
     "k": 52,
     "r": 15
    },
    {
-    "name": "googlenews · KR",
-    "k": 62,
-    "r": 4
+    "name": "googlenews · DE",
+    "k": 63,
+    "r": 1
    },
    {
     "name": "newsdata · TW",
     "k": 64,
     "r": 0
-   },
-   {
-    "name": "googlenews · DE",
-    "k": 62,
-    "r": 1
    },
    {
     "name": "Semiconductor Engineering",
@@ -348,6 +372,36 @@
    }
   ],
   "rejected_samples": [
+   {
+    "ti": "Governing AI in the public interest",
+    "s": "BBC",
+    "r": "Page de rubrique ou article vide sans fait précis.",
+    "d": "2026-12-12"
+   },
+   {
+    "ti": "Japan's Hokkaido spaceport finds a new frontier in Asia's commercial space race",
+    "s": "Digitimes",
+    "r": "Sujet spatial général sans rapport direct avec l'IA.",
+    "d": "2026-12-12"
+   },
+   {
+    "ti": "My Top Artificial Intelligence (AI) Stock to Buy in December Is This Incredibly Cheap Infrastructure Provider ",
+    "s": "The Globe and Mail",
+    "r": "Conseil d'investissement boursier individuel sans fait industriel",
+    "d": "2026-12-12"
+   },
+   {
+    "ti": "Grab a new pre-built gaming PC before the holidays, starting from $1,099",
+    "s": "Tom's Hardware",
+    "r": "Publicité ou conseils d'achat grand public de PC",
+    "d": "2026-12-12"
+   },
+   {
+    "ti": "Should You Buy the iShares Semiconductor ETF After Its 38% Crash? The Answer Might Surprise You.",
+    "s": "The Globe and Mail",
+    "r": "Conseil boursier individuel sans fait industriel majeur",
+    "d": "2026-12-12"
+   },
    {
     "ti": "Ars is looking to hire a senior AI reporter—apply if that's you!",
     "s": "Ars Technica",
@@ -497,36 +551,6 @@
     "s": "The Globe and Mail",
     "r": "Conseils boursiers sans fait industriel nouveau.",
     "d": "2026-12-07"
-   },
-   {
-    "ti": "Intel vs. Nvidia: With the AI Trade Under Pressure, Which Stock Is the Better Buy for 2027?",
-    "s": "The Globe and Mail",
-    "r": "Conseils boursiers sans fait industriel nouveau.",
-    "d": "2026-12-07"
-   },
-   {
-    "ti": "American choir’s rendition of 500-year-old Indian song in Swiss church racks up 4M views on YouTube",
-    "s": "Arab News",
-    "r": "Sujet culturel sans rapport direct avec l'IA.",
-    "d": "2026-12-07"
-   },
-   {
-    "ti": "This AI Crypto Beat Bitcoin Over the Past 90 Days. But Does That Make It a Buy?",
-    "s": "The Globe and Mail",
-    "r": "Conseil boursier sans fait industriel.",
-    "d": "2026-12-07"
-   },
-   {
-    "ti": "2 Artificial Intelligence (AI) Chip Stocks That Could Help Set You Up for Life",
-    "s": "The Globe and Mail",
-    "r": "Conseil boursier générique sans faits précis",
-    "d": "2026-12-06"
-   },
-   {
-    "ti": "Formula One and Abu Dhabi sign 10-year contract extension until 2040",
-    "s": "The National",
-    "r": "Sujet sportif sans lien direct avec l'IA.",
-    "d": "2026-12-06"
    }
   ],
   "sources": [
@@ -535,18 +559,6 @@
     "kind": "rss",
     "ok": true,
     "n": 25
-   },
-   {
-    "name": "Google DeepMind",
-    "kind": "rss",
-    "ok": true,
-    "n": 25
-   },
-   {
-    "name": "TechCrunch IA",
-    "kind": "rss",
-    "ok": true,
-    "n": 20
    },
    {
     "name": "NVIDIA blog",
@@ -567,7 +579,7 @@
     "n": 10
    },
    {
-    "name": "Ars Technica",
+    "name": "TechCrunch IA",
     "kind": "rss",
     "ok": true,
     "n": 20
@@ -579,13 +591,19 @@
     "n": 25
    },
    {
-    "name": "Wired IA",
+    "name": "Ars Technica",
+    "kind": "rss",
+    "ok": true,
+    "n": 20
+   },
+   {
+    "name": "MIT Technology Review IA",
     "kind": "rss",
     "ok": true,
     "n": 10
    },
    {
-    "name": "MIT Technology Review IA",
+    "name": "Wired IA",
     "kind": "rss",
     "ok": true,
     "n": 10
@@ -597,16 +615,22 @@
     "n": 20
    },
    {
+    "name": "DatacenterDynamics",
+    "kind": "rss",
+    "ok": true,
+    "n": 20
+   },
+   {
     "name": "Tom's Hardware",
     "kind": "rss",
     "ok": true,
     "n": 25
    },
    {
-    "name": "DatacenterDynamics",
+    "name": "Google DeepMind",
     "kind": "rss",
     "ok": true,
-    "n": 20
+    "n": 25
    },
    {
     "name": "CNBC Tech",
@@ -621,16 +645,16 @@
     "n": 10
    },
    {
-    "name": "The Register IA",
-    "kind": "rss",
-    "ok": true,
-    "n": 25
-   },
-   {
     "name": "EE Times",
     "kind": "rss",
     "ok": true,
     "n": 10
+   },
+   {
+    "name": "The Register IA",
+    "kind": "rss",
+    "ok": true,
+    "n": 25
    },
    {
     "name": "Pandaily",
@@ -639,7 +663,7 @@
     "n": 20
    },
    {
-    "name": "SCMP Tech",
+    "name": "The Next Platform",
     "kind": "rss",
     "ok": true,
     "n": 25
@@ -651,16 +675,10 @@
     "n": 24
    },
    {
-    "name": "Euractiv",
+    "name": "SCMP Tech",
     "kind": "rss",
     "ok": true,
     "n": 25
-   },
-   {
-    "name": "Semiconductor Engineering",
-    "kind": "rss",
-    "ok": true,
-    "n": 10
    },
    {
     "name": "SemiAnalysis",
@@ -669,23 +687,28 @@
     "n": 20
    },
    {
-    "name": "VentureBeat IA",
-    "kind": "rss",
-    "ok": false,
-    "n": 0,
-    "err": "HTTP 429"
-   },
-   {
     "name": "Import AI",
     "kind": "rss",
     "ok": true,
     "n": 20
    },
    {
+    "name": "Euractiv",
+    "kind": "rss",
+    "ok": true,
+    "n": 25
+   },
+   {
     "name": "Interconnects",
     "kind": "rss",
     "ok": true,
     "n": 20
+   },
+   {
+    "name": "Epoch AI",
+    "kind": "rss",
+    "ok": true,
+    "n": 25
    },
    {
     "name": "ChinaTalk",
@@ -700,16 +723,28 @@
     "n": 10
    },
    {
-    "name": "Epoch AI",
+    "name": "Meta Newsroom",
+    "kind": "rss",
+    "ok": true,
+    "n": 10
+   },
+   {
+    "name": "Semiconductor Engineering",
+    "kind": "rss",
+    "ok": true,
+    "n": 10
+   },
+   {
+    "name": "The National",
     "kind": "rss",
     "ok": true,
     "n": 25
    },
    {
-    "name": "Meta Newsroom",
+    "name": "Mistral AI",
     "kind": "rss",
     "ok": true,
-    "n": 10
+    "n": 25
    },
    {
     "name": "Arab News",
@@ -724,10 +759,23 @@
     "n": 25
    },
    {
-    "name": "The National",
+    "name": "VentureBeat IA",
+    "kind": "rss",
+    "ok": false,
+    "n": 0,
+    "err": "HTTP 429"
+   },
+   {
+    "name": "Digitimes",
     "kind": "rss",
     "ok": true,
     "n": 25
+   },
+   {
+    "name": "ServeTheHome",
+    "kind": "rss",
+    "ok": true,
+    "n": 6
    },
    {
     "name": "TechNode",
@@ -737,35 +785,10 @@
     "err": "HTTP 403"
    },
    {
-    "name": "Mistral AI",
-    "kind": "rss",
-    "ok": true,
-    "n": 25
-   },
-   {
-    "name": "Digitimes",
-    "kind": "rss",
-    "ok": true,
-    "n": 25
-   },
-   {
     "name": "IEEE Spectrum",
     "kind": "rss",
     "ok": true,
     "n": 25
-   },
-   {
-    "name": "Rest of World",
-    "kind": "rss",
-    "ok": false,
-    "n": 0,
-    "err": "HTTP 403"
-   },
-   {
-    "name": "ServeTheHome",
-    "kind": "rss",
-    "ok": true,
-    "n": 6
    },
    {
     "name": "ZDNet IA",
@@ -780,7 +803,7 @@
     "n": 25
    },
    {
-    "name": "The Next Platform",
+    "name": "Rest of World",
     "kind": "rss",
     "ok": false,
     "n": 0,
@@ -829,13 +852,13 @@
     "n": 12
    },
    {
-    "name": "Google News États-Unis · chip export controls China",
+    "name": "Google News États-Unis · Trump administration AI",
     "kind": "googlenews",
     "ok": true,
     "n": 12
    },
    {
-    "name": "Google News États-Unis · Trump administration AI",
+    "name": "Google News États-Unis · chip export controls China",
     "kind": "googlenews",
     "ok": true,
     "n": 12
@@ -853,13 +876,13 @@
     "n": 12
    },
    {
-    "name": "Google News États-Unis · Congress AI bill Senate",
+    "name": "Google News États-Unis · White House AI policy",
     "kind": "googlenews",
     "ok": true,
     "n": 12
    },
    {
-    "name": "Google News États-Unis · White House AI policy",
+    "name": "Google News États-Unis · Congress AI bill Senate",
     "kind": "googlenews",
     "ok": true,
     "n": 12
@@ -877,6 +900,12 @@
     "n": 12
    },
    {
+    "name": "Google News Royaume-Uni · OpenAI Anthropic Google Gemini",
+    "kind": "googlenews",
+    "ok": true,
+    "n": 12
+   },
+   {
     "name": "Google News Royaume-Uni · AI chips Nvidia data center",
     "kind": "googlenews",
     "ok": true,
@@ -889,19 +918,13 @@
     "n": 12
    },
    {
-    "name": "Google News Royaume-Uni · OpenAI Anthropic Google Gemini",
+    "name": "Google News Royaume-Uni · AI data center electricity power",
     "kind": "googlenews",
     "ok": true,
     "n": 12
    },
    {
     "name": "Google News Royaume-Uni · AI regulation law",
-    "kind": "googlenews",
-    "ok": true,
-    "n": 12
-   },
-   {
-    "name": "Google News Royaume-Uni · AI data center electricity power",
     "kind": "googlenews",
     "ok": true,
     "n": 12
@@ -922,16 +945,10 @@
     "name": "Google News France · IA puces datacenter",
     "kind": "googlenews",
     "ok": true,
-    "n": 12
+    "n": 11
    },
    {
     "name": "Google News France · intelligence artificielle",
-    "kind": "googlenews",
-    "ok": true,
-    "n": 12
-   },
-   {
-    "name": "Google News Émirats · artificial intelligence",
     "kind": "googlenews",
     "ok": true,
     "n": 12
@@ -949,13 +966,13 @@
     "n": 12
    },
    {
-    "name": "Google News Émirats · OpenAI Anthropic Google Gemini",
+    "name": "Google News Émirats · artificial intelligence",
     "kind": "googlenews",
     "ok": true,
     "n": 12
    },
    {
-    "name": "Google News Taïwan · 人工智慧 晶片",
+    "name": "Google News Émirats · OpenAI Anthropic Google Gemini",
     "kind": "googlenews",
     "ok": true,
     "n": 12
@@ -967,25 +984,31 @@
     "n": 12
    },
    {
-    "name": "Google News Japon · 人工知能 半導体",
-    "kind": "googlenews",
-    "ok": true,
-    "n": 12
-   },
-   {
     "name": "Google News Arabie saoudite · الذكاء الاصطناعي",
     "kind": "googlenews",
     "ok": true,
     "n": 12
    },
    {
-    "name": "Google News Inde · AI chips Nvidia data center",
+    "name": "Google News Taïwan · 人工智慧 晶片",
+    "kind": "googlenews",
+    "ok": true,
+    "n": 12
+   },
+   {
+    "name": "Google News Japon · 人工知能 半導体",
     "kind": "googlenews",
     "ok": true,
     "n": 12
    },
    {
     "name": "Google News Inde · OpenAI Anthropic Google Gemini",
+    "kind": "googlenews",
+    "ok": true,
+    "n": 12
+   },
+   {
+    "name": "Google News Inde · AI chips Nvidia data center",
     "kind": "googlenews",
     "ok": true,
     "n": 12
@@ -1045,22 +1068,16 @@
     "n": 2
    },
    {
-    "name": "Watchlist gas · \"Bloom Energy\" OR Caterpillar OR Wärtsilä on-sit",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 30
-   },
-   {
     "name": "Watchlist grid · \"Hitachi Energy\" OR \"Siemens Energy\" OR \"Hyundai",
     "kind": "watchlist",
     "ok": true,
     "n": 30
    },
    {
-    "name": "Watchlist grid · transformer shortage lead times data center",
+    "name": "Watchlist gas · \"Bloom Energy\" OR Caterpillar OR Wärtsilä on-sit",
     "kind": "watchlist",
     "ok": true,
-    "n": 24
+    "n": 30
    },
    {
     "name": "Watchlist grid · data center grid interconnection large load PJM ",
@@ -1073,6 +1090,12 @@
     "kind": "watchlist",
     "ok": true,
     "n": 30
+   },
+   {
+    "name": "Watchlist grid · transformer shortage lead times data center",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 24
    },
    {
     "name": "Watchlist dcbuild · CoreWeave OR Nebius OR IREN OR Nscale OR Crusoe ",
@@ -1093,13 +1116,13 @@
     "n": 8
    },
    {
-    "name": "Watchlist cooling · \"Schneider Electric\" OR Motivair OR Modine OR Tr",
+    "name": "Watchlist cooling · Vertiv OR nVent OR CoolIT OR LiquidStack OR Acce",
     "kind": "watchlist",
     "ok": true,
     "n": 30
    },
    {
-    "name": "Watchlist cooling · Vertiv OR nVent OR CoolIT OR LiquidStack OR Acce",
+    "name": "Watchlist cooling · \"Schneider Electric\" OR Motivair OR Modine OR Tr",
     "kind": "watchlist",
     "ok": true,
     "n": 30
@@ -1108,7 +1131,7 @@
     "name": "Watchlist elec · 800V DC data center power Nvidia Vertiv OR Eaton",
     "kind": "watchlist",
     "ok": true,
-    "n": 15
+    "n": 13
    },
    {
     "name": "Watchlist elec · \"Delta Electronics\" OR Legrand OR \"Monolithic Po",
@@ -1120,7 +1143,7 @@
     "name": "Watchlist elec · solid-state transformer data center",
     "kind": "watchlist",
     "ok": true,
-    "n": 13
+    "n": 15
    },
    {
     "name": "Watchlist chips · Nvidia OR AMD OR Broadcom OR Marvell AI accelera",
@@ -1141,28 +1164,22 @@
     "n": 30
    },
    {
-    "name": "Watchlist foundry · TSMC OR \"Samsung Foundry\" OR \"Intel Foundry\" OR ",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 21
-   },
-   {
     "name": "Watchlist chips · Huawei Ascend OR Cambricon OR \"Moore Threads\" OR",
     "kind": "watchlist",
     "ok": true,
     "n": 30
    },
    {
+    "name": "Watchlist foundry · TSMC OR \"Samsung Foundry\" OR \"Intel Foundry\" OR ",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 20
+   },
+   {
     "name": "Watchlist foundry · SMEE OR Naura OR SiCarrier China lithography EUV",
     "kind": "watchlist",
     "ok": true,
     "n": 2
-   },
-   {
-    "name": "Watchlist foundry · ASML OR \"Applied Materials\" OR \"Lam Research\" OR",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 30
    },
    {
     "name": "Watchlist litho · ASML EUV High-NA lithography",
@@ -1177,16 +1194,22 @@
     "n": 30
    },
    {
-    "name": "Watchlist litho · SMEE OR Naura OR SiCarrier OR Xlight lithography",
+    "name": "Watchlist foundry · ASML OR \"Applied Materials\" OR \"Lam Research\" OR",
     "kind": "watchlist",
     "ok": true,
-    "n": 0
+    "n": 30
    },
    {
     "name": "Watchlist litho · Zeiss SMT OR TRUMPF OR Lasertec OR Canon OR Niko",
     "kind": "watchlist",
     "ok": true,
-    "n": 2
+    "n": 1
+   },
+   {
+    "name": "Watchlist litho · SMEE OR Naura OR SiCarrier OR Xlight lithography",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 0
    },
    {
     "name": "Watchlist litho · Applied Materials OR \"Lam Research\" OR KLA OR \"T",
@@ -1195,16 +1218,16 @@
     "n": 9
    },
    {
-    "name": "Watchlist leadfab · TSMC 2nm 3nm production capacity",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 9
-   },
-   {
     "name": "Watchlist leadfab · Samsung Foundry OR \"Intel Foundry\" OR Rapidus 2n",
     "kind": "watchlist",
     "ok": true,
-    "n": 5
+    "n": 6
+   },
+   {
+    "name": "Watchlist leadfab · TSMC 2nm 3nm production capacity",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 8
    },
    {
     "name": "Watchlist otherfab · SMIC OR \"Hua Hong\" foundry capacity utilization",
@@ -1216,7 +1239,7 @@
     "name": "Watchlist otherfab · mature node foundry China legacy chips",
     "kind": "watchlist",
     "ok": true,
-    "n": 2
+    "n": 1
    },
    {
     "name": "Watchlist leadfab · TSMC Arizona OR Japan OR Germany fab",
@@ -1252,16 +1275,10 @@
     "name": "Watchlist packaging · CoWoS capacity TSMC OR ASE OR Amkor advanced pac",
     "kind": "watchlist",
     "ok": true,
-    "n": 21
+    "n": 22
    },
    {
     "name": "Watchlist memory · CXMT OR YMTC OR Kioxia OR SanDisk memory",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 30
-   },
-   {
-    "name": "Watchlist packaging · Amkor OR \"ASE Technology\" OR JCET OR Powertech p",
     "kind": "watchlist",
     "ok": true,
     "n": 30
@@ -1273,16 +1290,22 @@
     "n": 10
    },
    {
+    "name": "Watchlist packaging · Amkor OR \"ASE Technology\" OR JCET OR Powertech p",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 30
+   },
+   {
     "name": "Watchlist substrate · Nittobo OR Ibiden OR Unimicron OR Ajinomoto subs",
     "kind": "watchlist",
     "ok": true,
-    "n": 10
+    "n": 9
    },
    {
     "name": "Watchlist substrate · glass substrate OR \"glass core\" AI chip Intel OR",
     "kind": "watchlist",
     "ok": true,
-    "n": 11
+    "n": 10
    },
    {
     "name": "Watchlist substrate · T-glass shortage",
@@ -1297,13 +1320,13 @@
     "n": 9
    },
    {
-    "name": "Watchlist optics · Coherent OR Lumentum OR Innolight OR Eoptolink O",
+    "name": "Watchlist optics · co-packaged optics Nvidia OR Broadcom silicon ph",
     "kind": "watchlist",
     "ok": true,
     "n": 30
    },
    {
-    "name": "Watchlist optics · co-packaged optics Nvidia OR Broadcom silicon ph",
+    "name": "Watchlist optics · Coherent OR Lumentum OR Innolight OR Eoptolink O",
     "kind": "watchlist",
     "ok": true,
     "n": 30
@@ -1312,31 +1335,31 @@
     "name": "Watchlist optics · Corning OR Prysmian OR Fujikura OR YOFC optical ",
     "kind": "watchlist",
     "ok": true,
-    "n": 29
+    "n": 30
    },
    {
     "name": "Watchlist copper · Credo OR Amphenol OR \"TE Connectivity\" OR Molex ",
     "kind": "watchlist",
     "ok": true,
-    "n": 21
+    "n": 22
    },
    {
     "name": "Watchlist copper · \"Astera Labs\" OR Marvell OR Semtech retimer OR A",
     "kind": "watchlist",
     "ok": true,
-    "n": 10
-   },
-   {
-    "name": "Watchlist network · Ciena OR Nokia OR Infinera data center interconn",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 7
+    "n": 14
    },
    {
     "name": "Watchlist copper · copper demand AI data center",
     "kind": "watchlist",
     "ok": true,
     "n": 30
+   },
+   {
+    "name": "Watchlist network · Ciena OR Nokia OR Infinera data center interconn",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 8
    },
    {
     "name": "Watchlist network · Arista OR Cisco OR Celestica OR Accton AI networ",
@@ -1404,7 +1427,7 @@
     "kind": "gdelt",
     "ok": false,
     "n": 0,
-    "err": "HTTP 429"
+    "err": "fetch failed"
    },
    {
     "name": "GDELT Chine (zh)",
@@ -1548,13 +1571,13 @@
     "name": "Hacker News · DeepSeek",
     "kind": "hn",
     "ok": true,
-    "n": 2
+    "n": 1
    },
    {
     "name": "Hugging Face Daily Papers",
     "kind": "hf",
     "ok": true,
-    "n": 2
+    "n": 3
    },
    {
     "name": "arXiv",
@@ -1630,5 +1653,5 @@
    }
   ]
  },
- "last_attempt": "2026-12-12T02:34:24.997Z"
+ "last_attempt": "2026-12-12T16:23:02.874Z"
 }
