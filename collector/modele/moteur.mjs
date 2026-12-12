@@ -6,6 +6,7 @@ import fs from "node:fs/promises"; import path from "node:path"; import { fileUR
 import { dayNum, subScore, freshWeight } from "./tension.mjs";
 import { buildPrimaryFacts } from "./faits-primaires.mjs";
 import { factsFromLectures } from "../lecture.mjs";
+import { factsFromPages } from "../lecture-pages.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const loadGrid = async () => JSON.parse(await fs.readFile(path.join(HERE, "grille-v2.json"), "utf8"));
@@ -108,10 +109,11 @@ export async function main({ dir, today = new Date().toISOString().slice(0, 10),
   // faits tirés des derniers dépôts SEC, ajoutés aux faits saisis ; un fait automatique remplace un fait saisi de même identifiant
   const list = JSON.parse(await fs.readFile(path.join(HERE, "..", "listes", "faits-primaires.json"), "utf8")), sec = await rd("sec-acteurs.json", null);
   const auto = buildPrimaryFacts({ sec, list, today }), lus = factsFromLectures(await rd("faits-lus.json", null), { holdDays: JSON.parse(await fs.readFile(path.join(HERE, "..", "listes", "communiques.json"), "utf8")).hold_days });
-  const ids = new Set([...auto.facts, ...lus].map((f) => f.id));
-  const doc2 = { ...doc, facts: [...doc.facts.filter((f) => !ids.has(f.id)), ...auto.facts, ...lus] };
+  const pagesList = JSON.parse(await fs.readFile(path.join(HERE, "..", "listes", "pages-lues.json"), "utf8")), pages = factsFromPages(await rd("faits-pages.json", null), { holdDays: pagesList.hold_days });
+  const ids = new Set([...auto.facts, ...lus, ...pages].map((f) => f.id));
+  const doc2 = { ...doc, facts: [...doc.facts.filter((f) => !ids.has(f.id)), ...auto.facts, ...lus, ...pages] };
   const keys = computeAllV2({ doc: doc2, grid, prevDoc, v1, today });
-  const outDoc = { v: 2, methode: grid.version, today, generated: new Date().toISOString(), affiche: false, faits_auto: auto.facts.map((f) => f.id), faits_lus: lus.map((f) => f.id), faits_auto_ignores: auto.skipped, keys };
+  const outDoc = { v: 2, methode: grid.version, today, generated: new Date().toISOString(), affiche: false, faits_auto: auto.facts.map((f) => f.id), faits_lus: lus.map((f) => f.id), faits_pages: pages.map((f) => f.id), faits_auto_ignores: auto.skipped, keys };
   const same = prevDoc && JSON.stringify({ ...prevDoc, generated: 0 }) === JSON.stringify({ ...outDoc, generated: 0 });
   if (!same) await fs.writeFile(path.join(dir, "tension-v2.json"), JSON.stringify(outDoc, null, 1) + "\n");
   const h0 = JSON.stringify(hist);

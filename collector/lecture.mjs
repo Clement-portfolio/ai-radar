@@ -43,7 +43,8 @@ const norm = (s) => String(s).normalize("NFKC").replace(/[‘’‛′`´]/g, "'
 const numbersIn = (s) => [...String(s).matchAll(/-?\d[\d,]*(?:\.\d+)?/g)].map((m) => parseFloat(m[0].replace(/,/g, ""))).filter(Number.isFinite);
 
 /** Garde seulement les faits dont la citation figure mot pour mot dans le communiqué et dont le chiffre figure dans la citation. */
-export function validateFacts(raw, text, company) {
+export function validateFacts(raw, text, company, opts = {}) {
+  const qMin = opts.qMin || 30, qMax = opts.qMax || 400;
   const out = [], dropped = [], T = norm(text), seen = new Set();
   for (const f of Array.isArray(raw) ? raw : []) {
     const why = (m) => dropped.push({ key: f && f.key, kind: f && f.kind, why: m });
@@ -51,7 +52,7 @@ export function validateFacts(raw, text, company) {
     if (!company.keys.includes(f.key)) { why("composant non autorisé"); continue; }
     if (!(f.kind in KINDS)) { why("type inconnu"); continue; }
     const quote = String(f.quote || "").trim();
-    if (quote.length < 30 || quote.length > 400) { why("citation trop courte ou trop longue"); continue; }
+    if (quote.length < qMin || quote.length > qMax) { why("citation trop courte ou trop longue"); continue; }
     if (!T.includes(norm(quote))) { why("citation introuvable mot pour mot"); continue; }
     if (!String(f.label_fr || "").trim() || !String(f.label_en || "").trim()) { why("description absente"); continue; }
     const fact = { key: f.key, kind: f.kind, label_fr: String(f.label_fr).trim().slice(0, 200), label_en: String(f.label_en).trim().slice(0, 200), quote };
