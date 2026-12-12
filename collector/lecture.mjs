@@ -117,7 +117,8 @@ export async function collectLectures({ list, env, http, now, prev, generate, lo
         const at = base.items.findIndex((x) => x.company === c.name);
         if (at >= 0) base.items[at] = item; else base.items.push(item);
         read++; if (!facts.length) empty++;
-        log(`Lecture · ${c.name} (${k.form} du ${k.filed}) : ${facts.length} fait(s) retenu(s), ${dropped.length} écarté(s)`);
+        const kw = (text.match(/supply|capacity|utili[sz]ation|lead time|backlog|sold out|constrain|shortage|tight/gi) || []).length; // sert à juger si « aucun fait » est crédible
+        log(`Lecture · ${c.name} (${k.form} du ${k.filed}) : ${text.length} car. lus, ${kw} mot(s) liés à l'offre ; ${facts.length} fait(s) retenu(s), ${dropped.length} écarté(s)`);
         break;
       }
       if (stop) break;
