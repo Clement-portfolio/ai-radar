@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "note": "Faits tirés automatiquement des derniers dépôts SEC (10-Q / 10-K) des sociétés citées. Chaque fait reste pris en compte jusqu'au prochain dépôt (hold_days après la date de dépôt), puis vieillit comme les autres. Associations société → composants et directivité provisoires, à valider.",
+  "hold_days": 100,
+  "items": [
+    { "company": "Broadcom", "metric": "rpo_mois", "keys": ["dies"], "dir": 0.8, "l": "carnet de commandes (RPO) de Broadcom rapporté à son chiffre d'affaires sur 12 mois", "l_en": "Broadcom's remaining performance obligations (RPO) relative to its 12-month revenue" },
+    { "company": "Micron", "metric": "rpo_mois", "keys": ["hbm"], "dir": 0.8, "l": "carnet de commandes (RPO) de Micron rapporté à son chiffre d'affaires annuel", "l_en": "Micron's remaining performance obligations (RPO) relative to its annual revenue" },
+    { "company": "GE Vernova", "metric": "rpo_mois", "keys": ["gas"], "dir": 0.8, "l": "carnet de commandes de GE Vernova rapporté à son chiffre d'affaires sur 12 mois", "l_en": "GE Vernova's backlog relative to its 12-month revenue" }
+  ]
+}

@@ -1,5 +1,6 @@
 // Tests du moteur v2 de la tension (note actuelle). Aucun appel réseau.
 import assert from "node:assert/strict"; import fs from "node:fs/promises"; import os from "node:os"; import path from "node:path"; import { fileURLToPath } from "node:url";
+import { buildPrimaryFacts } from "./faits-primaires.mjs";
 import { loadGrid, familyOf, directivity, sourceFactor, scoreV2, publishV2, computeAllV2, zoneOf, main } from "./moteur.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), DATA = path.join(HERE, "..", "..", "public", "data");
@@ -68,6 +69,29 @@ p = publishV2({ raw: 9.99 }, null, "2026-12-01", false, grid); assert.equal(p.t,
 // un composant garde toujours sa dernière note quand tous ses faits ont vieilli
 p = publishV2({ raw: null }, { t: 7.4, pub_day: "2026-11-01" }, TODAY, false, grid); assert.deepEqual([p.t, p.stale], [7.4, true]);
 p = publishV2({ raw: null }, null, TODAY, false, grid); assert.deepEqual([p.t, p.stale], [null, true]);
+
+
+// faits primaires tirés des derniers dépôts SEC : carnet ÷ CA en mois, maintenus jusqu'au prochain dépôt, remplacés par un dépôt plus récent
+const secDoc = { companies: [
+  { name: "Broadcom", revenue: { value: 89.1e9 }, backlog: { value: 179.2e9, end: "2026-08-02", filed: "2026-09-10", form: "10-Q", url: "https://x/avgo" } },
+  { name: "Micron", revenue: { value: 133.2e9 }, backlog: { value: 134e9, end: "2026-09-03", filed: "2026-10-09", form: "10-K", url: "https://x/mu" } },
+  { name: "GE Vernova", revenue: { value: 44e9 }, backlog: { value: 100e9, end: "2024-01-01", filed: "2024-02-01", form: "10-K" } },
+] };
+const plist = JSON.parse(await fs.readFile(path.join(HERE, "..", "listes", "faits-primaires.json"), "utf8"));
+const pf = buildPrimaryFacts({ sec: secDoc, list: plist, today: TODAY });
+assert.equal(pf.facts.length, 2, "GE Vernova ignoré : carnet de 2024"); assert.equal(pf.skipped.length, 1);
+const avgo = pf.facts.find((x) => x.id === "p-broadcom-rpo");
+assert.equal(avgo.value, 24.1, "179,2 ÷ 89,1 × 12 mois"); assert.equal(avgo.as_of, "2026-09-10"); assert.equal(avgo.hold_until, "2026-12-19"); assert.deepEqual([avgo.kind, avgo.primary, avgo.auto, avgo.keys], ["sold", true, true, ["dies"]]);
+assert.equal(buildPrimaryFacts({ sec: { companies: [] }, list: plist, today: TODAY }).facts.length, 0, "sans données : aucun fait, aucune erreur");
+// maintenu jusqu'au prochain dépôt, puis vieillit
+const keep = (today) => scoreV2([avgo], doc([avgo], { dies: {} }), grid, today).rows[0];
+assert.equal(keep("2026-12-11").F, 1); assert.equal(keep("2026-12-19").F, 1, "plein jusqu'à la date de maintien");
+assert.ok(keep("2027-01-20").F < 1 && keep("2027-01-20").F > 0, "puis vieillit"); assert.equal(keep("2027-09-01").state, "stale", "et finit exclu");
+const ro = keep("2026-12-11"); assert.equal(ro.C, 1, "un dépôt officiel n'a pas besoin de confirmation"); assert.equal(ro.S, 1);
+assert.ok(Math.abs(scoreV2([avgo], doc([avgo]), grid, TODAY).raw - 8.5) < 0.01, "24 mois de carnet → sous-note ≈ 8,5");
+// un dépôt plus récent (même identifiant) remplace le fait : la valeur change, l'identifiant non
+const newer = buildPrimaryFacts({ sec: { companies: [{ ...secDoc.companies[0], backlog: { ...secDoc.companies[0].backlog, value: 200e9, filed: "2026-12-18", end: "2026-11-01" } }] }, list: plist, today: "2026-12-20" }).facts[0];
+assert.equal(newer.id, avgo.id); assert.ok(newer.value > avgo.value && newer.hold_until > avgo.hold_until);
 
 // zones de couleur
 assert.deepEqual([zoneOf(4.9, grid), zoneOf(5, grid), zoneOf(7.4, grid), zoneOf(7.5, grid), zoneOf(null, grid)], ["vert", "orange", "orange", "rouge", null]);

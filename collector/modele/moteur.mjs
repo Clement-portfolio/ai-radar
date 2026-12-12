@@ -4,6 +4,7 @@
 // Chaque fait reçoit une fiabilité (source × fraîcheur × confirmation × précision) et une directivité (0,5 à 1) ; une famille sans fait est « non couverte ».
 import fs from "node:fs/promises"; import path from "node:path"; import { fileURLToPath } from "node:url";
 import { dayNum, subScore, freshWeight } from "./tension.mjs";
+import { buildPrimaryFacts } from "./faits-primaires.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const loadGrid = async () => JSON.parse(await fs.readFile(path.join(HERE, "grille-v2.json"), "utf8"));
@@ -27,14 +28,16 @@ export function scoreV2(facts, doc, grid, today) {
   for (const f of facts) {
     const age = t0 - dayNum(f.as_of), fam = familyOf(f, grid), sub = subScore(f, doc.maps);
     const newer = f.superseded_by && byId[f.superseded_by] && freshWeight(t0 - dayNum(byId[f.superseded_by].as_of), doc.fresh, byId[f.superseded_by].valid_days) > 0;
-    const F = freshWeight(age, doc.fresh, f.valid_days), d = directivity(f, grid);
+    // un fait « jusqu'au prochain dépôt » (hold_until) garde sa pleine fraîcheur jusque-là, puis vieillit comme les autres
+    const F = freshWeight(f.hold_until ? Math.max(0, t0 - dayNum(f.hold_until)) + doc.fresh.full_days : age, doc.fresh, f.valid_days), d = directivity(f, grid);
     let state = "used";
     if (sub == null || !fam) state = "note"; else if (newer) state = "replaced"; else if (F === 0) state = "stale"; else if (d == null || d < grid.directivite.niveaux[0]) state = "excluded";
     rows.push({ f, fam, sub, age, F, d, S: sourceFactor(f, grid), P: f.approx ? grid.precision.approx : grid.precision.exacte, state, C: 1, r: 0, w: 0 });
   }
   const used = rows.filter((r) => r.state === "used");
   // confirmation : nombre d'émetteurs indépendants qui parlent de la même famille
-  for (const r of used) r.C = confirmFactor(new Set(used.filter((x) => x.fam === r.fam).map((x) => x.f.group)).size, grid);
+  // un dépôt officiel n'a pas besoin d'être confirmé par un second émetteur
+  for (const r of used) r.C = r.f.primary && r.f.auto ? grid.confirmation_primaire : confirmFactor(new Set(used.filter((x) => x.fam === r.fam).map((x) => x.f.group)).size, grid);
   for (const r of used) { r.r = r.S * r.F * r.C * r.P; r.w = r.r * r.d; }
   // plafond par émetteur : la somme des poids d'un même émetteur ne dépasse pas 1,5 × son meilleur indicateur
   const byGroup = {};
@@ -92,7 +95,7 @@ export function computeAllV2({ doc, grid, prevDoc, v1, today }) {
       v1_t: v1?.keys?.[k]?.t ?? null, ecart_v1: pub.t != null && v1?.keys?.[k]?.t != null ? r1(pub.t - v1.keys[k].t) : null,
       familles: Object.fromEntries(Object.entries(res.fam).map(([id, x]) => [id, { n: x.n, masse: x.mass, note: x.score == null ? null : r1(x.score), poids: x.poids }])),
       non_couvertes: Object.entries(res.fam).filter(([, x]) => x.n === 0).map(([id]) => id),
-      faits: res.rows.map((r) => ({ id: r.f.id, famille: r.fam, etat: r.state, sous_note: r.sub == null ? null : r1(r.sub), age: r.age, S: r2(r.S), F: r2(r.F), C: r2(r.C), P: r2(r.P), dir: r.d, fiabilite: r2(r.r), poids: r2(r.w), plafonne: !!r.capped })),
+      faits: res.rows.map((r) => ({ id: r.f.id, auto: !!r.f.auto, famille: r.fam, etat: r.state, sous_note: r.sub == null ? null : r1(r.sub), age: r.age, S: r2(r.S), F: r2(r.F), C: r2(r.C), P: r2(r.P), dir: r.d, fiabilite: r2(r.r), poids: r2(r.w), plafonne: !!r.capped })),
     };
   }
   return out;
@@ -101,8 +104,12 @@ export function computeAllV2({ doc, grid, prevDoc, v1, today }) {
 export async function main({ dir, today = new Date().toISOString().slice(0, 10), log = console.log } = {}) {
   const rd = async (n, d) => { try { return JSON.parse(await fs.readFile(path.join(dir, n), "utf8")); } catch { return d; } };
   const doc = await rd("tension-facts.json"), grid = await loadGrid(), prevDoc = await rd("tension-v2.json", null), v1 = await rd("tension.json", null), hist = await rd("tension-v2-history.json", { v: 1, keys: {} });
-  const keys = computeAllV2({ doc, grid, prevDoc, v1, today });
-  const outDoc = { v: 2, methode: grid.version, today, generated: new Date().toISOString(), affiche: false, keys };
+  // faits tirés des derniers dépôts SEC, ajoutés aux faits saisis ; un fait automatique remplace un fait saisi de même identifiant
+  const list = JSON.parse(await fs.readFile(path.join(HERE, "..", "listes", "faits-primaires.json"), "utf8")), sec = await rd("sec-acteurs.json", null);
+  const auto = buildPrimaryFacts({ sec, list, today }), ids = new Set(auto.facts.map((f) => f.id));
+  const doc2 = { ...doc, facts: [...doc.facts.filter((f) => !ids.has(f.id)), ...auto.facts] };
+  const keys = computeAllV2({ doc: doc2, grid, prevDoc, v1, today });
+  const outDoc = { v: 2, methode: grid.version, today, generated: new Date().toISOString(), affiche: false, faits_auto: auto.facts.map((f) => f.id), faits_auto_ignores: auto.skipped, keys };
   const same = prevDoc && JSON.stringify({ ...prevDoc, generated: 0 }) === JSON.stringify({ ...outDoc, generated: 0 });
   if (!same) await fs.writeFile(path.join(dir, "tension-v2.json"), JSON.stringify(outDoc, null, 1) + "\n");
   const h0 = JSON.stringify(hist);

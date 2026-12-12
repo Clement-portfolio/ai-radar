@@ -65,7 +65,7 @@ export const FILES = {
   "tension.json": { nature: "calcul", producteur: "tension.mjs", cadence: "toutes les 3 h", max_age_h: null, sources: ["editorial"] },
   "tension-facts.json": { nature: "calcul", producteur: "tension.mjs", cadence: "toutes les 3 h", max_age_h: null, sources: ["editorial"], interne: true },
   "tension-history.json": { nature: "calcul", producteur: "tension.mjs", cadence: "quotidienne", max_age_h: null, sources: ["editorial"] },
-  "tension-v2.json": { nature: "calcul", producteur: "moteur.mjs", cadence: "toutes les 3 h", max_age_h: null, sources: ["editorial"], interne: true },
+  "tension-v2.json": { nature: "calcul", producteur: "moteur.mjs", cadence: "toutes les 3 h", max_age_h: null, sources: ["editorial", "sec"], interne: true },
   "tension-v2-history.json": { nature: "calcul", producteur: "moteur.mjs", cadence: "quotidienne", max_age_h: null, sources: ["editorial"], interne: true },
   "fx.json": { nature: "collecte", producteur: "fx.mjs", cadence: "toutes les 3 h", max_age_h: null, sources: ["fx"], interne: true },
   "en.json": { nature: "calcul", producteur: "translate.mjs / i18n.mjs", cadence: "toutes les 3 h", max_age_h: null, sources: [], note: "Traductions anglaises produites par l'IA." },
