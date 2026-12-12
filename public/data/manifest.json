@@ -82,6 +82,12 @@
    "statut": "a_verifier",
    "exposition": "lien_titre"
   },
+  "pages_web": {
+   "nom": "Pages publiques gratuites lues par IA (TrendForce, SK hynix) et titres du fil — faits de tension",
+   "statut": "a_verifier",
+   "exposition": "lien_titre",
+   "note": "Seuls le fait et une courte citation sont conservés, jamais le texte lu. Usage interne (tension v2)."
+  },
   "rss_presse": {
    "nom": "Flux RSS de la presse et des blogs (collector/listes/flux-rss.json)",
    "statut": "a_verifier",
@@ -145,8 +151,8 @@
     "federal_register"
    ],
    "note": "Actualités classées par l'IA (Gemini).",
-   "taille": 1696617,
-   "date": "2026-12-12T16:00:01.000Z",
+   "taille": 1695725,
+   "date": "2026-12-12T17:27:55.000Z",
    "as_of": null,
    "count": 1500
   },
@@ -158,10 +164,10 @@
    "sources": [
     "rss_presse"
    ],
-   "taille": 342313,
-   "date": "2026-12-12T17:00:46.239Z",
+   "taille": 340378,
+   "date": "2026-12-12T17:20:33.702Z",
    "as_of": null,
-   "count": 294
+   "count": 292
   },
   "fast-translation.json": {
    "nature": "calcul",
@@ -186,8 +192,8 @@
     "google_news"
    ],
    "note": "Papiers et laboratoires, sources dans collector/listes/recherche-sources.json.",
-   "taille": 1154569,
-   "date": "2026-12-12T17:05:22.767Z",
+   "taille": 1155562,
+   "date": "2026-12-12T17:28:13.667Z",
    "as_of": null,
    "count": 1200
   },
@@ -202,8 +208,8 @@
     "google_news"
    ],
    "note": "Libellés et scénarios rédigés par l'IA ; ni prévision ni conseil.",
-   "taille": 987669,
-   "date": "2026-12-12T17:05:22.767Z",
+   "taille": 987883,
+   "date": "2026-12-12T17:28:13.667Z",
    "as_of": null,
    "count": 48
   },
@@ -216,8 +222,8 @@
     "google_news",
     "youtube"
    ],
-   "taille": 442475,
-   "date": "2026-12-12T17:05:22.767Z",
+   "taille": 442167,
+   "date": "2026-12-12T17:28:13.667Z",
    "as_of": null,
    "count": 100
   },
@@ -308,8 +314,8 @@
     "rss_presse",
     "google_news"
    ],
-   "taille": 282246,
-   "date": "2026-12-12T16:51:47.662Z",
+   "taille": 281987,
+   "date": "2026-12-12T17:28:13.667Z",
    "as_of": null,
    "count": 302
   },
@@ -395,6 +401,20 @@
    "as_of": null,
    "count": 3
   },
+  "faits-pages.json": {
+   "nature": "calcul",
+   "producteur": "lecture-pages.mjs",
+   "cadence": "toutes les 3 h",
+   "max_age_h": null,
+   "sources": [
+    "pages_web"
+   ],
+   "interne": true,
+   "taille": 57657,
+   "date": null,
+   "as_of": null,
+   "count": 3
+  },
   "faits-lus.json": {
    "nature": "calcul",
    "producteur": "lecture.mjs",
@@ -419,8 +439,8 @@
     "rss_presse",
     "editorial"
    ],
-   "taille": 180646,
-   "date": "2026-12-12T17:05:22.767Z",
+   "taille": 180495,
+   "date": "2026-12-12T17:28:13.667Z",
    "as_of": null,
    "count": 48
   },
@@ -612,7 +632,7 @@
     "sec"
    ],
    "interne": true,
-   "taille": 25943,
+   "taille": 27312,
    "date": null,
    "as_of": null,
    "count": null
@@ -652,7 +672,7 @@
    "max_age_h": null,
    "sources": [],
    "note": "Traductions anglaises produites par l'IA.",
-   "taille": 378687,
+   "taille": 378892,
    "date": null,
    "as_of": null,
    "count": null
@@ -664,8 +684,8 @@
    "max_age_h": 8,
    "sources": [],
    "note": "Santé de la collecte et des sources.",
-   "taille": 33659,
-   "date": "2026-12-12T17:15:01.981Z",
+   "taille": 33543,
+   "date": "2026-12-12T17:36:28.089Z",
    "as_of": null,
    "count": null
   },

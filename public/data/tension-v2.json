@@ -2,7 +2,7 @@
  "v": 2,
  "methode": "v0-provisoire",
  "today": "2026-12-12",
- "generated": "2026-12-12T17:27:01.979Z",
+ "generated": "2026-12-12T17:36:28.833Z",
  "affiche": false,
  "faits_auto": [
   "p-broadcom-rpo",
@@ -12,7 +12,12 @@
  "faits_lus": [
   "l-lumentum-opt-flag-booked"
  ],
- "faits_pages": [],
+ "faits_pages": [
+  "w-skhynix-hbm-flag-booked",
+  "w-trendforce-fnd-flag-booked",
+  "w-trendforce-sub-flag-booked",
+  "w-trendforce-tsmc-flag-bottleneck"
+ ],
  "faits_auto_ignores": [],
  "keys": {
   "dies": {
@@ -156,18 +161,18 @@
   },
   "hbm": {
    "t": 8.6,
-   "target": 8.4,
-   "raw": 8.4,
-   "lo": 6.7,
-   "hi": 10,
+   "target": 8.3,
+   "raw": 8.3,
+   "lo": 6.8,
+   "hi": 9.8,
    "level90": true,
    "conf": "moyenne",
-   "c": 0.56,
+   "c": 0.59,
    "zone": "rouge",
    "stale": false,
    "pub_day": "2026-12-12",
    "since": "2026-12-11",
-   "n_used": 4,
+   "n_used": 5,
    "n_stale": 0,
    "spread": 1.8,
    "v1_t": 8,
@@ -181,8 +186,8 @@
     },
     "T2": {
      "n": 3,
-     "masse": 2.6,
-     "note": 8.2,
+     "masse": 2.46,
+     "note": 8.1,
      "poids": 0.18
     },
     "T3": {
@@ -204,9 +209,9 @@
      "poids": 0.1
     },
     "T6": {
-     "n": 0,
-     "masse": 0,
-     "note": null,
+     "n": 1,
+     "masse": 0.59,
+     "note": 8,
      "poids": 0.08
     },
     "T7": {
@@ -220,7 +225,6 @@
     "T1",
     "T4",
     "T5",
-    "T6",
     "T7"
    ],
    "faits": [
@@ -255,8 +259,8 @@
      "P": 1,
      "dir": 0.9,
      "fiabilite": 1,
-     "poids": 0.9,
-     "plafonne": false
+     "poids": 0.76,
+     "plafonne": true
     },
     {
      "id": "hbm-price",
@@ -308,6 +312,23 @@
      "fiabilite": 1,
      "poids": 0.8,
      "plafonne": false
+    },
+    {
+     "id": "w-skhynix-hbm-flag-booked",
+     "auto": true,
+     "lu": true,
+     "famille": "T6",
+     "etat": "used",
+     "sous_note": 8,
+     "age": 45,
+     "S": 1,
+     "F": 1,
+     "C": 1,
+     "P": 1,
+     "dir": 0.7,
+     "fiabilite": 1,
+     "poids": 0.59,
+     "plafonne": true
     }
    ]
   },
@@ -436,20 +457,20 @@
   },
   "sub": {
    "t": 8.5,
-   "target": 8.5,
-   "raw": 8.5,
-   "lo": 7.3,
+   "target": 8.4,
+   "raw": 8.4,
+   "lo": 7,
    "hi": 9.8,
    "level90": true,
-   "conf": "moyenne",
-   "c": 0.5,
+   "conf": "faible",
+   "c": 0.46,
    "zone": "rouge",
    "stale": false,
    "pub_day": "2026-12-12",
    "since": "2026-12-11",
-   "n_used": 1,
+   "n_used": 2,
    "n_stale": 1,
-   "spread": 0,
+   "spread": 0.5,
    "v1_t": 9,
    "ecart_v1": -0.5,
    "familles": {
@@ -473,7 +494,7 @@
     },
     "T4": {
      "n": 1,
-     "masse": 0.65,
+     "masse": 0.55,
      "note": 8.5,
      "poids": 0.14
     },
@@ -484,9 +505,9 @@
      "poids": 0.1
     },
     "T6": {
-     "n": 0,
-     "masse": 0,
-     "note": null,
+     "n": 1,
+     "masse": 0.43,
+     "note": 8,
      "poids": 0.08
     },
     "T7": {
@@ -501,7 +522,6 @@
     "T2",
     "T3",
     "T5",
-    "T6",
     "T7"
    ],
    "faits": [
@@ -519,8 +539,8 @@
      "P": 1,
      "dir": 0.9,
      "fiabilite": 0.72,
-     "poids": 0.65,
-     "plafonne": false
+     "poids": 0.55,
+     "plafonne": true
     },
     {
      "id": "sub-gap-mar",
@@ -555,6 +575,23 @@
      "fiabilite": 0,
      "poids": 0,
      "plafonne": false
+    },
+    {
+     "id": "w-trendforce-sub-flag-booked",
+     "auto": true,
+     "lu": true,
+     "famille": "T6",
+     "etat": "used",
+     "sous_note": 8,
+     "age": 2,
+     "S": 0.9,
+     "F": 1,
+     "C": 0.8,
+     "P": 1,
+     "dir": 0.7,
+     "fiabilite": 0.72,
+     "poids": 0.43,
+     "plafonne": true
     }
    ]
   },
@@ -1104,18 +1141,18 @@
   },
   "tsmc": {
    "t": 7.8,
-   "target": 7.8,
-   "raw": 7.8,
-   "lo": 6.2,
-   "hi": 9.4,
+   "target": 7.7,
+   "raw": 7.7,
+   "lo": 6.1,
+   "hi": 9.3,
    "level90": true,
    "conf": "faible",
-   "c": 0.36,
+   "c": 0.38,
    "zone": "rouge",
    "stale": false,
    "pub_day": "2026-12-12",
    "since": "2026-12-11",
-   "n_used": 2,
+   "n_used": 3,
    "n_stale": 0,
    "spread": 0.5,
    "v1_t": 8,
@@ -1152,9 +1189,9 @@
      "poids": 0.1
     },
     "T6": {
-     "n": 2,
-     "masse": 0.98,
-     "note": 7.8,
+     "n": 3,
+     "masse": 1.48,
+     "note": 7.7,
      "poids": 0.08
     },
     "T7": {
@@ -1204,25 +1241,42 @@
      "P": 1,
      "dir": 0.7,
      "fiabilite": 0.5,
-     "poids": 0.35,
-     "plafonne": false
+     "poids": 0.33,
+     "plafonne": true
+    },
+    {
+     "id": "w-trendforce-tsmc-flag-bottleneck",
+     "auto": true,
+     "lu": true,
+     "famille": "T6",
+     "etat": "used",
+     "sous_note": 7.5,
+     "age": 2,
+     "S": 0.9,
+     "F": 1,
+     "C": 0.9,
+     "P": 1,
+     "dir": 0.7,
+     "fiabilite": 0.81,
+     "poids": 0.52,
+     "plafonne": true
     }
    ]
   },
   "fnd": {
    "t": 7.3,
-   "target": 7.3,
-   "raw": 7.3,
-   "lo": 5.6,
-   "hi": 9,
+   "target": 7.5,
+   "raw": 7.5,
+   "lo": 5.9,
+   "hi": 9.2,
    "level90": true,
    "conf": "moyenne",
-   "c": 0.59,
+   "c": 0.55,
    "zone": "orange",
    "stale": false,
    "pub_day": "2026-12-12",
    "since": "2026-12-11",
-   "n_used": 2,
+   "n_used": 3,
    "n_stale": 0,
    "spread": 1.6,
    "v1_t": 7,
@@ -1259,9 +1313,9 @@
      "poids": 0.1
     },
     "T6": {
-     "n": 0,
-     "masse": 0,
-     "note": null,
+     "n": 1,
+     "masse": 0.5,
+     "note": 8,
      "poids": 0.08
     },
     "T7": {
@@ -1276,7 +1330,6 @@
     "T2",
     "T3",
     "T4",
-    "T6",
     "T7"
    ],
    "faits": [
@@ -1312,6 +1365,23 @@
      "dir": 1,
      "fiabilite": 0.9,
      "poids": 0.9,
+     "plafonne": false
+    },
+    {
+     "id": "w-trendforce-fnd-flag-booked",
+     "auto": true,
+     "lu": true,
+     "famille": "T6",
+     "etat": "used",
+     "sous_note": 8,
+     "age": 12,
+     "S": 0.9,
+     "F": 1,
+     "C": 0.8,
+     "P": 1,
+     "dir": 0.7,
+     "fiabilite": 0.72,
+     "poids": 0.5,
      "plafonne": false
     }
    ]
