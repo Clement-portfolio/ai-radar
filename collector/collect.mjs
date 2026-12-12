@@ -14,6 +14,7 @@ import { buildStories, summarizeStories, STORY_SYSTEM, STORY_SCHEMA } from "./st
 import { makeFocus, FOCUS_SYSTEM, FOCUS_SCHEMA } from "./focus.mjs";
 import { makeFigures, FIG_SYSTEM, FIG_SCHEMA } from "./chiffres.mjs";
 import { collectResults } from "./resultats.mjs";
+import { collectLectures, LECT_SYSTEM, LECT_SCHEMA } from "./lecture.mjs";
 import { collectSec, SEC_ACTORS } from "./sec.mjs";
 import { buildActeurs } from "./acteurs.mjs";
 import { collectSegments } from "./segments.mjs";
@@ -662,6 +663,12 @@ export async function run(opts = {}) {
   try { resSrc = await collectResults({ cfg, env: e2, http, now: nowMs, prev: srcPrev, log }); }
   catch (e) { resSrc.reason = String(e.message || e).slice(0, 120); }
   log("Communiqués de résultats : " + resSrc.reason);
+  // Lecture des derniers communiqués des sources primaires (faits de tension, citation vérifiée mot pour mot) : alimente la tension v2 ; ne bloque jamais la collecte
+  const lectPrev = await readJson("faits-lus.json", null);
+  let lect = { doc: lectPrev, read: 0, reason: "erreur" };
+  try { lect = await collectLectures({ list: JSON.parse(await fs.readFile(path.join(HERE, "listes", "communiques.json"), "utf8")), env: e2, http, now: nowMs, prev: lectPrev, generate: mkGen(LECT_SYSTEM, LECT_SCHEMA), log, max: +env.LECTURE_MAX || 4 }); }
+  catch (e) { lect.reason = String(e.message || e).slice(0, 120); }
+  log("Lecture des communiqués : " + lect.reason);
   let figs = { doc: figPrev, regenerated: false, reason: "erreur" };
   try { figs = await makeFigures({ items: [...keep, ...((resSrc.doc && resSrc.doc.items) || [])], now: nowMs, prev: figPrev, generate: mkGen(FIG_SYSTEM, FIG_SCHEMA), modelName: () => classifier?.state.model || null }); }
   catch (e) { figs.reason = String(e.message || e).slice(0, 120); }
@@ -801,6 +808,7 @@ export async function run(opts = {}) {
     if (stories.doc && JSON.stringify({ ...stories.doc, generated_at: 0 }) !== JSON.stringify({ ...(storiesPrev || {}), generated_at: 0 })) await fs.writeFile(path.join(dataDir, "stories.json"), JSON.stringify(stories.doc));
     if (figs.doc) await fs.writeFile(path.join(dataDir, "chiffres.json"), JSON.stringify(figs.doc, null, 1));
     if (resSrc.doc) await fs.writeFile(path.join(dataDir, "chiffres-src.json"), JSON.stringify(resSrc.doc, null, 1));
+    if (lect.doc && JSON.stringify(lect.doc) !== JSON.stringify(lectPrev)) await fs.writeFile(path.join(dataDir, "faits-lus.json"), JSON.stringify(lect.doc, null, 1));
     if (watchRes.doc && JSON.stringify({ ...watchRes.doc, updated_at: 0 }) !== JSON.stringify({ ...(watchPrev || {}), updated_at: 0 })) await fs.writeFile(path.join(dataDir, "watch.json"), JSON.stringify(watchRes.doc));
     if (chainRes.changes.length) await fs.writeFile(path.join(dataDir, "chain.json"), JSON.stringify(chainRes.chain, null, 1));
     if (enRes.changed) await fs.writeFile(path.join(dataDir, "en.json"), JSON.stringify(enRes.dict, null, 1));

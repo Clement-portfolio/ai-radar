@@ -17,6 +17,7 @@
   "segments":    { "script": "segments.mjs",    "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["segments.json"] },
   "chiffres":    { "script": "chiffres.mjs",    "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["chiffres.json"] },
   "resultats":   { "script": "resultats.mjs",   "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["chiffres-src.json"] },
+  "lecture":     { "script": "lecture.mjs",     "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["faits-lus.json"], "note": "Gemini lit le dernier communiqué de résultats de chaque source primaire ; chaque fait cite une phrase vérifiée mot pour mot ; alimente la tension v2. Au plus 4 lectures par passage." },
   "acteurs":     { "script": "acteurs.mjs",     "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["acteurs.json"] },
   "datacenters": { "script": "datacenters.mjs", "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["datacenters.json"] },
   "evolution":   { "script": "evolution.mjs",   "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["series.json"] },
