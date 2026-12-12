@@ -1,6 +1,6 @@
 {
   "_note": "Pages publiques gratuites lues par Gemini pour la tension v2 (lecture-pages.mjs). Seuls le fait et sa courte citation sont conservés, jamais le texte. Conditions de réutilisation à valider par l'avocat. type listing = pages de liste d'un institut ; slugs = page officielle de résultats d'une société hors SEC ; feed = titres et résumés du fil collecté.",
-  "lookback_days": 60,
+  "lookback_days": 120,
   "keep_days": 120,
   "min_gap_h": 2,
   "pages_per_request": 6,
@@ -13,15 +13,29 @@
       "type": "listing",
       "base": "https://www.trendforce.com",
       "listing": [
-        "https://www.trendforce.com/presscenter/news",
-        "https://www.trendforce.com/presscenter/news?page=2",
-        "https://www.trendforce.com/presscenter/news?page=3",
-        "https://www.trendforce.com/presscenter/news/Semiconductors",
-        "https://www.trendforce.com/presscenter/news/Semiconductors?page=2"
+        {
+          "url": "https://www.trendforce.com/presscenter/news",
+          "pages": 14
+        },
+        {
+          "url": "https://www.trendforce.com/presscenter/news/Semiconductors",
+          "pages": 8
+        }
       ],
       "link": "/presscenter/news/(\\d{8})-\\d+\\.html",
       "fetch_max": 10,
-      "keys": ["dies", "hbm", "ip", "sub", "opt", "tsmc", "fnd", "euv", "gas", "trf"]
+      "keys": [
+        "dies",
+        "hbm",
+        "ip",
+        "sub",
+        "opt",
+        "tsmc",
+        "fnd",
+        "euv",
+        "gas",
+        "trf"
+      ]
     },
     {
       "name": "SK hynix (communiqué de résultats)",
@@ -33,13 +47,26 @@
       "quarters": 2,
       "chars": 12000,
       "hold_days": 100,
-      "keys": ["hbm"]
+      "keys": [
+        "hbm"
+      ]
     }
   ],
   "feed": {
     "lookback_days": 30,
     "min_gap_h": 24,
     "max": 30,
-    "keys": ["dies", "hbm", "ip", "sub", "opt", "tsmc", "fnd", "euv", "gas", "trf"]
+    "keys": [
+      "dies",
+      "hbm",
+      "ip",
+      "sub",
+      "opt",
+      "tsmc",
+      "fnd",
+      "euv",
+      "gas",
+      "trf"
+    ]
   }
 }

@@ -24,7 +24,7 @@ Règles :
 - Seule la situation CONSTATÉE ou une déclaration de la société sur ses propres contrats compte. Une prévision, une projection ou une attente (« devrait », « expected to », « forecast », « projected », « outlook ») n'est PAS un fait : ne l'extrais pas.
 - Un chiffre n'existe que s'il est écrit en chiffres dans le texte. Pas de calcul, pas de conversion.
 - "quote" = un morceau de phrase COPIÉ MOT POUR MOT du texte (40 à 220 caractères) qui contient le fait et, pour un type chiffré, le chiffre tel qu'écrit.
-- "key" = l'un des composants listés dans allowed_keys, celui que la phrase concerne vraiment.
+- "key" = l'un des composants listés dans allowed_keys, UNIQUEMENT si la phrase nomme explicitement ce composant ou son procédé. Sinon, ne renvoie aucun fait. Glossaire : dies = puces IA (GPU, ASIC, accélérateurs) ; hbm = mémoire HBM et DRAM ; ip = assemblage 2,5D / CoWoS / packaging avancé ; sub = substrats ABF et verre T-glass ; opt = lasers, modules optiques, silicium photonique ; tsmc = fonderie de pointe (3 nm, 2 nm) ; fnd = autres fonderies (matures, SMIC, UMC, GlobalFoundries) ; euv = lithographie EUV ; gas = turbines à gaz ; trf = transformateurs de puissance. Un accord ou une pénurie « pour les composants » en général n'est rattaché à aucun composant.
 - Les ventes, bénéfices, marges, rachats d'actions, cours de bourse, financements de datacenters, litiges, sanctions et nominations ne sont PAS des faits de tension.
 - Si un texte ne contient aucun fait de ce type, ne renvoie rien pour lui. Réponse : un tableau JSON, vide si rien.
 - "label_fr" et "label_en" : une courte description factuelle, sans adjectif ni opinion, sans nom de la source.
@@ -91,7 +91,14 @@ export async function collectPages({ list, http, feed, now, prev, generate, log 
       try {
         const cands = [];
         if (s.type === "listing") {
-          for (const l of s.listing) { try { for (const a of listingLinks(await http(l, { headers: { accept: "text/html" } }), s)) cands.push({ ...a, title: "" }); } catch (e) { stats.failed++; log(`Pages · ${s.name} : liste ${l} : ${String(e.message || e).slice(0, 80)}`); } await sleep(pause); }
+          for (const ch of s.listing) { // chaîne de pages ?page=2, 3… ; on s'arrête dès qu'une page ne contient que des articles déjà vus
+            for (let pg = 1; pg <= (ch.pages || 1); pg++) {
+              const l = pg === 1 ? ch.url : `${ch.url}?page=${pg}`;
+              try { const got = listingLinks(await http(l, { headers: { accept: "text/html" } }), s), had = new Set(cands.map((x) => x.url)); for (const a of got) cands.push({ ...a, title: "" }); if (!got.length || got.every((a) => base.seen[a.url] || had.has(a.url))) break; }
+              catch (e) { stats.failed++; log(`Pages · ${s.name} : liste ${l} : ${String(e.message || e).slice(0, 80)}`); break; }
+              await sleep(pause);
+            }
+          }
         } else if (s.type === "slugs") {
           for (const u of slugUrls(s, now)) cands.push({ url: u.url, day: null, q: u.q, y: u.y, title: "" });
         }

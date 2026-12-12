@@ -42,6 +42,7 @@ const gen1 = (seen = []) => async (inputs) => { seen.push(inputs); return inputs
 
 const calls = [], seenIn = [];
 let r = await collectPages({ list, http: pagesHttp(calls), feed: { items: [] }, now: NOW, prev: null, generate: gen1(seenIn), pause: 0 });
+assert.ok(calls.filter((u) => u.endsWith("/presscenter/news") || u.endsWith("/Semiconductors")).length === 2 && calls.every((u) => !u.includes("page=3")), "la chaîne s'arrête quand une page ne contient que des liens déjà vus ou quand la page 2 est identique");
 assert.equal(r.read, 2, "une page TrendForce utile + la page de résultats SK hynix");
 assert.equal(r.filtered, 1, "la page sans mot d'offre est écartée avant Gemini"); assert.equal(r.kept, 2);
 assert.equal(seenIn.length, 1, "une seule requête Gemini pour toutes les pages"); assert.equal(seenIn[0].length, 2);
