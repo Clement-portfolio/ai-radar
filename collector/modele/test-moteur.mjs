@@ -115,4 +115,26 @@ assert.equal(second.affiche, false, "la v2 est marquée non affichée");
 await main({ dir: tmp, today: "2026-12-12", log: quiet });
 assert.equal(JSON.parse(await fs.readFile(path.join(tmp, "tension-v2-history.json"), "utf8")).keys.hbm.length, 2, "un nouveau jour ajoute une ligne");
 await fs.rm(tmp, { recursive: true, force: true });
+
+// T7 « demande aval » : croissance annuelle du capex des cinq géants (courbe SEC)
+import { buildDemandFacts } from "./faits-demande.mjs";
+const DCFG = JSON.parse(await fs.readFile(new URL("../listes/faits-demande.json", import.meta.url), "utf8"));
+const mk = (name, a, b, dA = "2026-09-30", dB = "2025-09-30") => ({ name, points: [{ d: dB, v: a }, { d: dA, v: b }] });
+const curve = (series) => ({ curves: [{ id: "capex", series }] });
+let dm = buildDemandFacts({ series: curve([mk("A", 10, 20), mk("B", 10, 20), mk("C", 10, 20), mk("D", 10, 20), mk("E", 10, 20, "2026-08-31", "2025-08-31")]), cfg: DCFG });
+assert.equal(dm.yoy, 100); assert.equal(dm.facts.length, Object.keys(DCFG.composants).length); assert.equal(dm.facts[0].primary, true); assert.equal(dm.facts[0].as_of, "2026-09-30"); assert.equal(dm.facts[0].hold_until, "2027-01-08");
+assert.equal(buildDemandFacts({ series: curve([mk("A", 10, 20), mk("B", 10, 20), mk("C", 10, 20)]), cfg: DCFG }).facts.length, 0, "moins de 4 sociétés comparables : aucun fait");
+assert.equal(buildDemandFacts({ series: curve([mk("A", 10, 20), mk("B", 10, 20), mk("C", 10, 20), mk("D", 10, 20), { name: "E", points: [{ d: "2026-06-30", v: 5 }, { d: "2026-09-30", v: 9 }] }]), cfg: DCFG }).n, 4, "une société sans trimestre un an avant est ignorée");
+assert.equal(buildDemandFacts({ series: null, cfg: DCFG }).facts.length, 0);
+{ // le fait entre dans la famille T7 avec sa directivité propre, et passe par la carte de la grille
+  const f = dm.facts.find((x) => x.keys[0] === "dies"), e = dm.facts.find((x) => x.keys[0] === "euv");
+  assert.equal(familyOf(f, grid), "T7"); assert.equal(directivity(f, grid), 0.7); assert.equal(directivity(e, grid), 0.5);
+  const r = scoreV2([f], doc([f], { dies: {} }), grid, "2026-12-12");
+  assert.ok(r.raw > 8.5 && r.raw < 9.5, "+100 % de capex = demande très forte, note provisoire autour de 9 : " + r.raw);
+}
+{ // un fait de demande aval ne crée pas de « désaccord » avec les faits d'offre
+  const s1 = F({ keys: ["dies"], kind: "util", value: 97 }), t7 = dm.facts.find((x) => x.keys[0] === "dies");
+  const sans = scoreV2([s1], doc([s1], { dies: {} }), grid, "2026-12-12"), avec = scoreV2([s1, t7], doc([s1, t7], { dies: {} }), grid, "2026-12-12");
+  assert.equal(avec.spread, sans.spread, "l'écart T7 n'entre pas dans l'accord");
+}
 console.log("test-moteur OK");

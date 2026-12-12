@@ -1,0 +1,8 @@
+{
+  "_note": "T7 « demande aval » : croissance sur un an du capex trimestriel des cinq géants (courbe capex de series.json, issue des dépôts SEC). Une directivité par composant : plus la demande des datacenters tire directement le composant, plus elle est haute. Valeurs provisoires (v0).",
+  "courbe": "capex",
+  "min_societes": 4,
+  "ecart_jours": [350, 380],
+  "hold_days": 100,
+  "composants": { "dies": 0.7, "hbm": 0.7, "ip": 0.7, "opt": 0.7, "sub": 0.6, "gas": 0.6, "trf": 0.6, "tsmc": 0.6, "euv": 0.5, "fnd": 0.5 }
+}
