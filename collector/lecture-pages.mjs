@@ -11,7 +11,7 @@ const MONTH_EN = ["January", "February", "March", "April", "May", "June", "July"
 const SUPPLY = /(supply|shortage|capacity|tight|constrain|bottleneck|utili[sz]ation|lead[ -]time|sold[ -]out|booked|allocation|backlog|CoWoS|HBM|rationn|pénurie|rupture|capacité|délai|saturé|épuis|carnet|commandes)/i;
 const CHIPS = /(GPU|HBM|DRAM|CoWoS|Blackwell|Rubin|TSMC|Nvidia|ASIC|TPU|Trainium|packaging|conditionnement|accélérat|puce|chip|wafer|foundry|fonderie|substrat|T-glass|laser|optical|transformer|turbine|EUV|ASML)/i;
 
-export const PAGES_SYSTEM = `Tu lis des textes publics (communiqué d'un institut, page officielle de résultats d'une société, titre et résumé d'un article) et tu en extrais UNIQUEMENT les faits qui disent où en est la tension (rareté) d'un composant de l'infrastructure IA. Tu ne déduis rien, tu n'estimes rien, tu ne complètes rien.
+export const PAGES_SYSTEM = `Tu lis des textes publics (communiqué d'un institut, page officielle de résultats d'une société, extraits d'un rapport 10-Q ou 10-K, titre et résumé d'un article) et tu en extrais UNIQUEMENT les faits qui disent où en est la tension (rareté) d'un composant de l'infrastructure IA. Tu ne déduis rien, tu n'estimes rien, tu ne complètes rien.
 Chaque texte est un objet { i, source, date, allowed_keys, text }. Chaque fait renvoyé porte le champ i du texte dont il vient.
 Types de faits autorisés :
 - util : taux d'utilisation des capacités de production, en % (value = le pourcentage).
@@ -22,6 +22,7 @@ Types de faits autorisés :
 - flag : déclaration explicite, avec flag = "booked" (capacité ou volumes déjà réservés ou contractualisés pour une période donnée), "bottleneck" (goulot ou contrainte d'approvisionnement constatés), "soldout" (épuisé, rationnement) ou "easing" (détente, offre qui rattrape la demande).
 Règles :
 - Seule la situation CONSTATÉE ou une déclaration de la société sur ses propres contrats compte. Une prévision, une projection ou une attente (« devrait », « expected to », « forecast », « projected », « outlook ») n'est PAS un fait : ne l'extrais pas.
+- Un facteur de risque n'est pas un fait : une phrase au conditionnel ou à l'éventuel (« pourrait », « may », « could », « if », « there can be no assurance ») décrit un risque possible, pas une situation constatée. Ne l'extrais pas.
 - Un chiffre n'existe que s'il est écrit en chiffres dans le texte. Pas de calcul, pas de conversion.
 - "quote" = un morceau de phrase COPIÉ MOT POUR MOT du texte (40 à 220 caractères) qui contient le fait et, pour un type chiffré, le chiffre tel qu'écrit.
 - "key" = l'un des composants listés dans allowed_keys, UNIQUEMENT si la phrase nomme explicitement ce composant ou son procédé. Sinon, ne renvoie aucun fait. Glossaire : dies = puces IA (GPU, ASIC, accélérateurs) ; hbm = mémoire HBM et DRAM ; ip = assemblage 2,5D / CoWoS / packaging avancé ; sub = substrats ABF et verre T-glass ; opt = lasers, modules optiques, silicium photonique ; tsmc = fonderie de pointe (3 nm, 2 nm) ; fnd = autres fonderies (matures, SMIC, UMC, GlobalFoundries) ; euv = lithographie EUV ; gas = turbines à gaz ; trf = transformateurs de puissance. Un accord ou une pénurie « pour les composants » en général n'est rattaché à aucun composant.

@@ -8,6 +8,7 @@ import { buildPrimaryFacts } from "./faits-primaires.mjs";
 import { factsFromLectures } from "../lecture.mjs";
 import { factsFromPages } from "../lecture-pages.mjs";
 import { buildDemandFacts } from "./faits-demande.mjs";
+import { factsFromDepots } from "../lecture-depots.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const loadGrid = async () => JSON.parse(await fs.readFile(path.join(HERE, "grille-v2.json"), "utf8"));
@@ -57,10 +58,10 @@ export function scoreV2(facts, doc, grid, today) {
   }
   const present = Object.values(fam).filter((x) => x.score != null), sumEff = present.reduce((s, x) => s + x.eff, 0);
   const raw = sumEff > 0 ? present.reduce((s, x) => s + x.score * x.eff, 0) / sumEff : null;
-  // confiance : fiabilité moyenne × accord des faits × couverture des familles ; l'incertitude qui en découle élargit la fourchette
+  // confiance : fiabilité moyenne (pondérée) × accord des faits × couverture des familles ; l'incertitude qui en découle élargit la fourchette
   let c = 0, spread = 0, sigma = null;
   if (raw != null) {
-    const sw = used.reduce((s, r) => s + r.w, 0), rbar = used.reduce((s, r) => s + r.r * r.d, 0) / used.length;
+    const sw = used.reduce((s, r) => s + r.w, 0), rbar = used.reduce((s, r) => s + r.w * r.r * r.d, 0) / sw; // pondérée par le poids du fait : un fait faible ne dilue pas un fait fort
     // l'accord se mesure entre faits d'OFFRE : la demande aval (T7) mesure autre chose que la rareté du composant, son écart n'est pas un désaccord
     const subs = used.filter((r) => r.fam !== "T7").map((r) => r.sub); spread = subs.length > 1 ? Math.max(...subs) - Math.min(...subs) : 0;
     const accord = 1 - 0.5 * Math.min(1, spread / grid.confiance.accord_ecart_max);
@@ -113,10 +114,11 @@ export async function main({ dir, today = new Date().toISOString().slice(0, 10),
   const auto = buildPrimaryFacts({ sec, list, today }), lus = factsFromLectures(await rd("faits-lus.json", null), { holdDays: JSON.parse(await fs.readFile(path.join(HERE, "..", "listes", "communiques.json"), "utf8")).hold_days });
   const pagesList = JSON.parse(await fs.readFile(path.join(HERE, "..", "listes", "pages-lues.json"), "utf8")), pages = factsFromPages(await rd("faits-pages.json", null), { holdDays: pagesList.hold_days });
   const demande = buildDemandFacts({ series: await rd("series.json", null), cfg: JSON.parse(await fs.readFile(path.join(HERE, "..", "listes", "faits-demande.json"), "utf8")) });
-  const ids = new Set([...auto.facts, ...lus, ...pages, ...demande.facts].map((f) => f.id));
-  const doc2 = { ...doc, facts: [...doc.facts.filter((f) => !ids.has(f.id)), ...auto.facts, ...lus, ...pages, ...demande.facts] };
+  const depots = factsFromDepots(await rd("faits-depots.json", null), { holdDays: pagesList.hold_days });
+  const ids = new Set([...auto.facts, ...lus, ...pages, ...demande.facts, ...depots].map((f) => f.id));
+  const doc2 = { ...doc, facts: [...doc.facts.filter((f) => !ids.has(f.id)), ...auto.facts, ...lus, ...pages, ...demande.facts, ...depots] };
   const keys = computeAllV2({ doc: doc2, grid, prevDoc, v1, today });
-  const outDoc = { v: 2, methode: grid.version, today, generated: new Date().toISOString(), affiche: false, faits_auto: auto.facts.map((f) => f.id), faits_lus: lus.map((f) => f.id), faits_pages: pages.map((f) => f.id), faits_demande: demande.facts.map((f) => f.id), faits_auto_ignores: auto.skipped, keys };
+  const outDoc = { v: 2, methode: grid.version, today, generated: new Date().toISOString(), affiche: false, faits_auto: auto.facts.map((f) => f.id), faits_lus: lus.map((f) => f.id), faits_pages: pages.map((f) => f.id), faits_demande: demande.facts.map((f) => f.id), faits_depots: depots.map((f) => f.id), faits_auto_ignores: auto.skipped, keys };
   const same = prevDoc && JSON.stringify({ ...prevDoc, generated: 0 }) === JSON.stringify({ ...outDoc, generated: 0 });
   if (!same) await fs.writeFile(path.join(dir, "tension-v2.json"), JSON.stringify(outDoc, null, 1) + "\n");
   const h0 = JSON.stringify(hist);

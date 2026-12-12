@@ -16,6 +16,7 @@ import { makeFigures, FIG_SYSTEM, FIG_SCHEMA } from "./chiffres.mjs";
 import { collectResults } from "./resultats.mjs";
 import { collectLectures, LECT_SYSTEM, LECT_SCHEMA } from "./lecture.mjs";
 import { collectPages, PAGES_SYSTEM, PAGES_SCHEMA } from "./lecture-pages.mjs";
+import { collectDepots } from "./lecture-depots.mjs";
 import { collectSec, SEC_ACTORS } from "./sec.mjs";
 import { buildActeurs } from "./acteurs.mjs";
 import { collectSegments } from "./segments.mjs";
@@ -676,6 +677,12 @@ export async function run(opts = {}) {
   try { pgs = await collectPages({ list: JSON.parse(await fs.readFile(path.join(HERE, "listes", "pages-lues.json"), "utf8")), http: (u, o = {}) => http(u, { ...o, retries: 0 }), feed: { items: keep }, now: nowMs, prev: pagesPrev, generate: mkGen(PAGES_SYSTEM, PAGES_SCHEMA), log }); }
   catch (e) { pgs.reason = String(e.message || e).slice(0, 120); }
   log("Lecture des pages : " + pgs.reason);
+  // Lecture des 10-Q / 10-K (engagements d'achat, capacité, délais) : une seule requête Gemini, au plus 3 sociétés par passage ; ne bloque jamais la collecte
+  const depPrev = await readJson("faits-depots.json", null);
+  let dep = { doc: depPrev, read: 0, reason: "erreur" };
+  try { dep = await collectDepots({ list: JSON.parse(await fs.readFile(path.join(HERE, "listes", "communiques.json"), "utf8")), env: e2, http, now: nowMs, prev: depPrev, generate: mkGen(PAGES_SYSTEM, PAGES_SCHEMA), log, max: +env.DEPOTS_MAX || 3 }); }
+  catch (e) { dep.reason = String(e.message || e).slice(0, 120); }
+  log("Lecture des dépôts 10-Q/10-K : " + dep.reason);
   let figs = { doc: figPrev, regenerated: false, reason: "erreur" };
   try { figs = await makeFigures({ items: [...keep, ...((resSrc.doc && resSrc.doc.items) || [])], now: nowMs, prev: figPrev, generate: mkGen(FIG_SYSTEM, FIG_SCHEMA), modelName: () => classifier?.state.model || null }); }
   catch (e) { figs.reason = String(e.message || e).slice(0, 120); }
@@ -817,6 +824,7 @@ export async function run(opts = {}) {
     if (resSrc.doc) await fs.writeFile(path.join(dataDir, "chiffres-src.json"), JSON.stringify(resSrc.doc, null, 1));
     if (lect.doc && JSON.stringify(lect.doc) !== JSON.stringify(lectPrev)) await fs.writeFile(path.join(dataDir, "faits-lus.json"), JSON.stringify(lect.doc, null, 1));
     if (pgs.doc && JSON.stringify(pgs.doc) !== JSON.stringify(pagesPrev)) await fs.writeFile(path.join(dataDir, "faits-pages.json"), JSON.stringify(pgs.doc, null, 1));
+    if (dep.doc && JSON.stringify(dep.doc) !== JSON.stringify(depPrev)) await fs.writeFile(path.join(dataDir, "faits-depots.json"), JSON.stringify(dep.doc, null, 1));
     if (watchRes.doc && JSON.stringify({ ...watchRes.doc, updated_at: 0 }) !== JSON.stringify({ ...(watchPrev || {}), updated_at: 0 })) await fs.writeFile(path.join(dataDir, "watch.json"), JSON.stringify(watchRes.doc));
     if (chainRes.changes.length) await fs.writeFile(path.join(dataDir, "chain.json"), JSON.stringify(chainRes.chain, null, 1));
     if (enRes.changed) await fs.writeFile(path.join(dataDir, "en.json"), JSON.stringify(enRes.dict, null, 1));
