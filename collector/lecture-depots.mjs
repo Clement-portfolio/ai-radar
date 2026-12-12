@@ -60,6 +60,9 @@ export async function collectDepots({ list, env, http, now, prev, generate, log 
     const at = base.items.findIndex((x) => x.company === b.c.name); if (at >= 0) base.items[at] = item; else base.items.push(item);
     kept += facts.length;
     log(`Dépôts · ${b.c.name} (${b.best.form} du ${b.best.filed}) : ${b.text.length} car. de passages lus ; ${facts.length} fait(s) retenu(s), ${dropped.length} écarté(s)`);
+    // diagnostic : phrases chiffrées sur les engagements, pour juger si un type de fait manque (extraits courts d'un dépôt public)
+    const sent = b.text.split(/(?<=[.;])\s+/).filter((x) => /(commitment|obligation|prepay|prepaid)/i.test(x) && /\d/.test(x) && x.length < 400).slice(0, 3);
+    for (const x of sent) log(`Dépôts · ${b.c.name} · extrait : ${x.slice(0, 220)}`);
   });
   return { doc: base, read: batch.length, failed, kept, reason: `${batch.length} rapport(s) lu(s), ${kept} fait(s) retenu(s), ${failed} échec(s)` };
 }
