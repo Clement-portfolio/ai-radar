@@ -101,7 +101,7 @@ export async function collectLectures({ list, env, http, now, prev, generate, lo
       }
       cands.sort((a, b) => b.day - a.day);
       const why = { autre6K: 0, court: 0 };
-      for (const k of cands.slice(0, 6)) {
+      for (const k of cands.slice(0, 20)) { // TSMC dépose beaucoup de 6-K (chiffre d'affaires mensuel…) : le communiqué de résultats peut être plus loin
         if (cur && (cur.acc === k.acc || cur.filed >= k.filed)) break; // déjà lu, ou plus ancien que le communiqué conservé
         const dir = `https://www.sec.gov/Archives/edgar/data/${+c.cik}/${k.acc.replace(/-/g, "")}/`, doc = r.primaryDocument[k.i];
         const html = await http(dir + doc, { headers: hdr });
