@@ -100,6 +100,7 @@ export async function collectLectures({ list, env, http, now, prev, generate, lo
         cands.push({ i, form, day, acc: String(r.accessionNumber[i]), filed: r.filingDate[i] });
       }
       cands.sort((a, b) => b.day - a.day);
+      const why = { autre6K: 0, court: 0 };
       for (const k of cands.slice(0, 6)) {
         if (cur && (cur.acc === k.acc || cur.filed >= k.filed)) break; // déjà lu, ou plus ancien que le communiqué conservé
         const dir = `https://www.sec.gov/Archives/edgar/data/${+c.cik}/${k.acc.replace(/-/g, "")}/`, doc = r.primaryDocument[k.i];
@@ -107,8 +108,8 @@ export async function collectLectures({ list, env, http, now, prev, generate, lo
         const link = exhibitLink(html, doc);
         let text = link ? pressText(await http(dir + link, { headers: hdr, timeout: 30000 }), list.chars || 60000).summary : pressText(html, list.chars || 60000).summary;
         const head = text.slice(0, 700);
-        if (k.form === "6-K" && !(EARNINGS_6K.test(head) && EARNINGS_WORDS.test(head))) continue; // 6-K qui n'est pas un communiqué de résultats
-        if (!/\d/.test(text) || text.length < 800) continue;
+        if (k.form === "6-K" && !(EARNINGS_6K.test(head) && EARNINGS_WORDS.test(head))) { why.autre6K++; continue; } // 6-K qui n'est pas un communiqué de résultats
+        if (!/\d/.test(text) || text.length < 800) { why.court++; continue; }
         offered++;
         const raw = await generate([{ company: c.name, filed: k.filed, allowed_keys: c.keys, communique: text }]);
         if (raw === null) { stop = "Gemini sans réponse (quota ou saturation) : reprise au prochain passage"; break; }
@@ -122,6 +123,7 @@ export async function collectLectures({ list, env, http, now, prev, generate, lo
         break;
       }
       if (stop) break;
+      if (!cands.length || (!(cur && cands.some((k) => cur.acc === k.acc)) && !base.items.some((x) => x.company === c.name && x.read_at === new Date(now).toISOString()))) log(`Lecture · ${c.name} : ${cands.length} dépôt(s) ${(c.forms || ["8-K"]).join("/")} sur ${list.lookbackDays || 120} jours, aucun communiqué de résultats exploitable (${why.autre6K} autre(s) 6-K, ${why.court} texte(s) trop court(s))`);
       await sleep(pause);
     } catch (e) { failed++; log(`Lecture · ${c.name} : ${String(e.message || e).slice(0, 100)}`); }
   }
