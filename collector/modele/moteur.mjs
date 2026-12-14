@@ -26,7 +26,7 @@ export const sourceFactor = (f, grid) => grid.source.classes[f.primary ? "primai
 export const confirmFactor = (nGroups, grid) => grid.confirmation[String(Math.min(3, Math.max(1, nGroups)))];
 
 /** Note d'un composant à partir de ses faits (ne lit rien d'autre). */
-export function scoreV2(facts, doc, grid, today) {
+export function scoreV2(facts, doc, grid, today, key) {
   const t0 = dayNum(today), byId = Object.fromEntries(facts.map((f) => [f.id, f]));
   const rows = [];
   for (const f of facts) {
@@ -65,7 +65,9 @@ export function scoreV2(facts, doc, grid, today) {
     // l'accord se mesure entre faits d'OFFRE : la demande aval (T7) mesure autre chose que la rareté du composant, son écart n'est pas un désaccord
     const subs = used.filter((r) => r.fam !== "T7").map((r) => r.sub); spread = subs.length > 1 ? Math.max(...subs) - Math.min(...subs) : 0;
     const accord = 1 - 0.5 * Math.min(1, spread / grid.confiance.accord_ecart_max);
-    const nf = present.length, cov = grid.confiance.couverture_min + (1 - grid.confiance.couverture_min) * Math.min(1, nf / grid.confiance.familles_pour_pleine);
+    // couverture mesurée sur les familles qui existent pour ce composant (grid.applicables) : on ne pénalise pas ce que personne ne publie
+    const appl = grid.applicables && grid.applicables[key], plein = Math.min(grid.confiance.familles_pour_pleine, appl ? appl.length : Infinity);
+    const nf = Object.entries(fam).filter(([id, x]) => x.score != null && (!appl || appl.includes(id))).length, cov = grid.confiance.couverture_min + (1 - grid.confiance.couverture_min) * Math.min(1, nf / plein);
     c = clamp(rbar * accord * cov, 0, 1);
     const mean = used.reduce((s, r) => s + r.sub * r.w, 0) / sw, varw = used.reduce((s, r) => s + r.w * (r.sub - mean) ** 2, 0) / sw;
     sigma = Math.sqrt(varw + (grid.intervalle.sigma0 * (1 - c)) ** 2);
@@ -91,7 +93,7 @@ export const zoneOf = (t, grid) => (t == null ? null : t >= grid.zones.rouge_des
 export function computeAllV2({ doc, grid, prevDoc, v1, today }) {
   const out = {};
   for (const k of Object.keys(doc.keys)) {
-    const res = scoreV2(doc.facts.filter((f) => f.keys.includes(k)), doc, grid, today), prev = prevDoc?.keys?.[k];
+    const res = scoreV2(doc.facts.filter((f) => f.keys.includes(k)), doc, grid, today, k), prev = prevDoc?.keys?.[k];
     const pub = publishV2(res, prev, today, !!doc.keys[k].rupture, grid);
     out[k] = {
       t: pub.t, target: pub.target, raw: res.raw == null ? null : r1(res.raw), lo: res.lo == null ? null : r1(res.lo), hi: res.hi == null ? null : r1(res.hi), level90: true,
@@ -99,7 +101,8 @@ export function computeAllV2({ doc, grid, prevDoc, v1, today }) {
       n_used: res.nUsed, n_stale: res.nStale, spread: r1(res.spread),
       v1_t: v1?.keys?.[k]?.t ?? null, ecart_v1: pub.t != null && v1?.keys?.[k]?.t != null ? r1(pub.t - v1.keys[k].t) : null,
       familles: Object.fromEntries(Object.entries(res.fam).map(([id, x]) => [id, { n: x.n, masse: x.mass, note: x.score == null ? null : r1(x.score), poids: x.poids }])),
-      non_couvertes: Object.entries(res.fam).filter(([, x]) => x.n === 0).map(([id]) => id),
+      non_couvertes: Object.entries(res.fam).filter(([id, x]) => x.n === 0 && !(grid.applicables?.[k] && !grid.applicables[k].includes(id))).map(([id]) => id),
+      non_applicables: (grid.applicables?.[k] && Object.keys(grid.familles).filter((id) => !grid.applicables[k].includes(id))) || [],
       faits: res.rows.map((r) => ({ id: r.f.id, auto: !!r.f.auto, lu: !!r.f.lu, famille: r.fam, etat: r.state, sous_note: r.sub == null ? null : r1(r.sub), age: r.age, S: r2(r.S), F: r2(r.F), C: r2(r.C), P: r2(r.P), dir: r.d, fiabilite: r2(r.r), poids: r2(r.w), plafonne: !!r.capped })),
     };
   }

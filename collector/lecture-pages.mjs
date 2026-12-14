@@ -17,6 +17,7 @@ Types de faits autorisés :
 - util : taux d'utilisation des capacités de production, en % (value = le pourcentage).
 - lead : délai de livraison, en semaines (value = le nombre de semaines).
 - sold : production ou capacité déjà vendue ou réservée, en mois (value = le nombre de mois).
+- carnet : carnet de commandes de produits IA (value) ET livraisons ou ventes de produits IA du dernier trimestre (flow), les deux écrits en chiffres, dans la même unité, dans la MÊME phrase citée. Si une seule des deux valeurs est écrite, ou si les unités diffèrent, n'extrais rien.
 - gap : écart constaté entre la demande et l'offre disponible, en % de la demande non couverte (value = le pourcentage).
 - price : hausse du prix OBSERVÉE sur un an, en % (value = le pourcentage). Une hausse sur un trimestre n'est pas une hausse annuelle : ne l'extrais pas.
 - flag : déclaration explicite, avec flag = "booked" (capacité ou volumes déjà réservés ou contractualisés pour une période donnée), "bottleneck" (goulot ou contrainte d'approvisionnement constatés), "soldout" (épuisé, rationnement) ou "easing" (détente, offre qui rattrape la demande).
@@ -36,7 +37,7 @@ export const PAGES_SCHEMA = {
   items: {
     type: "OBJECT",
     properties: {
-      i: { type: "NUMBER" }, key: { type: "STRING" }, kind: { type: "STRING", enum: ["util", "lead", "sold", "gap", "price", "flag"] }, flag: { type: "STRING" }, value: { type: "NUMBER" },
+      i: { type: "NUMBER" }, key: { type: "STRING" }, kind: { type: "STRING", enum: ["util", "lead", "sold", "carnet", "gap", "price", "flag"] }, flag: { type: "STRING" }, value: { type: "NUMBER" }, flow: { type: "NUMBER" },
       label_fr: { type: "STRING" }, label_en: { type: "STRING" }, quote: { type: "STRING" },
     },
     required: ["i", "key", "kind", "label_fr", "label_en", "quote"],
@@ -181,7 +182,7 @@ export function factsFromPages(doc, { holdDays = 100 } = {}) {
     const disp = f.kind === "flag" ? null : String(f.value).replace(".", ",");
     out.push({
       id: `w-${it.group}-${f.key}-${f.kind}${f.flag ? "-" + f.flag : ""}`, keys: [f.key], kind: f.kind, ...(f.flag ? { flag: f.flag } : { value: f.value, disp }),
-      as_of: it.day, ...(it.primary ? { hold_until: addDays(it.day, it.hold_days || holdDays) } : {}), group: it.group, primary: !!it.primary, auto: true, lu: true,
+      ...(f.calc ? { approx: true } : {}), as_of: it.day, ...(it.primary ? { hold_until: addDays(it.day, it.hold_days || holdDays) } : {}), group: it.group, primary: !!it.primary, auto: true, lu: true,
       l: `${f.label_fr} (${it.source})`, l_en: `${f.label_en} (${it.source})`, src: `${it.source}, ${it.day}`, u: it.url, quote: f.quote,
     });
   }

@@ -7,7 +7,7 @@ import { htmlText, exhibitLink, pressText } from "./resultats.mjs";
 const DAY = 86400000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export const slug = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "");
-const KINDS = { util: [0, 100], gap: [0, 100], lead: [0, 400], sold: [0, 120], price: [-100, 500], flag: null };
+const KINDS = { util: [0, 100], gap: [0, 100], lead: [0, 400], sold: [0, 120], carnet: [0, 1e6], price: [-100, 500], flag: null };
 const FLAGS = ["booked", "bottleneck", "soldout", "easing"];
 
 export const LECT_SYSTEM = `Tu lis un communiqué de résultats officiel et tu en extrais UNIQUEMENT les faits qui disent où en est la tension (rareté) du composant concerné. Tu ne déduis rien, tu n'estimes rien, tu ne complètes rien.
@@ -15,6 +15,7 @@ Types de faits autorisés :
 - util : taux d'utilisation des capacités de production, en % (value = le pourcentage).
 - lead : délai de livraison, en semaines (value = le nombre de semaines).
 - sold : production ou capacité déjà vendue ou réservée, en mois (value = le nombre de mois).
+- carnet : carnet de commandes de produits IA (value) ET livraisons ou ventes de produits IA du dernier trimestre (flow), les deux écrits en chiffres, dans la même unité (par ex. milliards de dollars), dans la MÊME phrase citée. Si une seule des deux valeurs est écrite, ou si les unités diffèrent, n'extrais rien.
 - gap : écart entre la demande et l'offre disponible, en % de la demande non couverte (value = le pourcentage).
 - price : hausse annuelle du prix de vente moyen, en % (value = le pourcentage).
 - flag : déclaration qualitative explicite de l'entreprise, avec flag = "booked" (capacité ou carnet complet pour une période donnée), "bottleneck" (goulot ou contrainte d'approvisionnement), "soldout" (épuisé, rationnement) ou "easing" (détente, offre qui rattrape la demande).
@@ -32,7 +33,7 @@ export const LECT_SCHEMA = {
   items: {
     type: "OBJECT",
     properties: {
-      key: { type: "STRING" }, kind: { type: "STRING", enum: Object.keys(KINDS) }, flag: { type: "STRING" }, value: { type: "NUMBER" },
+      key: { type: "STRING" }, kind: { type: "STRING", enum: Object.keys(KINDS) }, flag: { type: "STRING" }, value: { type: "NUMBER" }, flow: { type: "NUMBER" },
       label_fr: { type: "STRING" }, label_en: { type: "STRING" }, quote: { type: "STRING" },
     },
     required: ["key", "kind", "label_fr", "label_en", "quote"],
@@ -57,7 +58,13 @@ export function validateFacts(raw, text, company, opts = {}) {
     if (!String(f.label_fr || "").trim() || !String(f.label_en || "").trim()) { why("description absente"); continue; }
     const fact = { key: f.key, kind: f.kind, label_fr: String(f.label_fr).trim().slice(0, 200), label_en: String(f.label_en).trim().slice(0, 200), quote };
     if (f.kind === "flag") { if (!FLAGS.includes(f.flag)) { why("drapeau inconnu"); continue; } fact.flag = f.flag; }
-    else {
+    else if (f.kind === "carnet") { // carnet ET flux trimestriel cités tous deux ; le moteur reçoit des mois de production vendus, calculés ici
+      const q = numbersIn(quote), has = (v) => q.some((n) => Math.abs(n - v) < 1e-9);
+      if (!(f.value > 0) || !(f.flow > 0) || !has(f.value) || !has(f.flow)) { why("carnet ou flux absent de la citation"); continue; }
+      const months = Math.round((f.value / (f.flow / 3)) * 10) / 10;
+      if (!(months > 0 && months <= 120)) { why("durée hors plage"); continue; }
+      fact.kind = "sold"; fact.value = months; fact.calc = { backlog: f.value, flow: f.flow };
+    } else {
       const [lo, hi] = KINDS[f.kind];
       if (!Number.isFinite(f.value) || f.value < lo || f.value > hi) { why("valeur absente ou hors plage"); continue; }
       if (!numbersIn(quote).some((n) => Math.abs(n - f.value) < 1e-9 || Math.abs(Math.abs(n) - Math.abs(f.value)) < 1e-9)) { why("le chiffre n'est pas dans la citation"); continue; }
@@ -139,7 +146,7 @@ export function factsFromLectures(doc, { holdDays = 100 } = {}) {
     (it.facts || []).forEach((f, n) => {
       const g = slug(it.company), disp = f.kind === "flag" ? null : String(f.value).replace(".", ",");
       out.push({
-        id: `l-${g}-${f.key}-${f.kind}${f.flag ? "-" + f.flag : ""}`, keys: [f.key], kind: f.kind, ...(f.flag ? { flag: f.flag } : { value: f.value, disp }),
+        id: `l-${g}-${f.key}-${f.kind}${f.flag ? "-" + f.flag : ""}`, keys: [f.key], kind: f.kind, ...(f.flag ? { flag: f.flag } : { value: f.value, disp }), ...(f.calc ? { approx: true } : {}),
         as_of: it.filed, hold_until: addDays(it.filed, holdDays), group: g, primary: true, auto: true, lu: true,
         l: `${f.label_fr} (communiqué de résultats de ${it.company})`, l_en: `${f.label_en} (${it.company} earnings release)`, src: `Communiqué de résultats ${it.company}, ${it.form} du ${it.filed}`, u: it.url, quote: f.quote,
       });

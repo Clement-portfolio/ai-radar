@@ -57,4 +57,17 @@ const facts = factsFromLectures({ items: [{ ...it, facts: [{ ...ok }, { ...flag 
 assert.equal(facts.length, 2); assert.deepEqual([facts[0].id, facts[0].keys, facts[0].kind, facts[0].value, facts[0].as_of, facts[0].hold_until, facts[0].primary, facts[0].auto], ["l-tsmc-tsmc-util", ["tsmc"], "util", 100, "2026-10-16", "2026-01-24".replace("2026-01-24", "2027-01-24"), true, true]);
 assert.equal(facts[1].flag, "bottleneck"); assert.ok(facts[1].quote.length > 30);
 assert.deepEqual(factsFromLectures(null), []); assert.equal(slug("GE Vernova"), "gevernova");
+
+{ // carnet IA : le carnet ET le flux trimestriel sont cités, la durée est calculée ici (approximative)
+  const text = "Dell reported AI orders and a record AI backlog of $18.4 billion, while shipping $9.0 billion of AI servers in the quarter, ahead of plan.";
+  const q = "a record AI backlog of $18.4 billion, while shipping $9.0 billion of AI servers in the quarter";
+  const co = { keys: ["dies"] }, mk = (o) => ({ key: "dies", kind: "carnet", label_fr: "carnet IA", label_en: "AI backlog", quote: q, ...o });
+  const ok = validateFacts([mk({ value: 18.4, flow: 9 })], text, co, { qMin: 40, qMax: 220 });
+  assert.equal(ok.facts.length, 1); assert.equal(ok.facts[0].kind, "sold"); assert.equal(ok.facts[0].value, 6.1); assert.deepEqual(ok.facts[0].calc, { backlog: 18.4, flow: 9 });
+  assert.equal(validateFacts([mk({ value: 18.4 })], text, co, { qMin: 40, qMax: 220 }).facts.length, 0, "sans flux : écarté");
+  assert.equal(validateFacts([mk({ value: 18.4, flow: 7 })], text, co, { qMin: 40, qMax: 220 }).facts.length, 0, "un flux absent de la citation : écarté");
+  assert.equal(validateFacts([mk({ value: 99, flow: 9 })], text, co, { qMin: 40, qMax: 220 }).facts.length, 0, "un carnet absent de la citation : écarté");
+  const ff = factsFromLectures({ items: [{ company: "Dell", filed: "2026-11-27", form: "8-K", url: "u", facts: ok.facts }] }, { holdDays: 100 });
+  assert.equal(ff[0].approx, true); assert.equal(ff[0].kind, "sold"); assert.equal(ff[0].value, 6.1);
+}
 console.log("test-lecture OK");

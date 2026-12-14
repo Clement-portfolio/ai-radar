@@ -137,4 +137,11 @@ assert.equal(buildDemandFacts({ series: null, cfg: DCFG }).facts.length, 0);
   const sans = scoreV2([s1], doc([s1], { dies: {} }), grid, "2026-12-12"), avec = scoreV2([s1, t7], doc([s1, t7], { dies: {} }), grid, "2026-12-12");
   assert.equal(avec.spread, sans.spread, "l'écart T7 n'entre pas dans l'accord");
 }
+{ // couverture mesurée sur les familles applicables
+  const a = F({ keys: ["dies"], kind: "util", value: 97, primary: true, auto: true }), b = F({ id: "x2", keys: ["dies"], kind: "flag", flag: "booked", primary: true, auto: true });
+  const g0 = { ...grid, applicables: undefined }, g1 = { ...grid, applicables: { dies: ["T5", "T6"] } };
+  const c0 = scoreV2([a, b], doc([a, b], { dies: {} }), g0, "2026-12-12", "dies").c, c1 = scoreV2([a, b], doc([a, b], { dies: {} }), g1, "2026-12-12", "dies").c;
+  assert.ok(c1 > c0, "2 familles sur 2 applicables : couverture pleine, confiance plus haute que 2 familles sur 4");
+  assert.equal(scoreV2([a, b], doc([a, b], { dies: {} }), g1, "2026-12-12", "autre").c, c0, "un composant hors liste garde les 7 familles");
+}
 console.log("test-moteur OK");

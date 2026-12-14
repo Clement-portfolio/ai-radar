@@ -75,7 +75,7 @@ export function factsFromDepots(doc, { holdDays = 100 } = {}) {
       const disp = f.kind === "flag" ? null : String(f.value).replace(".", ",");
       out.push({
         id: `k-${slug(it.company)}-${f.key}-${f.kind}${f.flag ? "-" + f.flag : ""}`, keys: [f.key], kind: f.kind, ...(f.flag ? { flag: f.flag } : { value: f.value, disp }),
-        as_of: it.filed, hold_until: add(it.filed, holdDays), group: slug(it.company), primary: true, auto: true, lu: true,
+        ...(f.calc ? { approx: true } : {}), as_of: it.filed, hold_until: add(it.filed, holdDays), group: slug(it.company), primary: true, auto: true, lu: true,
         l: `${f.label_fr} (${it.company}, ${it.form})`, l_en: `${f.label_en} (${it.company}, ${it.form})`, src: `${it.company}, ${it.form} du ${it.filed}`, u: it.url, quote: f.quote,
       });
     }
