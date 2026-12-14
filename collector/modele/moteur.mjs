@@ -63,7 +63,9 @@ export function scoreV2(facts, doc, grid, today, key) {
   if (raw != null) {
     const sw = used.reduce((s, r) => s + r.w, 0), rbar = used.reduce((s, r) => s + r.w * r.r * r.d, 0) / sw; // pondérée par le poids du fait : un fait faible ne dilue pas un fait fort
     // l'accord se mesure entre faits d'OFFRE : la demande aval (T7) mesure autre chose que la rareté du composant, son écart n'est pas un désaccord
-    const subs = used.filter((r) => r.fam !== "T7").map((r) => r.sub); spread = subs.length > 1 ? Math.max(...subs) - Math.min(...subs) : 0;
+    // dispersion pondérée par le poids des faits (et non plus max − min, qu'un seul fait atypique suffisait à faire exploser) ; ×2 pour rester à l'échelle d'un écart : deux faits de même poids donnent exactement leur écart
+    const off = used.filter((r) => r.fam !== "T7"), swo = off.reduce((s, r) => s + r.w, 0), mo = swo > 0 ? off.reduce((s, r) => s + r.w * r.sub, 0) / swo : 0;
+    spread = off.length > 1 && swo > 0 ? 2 * Math.sqrt(off.reduce((s, r) => s + r.w * (r.sub - mo) ** 2, 0) / swo) : 0;
     const accord = 1 - 0.5 * Math.min(1, spread / grid.confiance.accord_ecart_max);
     // couverture mesurée sur les familles qui existent pour ce composant (grid.applicables) : on ne pénalise pas ce que personne ne publie
     const appl = grid.applicables && grid.applicables[key], plein = Math.min(grid.confiance.familles_pour_pleine, appl ? appl.length : Infinity);

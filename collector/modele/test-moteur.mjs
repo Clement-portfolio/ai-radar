@@ -144,4 +144,10 @@ assert.equal(buildDemandFacts({ series: null, cfg: DCFG }).facts.length, 0);
   assert.ok(c1 > c0, "2 familles sur 2 applicables : couverture pleine, confiance plus haute que 2 familles sur 4");
   assert.equal(scoreV2([a, b], doc([a, b], { dies: {} }), g1, "2026-12-12", "autre").c, c0, "un composant hors liste garde les 7 familles");
 }
+{ // dispersion pondérée : deux faits de même poids = leur écart ; un fait atypique à faible poids pèse peu
+  const mk = (id, sub, extra = {}) => ({ id, keys: ["dies"], kind: "flag", flag: "booked", primary: true, auto: true, as_of: "2026-12-10", group: id, ...extra });
+  const a = mk("a1", 0, { flag: "booked" }), b = mk("a2", 0, { flag: "easing" });
+  const r2f = scoreV2([a, b], doc([a, b], { dies: {} }), grid, "2026-12-12", "dies");
+  assert.ok(Math.abs(r2f.spread - 3) < 1e-6, "booked 8 / easing 5 de même poids : écart 3 : " + r2f.spread);
+}
 console.log("test-moteur OK");
