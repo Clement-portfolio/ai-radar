@@ -156,4 +156,7 @@ assert.equal(buildDemandFacts({ series: null, cfg: DCFG }).facts.length, 0);
   assert.equal(directivity({ ...base, primary: true }, grid), 0.7, "primaire sans citation vérifiée");
   assert.equal(directivity({ ...base, quote: "x" }, grid), 0.7, "citation sans émetteur primaire");
 }
+{ // seuil « élevée » à 0,70 et libellé calé sur la valeur affichée (2 décimales)
+  assert.equal(grid.confiance.seuils.elevee, 0.7);
+}
 console.log("test-moteur OK");

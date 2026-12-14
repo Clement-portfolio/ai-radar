@@ -74,7 +74,7 @@ export function scoreV2(facts, doc, grid, today, key) {
     const mean = used.reduce((s, r) => s + r.sub * r.w, 0) / sw, varw = used.reduce((s, r) => s + r.w * (r.sub - mean) ** 2, 0) / sw;
     sigma = Math.sqrt(varw + (grid.intervalle.sigma0 * (1 - c)) ** 2);
   }
-  const conf = raw == null ? "non mesurable" : c >= grid.confiance.seuils.elevee ? "élevée" : c >= grid.confiance.seuils.moyenne ? "moyenne" : "faible";
+  const c2 = Math.round(c * 100) / 100, conf = raw == null ? "non mesurable" : c2 >= grid.confiance.seuils.elevee ? "élevée" : c2 >= grid.confiance.seuils.moyenne ? "moyenne" : "faible"; // le libellé suit la valeur affichée (2 décimales)
   const half = sigma == null ? null : Math.min(grid.intervalle.max, grid.intervalle.z * sigma);
   return { rows, fam, raw, c, conf, spread, lo: raw == null ? null : clamp(raw - half, 0, 10), hi: raw == null ? null : clamp(raw + half, 0, 10), nUsed: used.length, nStale: rows.filter((r) => r.state === "stale").length };
 }
