@@ -17,7 +17,7 @@ const r1 = (x) => Math.round(x * 10) / 10, r2 = (x) => Math.round(x * 100) / 100
 export const familyOf = (f, grid) => f.family || grid.kind_famille[f.kind] || null;
 /** Directivité d'un fait : mesure directe = 1, proxy de plus en plus lointain jusqu'à 0,5 ; en dessous, le fait est exclu. */
 export function directivity(f, grid) {
-  const d = f.dir ?? grid.directivite.par_type[f.kind];
+  const d = f.dir ?? (f.kind === "flag" && f.primary && f.quote && grid.directivite.flag_primaire_cite != null ? grid.directivite.flag_primaire_cite : grid.directivite.par_type[f.kind]);
   const lv = grid.directivite.niveaux;
   if (!Number.isFinite(d) || d < lv[0]) return null; // sous le plus bas niveau : exclu
   return lv.reduce((b, x) => (Math.abs(x - d) < Math.abs(b - d) ? x : b), lv[0]);

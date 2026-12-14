@@ -150,4 +150,10 @@ assert.equal(buildDemandFacts({ series: null, cfg: DCFG }).facts.length, 0);
   const r2f = scoreV2([a, b], doc([a, b], { dies: {} }), grid, "2026-12-12", "dies");
   assert.ok(Math.abs(r2f.spread - 3) < 1e-6, "booked 8 / easing 5 de même poids : écart 3 : " + r2f.spread);
 }
+{ // directivité d'une déclaration : 0,9 si primaire avec citation vérifiée, 0,7 sinon
+  const base = { id: "fp", keys: ["dies"], kind: "flag", flag: "booked", as_of: "2026-12-10", group: "x" };
+  assert.equal(directivity({ ...base, primary: true, quote: "capacity is fully booked through 2027" }, grid), 0.9);
+  assert.equal(directivity({ ...base, primary: true }, grid), 0.7, "primaire sans citation vérifiée");
+  assert.equal(directivity({ ...base, quote: "x" }, grid), 0.7, "citation sans émetteur primaire");
+}
 console.log("test-moteur OK");
