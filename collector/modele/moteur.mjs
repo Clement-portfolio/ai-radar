@@ -121,9 +121,10 @@ export async function main({ dir, today = new Date().toISOString().slice(0, 10),
   const demande = buildDemandFacts({ series: await rd("series.json", null), cfg: JSON.parse(await fs.readFile(path.join(HERE, "..", "listes", "faits-demande.json"), "utf8")) });
   const depots = factsFromDepots(await rd("faits-depots.json", null), { holdDays: pagesList.hold_days });
   const ids = new Set([...auto.facts, ...lus, ...pages, ...demande.facts, ...depots].map((f) => f.id));
-  const doc2 = { ...doc, facts: [...doc.facts.filter((f) => !ids.has(f.id)), ...auto.facts, ...lus, ...pages, ...demande.facts, ...depots] };
+  const exclus = new Set(Object.keys(grid.exclus_v2 || {})); // faits saisis écartés de la v2 seule (la v1 les garde) : motif dans la grille
+  const doc2 = { ...doc, facts: [...doc.facts.filter((f) => !ids.has(f.id) && !exclus.has(f.id)), ...auto.facts, ...lus, ...pages, ...demande.facts, ...depots] };
   const keys = computeAllV2({ doc: doc2, grid, prevDoc, v1, today });
-  const outDoc = { v: 2, methode: grid.version, today, generated: new Date().toISOString(), affiche: false, faits_auto: auto.facts.map((f) => f.id), faits_lus: lus.map((f) => f.id), faits_pages: pages.map((f) => f.id), faits_demande: demande.facts.map((f) => f.id), faits_depots: depots.map((f) => f.id), faits_auto_ignores: auto.skipped, keys };
+  const outDoc = { v: 2, methode: grid.version, today, generated: new Date().toISOString(), affiche: false, faits_auto: auto.facts.map((f) => f.id), faits_lus: lus.map((f) => f.id), faits_pages: pages.map((f) => f.id), faits_demande: demande.facts.map((f) => f.id), faits_depots: depots.map((f) => f.id), faits_auto_ignores: auto.skipped, faits_exclus: [...exclus], keys };
   const same = prevDoc && JSON.stringify({ ...prevDoc, generated: 0 }) === JSON.stringify({ ...outDoc, generated: 0 });
   if (!same) await fs.writeFile(path.join(dir, "tension-v2.json"), JSON.stringify(outDoc, null, 1) + "\n");
   const h0 = JSON.stringify(hist);
