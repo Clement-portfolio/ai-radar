@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { pickDay, dayPlan, buildQuery, collectX, applyRow, pressRelay, silentAccounts, chunkList, X_RULES, matchRelevance, sourceClass, scorePost } from "./x.mjs";
 
-const cfg = JSON.parse(fs.readFileSync(new URL("./listes/comptes-x.json", import.meta.url), "utf8"));
+const cfg = { ...JSON.parse(fs.readFileSync(new URL("./listes/comptes-x.json", import.meta.url), "utf8")), actif: true }; // les tests tournent X actif, même si la liste le coupe
 const now = Date.parse("2026-11-21T18:00:00Z");
 
 // plan : plafond de 100 posts, requêtes sous la limite de X, rotation de l'étage 2, filtre IA sur le flux
@@ -97,6 +97,21 @@ const r4 = await collectX({ cfg, fetchImpl: mkFetch(402), token: "T", generate: 
 assert.equal(calls.length, 1, "arrêt au premier refus 402");
 assert.match(r4.summary.reason, /aucun post lu/);
 assert.deepEqual(r4.doc.items, known.items, "données précédentes intactes");
+
+// après un 402 : pause de 24 h (aucun appel), puis nouvel essai ; « actif: false » = aucun appel du tout
+assert.ok(Date.parse(r4.doc.pause_until) - (now + 2 * 864e5) === 864e5, "pause de 24 h après un 402");
+calls = [];
+const rp = await collectX({ cfg, fetchImpl: mkFetch(), token: "T", generate: gen, prev: r4.doc, feed: [], now: now + 2 * 864e5 + 3600e3, sleep });
+assert.equal(calls.length, 0, "aucun appel pendant la pause");
+assert.equal(rp.summary.paused, true);
+assert.ok(!rp.summary.errors.length, "la pause ne fait pas échouer le passage");
+await collectX({ cfg, fetchImpl: mkFetch(), token: "T", generate: gen, prev: r4.doc, feed: [], now: now + 3 * 864e5 + 60e3, sleep });
+assert.ok(calls.length > 0, "nouvel essai une fois la pause écoulée");
+calls = [];
+const roff = await collectX({ cfg: { ...cfg, actif: false }, fetchImpl: mkFetch(), token: "T", generate: gen, prev: known, feed: [], now: now + 2 * 864e5, sleep });
+assert.equal(calls.length, 0, "X désactivé : aucun appel");
+assert.equal(roff.summary.off, true);
+assert.equal(JSON.parse(fs.readFileSync(new URL("./listes/comptes-x.json", import.meta.url), "utf8")).actif, false, "X est coupé dans la liste");
 
 // pas de token, plafond mensuel
 assert.match((await collectX({ cfg, fetchImpl: mkFetch(), token: "", prev: null, now })).summary.reason, /non configuré/);
