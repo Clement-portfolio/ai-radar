@@ -258,7 +258,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   if (!process.env.GEMINI_API_KEY) { console.log("GEMINI_API_KEY absente : revue annulée"); process.exit(0); }
   const pacific = new Date(Date.now() - 8 * 3600e3).toISOString().slice(0, 10);
   const clf = await makeClassifier(process.env, fetch, (m) => console.log(m), state.gemini?.date === pacific ? state.gemini.dead : []);
-  const generate = async (input) => (clf.state.fatal ? null : input.mode === "points" ? clf.call({ items: input.items, articles: input.articles }, { system: POINT_SYSTEM, schema: POINT_SCHEMA }) : clf.call(input, { system: REVIEW_SYSTEM, schema: REVIEW_SCHEMA }));
+  // budget de temps : au-delà, on n'appelle plus l'IA (les éléments restants comptent comme échecs et sont retentés demain) plutôt que de laisser GitHub tuer le passage à 15 min
+  const T_START = Date.now(), BUDGET_MS = (Number(process.env.REVIEW_BUDGET_MIN) || 10) * 60e3; let overBudget = false;
+  const generate = async (input) => (clf.state.fatal ? null : Date.now() - T_START > BUDGET_MS ? (overBudget || console.log("Revue : budget de temps épuisé, appels IA suspendus jusqu'à demain"), overBudget = true, null) : input.mode === "points" ? clf.call({ items: input.items, articles: input.articles }, { system: POINT_SYSTEM, schema: POINT_SCHEMA }) : clf.call(input, { system: REVIEW_SYSTEM, schema: REVIEW_SCHEMA }));
   const r = await review({ files, feed, generate, log: console.log });
   console.log(`Propositions retenues : ${r.proposals.length}${r.failed ? ` (${r.failed} appel(s) IA en échec)` : ""}${r.note ? " · " + r.note : ""}`);
   const prevLog = await read("revue.json").catch(() => null);

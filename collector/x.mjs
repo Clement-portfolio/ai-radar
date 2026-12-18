@@ -236,6 +236,9 @@ export async function collectX({ cfg, fetchImpl, token, generate, prev, feed = [
   const rep = { read: 0, kept: 0, added: 0, calls: 0, reason: "", errors: [] };
   const daily = cfg.caps.day;
   const perRun = cfg.caps.run || daily;
+  if (cfg.actif === false) return { doc: prev || null, summary: { ...rep, reason: "X désactivé (actif: false dans comptes-x.json) : aucun appel, aucun crédit dépensé", off: true } };
+  const pauseUntil = Date.parse(prev?.pause_until || "");
+  if (!force && pauseUntil > now) return { doc: prev || null, summary: { ...rep, reason: `pause crédit X jusqu'au ${prev.pause_until} (crédits épuisés, nouvel essai ensuite)`, paused: true } };
   if (!token) return { doc: prev || null, summary: { ...rep, reason: "X non configuré (secret X_BEARER_TOKEN absent)" } };
   if (!force && readToday >= daily) return { doc: prev || null, summary: { ...rep, reason: `plafond du jour déjà atteint (${readToday}/${daily})` } };
   if (readMonth >= cfg.caps.month) return { doc: prev || null, summary: { ...rep, reason: `plafond du mois atteint (${readMonth}/${cfg.caps.month})` } };
@@ -255,6 +258,7 @@ export async function collectX({ cfg, fetchImpl, token, generate, prev, feed = [
     try { got = await fetchChunk({ fetchImpl, token, query: p.query, max: p.max, start: batchStart, base }); rep.calls++; usage.batchCursors[batchKey] = new Date(now).toISOString(); }
     catch (e) {
       rep.errors.push(String(e.message).slice(0, 160)); log("X : " + e.message);
+      if (e.status === 402) rep.credit = true; // crédits épuisés : pause de 24 h au lieu de retenter à chaque passage
       if ([401, 402, 403, 429].includes(e.status)) break; // accès, crédit ou limite : inutile d'insister
       continue;
     }
@@ -364,7 +368,7 @@ export async function collectX({ cfg, fetchImpl, token, generate, prev, feed = [
   const ok = rep.read > 0 || !rep.errors.length;
   const whoOut = {};
   for (const h of [...cfg.t1, ...cfg.t2, ...cfg.flux]) { const v = (cfg.who || {})[h] || {}, e = { name: v.name || profiles[h.toLowerCase()]?.name || "", fr: v.fr || "", en: v.en || "" }; if (e.name || e.fr) whoOut[h] = e; }
-  const doc = { v: 1, generated_at: new Date(now).toISOString(), last_run_ts: ok && rep.calls ? new Date(now).toISOString() : prev?.last_run_ts || null, items: list, ids, usage, stats, profiles, who: whoOut };
+  const doc = { v: 1, generated_at: new Date(now).toISOString(), last_run_ts: ok && rep.calls ? new Date(now).toISOString() : prev?.last_run_ts || null, items: list, ids, usage, stats, profiles, who: whoOut, ...(rep.credit ? { pause_until: new Date(now + 864e5).toISOString() } : {}) };
   if (!rep.reason) rep.reason = rep.errors.length && !rep.read ? "aucun post lu : " + rep.errors[0] : `${rep.read} post(s) lus, ${rep.kept} retenu(s), ${rep.added} publié(s)${rep.filtered ? `, ${rep.filtered} hors watchlist/signaux IA` : ""}${rep.dropped ? `, ${rep.dropped} écarté(s) sans titre fiable` : ""}${rep.long ? `, ${rep.long} trop long(s)` : ""}${ai ? "" : " (sans tri IA)"}`;
   return { doc, summary: { ...rep, month: usage.months[monthKey], classified } };
 }
