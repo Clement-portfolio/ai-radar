@@ -42,6 +42,7 @@ jobs:
           node collector/test-finance.mjs
           node collector/modele/test-tension.mjs
           node collector/modele/test-moteur.mjs
+          node collector/modele/test-couches.mjs
           node collector/test-lecture.mjs
           node collector/test-lecture-pages.mjs
           node collector/test-lecture-depots.mjs
@@ -73,6 +74,9 @@ jobs:
       - name: Notation de la tension
         continue-on-error: true
         run: node collector/modele/tension.mjs
+      - name: Notes de couche (reprennent la note calculée du composant principal)
+        continue-on-error: true
+        run: node collector/modele/couches.mjs
       - name: Tension v2 (en parallèle, non affichée)
         continue-on-error: true
         run: node collector/modele/moteur.mjs
