@@ -46,6 +46,12 @@ for (const [id, c] of Object.entries(col)) {
     }
   } else if (c.sorties.length) ko(`collecte ${id} : à construire mais déclare des sorties`);
 }
+// sorties partielles : une collecte qui ne réécrit que certains champs d'un fichier produit ailleurs (ex. la tension de quelques couches) ; le fichier doit avoir un producteur principal
+for (const [id, c] of Object.entries(collectes)) for (const f of c.sorties_partielles || []) {
+  if (!FILES[f]) ko(`collecte ${id} : sortie partielle ${f} absente du manifeste`);
+  if (c.sorties.includes(f)) ko(`collecte ${id} : ${f} déclaré à la fois en sortie et en sortie partielle`);
+  if (!produits.has(f)) ko(`collecte ${id} : sortie partielle ${f} sans producteur principal`);
+}
 for (const [id, s] of Object.entries(src)) if (s.etat === "a_ajouter" && col[s.collecte_cible] && col[s.collecte_cible].etat === "actif" && !["collect"].includes(s.collecte_cible)) ko(`source ${id} : ne peut cibler une collecte déjà active sans passer par la revue`);
 
 // workflows : un script lancé par un workflow doit être dans le registre

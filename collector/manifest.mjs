@@ -61,7 +61,7 @@ export const FILES = {
   "dc-extra.json": { nature: "editorial", producteur: "à la main", cadence: "manuelle", max_age_h: null, sources: ["editorial"] },
   "fabs.json": { nature: "editorial", producteur: "à la main", cadence: "manuelle", max_age_h: null, sources: ["editorial"] },
   "market.json": { nature: "editorial", producteur: "à la main, relu chaque jour (review.mjs)", cadence: "quotidienne (revue)", max_age_h: null, sources: ["editorial"] },
-  "layers.json": { nature: "editorial", producteur: "à la main, relu chaque jour (review.mjs)", cadence: "quotidienne (revue)", max_age_h: null, sources: ["editorial"] },
+  "layers.json": { nature: "editorial", producteur: "à la main, relu chaque jour (review.mjs) ; tension de 4 couches : couches.mjs", cadence: "quotidienne (revue)", max_age_h: null, sources: ["editorial"] },
   "series.json": { nature: "collecte", producteur: "evolution.mjs", cadence: "toutes les 3 h", max_age_h: 30, sources: ["epoch", "sec", "census", "editorial"] },
   "shares.json": { nature: "editorial", producteur: "shares.mjs", cadence: "manuelle", max_age_h: null, sources: ["analystes", "editorial"] },
   "indicators.json": { nature: "editorial", producteur: "collect.mjs", cadence: "manuelle", max_age_h: null, sources: ["editorial"] },
