@@ -59,7 +59,7 @@ const wf = fs.readdirSync(path.join(ROOT, ".github", "workflows")).map((f) => fs
 const declared = new Set(Object.values(col).map((c) => c.script).filter(Boolean));
 for (const m of wf.matchAll(/node collector\/([\w\/-]+\.mjs)/g)) {
   const s = m[1]; if (/^(modele\/)?test-|^test/.test(path.basename(s))) continue;
-  if (!declared.has(s) && !["apply-proposals.mjs", "x-rattrapage.mjs"].includes(s)) ko(`le workflow lance ${s}, absent de collectes.json`);
+  if (!declared.has(s) && !["apply-proposals.mjs"].includes(s)) ko(`le workflow lance ${s}, absent de collectes.json`);
 }
 
 // onglets ↔ fichiers ↔ code du front

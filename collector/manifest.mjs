@@ -40,7 +40,7 @@ export const FILES = {
   "finance.json": { nature: "collecte", producteur: "finance.mjs", cadence: "toutes les 3 h", max_age_h: 8, sources: ["sec", "rss_presse", "google_news"], note: "Libellés et scénarios rédigés par l'IA ; ni prévision ni conseil." },
   "voix.json": { nature: "collecte", producteur: "voix.mjs", cadence: "toutes les 3 h", max_age_h: 8, sources: ["google_news", "youtube"] },
   "voix-fast.json": { nature: "collecte", producteur: "fast-voix.mjs", cadence: "toutes les 5 min", max_age_h: 3, sources: ["google_news"] },
-  "x.json": { nature: "collecte", producteur: "x.mjs", cadence: "deux fois par jour", max_age_h: 26, sources: ["x"] },
+  "x.json": { nature: "collecte", producteur: "x.mjs", cadence: "arrêtée", max_age_h: null, sources: ["x"] },
   "stories.json": { nature: "calcul", producteur: "stories.mjs", cadence: "toutes les 5 min", max_age_h: 4, sources: ["rss_presse"] },
   "resume.json": { nature: "calcul", producteur: "resume.mjs", cadence: "toutes les 3 h", max_age_h: 12, sources: ["rss_presse"] },
   "focus.json": { nature: "calcul", producteur: "focus.mjs", cadence: "toutes les 3 h", max_age_h: 8, sources: ["rss_presse"] },
