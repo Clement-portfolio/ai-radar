@@ -128,7 +128,6 @@ function essHTML(it,n){
    '<div class="meta">'+ctag(it.country)+'<span class="cat">'+esc(CATS[it.category]||it.category)+'</span><span>'+esc(it.source)+'</span>'+conf(it.confidence)+'<span>'+esc(ago(it.ts))+'</span></div></div></article>';
 }
 var ARW='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
-var XLOGO='<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
 function arrowA(href,label,ext,ico){return'<a class="arw" href="'+esc(href)+'"'+(ext?' target="_blank" rel="noopener"':'')+' aria-label="'+esc(label)+'">'+(ico||ARW)+'</a>'}
 function figV(v){return String(v).replace(/(\d[\d\u00a0\u202f .,]*\d|\d)\s*(milliards?|millions?)\s+(?:de|d['’])\s*(dollars?|euros?)/gi,function(_,n,u,c){return n.trim()+' '+(/^milliard/i.test(u)?'Md':'M')+(/^dollar/i.test(c)?'$':'€')})}
 function tHead(eb,ttl){return'<div class="thead"><span class="eb">'+esc(eb)+'</span><h2>'+esc(ttl)+'</h2></div>'}
@@ -168,7 +167,6 @@ function rUne(){
   if(H.length)h+='<section class="tile dark">'+tHead('Insiders',en?'What they say':'Ce qu’ils disent')+'<div class="tgrid3">'+H.map(function(n){
     return'<figure class="tcard q"><blockquote>'+esc(ctt(!en&&n.title_fr?n.title_fr:n.title))+'</blockquote><figcaption class="tfoot"><span class="who"><b>'+esc(n.n)+'</b><span>'+esc(n.role)+' · '+esc(ago(n.ts))+'</span></span>'+arrowA(link(n.url),en?'Open':'Voir la déclaration',true)+'</figcaption></figure>';
   }).join("")+'</div>'+cta("acteurs/voix",en?'See statements':'Voir les déclarations')+'</section>';
-  h+=xHome(en);
   var fs=((S.figs&&S.figs.figures)||[]).slice(0,3);
   if(fs.length)h+='<section class="tile dark">'+tHead(en?'Key figures':'Chiffres du jour',en?'Three numbers to remember':'Trois chiffres à retenir')+'<div class="tnums">'+fs.map(function(f){
     var ok=en&&f.title_en&&f.value_en;
@@ -1030,15 +1028,14 @@ function vList(){
 }
 function aVoix(){
   var P=(S.voix&&S.voix.people)||[];
-  var h='<h2 class="sec">Insiders</h2><p class="lede">Ce que disent les dirigeants, cofondateurs, chercheurs, responsables publics et investisseurs de l\'IA. Et les passionnés sur les plateformes !</p>'+xSwitch();
-  if(S.vsrc==="x")return h+xHtml();
+  var h='<h2 class="sec">Insiders</h2><p class="lede">Ce que disent les dirigeants, cofondateurs, chercheurs, responsables publics et investisseurs de l\'IA.</p>';
   if(!P.length)return h+'<p class="small">Aucune déclaration collectée pour l\'instant.</p>';
   return h+'<div class="toolbar frow vtool">'+(S.fm?fFlChips():'')+'<span id="vbtns">'+vBtns()+'</span><span class="sp"></span>'+(S.fm?'':'<input id="vq" class="vsearch" type="search" placeholder="Rechercher" value="'+esc(S.vq)+'" aria-label="Rechercher une personne">')+'<span id="vess">'+vEss()+'</span></div><div id="vpanel">'+vPanel()+'</div><div id="vbody">'+vList()+'</div>';
 }
 
 function rActeurs(){
   var el=$("v-acteurs");if(!el||!S.acteurs)return;
-  el.classList.toggle("essmode",S.actor==="voix"&&!!(S.vsrc==="x"?S.xnr:S.ve));
+  el.classList.toggle("essmode",S.actor==="voix"&&!!S.ve);
   if(S.actor==="voix"){el.innerHTML=aVoix();return}
   var a=S.actor&&aById(S.actor);
   if(a){el.innerHTML=aFiche(a);return}
@@ -1371,22 +1368,6 @@ function rResearch(){
   }
   el.innerHTML=h;
 }
-/* Sur X : posts d'analystes et d'observateurs actifs (une collecte par jour, plafonnée) */
-var XKIND={annonce:["Annonce","Announcement"],info:["Information","Information"],analyse:["Analyse","Analysis"],donnee:["Donnée","Data"],rumeur:["Rumeur","Rumour"],autre:["Autre","Other"]};
-function xSwitch(){
-  var en=isEn(),on=S.vsrc==="x";
-  return '<div class="segw"><span class="seg2" role="tablist"><a role="tab" aria-selected="'+(!on)+'" class="'+(on?'':'on')+'" href="#acteurs/voix">'+(en?'Press':'Presse')+'</a><a role="tab" aria-selected="'+on+'" class="'+(on?'on':'')+'" href="#acteurs/voix/x">'+(en?'Platforms':'Plateformes')+'</a></span></div>';
-}
-/* Accueil : les posts X les plus importants des derniers jours (un par compte), avec accès direct à Insiders / Sur X */
-function xHome(en){
-  var all=((S.x&&S.x.items)||[]).filter(function(x){return x.priority!=="P4"});if(!all.length)return"";
-  var now=Date.now(),seen={},pick=all.filter(function(x){return Date.parse(x.ts)>=now-864e5&&!x.pending}).map(function(x){return{x:x,sc:(x.imp||1)*10+(x.media===0?2:0)+Math.min(3,Math.log10((x.eng||0)+1))-(now-Date.parse(x.ts))/864e5}}).sort(function(a,b){return b.sc-a.sc}).map(function(o){return o.x}).filter(function(x){var k=x.handle||x.id;if(seen[k])return false;seen[k]=1;return true}).slice(0,3);
-  if(!pick.length)return'<section class="tile">'+tHead(en?'Insiders on platforms':'Insiders sur les plateformes',en?'What stands out on the platforms':'Ce qui ressort sur les plateformes')+'<p class="empty">'+(en?'No standout post in the last 24 hours (collections run at 8 am and 8 pm, Riyadh time).':'Aucun post marquant ces dernières 24 h (collectes à 8 h et 20 h, heure de Riyad).')+'</p>'+cta("acteurs/voix/x",en?'See Insiders on platforms':'Voir Insiders sur les plateformes')+'</section>';
-  return'<section class="tile">'+tHead(en?'Insiders on platforms':'Insiders sur les plateformes',en?'What stands out on the platforms':'Ce qui ressort sur les plateformes')+'<div class="tgrid3">'+pick.map(function(it){
-    var w=xWho(it);
-    return'<article class="tcard"'+'><span class="kick">'+esc(w.name)+(it.handle?' <span class="hdl">@'+esc(it.handle)+'</span>':'')+'</span><h3>'+esc(xTitle(it))+'</h3><div class="tfoot"><span>'+esc((w.role?w.role+' · ':'')+ago(it.ts))+'</span>'+arrowA(link(it.url),en?'See the post on X':'Voir le post sur X',true,XLOGO)+'</div></article>';
-  }).join("")+'</div>'+cta("acteurs/voix/x",en?'See Insiders on platforms':'Voir Insiders sur les plateformes')+'</section>';
-}
 /* Accueil : probabilités des prochains événements du calendrier (paris Polymarket), un anneau par événement */
 function pRing(p){
   var r=52,c=2*Math.PI*r,v=Math.max(0,Math.min(100,p));
@@ -1401,42 +1382,6 @@ function pHome(en){
     return'<article class="tcard tprob">'+pRing(top.p)+'<h3>'+esc(c.title)+'</h3><p>'+esc(top.label)+(sec?'<br><span class="small mute">'+esc(sec.label)+' : '+esc(pctTxt(sec.p))+'</span>':'')+'</p>'+(c.probs_at?'<span class="small mute">'+(en?'Polymarket bet on ':'Pari Polymarket au ')+esc(fmtD(c.probs_at))+'</span>':'')+'</article>';
   }).join("")+'</div>'+cta("marche/calendrier",en?'See the calendar':'Voir le calendrier')+'</section>';
 }
-function xTitle(it){var t=tx(it,"title");return t||String(it.text||"").slice(0,160)}
-function xWho(it){
-  var en=isEn(),w=((S.x&&S.x.who)||{})[it.handle]||{};
-  return{name:w.name||("@"+(it.handle||"?")),role:(en?w.en:w.fr)||w.fr||""};
-}
-function xRow(it){
-  var en=isEn(),k=vKey(it.id),kd=XKIND[it.kind]||XKIND.autre,w=xWho(it);
-  var body=en?(it.text||""):(it.text_fr||it.text||"");
-  var pNames={P1:en?"Strategic":"Stratégique",P2:en?"Important":"Important",P3:en?"Secondary":"Secondaire",P4:en?"Minor":"Mineur"};
-  var pLabel=it.priority?'<span class="xb">'+esc(it.priority+" · "+(pNames[it.priority]||""))+'</span>':"";
-  var relay=it.kind==="rumeur"?'<span class="xb">'+(en?'Unconfirmed':'Non confirmé')+'</span>':'';
-  relay+=it.media>0?'<span class="xb">'+(en?'Picked up by '+it.media+' outlet'+(it.media>1?'s':''):'Repris par '+it.media+' média'+(it.media>1?'s':''))+'</span>':'<span class="xb">'+(en?'Not yet covered by the press':'Non relayé par la presse')+'</span>';
-  return '<div class="vrow'+(S.open[k]?' open':'')+'"'+fSAttr(fLabOf(it))+'><span class="time">'+esc(fmtTime(it.ts))+'</span><span class="vwho"><a href="https://x.com/'+esc(it.handle)+'" target="_blank" rel="noopener">'+esc(w.name)+'</a><span class="small">'+esc((w.role?w.role+' · ':'')+'@'+(it.handle||'?'))+'</span></span>'+
-   '<a class="ttl" href="'+esc(link(it.url))+'" target="_blank" rel="noopener">'+esc(xTitle(it))+'</a><span class="rsrc">'+(it.pending?(en?'(unsorted)':'(non trié)'):'')+'</span>'+
-   '<button class="rtog" data-toggle="'+esc(k)+'" aria-label="'+(en?'Show the post':'Afficher le post')+'">'+ARW+'</button>'+
-   '<div class="sum"><div class="meta">'+imp(it.imp||1)+pLabel+'<span class="xb">'+esc(kd[en?1:0])+'</span>'+relay+'</div><blockquote class="xq">'+esc(body)+'</blockquote>'+
-   '<div class="meta"><a href="'+esc(link(it.url))+'" target="_blank" rel="noopener">'+(en?'See the post on X':'Voir le post sur X')+' ↗</a>'+(it.handle?' <span class="xb">@'+esc(it.handle)+'</span>':'')+'</div></div></div>';
-}
-function xHtml(){
-  var en=isEn(),X=S.x,all=((X&&X.items)||[]).filter(function(x){return x.priority!=="P4"});
-  if(!X||!all.length)return '<div class="empty">'+(en?'No post collected yet: collections run at 8 am and 8 pm (Riyadh time).':'Aucun post collecté pour l\'instant : les collectes ont lieu à 8 h et 20 h (heure de Riyad).')+'</div>';
-  var kinds=Object.keys(XKIND);
-  var items=all.filter(function(x){return x.priority!=="P4"}).filter(function(x){return S.xk==="ALL"||x.kind===S.xk}).filter(function(x){return!S.xnr||!(x.media>0)}).filter(function(x){return!S.fm||fFlOk(fLabOf(x))}).filter(function(x){var q=S.fm?"":nz(S.xq).trim();return!q||nz(xTitle(x)+" "+(x.text||"")+" "+(x.text_fr||"")+" "+(x.handle||"")+" "+xWho(x).name+" "+xWho(x).role).indexOf(q)>=0});
-  var pr={P1:4,P2:3,P3:2,P4:1};
-  items.sort(function(a,b){var d=dayKey(b.ts).localeCompare(dayKey(a.ts));return d||(pr[b.priority]||0)-(pr[a.priority]||0)||(b.priority_score||0)-(a.priority_score||0)||Date.parse(b.ts)-Date.parse(a.ts)});
-  var CH='<span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>';
-  var kl=S.xk==="ALL"?(en?'All':'Tous'):XKIND[S.xk][en?1:0];
-  var panel=S.xfo?'<div class="fpanel"><button class="chip'+(S.xk==="ALL"?' on':'')+'" data-xk="ALL">'+(en?'All':'Tous')+' ('+all.length+')</button>'+kinds.map(function(k){var n=all.filter(function(x){return x.kind===k}).length;return n?'<button class="chip'+(S.xk===k?' on':'')+'" data-xk="'+k+'">'+esc(XKIND[k][en?1:0])+' ('+n+')</button>':""}).join("")+'</div>':'';
-  var h='<div class="toolbar frow">'+(S.fm?fFlChips():'')+'<button class="chip fb'+(S.xfo?' open':'')+(S.xk!=="ALL"?' set':'')+'" data-xfo="1">'+(en?'Type: ':'Type : ')+esc(kl)+' '+CH+'</button><span class="sp"></span>'+(S.fm?'':'<input id="xq" class="vsearch" type="search" placeholder="'+(en?'Search':'Rechercher')+'" value="'+esc(S.xq||"")+'" aria-label="'+(en?'Search':'Rechercher')+'">')+'<button class="chip'+(S.xnr?' on':'')+'" data-xnr="1">'+(en?'Not covered by the press':'Non relayés par la presse')+'</button></div>'+panel;
-  if(!items.length)h+='<div class="empty">'+(en?'No post for these filters.':'Aucun post pour ces filtres.')+'</div>';
-  var dc={};items.forEach(function(x){var d=dayKey(x.ts);dc[d]=(dc[d]||0)+1});
-  var total=items.length,day="";items=items.slice(0,S.xlimit);
-  items.forEach(function(it){var d=dayKey(it.ts);if(d!==day){day=d;h+='<div class="day">'+esc(fmtDay(it.ts))+' <span>'+dc[d]+' '+(en?(dc[d]>1?'posts':'post'):(dc[d]>1?'posts':'post'))+'</span></div>'}h+=xRow(it)});
-  if(total>items.length)h+='<div style="text-align:center;padding:24px 0"><button class="btn" data-xmore="1">'+(en?'Show '+Math.min(100,total-items.length)+' more':'Voir '+Math.min(100,total-items.length)+' posts de plus')+' ('+(total-items.length)+(en?' remaining':' restants')+')</button></div>';
-  return h;
-}
 function renderAll(){
   if(!S.market)return;fApply();
   rUne();rFeed();rResearch();rMarket();rFinance();rInfra();rCarte();rActeurs();rMethod();
@@ -1448,7 +1393,7 @@ function show(tab){
   if(S.fm&&tab==="une"){tab="finance";parts=["finance"]}
   if(tab==="marche"){var mk=parts[1]||null;if(mk==="calendrier")mk="perspectives";S.mk=ETAGES.some(function(x){return x[3]===mk})?mk:null;if(S.market)rMarket();if(parts[1]==="calendrier"){var mcl=$("m-cal");if(mcl){mcl.open=true;setTimeout(function(){mcl.scrollIntoView({block:"start"})},0)}}}
   if(tab==="finance"){S.fco=parts[1]||null;if(S.fco==="actualites")S.ff=parts[2]==="haussier"?{bull:1}:parts[2]==="baissier"?{bear:1}:(S.ff||{});if(S.fin)rFinance()}
-  if(tab==="acteurs"){S.actor=parts[1]||null;S.vsrc=(parts[1]==="voix"&&parts[2]==="x")?"x":"decl";S.arv=false;if(S.acteurs)rActeurs()}
+  if(tab==="acteurs"){S.actor=parts[1]||null;S.vsrc="decl";S.arv=false;if(S.acteurs)rActeurs()}
   if(tab!=="finance")S.fback=location.hash||"#une";
   S.tab=tab;fApply();if(typeof mSet==="function")mSet(false);if(typeof sClose==="function")sClose();
   TABS.forEach(function(t){$("v-"+t).classList.toggle("on",t===tab)});
@@ -1496,10 +1441,6 @@ document.addEventListener("click",function(e){
   if(t.hasAttribute("data-toggle")){var k=t.getAttribute("data-toggle");S.open[k]=!S.open[k];t.parentNode.classList.toggle("open",!!S.open[k])}
 });
 document.addEventListener("click",function(e){
-  var xk=e.target.closest("[data-xk]");if(xk){S.xk=xk.getAttribute("data-xk");S.xlimit=100;S.xfo=false;rActeurs();return}
-  if(e.target.closest("[data-xfo]")){S.xfo=!S.xfo;rActeurs();return}
-  if(e.target.closest("[data-xnr]")){S.xnr=!S.xnr;S.xlimit=100;rActeurs();return}
-  if(e.target.closest("[data-xmore]")){S.xlimit+=100;rActeurs();return}
   var rd=e.target.closest("[data-rd]");if(rd){S.rd=rd.getAttribute("data-rd");S.rlimit=100;S.rfo=null;rResearch();return}
   var rk=e.target.closest("[data-rk]");if(rk){S.rk=rk.getAttribute("data-rk");S.rlimit=100;S.rfo=null;rResearch();return}
   var rf=e.target.closest("[data-rfo]");if(rf){var f2=rf.getAttribute("data-rfo");S.rfo=S.rfo===f2?null:f2;rResearch();return}
@@ -1532,9 +1473,6 @@ function sIndex(){
   });
   ((S.layers&&S.layers.layers)||[]).forEach(function(l){
     K.push({g:4,t:l.name,s:l.key_stat||"",h:"#infrastructure/"+l.id,k:nz(l.name),x:nz(l.name+" "+(l.key_stat||"")+" "+(l.note||"")+" "+(l.leaders||[]).map(function(o){return o.n}).join(" "))});
-  });
-  ((S.x&&S.x.items)||[]).forEach(function(it){
-    K.push({g:6,t:xTitle(it),s:"@"+it.handle+" · "+ago(it.ts),u:it.url,ts:it.ts,k:"",x:nz((it.title||"")+" "+(it.title_en||"")+" "+(it.text||"")+" "+it.handle)});
   });
   ((S.rech&&S.rech.items)||[]).forEach(function(it){
     K.push({g:5,t:tx(it,"title"),s:it.source+" · "+ago(it.ts),u:it.url,ts:it.ts,k:"",x:nz((it.title||"")+" "+(it.orig||"")+" "+(it.title_en||"")+" "+(it.summary||"")+" "+(it.summary_en||"")+" "+it.source)});
