@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { CFG_DEFAULT, moneyOf, applyGuard, guardFlux, deviseModifiee, readState, idsConnus } from "./garde-chiffres.mjs";
+import { purgeIds, CFG_DEFAULT, moneyOf, applyGuard, guardFlux, deviseModifiee, readState, idsConnus } from "./garde-chiffres.mjs";
 
 const T0 = Date.parse("2026-12-23T18:00:00Z"), H = 3600e3;
 const iso = (h) => new Date(T0 - h * H).toISOString();
@@ -88,4 +88,12 @@ assert.equal(deviseModifiee({ orig: "Kinsus adds NT$14.65 billion in capex", tit
 assert.deepEqual(moneyOf("552-billion-parameter model, 110 Trillion Tokens"), []);
 assert.equal(usd("1.2조달러"), 1200000);
 assert.equal(usd("66 000 milliards de yens"), 429000);
+// purge d'un document dérivé : entrées par id (listes) et compteurs par id, le reste intact
+{
+  const doc = { companies: [{ id: "nvda", news: [{ id: "kr", t: 1 }, { id: "ok", t: 2 }] }], general: [{ id: "kr" }, { id: "ok2" }], tries: { kr: 1, ok: 1 }, sig: "x" };
+  const r = purgeIds(doc, new Set(["kr"]));
+  assert.equal(r.n, 2); assert.deepEqual(r.doc.companies[0].news, [{ id: "ok", t: 2 }]); assert.deepEqual(r.doc.general, [{ id: "ok2" }]);
+  assert.deepEqual(r.doc.tries, { ok: 1 }); assert.equal(r.doc.companies[0].id, "nvda");
+  assert.equal(purgeIds(doc, new Set(["zz"])).doc, doc);
+}
 console.log("test-garde-chiffres : OK");

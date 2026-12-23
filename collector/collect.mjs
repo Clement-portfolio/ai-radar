@@ -21,7 +21,7 @@ import { collectSec, SEC_ACTORS } from "./sec.mjs";
 import { buildActeurs } from "./acteurs.mjs";
 import { collectSegments } from "./segments.mjs";
 import { collectFx } from "./fx.mjs";
-import { guardFlux, idsConnus, readState, noteTemoins, writeState } from "./garde-chiffres.mjs";
+import { guardFlux, idsConnus, purgeIds, readState, noteTemoins, writeState } from "./garde-chiffres.mjs";
 import { buildFinance, LABEL_SYSTEM, LABEL_SCHEMA, GENERAL_SYSTEM, GENERAL_SCHEMA, INSIDER_SYSTEM, INSIDER_SCHEMA, CASES_SYSTEM, CASES_SCHEMA } from "./finance.mjs";
 import { collectVoix, translateVoix, hotVoix, annotateVoix, VOIX_SYSTEM, VOIX_SCHEMA } from "./voix.mjs";
 import { collectShares } from "./shares.mjs";
@@ -764,7 +764,8 @@ export async function run(opts = {}) {
   } catch (e) { resume.reason = String(e.message || e).slice(0, 120); }
   log("Résumé du jour : " + resume.reason);
   // Finance : libellés haussier/neutre/baissier par article et scénarios par société cotée ; ne bloque jamais la collecte
-  const finPrev = await readJson("finance.json", null);
+  let finPrev = await readJson("finance.json", null);
+  if (finPrev) { const r = purgeIds(finPrev, await idsConnus(dataDir)); if (r.n) { log(`Garde chiffres — ${r.n} entrée(s) retirée(s) de finance.json`); finPrev = r.doc; } } // finance reprend ses entrées précédentes : on en retire les articles retenus
   let fin = { doc: finPrev, reason: "erreur" };
   try {
     const xd = await readJson("x.json", { items: [] }), vd = voix.doc || (await readJson("voix.json", { people: [] }));

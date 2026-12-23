@@ -179,3 +179,15 @@ export async function idsConnus(dataDir) {
   const st = await readState(dataDir);
   return new Set([...st.held.map((h) => h.id), ...Object.keys(st.ecartes)]);
 }
+
+/** Retire d'un document dérivé (ex. finance.json) tout objet portant un id retenu ou écarté : certains documents reprennent leurs entrées précédentes sans les relire dans le flux. */
+export function purgeIds(doc, ids) {
+  let n = 0;
+  const walk = (v) => {
+    if (Array.isArray(v)) return v.filter((x) => !(x && typeof x === "object" && ids.has(x.id) && ++n)).map(walk);
+    if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).filter(([k]) => !ids.has(k) || typeof v[k] !== "number").map(([k, x]) => [k, walk(x)]));
+    return v;
+  };
+  const out = walk(doc);
+  return { doc: n ? out : doc, n };
+}
