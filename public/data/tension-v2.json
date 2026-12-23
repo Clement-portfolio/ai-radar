@@ -2,7 +2,7 @@
  "v": 2,
  "methode": "v0-provisoire",
  "today": "2026-12-23",
- "generated": "2026-12-23T00:09:51.854Z",
+ "generated": "2026-12-23T06:15:28.956Z",
  "affiche": false,
  "faits_auto": [
   "p-broadcom-rpo",
@@ -16,7 +16,9 @@
   "w--hbm-flag-booked",
   "w-digitimes-sub-flag-bottleneck",
   "w-skhynix-hbm-flag-booked",
-  "w-trendforce-dies-flag-booked"
+  "w-trendforce-dies-flag-booked",
+  "w-trendforce-hbm-flag-bottleneck",
+  "w-trendforce-sub-flag-bottleneck"
  ],
  "faits_demande": [
   "d-capex-dies",
@@ -214,20 +216,20 @@
   },
   "hbm": {
    "t": 8.2,
-   "target": 8.2,
-   "raw": 8.2,
+   "target": 8.1,
+   "raw": 8.1,
    "lo": 6.9,
-   "hi": 9.5,
+   "hi": 9.4,
    "level90": true,
    "conf": "moyenne",
-   "c": 0.67,
+   "c": 0.66,
    "zone": "rouge",
    "stale": false,
    "pub_day": "2026-12-23",
    "since": "2026-12-11",
-   "n_used": 5,
+   "n_used": 6,
    "n_stale": 0,
-   "spread": 0.6,
+   "spread": 0.5,
    "v1_t": 8,
    "ecart_v1": 0.2,
    "familles": {
@@ -262,9 +264,9 @@
      "poids": 0.1
     },
     "T6": {
-     "n": 2,
-     "masse": 1.4,
-     "note": 8,
+     "n": 3,
+     "masse": 2.09,
+     "note": 7.8,
      "poids": 0.08
     },
     "T7": {
@@ -343,11 +345,11 @@
      "age": 4,
      "S": 0.8,
      "F": 1,
-     "C": 0.9,
+     "C": 1,
      "P": 1,
      "dir": 0.7,
-     "fiabilite": 0.72,
-     "poids": 0.5,
+     "fiabilite": 0.8,
+     "poids": 0.56,
      "plafonne": false
     },
     {
@@ -365,6 +367,23 @@
      "dir": 0.9,
      "fiabilite": 1,
      "poids": 0.9,
+     "plafonne": false
+    },
+    {
+     "id": "w-trendforce-hbm-flag-bottleneck",
+     "auto": true,
+     "lu": true,
+     "famille": "T6",
+     "etat": "used",
+     "sous_note": 7.5,
+     "age": 0,
+     "S": 0.9,
+     "F": 1,
+     "C": 1,
+     "P": 1,
+     "dir": 0.7,
+     "fiabilite": 0.9,
+     "poids": 0.63,
      "plafonne": false
     },
     {
@@ -528,9 +547,9 @@
   },
   "sub": {
    "t": 8.6,
-   "target": 8.6,
-   "raw": 8.6,
-   "lo": 7,
+   "target": 8.5,
+   "raw": 8.5,
+   "lo": 6.8,
    "hi": 10,
    "level90": true,
    "conf": "faible",
@@ -539,7 +558,7 @@
    "stale": false,
    "pub_day": "2026-12-23",
    "since": "2026-12-11",
-   "n_used": 3,
+   "n_used": 4,
    "n_stale": 1,
    "spread": 1,
    "v1_t": 9,
@@ -565,7 +584,7 @@
     },
     "T4": {
      "n": 1,
-     "masse": 0.65,
+     "masse": 0.52,
      "note": 8.5,
      "poids": 0.14
     },
@@ -576,8 +595,8 @@
      "poids": 0.1
     },
     "T6": {
-     "n": 1,
-     "masse": 0.45,
+     "n": 2,
+     "masse": 0.96,
      "note": 7.5,
      "poids": 0.08
     },
@@ -610,8 +629,8 @@
      "P": 1,
      "dir": 0.9,
      "fiabilite": 0.72,
-     "poids": 0.65,
-     "plafonne": false
+     "poids": 0.52,
+     "plafonne": true
     },
     {
      "id": "sub-gap-mar",
@@ -657,12 +676,29 @@
      "age": 10,
      "S": 0.8,
      "F": 1,
-     "C": 0.8,
+     "C": 0.9,
      "P": 1,
      "dir": 0.7,
-     "fiabilite": 0.64,
-     "poids": 0.45,
+     "fiabilite": 0.72,
+     "poids": 0.5,
      "plafonne": false
+    },
+    {
+     "id": "w-trendforce-sub-flag-bottleneck",
+     "auto": true,
+     "lu": true,
+     "famille": "T6",
+     "etat": "used",
+     "sous_note": 7.5,
+     "age": 0,
+     "S": 0.9,
+     "F": 1,
+     "C": 0.9,
+     "P": 1,
+     "dir": 0.7,
+     "fiabilite": 0.81,
+     "poids": 0.45,
+     "plafonne": true
     },
     {
      "id": "d-capex-sub",
