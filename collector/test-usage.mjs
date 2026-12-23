@@ -16,7 +16,7 @@ const today = () => pacificDayOf(Date.now());
   assert.deepEqual(await clf.call([{ i: 0 }]), [1]);
   const d = read().days[today()];
   assert.equal(d.calls, 1); assert.equal(d.ok, 1); assert.equal(d.tokens, 100); assert.equal(d.tokens_in, 60); assert.equal(d.tokens_out, 40);
-  assert.equal(d.models["m-a"].calls, 1);
+  assert.equal(d.models["m-a"].calls, 1); assert.ok(d.last_ok_at && d.exhausted_at === null);
 }
 // 2. quota journalier (429) sur le 1er modèle : compté « jour », modèle écarté, bascule sur le 2e
 {

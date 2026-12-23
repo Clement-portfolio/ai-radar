@@ -381,7 +381,7 @@ async function discoverModels(env, fetchImpl) {
    On ne stocke ni clé, ni texte de requête ou de réponse : seulement des compteurs. Une panne d'écriture ne doit JAMAIS gêner la collecte. */
 const USAGE_KEEP_DAYS = 8;
 export const pacificDayOf = (ms) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date(ms));
-const emptyDay = () => ({ calls: 0, ok: 0, r429_day: 0, r429_min: 0, r5xx: 0, other: 0, net: 0, tokens_in: 0, tokens_out: 0, tokens: 0, models: {}, dead: [], exhausted_at: null, first_at: null, last_at: null });
+const emptyDay = () => ({ calls: 0, ok: 0, r429_day: 0, r429_min: 0, r5xx: 0, other: 0, net: 0, tokens_in: 0, tokens_out: 0, tokens: 0, models: {}, dead: [], exhausted_at: null, first_at: null, last_at: null, last_ok_at: null });
 export function recordUsage(env, ev) {
   try {
     const agent = env.USAGE_AGENT || path.basename(process.argv[1] || "").replace(/\.mjs$/, "");
@@ -398,7 +398,7 @@ export function recordUsage(env, ev) {
     if (ev.kind) {
       const m = (day.models[ev.model || "?"] ||= { calls: 0, ok: 0, r429: 0, tokens: 0 });
       day.calls++; m.calls++; day.first_at ||= iso; day.last_at = iso;
-      if (ev.kind === "ok") { day.ok++; m.ok++; }
+      if (ev.kind === "ok") { day.ok++; m.ok++; day.last_ok_at = iso; }
       else if (ev.kind === "429day") { day.r429_day++; m.r429++; }
       else if (ev.kind === "429min") { day.r429_min++; m.r429++; }
       else if (ev.kind === "5xx") day.r5xx++;
