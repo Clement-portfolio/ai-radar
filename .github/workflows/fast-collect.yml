@@ -42,6 +42,7 @@ jobs:
           node --check public/app.js
           node collector/test-voix.mjs
           node collector/test-stories.mjs
+          node collector/test-garde-chiffres.mjs
 
   collect-fast:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
@@ -67,7 +68,7 @@ jobs:
         run: |
           git config user.name "ai-radar-bot"
           git config user.email "ai-radar-bot@users.noreply.github.com"
-          git add public/data/fast-feed.json public/data/fast-translation.json public/data/voix-fast.json public/data/stories.json
+          git add public/data/fast-feed.json public/data/fast-translation.json public/data/voix-fast.json public/data/stories.json public/data/garde-chiffres.json
           if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
           git commit -m "Flux rapides — actualités et insiders presse"
           git pull --rebase -X theirs origin main

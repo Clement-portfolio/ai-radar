@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { parseFeed, ruleClassify, isHubPage, makeClassifier } from "./collect.mjs";
 import { buildStories } from "./stories.mjs";
 import { translateMissing, TRANSLATE_SYSTEM, TRANSLATE_SCHEMA, foreignScript, englishTitle } from "./translate.mjs";
+import { guardFlux, idsConnus, noteTemoins, readState, writeState } from "./garde-chiffres.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.join(HERE, "..", "public", "data");
@@ -35,7 +36,9 @@ const cfg=JSON.parse(await fs.readFile(path.join(HERE,"listes","flux-rss.json"),
 const previous=JSON.parse(await fs.readFile(path.join(DATA,"fast-feed.json"),"utf8").catch(()=>"{\"items\":[]}"));
 const main=JSON.parse(await fs.readFile(path.join(DATA,"feed.json"),"utf8").catch(()=>"{\"items\":[]}"));
 const known=new Set([...main.items,...previous.items].flatMap(x=>[x.id,canonical(x.url)]));
+for(const id of await idsConnus(DATA)) known.add(id);
 const cands=[];
+const bruts=[]; // candidats à gros montant, gardés comme témoins avant tout tri
 const feeds=cfg.rss.filter(s=>SOURCES.has(s.name));
 await pool(feeds,8,async s=>{
   const entries=parseFeed(await fetchText(s.url)).slice(0,18);
@@ -44,6 +47,7 @@ await pool(feeds,8,async s=>{
     const text=e.title+" "+e.summary;
     if((s.filter||true)&&!(AI.test(text)||AI_CJK.test(text))) continue;
     const url=e.link, id=idOf(url), domain=hostOf(url);
+    bruts.push({id,ts:Number.isFinite(Date.parse(e.date))?new Date(e.date).toISOString():new Date().toISOString(),source:s.name,title:e.title,snippet:e.summary});
     if(known.has(id)||known.has(canonical(url))) continue;
     const ts=Number.isFinite(Date.parse(e.date))?new Date(e.date).toISOString():new Date().toISOString();
     const age=Date.now()-Date.parse(ts);
@@ -56,7 +60,9 @@ await pool(feeds,8,async s=>{
 });
 const merged=new Map();
 for(const item of [...previous.items,...cands]) merged.set(item.id,item);
-const items=[...merged.values()].filter(x=>Date.now()-Date.parse(x.ts)<72*3600000).sort((a,b)=>b.ts.localeCompare(a.ts)).slice(0,400);
+let items=[...merged.values()].filter(x=>Date.now()-Date.parse(x.ts)<72*3600000).sort((a,b)=>b.ts.localeCompare(a.ts)).slice(0,400);
+// Garde sur les gros chiffres : en attente d'un recoupement par un autre média, avant traduction et regroupements
+items=await guardFlux({dataDir:DATA,flux:"fast",items,witnesses:main.items,cands:bruts});
 
 // Traduction anglaise en lots, sans ralentir la collecte RSS : au plus un appel Gemini toutes les 30 minutes.
 const translationStatePath=path.join(DATA,"fast-translation.json");

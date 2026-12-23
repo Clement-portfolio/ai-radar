@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { applyLayers, labelOf, LAYER_COMPONENT } from "./couches.mjs";
 
-const real = fs.readFileSync(new URL("../../public/data/layers.json", import.meta.url), "utf8");
+// données figées (layers.json avant la première application) : le vrai fichier change chaque jour et ne doit pas faire échouer le test
+const real = fs.readFileSync(new URL("./fixtures/layers-avant-couches.json", import.meta.url), "utf8");
 const T = (o) => ({ keys: o });
 const today = "2026-12-18";
 

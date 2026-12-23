@@ -34,6 +34,7 @@ export const SOURCES = {
 // interne : non servi aux visiteurs.
 export const FILES = {
   "feed.json": { nature: "collecte", producteur: "collect.mjs", cadence: "toutes les 3 h", max_age_h: 8, sources: ["rss_presse", "google_news", "gdelt", "newsdata", "hn", "huggingface", "arxiv", "sec", "federal_register"], note: "Actualités classées par l'IA (Gemini)." },
+  "garde-chiffres.json": { nature: "collecte", producteur: "garde-chiffres.mjs (appelé par collect.mjs et fast.mjs)", cadence: "à chaque collecte", max_age_h: null, sources: ["rss_presse"], note: "État de la garde sur les gros chiffres : articles en attente de recoupement, écartés et témoins. Non publié sur le site." },
   "fast-feed.json": { nature: "collecte", producteur: "fast.mjs", cadence: "toutes les 5 min", max_age_h: 3, sources: ["rss_presse"] },
   "fast-translation.json": { nature: "calcul", producteur: "fast.mjs", cadence: "toutes les 5 min", max_age_h: null, sources: [], interne: true },
   "recherche.json": { nature: "collecte", producteur: "recherche.mjs", cadence: "toutes les 3 h", max_age_h: 8, sources: ["arxiv", "biorxiv", "google_news"], note: "Papiers et laboratoires, sources dans collector/listes/recherche-sources.json." },
