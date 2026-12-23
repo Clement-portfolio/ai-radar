@@ -810,8 +810,8 @@ export async function run(opts = {}) {
   } catch (e) { resume.reason = String(e.message || e).slice(0, 120); }
   log("Résumé du jour : " + resume.reason);
   // Finance : libellés haussier/neutre/baissier par article et scénarios par société cotée ; ne bloque jamais la collecte
-  let finPrev = await readJson("finance.json", null);
-  if (finPrev) { const r = purgeIds(finPrev, await idsConnus(dataDir)); if (r.n) { log(`Garde chiffres — ${r.n} entrée(s) retirée(s) de finance.json`); finPrev = r.doc; } } // finance reprend ses entrées précédentes : on en retire les articles retenus
+  let finPrev = await readJson("finance.json", null), finPurged = false;
+  if (finPrev) { const r = purgeIds(finPrev, await idsConnus(dataDir)); if (r.n) { log(`Garde chiffres — ${r.n} entrée(s) retirée(s) de finance.json`); finPrev = r.doc; finPurged = true; } } // finance reprend ses entrées précédentes : on en retire les articles retenus
   let fin = { doc: finPrev, reason: "erreur" };
   try {
     const xd = await readJson("x.json", { items: [] }), vd = voix.doc || (await readJson("voix.json", { people: [] }));
@@ -870,7 +870,7 @@ export async function run(opts = {}) {
     if (okCount > 0 && (added.length || tr.changed || gl.changed || gl.failed || keep.length !== feedDoc.items.length)) await fs.writeFile(path.join(dataDir, "feed.json"), JSON.stringify({ items: keep }, null, 1));
     await fs.writeFile(path.join(dataDir, "state.json"), JSON.stringify({ promptV: PROMPT_V, yield: yieldStats, rejSamples, newsdata: nd, rejected, gemini: classifier ? { date: new Date(nowMs - 8 * 3600e3).toISOString().slice(0, 10), dead: [...classifier.state.dead] } : state.gemini }));
     if (focus.doc) await fs.writeFile(path.join(dataDir, "focus.json"), JSON.stringify(focus.doc, null, 1));
-    if (fin.doc && fin.doc !== finPrev) await fs.writeFile(path.join(dataDir, "finance.json"), JSON.stringify(fin.doc, null, 1));
+    if (fin.doc && (fin.doc !== finPrev || finPurged)) await fs.writeFile(path.join(dataDir, "finance.json"), JSON.stringify(fin.doc, null, 1));
     if (resume.regenerated && resume.doc) await fs.writeFile(path.join(dataDir, "resume.json"), JSON.stringify(resume.doc, null, 1));
     else if (!resume.doc && resumePrev) await fs.rm(path.join(dataDir, "resume.json"), { force: true }); // trop ancien : retiré plutôt que périmé
     if (stories.doc && JSON.stringify({ ...stories.doc, generated_at: 0 }) !== JSON.stringify({ ...(storiesPrev || {}), generated_at: 0 })) await fs.writeFile(path.join(dataDir, "stories.json"), JSON.stringify(stories.doc));
