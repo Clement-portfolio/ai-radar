@@ -38,7 +38,8 @@ jobs:
         run: |
           git config user.name "ai-radar-bot"
           git config user.email "ai-radar-bot@users.noreply.github.com"
-          git add public/data/market.json public/data/layers.json public/data/series.json public/data/revue.json public/data/usage
+          git add public/data/market.json public/data/layers.json public/data/series.json public/data/revue.json
+          if [ -d public/data/usage ]; then git add public/data/usage; fi # le dossier n'existe qu'après le premier appel Gemini
           if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
           git commit -m "Revue automatique : ${{ steps.review.outputs.auto || 0 }} chiffre(s) mis à jour"
           git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"
