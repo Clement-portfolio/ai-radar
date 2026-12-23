@@ -1,6 +1,7 @@
 // AI Radar — collecteur. Aucune dépendance (Node >= 20).
 // Usage : node collector/collect.mjs   (variables : GEMINI_API_KEY, NEWSDATA_API_KEY, SEC_USER_AGENT)
 import fs from "node:fs/promises";
+import { readFileSync, writeFileSync, mkdirSync, renameSync } from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -374,6 +375,48 @@ async function discoverModels(env, fetchImpl) {
     .map((m) => m.name.replace(/^models\//, ""))
     .sort((a, b) => (ver(b) - ver(a)) || (/preview/.test(a) - /preview/.test(b)) || (/lite/.test(a) - /lite/.test(b)));
 }
+/* ---------- compteur d'usage Gemini ----------
+   Tous les appels Gemini du dépôt passent par makeClassifier : on les compte ici, une seule fois. Un fichier par script
+   (public/data/usage/<script>.json), un compartiment par jour du Pacifique (le quota journalier se renouvelle à minuit, heure du Pacifique).
+   On ne stocke ni clé, ni texte de requête ou de réponse : seulement des compteurs. Une panne d'écriture ne doit JAMAIS gêner la collecte. */
+const USAGE_KEEP_DAYS = 8;
+export const pacificDayOf = (ms) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date(ms));
+const emptyDay = () => ({ calls: 0, ok: 0, r429_day: 0, r429_min: 0, r5xx: 0, other: 0, net: 0, tokens_in: 0, tokens_out: 0, tokens: 0, models: {}, dead: [], exhausted_at: null, first_at: null, last_at: null });
+export function recordUsage(env, ev) {
+  try {
+    const agent = env.USAGE_AGENT || path.basename(process.argv[1] || "").replace(/\.mjs$/, "");
+    if (!agent || (/^test/.test(agent) && !env.USAGE_DIR)) return; // les tests ne polluent pas les données réelles
+    const dir = env.USAGE_DIR || path.join(HERE, "..", "public", "data", "usage");
+    const file = path.join(dir, agent + ".json");
+    const now = ev.now ?? Date.now();
+    let doc; try { doc = JSON.parse(readFileSync(file, "utf8")); } catch { doc = null; }
+    if (!doc || doc.v !== 1 || typeof doc.days !== "object") doc = { v: 1, agent, tz: "America/Los_Angeles", days: {} };
+    const day = (doc.days[pacificDayOf(now)] ||= emptyDay());
+    const iso = new Date(now).toISOString();
+    if (ev.dead) day.dead = [...new Set([...day.dead, ...ev.dead])].slice(0, 20);
+    if (ev.event === "exhausted") day.exhausted_at ||= iso;
+    if (ev.kind) {
+      const m = (day.models[ev.model || "?"] ||= { calls: 0, ok: 0, r429: 0, tokens: 0 });
+      day.calls++; m.calls++; day.first_at ||= iso; day.last_at = iso;
+      if (ev.kind === "ok") { day.ok++; m.ok++; }
+      else if (ev.kind === "429day") { day.r429_day++; m.r429++; }
+      else if (ev.kind === "429min") { day.r429_min++; m.r429++; }
+      else if (ev.kind === "5xx") day.r5xx++;
+      else if (ev.kind === "net") day.net++;
+      else day.other++;
+      const u = ev.usage || {};
+      const n = (x) => (Number.isFinite(x) && x >= 0 ? Math.round(x) : 0);
+      day.tokens_in += n(u.in); day.tokens_out += n(u.out); day.tokens += n(u.total); m.tokens += n(u.total);
+    }
+    doc.updated_at = iso;
+    for (const k of Object.keys(doc.days).sort().slice(0, -USAGE_KEEP_DAYS)) delete doc.days[k];
+    mkdirSync(dir, { recursive: true });
+    const tmp = file + ".tmp";
+    writeFileSync(tmp, JSON.stringify(doc)); renameSync(tmp, file);
+  } catch { /* jamais bloquant */ }
+}
+const quotaBody = (body) => /free_tier_requests|quota exceeded|PerDay|per day|limit:\s*0/i.test(body);
+
 export async function makeClassifier(env, fetchImpl, log, deadInit = []) {
   let models = (env.GEMINI_MODELS || "").split(",").map((s) => s.trim()).filter(Boolean);
   let discovered = null;
@@ -388,7 +431,8 @@ export async function makeClassifier(env, fetchImpl, log, deadInit = []) {
   const note = (m) => { log("Gemini · " + m); if (state.diag.length < 40) state.diag.push(m); };
   if (discovered) state.diag.push("modèles disponibles : " + (discovered.slice(0, 10).join(", ") || "aucun détecté"));
   if (dead.size) state.diag.push("écartés aujourd'hui (quota ou retirés) : " + [...dead].join(", "));
-  const exhausted = () => { state.error = "quota Gemini épuisé sur tous les modèles (le quota gratuit se renouvelle vers 11 h, heure d'Arabie saoudite)"; state.fatal = true; return null; };
+  const kill = (m) => { dead.add(m); recordUsage(env, { event: "dead", dead: [m] }); };
+  const exhausted = () => { recordUsage(env, { event: "exhausted", dead: [...dead] }); state.error = "quota Gemini épuisé sur tous les modèles (le quota gratuit se renouvelle vers 11 h, heure d'Arabie saoudite)"; state.fatal = true; return null; };
   // Une saturation 5xx est passagère : on passe au modèle suivant, puis on refait un tour après une pause.
   async function call(list, opts = {}) {
     let k = 0, cycles = 0, tries = 0;
@@ -409,24 +453,26 @@ export async function makeClassifier(env, fetchImpl, log, deadInit = []) {
           body: JSON.stringify({ systemInstruction: { parts: [{ text: opts.system || SYSTEM }] }, contents: [{ role: "user", parts: [{ text: JSON.stringify(list) }] }], generationConfig: { temperature: 0.1, responseMimeType: "application/json", responseSchema: opts.schema || SCHEMA } }),
         });
         body = await r.text();
-      } catch (e) { note(`${model} : réseau (${e.message})`); k++; tries = 0; continue; }
+      } catch (e) { recordUsage(env, { kind: "net", model }); note(`${model} : réseau (${e.message})`); k++; tries = 0; continue; }
       if (r.ok) {
+        try { const um = JSON.parse(body).usageMetadata || {}; recordUsage(env, { kind: "ok", model, usage: { in: um.promptTokenCount, out: um.candidatesTokenCount, total: um.totalTokenCount } }); } catch { recordUsage(env, { kind: "ok", model }); }
         try {
           const j = JSON.parse(body); const txt = j.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
           const arr = JSON.parse(txt); if (!Array.isArray(arr)) throw new Error("pas un tableau");
           state.model = model; state.error = null; return arr;
         } catch (e) { note(`${model} : réponse illisible (${e.message})`); k++; tries = 0; continue; }
       }
+      recordUsage(env, { kind: r.status === 429 ? (quotaBody(body) ? "429day" : "429min") : (r.status >= 500 ? "5xx" : "other"), model });
       const msg = body.slice(0, 600).replace(/\s+/g, " ");
       note(`${model} : HTTP ${r.status} ${msg.slice(0, r.status === 429 ? 450 : 140)}`);
       if (/API_KEY_INVALID|API key not valid/i.test(body)) { state.error = "clé Gemini invalide (API_KEY_INVALID)"; state.fatal = true; return null; }
       if (r.status === 429) {
         const m = body.match(/"retryDelay":\s*"(\d+)/); const delay = m ? +m[1] : 30;
-        if (/free_tier_requests|quota exceeded|PerDay|per day|limit:\s*0/i.test(body) || delay > 70 || tries >= 2) { dead.add(model); k++; tries = 0; continue; }
+        if (quotaBody(body) || delay > 70 || tries >= 2) { kill(model); k++; tries = 0; continue; }
         tries++; await sleep((delay + 2) * 1000); continue;
       }
       if (r.status === 403 && /API key|PERMISSION|leaked/i.test(body)) { state.error = "clé Gemini refusée : " + msg; state.fatal = true; return null; }
-      if (r.status === 404 || r.status === 400 || r.status === 403) { dead.add(model); k++; tries = 0; continue; }
+      if (r.status === 404 || r.status === 400 || r.status === 403) { kill(model); k++; tries = 0; continue; }
       k++; tries = 0; // 5xx
     }
   }
