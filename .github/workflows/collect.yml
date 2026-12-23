@@ -49,6 +49,7 @@ jobs:
           node collector/test-lecture-depots.mjs
           node collector/test-manifest.mjs
           node collector/test-registry.mjs
+          node collector/test-usage.mjs
 
   collect:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
