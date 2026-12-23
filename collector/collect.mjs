@@ -21,6 +21,7 @@ import { collectSec, SEC_ACTORS } from "./sec.mjs";
 import { buildActeurs } from "./acteurs.mjs";
 import { collectSegments } from "./segments.mjs";
 import { collectFx } from "./fx.mjs";
+import { guardFlux, idsConnus, readState, noteTemoins, writeState } from "./garde-chiffres.mjs";
 import { buildFinance, LABEL_SYSTEM, LABEL_SCHEMA, GENERAL_SYSTEM, GENERAL_SCHEMA, INSIDER_SYSTEM, INSIDER_SCHEMA, CASES_SYSTEM, CASES_SCHEMA } from "./finance.mjs";
 import { collectVoix, translateVoix, hotVoix, annotateVoix, VOIX_SYSTEM, VOIX_SCHEMA } from "./voix.mjs";
 import { collectShares } from "./shares.mjs";
@@ -495,6 +496,8 @@ export async function run(opts = {}) {
     known.add(canonicalUrl(it.url)); known.add(it.id);
     if (nowMs - new Date(it.ts).getTime() < 10 * 86400000) { knownTok.push(tokens(it.title)); if (it.orig) knownTok.push(tokens(it.orig)); }
   }
+  for (const id of await idsConnus(dataDir)) known.add(id);
+  { const st = await readState(dataDir), before = JSON.stringify({ held: st.held, ecartes: st.ecartes, temoins: st.temoins }, null, 1); noteTemoins(st, cands.filter((c) => c.url).map((c) => ({ ...c, id: sha(canonicalUrl(c.url)), ts: c.date ? parseDate(c.date, new Date(nowMs).toISOString()) : undefined })), nowMs); await writeState(dataDir, st, before); } // témoins : avant le dédoublonnage
   const PROMPT_V = 3; // changer cette valeur relance le jugement des articles précédemment écartés
   const rejected = state.promptV === PROMPT_V ? (state.rejected || {}) : {};
   const yieldStats = state.yield || {}; const rejSamples = state.rejSamples || [];
@@ -614,8 +617,12 @@ export async function run(opts = {}) {
   const byId = new Map();
   for (const it of [...feedDoc.items, ...added]) byId.set(it.id, it);
   for (const id of dropIds) byId.delete(id);
-  const keep = [...byId.values()].filter((it) => !isHubPage({ title: it.title, title_en: it.title_en, url: it.url })).filter((it) => nowMs - new Date(it.ts).getTime() < (it.importance >= 3 ? 180 : it.importance === 2 ? 120 : 45) * 86400000)
+  let keep = [...byId.values()].filter((it) => !isHubPage({ title: it.title, title_en: it.title_en, url: it.url })).filter((it) => nowMs - new Date(it.ts).getTime() < (it.importance >= 3 ? 180 : it.importance === 2 ? 120 : 45) * 86400000)
     .sort((a, b) => b.ts.localeCompare(a.ts)).slice(0, 1500);
+  { // garde sur les gros chiffres : en attente de recoupement par un autre média, avant tout usage en aval (regroupements, À retenir, chiffres clés…)
+    const fastW = (await readJson("fast-feed.json", { items: [] })).items || [];
+    keep = await guardFlux({ dataDir, flux: "main", items: keep, witnesses: fastW, now: nowMs, log });
+  }
 
   // Aujourd'hui : 5 puces « À retenir » (focus.json)
   const pacificNow = new Date(nowMs - 8 * 3600e3).toISOString().slice(0, 10);

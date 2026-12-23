@@ -1,0 +1,11 @@
+{
+  "_doc": "Garde sur les gros chiffres. Un article (hors source primaire, confiance « haute ») dont un montant dépasse seuil_md_usd milliards de dollars n'est publié que si un AUTRE média, dans fenetre_recoupement_h, rapporte la même histoire (entites_communes_min entités communes) avec un montant à ± tolerance. Sources de confiance haute et sources de sources_exemptees (noms exacts) : jamais retenues. Si la traduction a changé la devise (ex. NT$ → dollars), le titre d'origine est rétabli. Sinon : en attente attente_h heures, puis écarté. Taux fx_approx = dollars par unité de devise, APPROXIMATIFS (ordre de grandeur seulement) ; ils servent à comparer des montants entre devises, pas à convertir pour l'affichage.",
+  "seuil_md_usd": 10,
+  "tolerance": 0.3,
+  "fenetre_recoupement_h": 72,
+  "attente_h": 72,
+  "fenetre_application_h": 96,
+  "entites_communes_min": 2,
+  "sources_exemptees": [],
+  "fx_approx": { "USD": 1, "EUR": 1.1, "GBP": 1.3, "CNY": 0.14, "JPY": 0.0065, "KRW": 0.00072, "TWD": 0.031, "HKD": 0.128, "INR": 0.012 }
+}
