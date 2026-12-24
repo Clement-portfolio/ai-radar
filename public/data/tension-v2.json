@@ -2,7 +2,7 @@
  "v": 2,
  "methode": "v0-provisoire",
  "today": "2026-12-24",
- "generated": "2026-12-24T06:09:52.672Z",
+ "generated": "2026-12-24T10:28:43.271Z",
  "affiche": false,
  "faits_auto": [
   "p-broadcom-rpo",
@@ -16,6 +16,7 @@
   "w--hbm-flag-booked",
   "w-digitimes-sub-flag-booked",
   "w-digitimes-sub-flag-bottleneck",
+  "w-digitimes-tsmc-util",
   "w-skhynix-hbm-flag-booked",
   "w-trendforce-dies-flag-booked",
   "w-trendforce-hbm-flag-bottleneck",
@@ -1351,20 +1352,20 @@
   },
   "tsmc": {
    "t": 8.6,
-   "target": 8.6,
-   "raw": 8.6,
-   "lo": 6.9,
+   "target": 7.9,
+   "raw": 7.9,
+   "lo": 5.4,
    "hi": 10,
    "level90": true,
    "conf": "faible",
-   "c": 0.45,
+   "c": 0.43,
    "zone": "rouge",
    "stale": false,
    "pub_day": "2026-12-24",
    "since": "2026-12-11",
-   "n_used": 3,
+   "n_used": 4,
    "n_stale": 0,
-   "spread": 0.5,
+   "spread": 1.9,
    "v1_t": 8,
    "ecart_v1": 0.6,
    "familles": {
@@ -1393,9 +1394,9 @@
      "poids": 0.14
     },
     "T5": {
-     "n": 0,
-     "masse": 0,
-     "note": null,
+     "n": 1,
+     "masse": 0.64,
+     "note": 5.9,
      "poids": 0.1
     },
     "T6": {
@@ -1415,8 +1416,7 @@
     "T1",
     "T2",
     "T3",
-    "T4",
-    "T5"
+    "T4"
    ],
    "non_applicables": [],
    "faits": [
@@ -1452,6 +1452,23 @@
      "dir": 0.7,
      "fiabilite": 0.48,
      "poids": 0.33,
+     "plafonne": false
+    },
+    {
+     "id": "w-digitimes-tsmc-util",
+     "auto": true,
+     "lu": true,
+     "famille": "T5",
+     "etat": "used",
+     "sous_note": 5.9,
+     "age": 0,
+     "S": 0.8,
+     "F": 1,
+     "C": 0.8,
+     "P": 1,
+     "dir": 1,
+     "fiabilite": 0.64,
+     "poids": 0.64,
      "plafonne": false
     },
     {
