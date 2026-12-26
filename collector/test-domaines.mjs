@@ -23,7 +23,7 @@ assert.equal(doc.domains[0].id, "space"); assert.ok(doc.domains[0].pattern);
 // entreprises de la watchlist spatiale : leurs noms font partie du domaine ; les entreprises « larges » et les alias sensibles à la casse non
 const wl = JSON.parse(fs.readFileSync(new URL("../public/data/watchlist.json", import.meta.url), "utf8"));
 const wg = watchGroups("space", wl);
-assert.ok(wg.length >= 5 && wg.every((g) => g.cos.length >= 3));
+assert.ok(wg.length >= 6 && wg.filter((g) => g.id !== "space-secteur").every((g) => g.cos.length >= 3));
 const names = wg.flatMap((g) => g.names);
 for (const n of ["SpaceX", "Rocket Lab", "Planet Labs", "Eutelsat", "Haven-1"].filter((x) => x !== "Haven-1")) assert.ok(names.includes(n), n);
 for (const n of ["Boeing", "Microsoft", "AWS", "=SES", "SES", "=Vast", "Vast"]) assert.ok(!names.includes(n), "exclu : " + n);
@@ -31,7 +31,7 @@ const doc2 = buildDomaines({ now, watchlist: wl, watch: { items: [{ id: "w1", g:
   items: [it({ id: "w1", ts: iso(1), orig: "Boeing Starliner crew capsule returns" }), it({ id: "w2", ts: iso(1), orig: "Oklo fuel deal" }), it({ id: "p", ts: iso(1), orig: "Planet Labs wins imagery contract" }), it({ id: "b", ts: iso(1), orig: "Boeing 737 deliveries rise" }), it({ id: "m", ts: iso(1), orig: "Microsoft leads the AI space" })] });
 assert.deepEqual(doc2.domains[0].ids, ["w1"]);
 assert.equal(doc2.domains[0].counts.total, 2, "w1 (par la watchlist) et Planet Labs (par son nom)");
-assert.ok(doc2.domains[0].groups.length >= 5 && !("names" in doc2.domains[0].groups[0]));
+assert.ok(doc2.domains[0].groups.length >= 6 && !("names" in doc2.domains[0].groups[0]));
 new RegExp(doc2.domains[0].pattern, "i");
 
 // chaîne de valeur de l'espace : six étages, chaque entreprise renvoie à une société de la watchlist, aucun étage orphelin
@@ -47,4 +47,23 @@ assert.deepEqual(byName("SpaceX").ids, ["s1"]);
 assert.deepEqual(byName("Starfish Space").ids, ["s2"]);
 assert.equal(byName("AWS").total, 0, "AWS sans contexte spatial ne compte pas");
 assert.equal(c3.stages[0].d7, 1);
+
+// secteur par région : cinq régions, chaque titre est rangé là où il parle, un titre peut relever de plusieurs régions
+const regs = CFG.domains.find((d) => d.id === "space").regions;
+assert.deepEqual(regs.map((r) => r.id), ["eu", "cn", "in", "row", "us"]);
+for (const r of regs) { new RegExp(r.pattern, "i"); assert.ok(r.label && r.label_en, r.id); }
+const reg = (t) => regs.filter((r) => new RegExp(r.pattern, "i").test(t)).map((r) => r.id);
+assert.deepEqual(reg("ESA signs contracts for commercial space cargo return service"), ["eu"]);
+assert.deepEqual(reg("China launches 32nd batch of satellites for state-run internet network"), ["cn"]);
+assert.deepEqual(reg("ISRO tests critical capsule safety system ahead of Gaganyaan"), ["in"]);
+assert.deepEqual(reg("S. Korea targets offshore landing of reusable rocket booster by 2035"), ["row"]);
+assert.deepEqual(reg("UAE Space Agency picks new launch partner"), ["row"]);
+assert.deepEqual(reg("NASA and Space Force pick new launch contracts"), ["us"]);
+assert.deepEqual(reg("ESA and JAXA team up on planetary defence"), ["eu", "row"]);
+assert.deepEqual(reg("Starlink outage hits customers"), ["us"]);
+assert.deepEqual(reg("Mobile app review roundup"), []);
+assert.ok(!reg("Why us space tourists pay more").includes("us"), "« us » ne vaut pas États-Unis");
+const doc4 = buildDomaines({ now, items: [it({ id: "r1", ts: iso(1), orig: "ESA signs launch deal" }), it({ id: "r2", ts: iso(2), orig: "China launches satellites" }), it({ id: "r3", ts: iso(20), orig: "ESA and JAXA satellite pact" })] });
+const rs = Object.fromEntries(doc4.domains[0].regions.map((r) => [r.id, [r.d7, r.total]]));
+assert.deepEqual(rs, { eu: [1, 2], cn: [1, 1], in: [0, 0], row: [0, 1], us: [0, 0] });
 console.log("test-domaines : OK");

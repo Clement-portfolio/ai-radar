@@ -15,7 +15,7 @@ function aliasRe(a) {
 export function compileWatchlist(doc) {
   const groups = (doc?.groups || []).map((g) => ({
     id: g.id, name: g.name, parts: g.parts || [], domain: g.domain || null, scope: g.scope || "", q: g.q || [],
-    kw: g.kw ? new RegExp(g.kw, "iu") : null, cx: g.cx ? new RegExp(g.cx, "iu") : (g.kw ? new RegExp(g.kw, "iu") : null),
+    kw: g.kw ? new RegExp(g.kw, "iu") : null, nx: g.nx ? new RegExp(g.nx, "iu") : null, cx: g.cx ? new RegExp(g.cx, "iu") : (g.kw ? new RegExp(g.kw, "iu") : null),
     cos: (g.cos || []).map((c) => ({ n: c.n, c: c.c, k: c.k, w: !!c.w, res: [...(c.x ? [] : [c.n]), ...(c.a || [])].map(aliasRe) })),
   }));
   const byPart = {};
@@ -60,7 +60,7 @@ export function tagText(full, W, title = full) {
   const g = [], cos = [];
   for (const grp of W.groups) {
     const hit = grp.cos.filter((c) => c.res.some((re) => re.test(title)) && (!c.w || (grp.cx && grp.cx.test(full))));
-    const topic = grp.kw ? grp.kw.test(full) : false;
+    const topic = grp.kw ? grp.kw.test(full) && !(grp.nx && grp.nx.test(full)) : false;
     if (hit.length || topic) { g.push(grp.id); for (const c of hit) if (!cos.includes(c.n)) cos.push(c.n); }
   }
   return { g, cos };
