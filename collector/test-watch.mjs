@@ -13,6 +13,7 @@ assert.equal(new Set(ids).size, ids.length, "identifiants de groupe uniques");
 for (const p of Object.keys(chain.parts)) assert.ok(W.byPart[p]?.length, `pièce « ${p} » sans groupe dans la watchlist`);
 for (const g of doc.groups) {
   if (g.domain) { // groupes de domaine (espace…) : pas de pièce de la chaîne ; au moins 3 entreprises et 2 requêtes
+    if (g.id === "space-secteur") { assert.ok(g.q.length >= 8 && g.kw && g.nx && g.cos.length === 0 && g.parts.length === 0, "groupe sectoriel : requêtes régionales, mots-clés et exclusions, aucune entreprise"); continue; }
     assert.ok(g.q?.length >= 2 && g.cos.length >= 3 && g.cx && g.parts.length === 0, `groupe ${g.id} : requêtes, entreprises et contexte requis, aucune pièce`);
     continue;
   }
@@ -33,6 +34,11 @@ assert.ok(tag("Boeing Starliner crew capsule returns").g.includes("space-primes"
 assert.deepEqual(tag("Boeing 737 MAX deliveries rise in November").g, [], "Boeing sans contexte spatial");
 assert.ok(tag("Vast Haven-1 space station passes review").g.includes("space-orbital"));
 assert.deepEqual(tag("A vast amount of data in the cloud").g, [], "« vast » n'est pas Vast");
+// secteur spatial mondial : le sujet suffit, sans nom d'entreprise ; les homonymes et l'armement sont écartés
+for (const s of ["ISRO tests capsule safety system ahead of Gaganyaan launch", "China launches 32nd batch of satellites for state-run internet network", "ESA signs contracts for commercial space cargo return service", "Isar Aerospace reaches orbit on second Spectrum flight", "S. Korea targets offshore landing of reusable rocket booster by 2035", "Europe's new era of weather forecasting continues with MetOp-SG B1 launch"])
+  assert.ok(tag(s).g.includes("space-secteur"), s);
+for (const s of ["Constellation Energy signs nuclear power deal", "Elbit's long-range artillery rocket explained", "New Henderson development helps small business owners own their space", "Satellite images show before and after Belgrade blast", "Vodafone trials smart antenna technology to boost 4G and 5G coverage"])
+  assert.ok(!tag(s).g.includes("space-secteur"), s);
 assert.ok(tag("AWS opens ground station service for satellite operators").g.includes("space-sol"));
 assert.deepEqual(tag("Microsoft leads the AI space with new Copilot").g, [], "« the AI space » n'est pas l'espace");
 assert.ok(tag("Amazon Leo begins service in five countries").g.includes("space-connect"));

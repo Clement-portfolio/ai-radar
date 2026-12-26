@@ -39,6 +39,14 @@ export function buildChain(chain, mine, watchlist, now) {
   return { title: chain.title, title_en: chain.title_en, stages };
 }
 
+/** Régions du secteur : une regex sur les titres (orig, anglais, français) ; un article peut relever de plusieurs régions. */
+export function regionStats(regions, mine, now) {
+  return (regions || []).map((r) => {
+    const re = new RegExp(r.pattern, "i"), hit = mine.filter((it) => re.test(textOf(it))), day = 86400e3;
+    return { id: r.id, label: r.label, label_en: r.label_en, pattern: r.pattern, d7: hit.filter((it) => now - Date.parse(it.ts) <= 7 * day).length, total: hit.length };
+  });
+}
+
 export function buildDomaines({ cfg = CFG, items, now = Date.now(), watchlist = null, watch = null, chains = CHAINS }) {
   const seen = new Set(), uniq = [];
   for (const it of items) if (!seen.has(it.id)) { seen.add(it.id); uniq.push(it); }
@@ -51,7 +59,7 @@ export function buildDomaines({ cfg = CFG, items, now = Date.now(), watchlist = 
     const age = (it) => now - Date.parse(it.ts);
     const last = mine.reduce((m, it) => (it.ts > m ? it.ts : m), "");
     const { id, label, label_en, intro, intro_en, sources, pattern, links } = d;
-    return { id, label, label_en, intro, intro_en, sources, pattern, ids, groups: wg.map(({ names, ...g }) => g), links: links || [], chain: buildChain(chains[id], mine, watchlist, now), counts: { d7: mine.filter((it) => age(it) <= 7 * day).length, d30: mine.filter((it) => age(it) <= 30 * day).length, total: mine.length }, last_ts: last || null };
+    return { id, label, label_en, intro, intro_en, sources, pattern, ids, groups: wg.map(({ names, ...g }) => g), links: links || [], regions: regionStats(d.regions, mine, now), chain: buildChain(chains[id], mine, watchlist, now), counts: { d7: mine.filter((it) => age(it) <= 7 * day).length, d30: mine.filter((it) => age(it) <= 30 * day).length, total: mine.length }, last_ts: last || null };
   });
   return { v: 1, domains };
 }
