@@ -26,11 +26,12 @@ for (const c of CATS) {
 assert.equal(CATS[0].layers, null, "la vue macro ne filtre rien");
 // la vue macro donne accès à tous les onglets du menu ; chaque bouton du menu est dans au moins une catégorie
 for (const t of navTabs) assert.ok(CATS[0].tabs.includes(t), `onglet du menu ${t} absent de la vue macro`);
-for (const c of CATS) for (const t of c.tabs) if (!["une"].includes(t)) assert.ok(navTabs.includes(t), `${c.id} : ${t} n'a pas de bouton dans le menu`);
+for (const c of CATS) for (const t of c.tabs) if (!["une", c.home].includes(t)) assert.ok(navTabs.includes(t), `${c.id} : ${t} n'a pas de bouton dans le menu`);
 // les couches hors catégories (financement, régulation…) ne sont visibles qu'en vue macro : la liste doit rester explicite
 const hors = LAYERS.filter((l) => !seen.has(l));
 assert.deepEqual(hors.sort(), ["Autre", "Financement", "Recherche", "Régulation"].sort(), `couches sans catégorie inattendues : ${hors}`);
 // chaque domaine de domaines.json vit dans Applications
 const dom = JSON.parse(rd("collector/listes/domaines.json"));
+assert.ok(CATS.find((c) => c.id === "infra").label === "Infrastructure IA" && CATS.find((c) => c.id === "plateformes").label === "Modèles et Clouds" && CATS.find((c) => c.id === "applications").label === "Applications de l'IA");
 assert.ok(dom.domains.length >= 1 && CATS.find((c) => c.id === "applications").tabs.includes("domaines"));
 console.log("test-categories : OK");

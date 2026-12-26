@@ -5,14 +5,14 @@
 var CATEGORIES=[
  {id:"ia",label:"IA",label_en:"AI",home:"une",layers:null,
   intro:"Vue d'ensemble : tout ce qui touche à l'IA, de la puce à l'application.",intro_en:"Overview: everything that touches AI, from chip to application.",
-  tabs:["une","actualites","recherche","acteurs/voix","marche","acteurs","carte","infrastructure","domaines","plateformes"]},
- {id:"infra",label:"Infrastructure",label_en:"Infrastructure",home:"infrastructure",layers:["Puces","Mémoire HBM","Fonderie","Datacenters","Énergie"],
+  tabs:["une","actualites","recherche","acteurs/voix","marche","acteurs","carte","infrastructure"]},
+ {id:"infra",label:"Infrastructure IA",label_en:"AI infrastructure",home:"infrastructure",layers:["Puces","Mémoire HBM","Fonderie","Datacenters","Énergie"],
   intro:"Puces, mémoire, fonderie, datacenters, énergie : ce qui limite la capacité de calcul.",intro_en:"Chips, memory, foundry, data centers, energy: what limits compute capacity.",
   tabs:["infrastructure","actualites","marche","carte"]},
- {id:"plateformes",label:"Plateformes IA",label_en:"AI platforms",home:"plateformes",layers:["Modèles"],
+ {id:"plateformes",label:"Modèles et Clouds",label_en:"Models and clouds",home:"plateformes",layers:["Modèles"],
   intro:"Les modèles et services cloud sur lesquels les applications s'appuient.",intro_en:"The models and cloud services applications are built on.",
   tabs:["plateformes","actualites","acteurs/voix","acteurs","recherche"]},
- {id:"applications",label:"Applications",label_en:"Applications",home:"domaines",layers:["Applications"],
+ {id:"applications",label:"Applications de l'IA",label_en:"AI applications",home:"domaines",layers:["Applications"],
   intro:"Là où l'IA produit un résultat : espace aujourd'hui, d'autres domaines ensuite.",intro_en:"Where AI delivers results: space today, other fields next.",
   tabs:["domaines","actualites","recherche"]}
 ];

@@ -274,6 +274,7 @@ function catOfTab(tab){var has=function(k){return k.tabs.some(function(t){return
 function rCats(){
   var el=$("cats");if(!el)return;
   el.innerHTML=CATEGORIES.map(function(c){return'<button class="cat'+(c.id===S.catg?' on':'')+'" data-sect="'+esc(c.id)+'">'+esc(tx(c,"label"))+'</button>'}).join("");
+  var on=el.querySelector(".on");if(on&&el.scrollWidth>el.clientWidth)el.scrollLeft=Math.max(0,on.offsetLeft-12);
   var c=curCat();[].forEach.call(document.querySelectorAll(".nav .tab"),function(b){b.hidden=c.tabs.indexOf(b.getAttribute("data-tab"))<0})
 }
 function rPlateformes(){
@@ -704,7 +705,7 @@ function rInfra(){
   if(S.layerSort==="tension")L.sort(function(a,b){return(b.tension==null?-1:b.tension)-(a.tension==null?-1:a.tension)});else L.sort(function(a,b){return a.order-b.order});
   var el=$("v-infrastructure");
   if(!$("chain-host")){
-    el.innerHTML='<h2 class="sec">Infrastructure</h2><p class="lede">Du réseau électrique à la puce : où ça coince, et à quel point.</p><div id="chain-host"></div>'+
+    el.innerHTML='<h2 class="sec">Chaîne de valeur</h2><p class="lede">Du réseau électrique à la puce : où ça coince, et à quel point.</p><div id="chain-host"></div>'+
      '<section class="lyall"><div class="lyh"><span class="lyk">Toutes les couches</span><h3 class="lyt">Où ça coince le plus.</h3><div class="seg" id="ly-seg"></div></div><div id="infra-list"></div></section>';
   }
   chainHost();
