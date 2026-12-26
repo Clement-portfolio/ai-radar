@@ -42,6 +42,8 @@ const CONF = { primary: "haute", press: "moyenne" };
 const TIER_RANK = { primary: 0, press: 1, aggregator: 2 };
 
 const AI_RE = /\b(AI|A\.I\.|artificial intelligence|machine learning|deep learning|LLMs?|GPT-?\d*|OpenAI|Anthropic|Claude|Gemini|DeepSeek|Qwen|Mistral|Nvidia|GPUs?|TPUs?|HBM\d*|TSMC|data ?cent(?:er|re)s?|chatbots?|neural|generative|foundation models?|semiconductors?|chips?|inference|agentic|copilot|Ascend|Moonshot|Kimi|xAI|Grok|Llama|hyperscalers?|gigawatts?)\b/i;
+// IA au sens strict, pour les sources de domaine : on veut l'IA appliquée au domaine, pas toute l'actualité du domaine
+const STRICT_AI_RE = /\b(AI|A\.I\.|artificial intelligence|machine learning|deep learning|neural|LLMs?|generative|foundation models?|autonomous|autonomy|computer vision|OpenAI|Anthropic|Gemini|xAI|Grok|agentic|Nvidia|GPUs?|data ?cent(?:er|re)s?)\b/i;
 const AI_CJK = /人工智能|人工智慧|大模型|大語言模型|算力|芯片|晶片|半導體|半导体|인공지능|반도체|人工知能|半導体|الذكاء الاصطناعي|KI-|künstliche Intelligenz|intelligence artificielle/;
 
 const hostOf = (u) => { try { return new URL(u).hostname.toLowerCase().replace(/^www\./, ""); } catch { return ""; } };
@@ -170,7 +172,7 @@ async function collectAll(cfg, env, http, now, log, W = null) {
   await pool(cfg.rss, 6, async (s) => {
     try {
       const items = parseFeed(await http(s.url, { retries: 1 })).slice(0, 25);
-      for (const it of items) cands.push({ url: it.link, title: it.title, snippet: it.summary, date: it.date, source: s.name, tier: s.tier, hint: s.hint, filter: s.filter, via: "rss", domain: hostOf(it.link) });
+      for (const it of items) cands.push({ url: it.link, title: it.title, snippet: it.summary, date: it.date, source: s.name, tier: s.tier, hint: s.hint, filter: s.filter, strictAi: s.strict_ai, via: "rss", domain: hostOf(it.link) });
       add(s.name, "rss", true, items.length);
     } catch (e) { add(s.name, "rss", false, 0, e); }
   });
@@ -560,6 +562,7 @@ export async function run(opts = {}) {
     if (known.has(cu) || known.has(id) || rejected[id] || seen.has(cu)) continue;
     const text = `${c.title} ${c.snippet || ""}`;
     if (c.watch && !(W && watchCandidateOk(c, W))) continue; // requête de la watchlist : nom d'entreprise ou sujet suivi, jamais du trading
+    if (c.strictAi && !STRICT_AI_RE.test(text)) continue; // sources de domaine (ex. espace) : l'IA doit être le sujet, pas seulement un mot de la liste large (puces, data center…)
     if (!c.watch && (c.filter || c.via === "gdelt" || c.via === "googlenews" || c.via === "newsdata" || c.via === "fedreg") && !(AI_RE.test(text) || AI_CJK.test(text))) continue;
     const ts = parseDate(c.date, new Date(nowMs).toISOString());
     if (nowMs - new Date(ts).getTime() > maxAgeFor(c, maxAge)) continue;

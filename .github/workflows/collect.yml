@@ -39,6 +39,7 @@ jobs:
           node collector/test-voix.mjs
           node collector/test-stories.mjs
           node collector/test-garde-chiffres.mjs
+          node collector/test-domaines.mjs
           node collector/test-resume.mjs
           node collector/test-finance.mjs
           node collector/modele/test-tension.mjs
@@ -79,6 +80,9 @@ jobs:
       - name: Notes de couche (reprennent la note calculée du composant principal)
         continue-on-error: true
         run: node collector/modele/couches.mjs
+      - name: Domaines d'application de l'IA (comptage par domaine)
+        continue-on-error: true
+        run: node collector/domaines.mjs
       - name: Tension v2 (en parallèle, non affichée)
         continue-on-error: true
         run: node collector/modele/moteur.mjs

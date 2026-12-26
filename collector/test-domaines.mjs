@@ -1,0 +1,36 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { CFG, compile, inDomain, buildDomaines, watchGroups } from "./domaines.mjs";
+
+const space = compile(CFG.domains.find((d) => d.id === "space"));
+const it = (o) => ({ id: Math.random().toString(36).slice(2), ts: "2026-12-26T10:00:00Z", source: "X", title: "", ...o });
+// vrais positifs
+for (const t of ["SpaceX Starship lands booster", "NASA uses AI to steer rover", "Orbital data centers: Google plans satellites", "AI in low Earth orbit for satellite operators", "Kioxia studying cosmic radiation for SSDs in orbit"])
+  assert.ok(inDomain(it({ orig: t }), space), t);
+// faux positifs courants dans le flux d'IA : « espace » au sens mathématique, « orbital » chimique, Mars/Moon marques
+for (const t of ["Looped Weight-Space Programming for Transformers", "New record energy via an AI-discovered orbital basis", "Making AI represent knowledge using less space", "Moonshot AI releases Kimi", "Mars Inc. invests in AI marketing", "Workspace agents arrive in Gemini", "Xerox shares rocket 110% on AI fears"])
+  assert.ok(!inDomain(it({ orig: t }), space), t);
+// le résumé seul ne suffit pas
+assert.ok(!inDomain(it({ orig: "5 stocks for Christmas", summary: "SpaceX is one of them" }), space));
+// source de domaine : appartient d'office (déjà filtrée sur l'IA à la collecte)
+assert.ok(inDomain(it({ source: "SpaceNews", orig: "Startup raises seed round" }), space));
+// comptage par période, sans doublons
+const now = Date.parse("2026-12-26T12:00:00Z"), day = 86400e3, iso = (d) => new Date(now - d * day).toISOString();
+const doc = buildDomaines({ now, items: [it({ id: "a", ts: iso(1), orig: "SpaceX satellites AI" }), it({ id: "a", ts: iso(1), orig: "SpaceX satellites AI" }), it({ id: "b", ts: iso(20), orig: "NASA AI rover" }), it({ id: "c", ts: iso(2), orig: "Nvidia chips" })] });
+assert.deepEqual(doc.domains[0].counts, { d7: 1, d30: 2, total: 2 });
+assert.equal(doc.domains[0].id, "space"); assert.ok(doc.domains[0].pattern);
+
+// entreprises de la watchlist spatiale : leurs noms font partie du domaine ; les entreprises « larges » et les alias sensibles à la casse non
+const wl = JSON.parse(fs.readFileSync(new URL("../public/data/watchlist.json", import.meta.url), "utf8"));
+const wg = watchGroups("space", wl);
+assert.ok(wg.length >= 5 && wg.every((g) => g.cos.length >= 3));
+const names = wg.flatMap((g) => g.names);
+for (const n of ["SpaceX", "Rocket Lab", "Planet Labs", "Eutelsat", "Haven-1"].filter((x) => x !== "Haven-1")) assert.ok(names.includes(n), n);
+for (const n of ["Boeing", "Microsoft", "AWS", "=SES", "SES", "=Vast", "Vast"]) assert.ok(!names.includes(n), "exclu : " + n);
+const doc2 = buildDomaines({ now, watchlist: wl, watch: { items: [{ id: "w1", g: ["space-primes"] }, { id: "w2", g: ["smr"] }] },
+  items: [it({ id: "w1", ts: iso(1), orig: "Boeing Starliner crew capsule returns" }), it({ id: "w2", ts: iso(1), orig: "Oklo fuel deal" }), it({ id: "p", ts: iso(1), orig: "Planet Labs wins imagery contract" }), it({ id: "b", ts: iso(1), orig: "Boeing 737 deliveries rise" }), it({ id: "m", ts: iso(1), orig: "Microsoft leads the AI space" })] });
+assert.deepEqual(doc2.domains[0].ids, ["w1"]);
+assert.equal(doc2.domains[0].counts.total, 2, "w1 (par la watchlist) et Planet Labs (par son nom)");
+assert.ok(doc2.domains[0].groups.length >= 5 && !("names" in doc2.domains[0].groups[0]));
+new RegExp(doc2.domains[0].pattern, "i");
+console.log("test-domaines : OK");

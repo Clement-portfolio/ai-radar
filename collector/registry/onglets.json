@@ -3,6 +3,7 @@
  "note": "Fichiers de public/data lus par le site, par onglet. lu_par : fichier du front qui charge le fichier (vérifié par test-registry.mjs contre le code). Le rattachement à un onglet précis vient d'un balayage du code et d'une relecture, confiance moyenne : à corriger ici si un onglet affiche autre chose.",
  "onglets": {
   "une": ["feed.json", "fast-feed.json", "stories.json", "focus.json", "resume.json", "voix.json", "voix-fast.json", "x.json", "chiffres.json", "layers.json", "outlook.json", "status.json"],
+  "domaines": ["domaines.json", "feed.json", "fast-feed.json"],
   "actualites": ["feed.json", "fast-feed.json", "stories.json"],
   "recherche": ["recherche.json"],
   "insiders": ["voix.json", "voix-fast.json", "x.json"],
@@ -13,7 +14,7 @@
   "transverse": ["brief.json", "en.json", "revue.json", "watchlist.json"]
  },
  "lu_par": {
-  "app.js": ["feed.json", "fast-feed.json", "stories.json", "focus.json", "resume.json", "voix.json", "voix-fast.json", "x.json", "chiffres.json", "layers.json", "outlook.json", "status.json", "market.json", "series.json", "shares.json", "indicators.json", "sec.json", "finance.json", "recherche.json", "acteurs.json", "chain.json", "brief.json", "en.json", "revue.json"],
+  "app.js": ["feed.json", "fast-feed.json", "stories.json", "focus.json", "resume.json", "voix.json", "voix-fast.json", "x.json", "chiffres.json", "layers.json", "outlook.json", "status.json", "market.json", "series.json", "shares.json", "indicators.json", "sec.json", "finance.json", "recherche.json", "acteurs.json", "chain.json", "brief.json", "en.json", "revue.json", "domaines.json"],
   "chain.js": ["chain.json", "layers.json", "tension.json", "tension-history.json", "watch.json", "en.json"],
   "carte.js": ["datacenters.json", "dc-extra.json", "fabs.json"]
  }

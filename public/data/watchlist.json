@@ -1,6 +1,6 @@
 {
- "_note": "Watchlist par composant de l'infrastructure. k = acteur clé, e = émergent. Alias commençant par « = » : casse respectée. kw = mots-clés sectoriels (un article sans nom d'entreprise y est rattaché). q = requêtes Google News (14 jours). Le trading (cours, consensus, objectifs d'analystes) est exclu : voir collector/watch.mjs.",
- "as_of": "2026-11-21",
+ "_note": "Watchlist par composant de l'infrastructure ; les groupes « space-* » (domain: space) suivent l'industrie spatiale pour l'onglet Domaines et n'ont pas de pièce de la chaîne. k = acteur clé, e = émergent. Alias commençant par « = » : casse respectée. kw = mots-clés sectoriels (un article sans nom d'entreprise y est rattaché). q = requêtes Google News (14 jours). Le trading (cours, consensus, objectifs d'analystes) est exclu : voir collector/watch.mjs.",
+ "as_of": "2026-12-26",
  "groups": [
   {
    "id": "smr",
@@ -3216,6 +3216,447 @@
     "orbital data center launch cost Starship"
    ],
    "cx": "orbit|satellite|Starmind|(?:in|into) space|space[- ]based|Kyber|Starship"
+  },
+  {
+   "id": "space-launch",
+   "name": "Espace · Lancement et transport spatial",
+   "parts": [],
+   "domain": "space",
+   "scope": "Lanceurs, véhicules de transfert orbital et sociétés de lancement",
+   "kw": "reusable rockets?|launch vehicles?|orbital launch|heavy[- ]lift rocket",
+   "q": [
+    "SpaceX OR \"Rocket Lab\" OR \"Blue Origin\" OR \"United Launch Alliance\" OR ArianeGroup launch",
+    "\"Firefly Aerospace\" OR \"Impulse Space\" OR \"The Exploration Company\" OR LandSpace OR \"Galactic Energy\" rocket",
+    "reusable rocket orbital launch AI"
+   ],
+   "cx": "satellite|spacecraft|\\bspace(?:flight| station| force| systems?| segment| launch| agency| industry)\\b|\\borbit(?:al)?\\b|rocket|launch vehicle|Starliner|\\bSLS\\b|lunar|Golden Dome|Earth observation|ground station",
+   "cos": [
+    {
+     "n": "SpaceX",
+     "c": "US",
+     "k": "k",
+     "a": [
+      "Starship",
+      "Falcon 9",
+      "Falcon Heavy"
+     ]
+    },
+    {
+     "n": "Rocket Lab",
+     "c": "US",
+     "k": "k"
+    },
+    {
+     "n": "Blue Origin",
+     "c": "US",
+     "k": "k",
+     "a": [
+      "New Glenn"
+     ]
+    },
+    {
+     "n": "United Launch Alliance",
+     "c": "US",
+     "k": "k",
+     "a": [
+      "=ULA",
+      "Vulcan Centaur"
+     ]
+    },
+    {
+     "n": "ArianeGroup",
+     "c": "FR",
+     "k": "k",
+     "a": [
+      "Ariane 6"
+     ]
+    },
+    {
+     "n": "CASC",
+     "c": "CN",
+     "k": "k",
+     "a": [
+      "=CASC",
+      "China Aerospace Science and Technology Corporation",
+      "Long March"
+     ]
+    },
+    {
+     "n": "Firefly Aerospace",
+     "c": "US",
+     "k": "e"
+    },
+    {
+     "n": "Impulse Space",
+     "c": "US",
+     "k": "e"
+    },
+    {
+     "n": "The Exploration Company",
+     "c": "EU",
+     "k": "e"
+    },
+    {
+     "n": "LandSpace",
+     "c": "CN",
+     "k": "e",
+     "a": [
+      "Zhuque"
+     ]
+    },
+    {
+     "n": "Galactic Energy",
+     "c": "CN",
+     "k": "e"
+    },
+    {
+     "n": "iSpace",
+     "c": "CN",
+     "k": "e",
+     "a": [
+      "=iSpace"
+     ],
+     "w": 1,
+     "x": 1
+    },
+    {
+     "n": "Space Pioneer",
+     "c": "CN",
+     "k": "e",
+     "a": [
+      "Tianlong-3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "space-sat",
+   "name": "Espace · Constellations et connectivité",
+   "parts": [],
+   "domain": "space",
+   "scope": "Constellations en orbite basse, satellites géostationnaires, accès direct au téléphone",
+   "kw": "satellite constellations?|direct[- ]to[- ](?:cell|device|phone)|low[- ]Earth[- ]orbit (?:broadband|internet|constellation)|satellite (?:broadband|internet)",
+   "q": [
+    "Starlink OR \"Amazon Leo\" OR \"Project Kuiper\" OR \"AST SpaceMobile\" constellation",
+    "Eutelsat OR OneWeb OR Viasat OR Telesat OR Globalstar OR \"SES satellite\"",
+    "\"China SatNet\" OR Guowang OR \"Shanghai Spacecom\" OR Qianfan satellite constellation"
+   ],
+   "cx": "satellite|spacecraft|\\bspace(?:flight| station| force| systems?| segment| launch| agency| industry)\\b|\\borbit(?:al)?\\b|rocket|launch vehicle|Starliner|\\bSLS\\b|lunar|Golden Dome|Earth observation|ground station",
+   "cos": [
+    {
+     "n": "Starlink",
+     "c": "US",
+     "k": "k"
+    },
+    {
+     "n": "Amazon Leo",
+     "c": "US",
+     "k": "k",
+     "a": [
+      "Project Kuiper",
+      "Amazon Kuiper"
+     ]
+    },
+    {
+     "n": "AST SpaceMobile",
+     "c": "US",
+     "k": "k"
+    },
+    {
+     "n": "Eutelsat Group",
+     "c": "FR",
+     "k": "k",
+     "a": [
+      "Eutelsat",
+      "OneWeb"
+     ]
+    },
+    {
+     "n": "SES",
+     "c": "LU",
+     "k": "k",
+     "a": [
+      "=SES"
+     ],
+     "w": 1,
+     "x": 1
+    },
+    {
+     "n": "Viasat",
+     "c": "US",
+     "k": "k"
+    },
+    {
+     "n": "Telesat",
+     "c": "CA",
+     "k": "k",
+     "a": [
+      "Telesat Lightspeed"
+     ]
+    },
+    {
+     "n": "Globalstar",
+     "c": "US",
+     "k": "k"
+    },
+    {
+     "n": "China SatNet",
+     "c": "CN",
+     "k": "k",
+     "a": [
+      "China SatNet",
+      "Guowang",
+      "China Satellite Network Group"
+     ]
+    },
+    {
+     "n": "Shanghai Spacecom",
+     "c": "CN",
+     "k": "e",
+     "a": [
+      "Spacesail",
+      "Qianfan",
+      "Thousand Sails"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "space-eo",
+   "name": "Espace · Observation de la Terre et renseignement",
+   "parts": [],
+   "domain": "space",
+   "scope": "Imagerie satellite, radar, radiofréquences et analyse géospatiale par IA",
+   "kw": "Earth observation|satellite imagery|geospatial (?:intelligence|analytics)|synthetic aperture radar|\\bSAR satellites?|RF geolocation",
+   "q": [
+    "\"Planet Labs\" OR \"Maxar Intelligence\" OR ICEYE OR \"BlackSky\" OR \"Spire Global\" satellite",
+    "\"HawkEye 360\" OR \"Capella Space\" OR Unseenlabs OR Satellogic OR \"Loft Orbital\"",
+    "Earth observation AI satellite imagery analytics"
+   ],
+   "cx": "satellite|spacecraft|\\bspace(?:flight| station| force| systems?| segment| launch| agency| industry)\\b|\\borbit(?:al)?\\b|rocket|launch vehicle|Starliner|\\bSLS\\b|lunar|Golden Dome|Earth observation|ground station",
+   "cos": [
+    {
+     "n": "Planet Labs",
+     "c": "US",
+     "k": "k"
+    },
+    {
+     "n": "Maxar Intelligence",
+     "c": "US",
+     "k": "k",
+     "a": [
+      "Maxar"
+     ]
+    },
+    {
+     "n": "ICEYE",
+     "c": "FI",
+     "k": "k"
+    },
+    {
+     "n": "BlackSky Technology",
+     "c": "US",
+     "k": "k",
+     "a": [
+      "BlackSky"
+     ]
+    },
+    {
+     "n": "Spire Global",
+     "c": "US",
+     "k": "k"
+    },
+    {
+     "n": "HawkEye 360",
+     "c": "US",
+     "k": "e"
+    },
+    {
+     "n": "Capella Space",
+     "c": "US",
+     "k": "e"
+    },
+    {
+     "n": "Unseenlabs",
+     "c": "FR",
+     "k": "e"
+    },
+    {
+     "n": "Satellogic",
+     "c": "AR",
+     "k": "e"
+    },
+    {
+     "n": "Loft Orbital",
+     "c": "FR",
+     "k": "e"
+    }
+   ]
+  },
+  {
+   "id": "space-primes",
+   "name": "Espace · Industriels et défense spatiale",
+   "parts": [],
+   "domain": "space",
+   "scope": "Maîtres d'œuvre de satellites, lanceurs et défense spatiale",
+   "kw": "Golden Dome|space defen[cs]e|Space Force|Space Development Agency",
+   "q": [
+    "\"Airbus Defence and Space\" OR \"Thales Alenia Space\" OR OHB OR \"MDA Space\" satellite",
+    "\"Lockheed Martin\" OR \"Northrop Grumman\" OR L3Harris space satellite AI",
+    "Boeing Starliner OR \"Boeing satellite\" OR \"Golden Dome\" space"
+   ],
+   "cx": "satellite|spacecraft|\\bspace(?:flight| station| force| systems?| segment| launch| agency| industry)\\b|\\borbit(?:al)?\\b|rocket|launch vehicle|Starliner|\\bSLS\\b|lunar|Golden Dome|Earth observation|ground station",
+   "cos": [
+    {
+     "n": "Lockheed Martin",
+     "c": "US",
+     "k": "k",
+     "w": 1
+    },
+    {
+     "n": "Northrop Grumman",
+     "c": "US",
+     "k": "k",
+     "w": 1
+    },
+    {
+     "n": "Boeing",
+     "c": "US",
+     "k": "k",
+     "w": 1
+    },
+    {
+     "n": "L3Harris Technologies",
+     "c": "US",
+     "k": "k",
+     "a": [
+      "L3Harris"
+     ],
+     "w": 1
+    },
+    {
+     "n": "Airbus Defence and Space",
+     "c": "EU",
+     "k": "k",
+     "a": [
+      "Airbus Defense and Space"
+     ]
+    },
+    {
+     "n": "Thales Alenia Space",
+     "c": "EU",
+     "k": "k"
+    },
+    {
+     "n": "OHB",
+     "c": "DE",
+     "k": "k",
+     "a": [
+      "=OHB",
+      "OHB System"
+     ],
+     "x": 1
+    },
+    {
+     "n": "MDA Space",
+     "c": "CA",
+     "k": "k"
+    }
+   ]
+  },
+  {
+   "id": "space-infra",
+   "name": "Espace · Stations, exploration et services en orbite",
+   "parts": [],
+   "domain": "space",
+   "scope": "Stations commerciales, atterrisseurs lunaires, entretien et retrait de satellites",
+   "kw": "commercial space stations?|lunar (?:lander|landing|mission)|on-orbit servicing|space debris|active debris removal",
+   "q": [
+    "\"Intuitive Machines\" OR Redwire OR \"Axiom Space\" OR Astroscale OR D-Orbit",
+    "\"Vast\" \"Haven-1\" OR \"commercial space station\"",
+    "on-orbit servicing OR space debris removal OR lunar lander"
+   ],
+   "cx": "satellite|spacecraft|\\bspace(?:flight| station| force| systems?| segment| launch| agency| industry)\\b|\\borbit(?:al)?\\b|rocket|launch vehicle|Starliner|\\bSLS\\b|lunar|Golden Dome|Earth observation|ground station",
+   "cos": [
+    {
+     "n": "Intuitive Machines",
+     "c": "US",
+     "k": "k"
+    },
+    {
+     "n": "Redwire",
+     "c": "US",
+     "k": "e"
+    },
+    {
+     "n": "Axiom Space",
+     "c": "US",
+     "k": "k"
+    },
+    {
+     "n": "Vast",
+     "c": "US",
+     "k": "e",
+     "a": [
+      "=Vast",
+      "Haven-1"
+     ],
+     "w": 1,
+     "x": 1
+    },
+    {
+     "n": "Astroscale",
+     "c": "JP",
+     "k": "e"
+    },
+    {
+     "n": "D-Orbit",
+     "c": "IT",
+     "k": "e"
+    }
+   ]
+  },
+  {
+   "id": "space-cloud",
+   "name": "Espace · Cloud et IA pour le spatial",
+   "parts": [],
+   "domain": "space",
+   "scope": "Géants du cloud et de l'analyse de données quand leur actualité touche aux satellites ou à l'espace",
+   "q": [
+    "AWS OR \"Amazon Web Services\" satellite OR \"ground station\" OR \"space\" AI",
+    "Microsoft Azure Space OR satellite OR \"Earth observation\"",
+    "Palantir satellite OR \"Space Force\" OR \"Golden Dome\""
+   ],
+   "cx": "satellite|spacecraft|\\bspace(?:flight| station| force| systems?| segment| launch| agency| industry)\\b|\\borbit(?:al)?\\b|rocket|launch vehicle|Starliner|\\bSLS\\b|lunar|Golden Dome|Earth observation|ground station",
+   "cos": [
+    {
+     "n": "AWS",
+     "c": "US",
+     "k": "k",
+     "a": [
+      "Amazon Web Services"
+     ],
+     "w": 1
+    },
+    {
+     "n": "Microsoft",
+     "c": "US",
+     "k": "k",
+     "a": [
+      "Azure Space"
+     ],
+     "w": 1
+    },
+    {
+     "n": "Palantir Technologies",
+     "c": "US",
+     "k": "k",
+     "a": [
+      "Palantir"
+     ],
+     "w": 1
+    }
+   ]
   }
  ]
 }

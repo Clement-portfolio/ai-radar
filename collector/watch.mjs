@@ -14,7 +14,7 @@ function aliasRe(a) {
 
 export function compileWatchlist(doc) {
   const groups = (doc?.groups || []).map((g) => ({
-    id: g.id, name: g.name, parts: g.parts || [], scope: g.scope || "", q: g.q || [],
+    id: g.id, name: g.name, parts: g.parts || [], domain: g.domain || null, scope: g.scope || "", q: g.q || [],
     kw: g.kw ? new RegExp(g.kw, "iu") : null, cx: g.cx ? new RegExp(g.cx, "iu") : (g.kw ? new RegExp(g.kw, "iu") : null),
     cos: (g.cos || []).map((c) => ({ n: c.n, c: c.c, k: c.k, w: !!c.w, res: [...(c.x ? [] : [c.n]), ...(c.a || [])].map(aliasRe) })),
   }));
@@ -126,7 +126,7 @@ export function buildWatch({ prev, items, W, now = Date.now(), perGroup = PER_GR
   return {
     doc: {
       updated_at: new Date(now).toISOString(),
-      groups: Object.fromEntries(W.groups.map((g) => [g.id, { name: g.name, scope: g.scope, parts: g.parts, n: counts[g.id], cos: g.cos.map((c) => ({ n: c.n, c: c.c, k: c.k })) }])),
+      groups: Object.fromEntries(W.groups.map((g) => [g.id, { name: g.name, scope: g.scope, parts: g.parts, ...(g.domain ? { domain: g.domain } : {}), n: counts[g.id], cos: g.cos.map((c) => ({ n: c.n, c: c.c, k: c.k })) }])),
       items: outItems,
     },
     summary: { tagged, total: outItems.length, counts },
