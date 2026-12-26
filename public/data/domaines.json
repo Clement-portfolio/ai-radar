@@ -16,42 +16,16 @@
     "Spaceflight Now",
     "NASASpaceflight"
    ],
-   "pattern": "(?:\\b(spacex|starship|starlink|starbase|blue origin|rocket lab|arianespace|roscosmos|jaxa|isro|nasa|esa|spacecraft|space (station|agency|force|flight|exploration|industry|economy|tech(nology)?|telescope|based|probe|mission|data ?cent(er|re)s?)|spaceflight|outer space|deep space|in space|satellites?|cubesats?|megaconstellations?|earth observation|low earth orbit|geostationary|in orbit|orbital (data ?cent(er|re)s?|compute|computing|launch(es)?|debris|infrastructure|assembly)|launch vehicles?|rocket (launch(es)?|engines?|boosters?|lab|reuse|startups?)|astronauts?|exoplanets?|lunar (lander|mission|base|surface|orbit)|cislunar|mars (mission|rover|sample|landing|colon\\w+)|on mars)\\b)|\\b(?:SpaceX|Starship|Falcon\\s+9|Falcon\\s+Heavy|Rocket\\s+Lab|Blue\\s+Origin|New\\s+Glenn|United\\s+Launch\\s+Alliance|Vulcan\\s+Centaur|ArianeGroup|Ariane\\s+6|CASC|China\\s+Aerospace\\s+Science\\s+and\\s+Technology\\s+Corporation|Long\\s+March|Firefly\\s+Aerospace|Impulse\\s+Space|The\\s+Exploration\\s+Company|LandSpace|Zhuque|Galactic\\s+Energy|Space\\s+Pioneer|Tianlong-3|Starlink|Amazon\\s+Leo|Project\\s+Kuiper|Amazon\\s+Kuiper|AST\\s+SpaceMobile|Eutelsat\\s+Group|Eutelsat|OneWeb|Viasat|Telesat|Telesat\\s+Lightspeed|Globalstar|China\\s+SatNet|Guowang|China\\s+Satellite\\s+Network\\s+Group|Shanghai\\s+Spacecom|Spacesail|Qianfan|Thousand\\s+Sails|Planet\\s+Labs|Maxar\\s+Intelligence|Maxar|ICEYE|BlackSky\\s+Technology|BlackSky|Spire\\s+Global|HawkEye\\s+360|Capella\\s+Space|Unseenlabs|Satellogic|Loft\\s+Orbital|Airbus\\s+Defence\\s+and\\s+Space|Airbus\\s+Defense\\s+and\\s+Space|Thales\\s+Alenia\\s+Space|OHB\\s+System|MDA\\s+Space|Intuitive\\s+Machines|Redwire|Axiom\\s+Space|Astroscale|D-Orbit)\\b",
-   "ids": [
-    "f55adfb2ee47",
-    "957542c3ffc3",
-    "0ca7682d34ab",
-    "87ce320f905d",
-    "ca29f0f3743a",
-    "13a8741c4f58",
-    "106ee950e6d4",
-    "22b2486f4568",
-    "05970ecd1279",
-    "8c30d37c4c02",
-    "ec2ab930c98c",
-    "16c72d975646",
-    "208e4c2405c8",
-    "900b9122bf12",
-    "d17873b7fc13",
-    "1279722fa7de",
-    "ab1860e128d6",
-    "6cca4df00706",
-    "f6e7ac0607b4",
-    "fb57d9b20ea3"
-   ],
+   "pattern": "(?:\\b(spacex|starship|starlink|starbase|blue origin|rocket lab|arianespace|roscosmos|jaxa|isro|nasa|esa|spacecraft|space (station|agency|force|flight|exploration|industry|economy|tech(nology)?|telescope|based|probe|mission|data ?cent(er|re)s?)|spaceflight|outer space|deep space|in space|satellites?|cubesats?|megaconstellations?|earth observation|low earth orbit|geostationary|in orbit|orbital (data ?cent(er|re)s?|compute|computing|launch(es)?|debris|infrastructure|assembly)|launch vehicles?|rocket (launch(es)?|engines?|boosters?|lab|reuse|startups?)|astronauts?|exoplanets?|lunar (lander|mission|base|surface|orbit)|cislunar|mars (mission|rover|sample|landing|colon\\w+)|on mars)\\b)|\\b(?:SpaceX|Starship|Falcon\\s+9|Falcon\\s+Heavy|Blue\\s+Origin|New\\s+Glenn|United\\s+Launch\\s+Alliance|Vulcan\\s+Centaur|ArianeGroup|Ariane\\s+6|CASC|China\\s+Aerospace\\s+Science\\s+and\\s+Technology\\s+Corporation|Long\\s+March|Rocket\\s+Lab|Firefly\\s+Aerospace|LandSpace|Zhuque|Galactic\\s+Energy|Space\\s+Pioneer|Tianlong-3|Starlink|Amazon\\s+Leo|Project\\s+Kuiper|Amazon\\s+Kuiper|AST\\s+SpaceMobile|Eutelsat\\s+Group|Eutelsat|OneWeb|Viasat|Telesat|Telesat\\s+Lightspeed|Globalstar|China\\s+SatNet|Guowang|China\\s+Satellite\\s+Network\\s+Group|Shanghai\\s+Spacecom|Spacesail|Qianfan|Thousand\\s+Sails|Planet\\s+Labs|Vantor|Maxar\\s+Intelligence|Maxar|Tensorglobe|BlackSky\\s+Technology|BlackSky|Satellogic|ICEYE|Capella\\s+Space|HawkEye\\s+360|Unseenlabs|Spire\\s+Global|Airbus\\s+Defence\\s+and\\s+Space|Airbus\\s+Defense\\s+and\\s+Space|Thales\\s+Alenia\\s+Space|OHB\\s+System|MDA\\s+Space|Redwire|Loft\\s+Orbital|Intuitive\\s+Machines|Axiom\\s+Space|The\\s+Exploration\\s+Company|Impulse\\s+Space|Astroscale|ClearSpace|D-Orbit|Orbit\\s+Fab|Starfish\\s+Space)\\b",
+   "ids": [],
    "groups": [
     {
-     "id": "space-launch",
-     "name": "Espace · Lancement et transport spatial",
-     "scope": "Lanceurs, véhicules de transfert orbital et sociétés de lancement",
+     "id": "space-acces",
+     "name": "Espace · Accès à l'orbite",
+     "scope": "Lanceurs lourds, moyens, petits et réutilisables",
      "cos": [
       {
        "n": "SpaceX",
-       "c": "US",
-       "k": "k"
-      },
-      {
-       "n": "Rocket Lab",
        "c": "US",
        "k": "k"
       },
@@ -76,18 +50,13 @@
        "k": "k"
       },
       {
+       "n": "Rocket Lab",
+       "c": "US",
+       "k": "k"
+      },
+      {
        "n": "Firefly Aerospace",
        "c": "US",
-       "k": "e"
-      },
-      {
-       "n": "Impulse Space",
-       "c": "US",
-       "k": "e"
-      },
-      {
-       "n": "The Exploration Company",
-       "c": "EU",
        "k": "e"
       },
       {
@@ -114,9 +83,9 @@
      ]
     },
     {
-     "id": "space-sat",
-     "name": "Espace · Constellations et connectivité",
-     "scope": "Constellations en orbite basse, satellites géostationnaires, accès direct au téléphone",
+     "id": "space-connect",
+     "name": "Espace · Connectivité et télécoms",
+     "scope": "Internet haut débit en orbite basse ou moyenne, accès direct au téléphone",
      "cos": [
       {
        "n": "Starlink",
@@ -174,7 +143,7 @@
     {
      "id": "space-eo",
      "name": "Espace · Observation de la Terre et renseignement",
-     "scope": "Imagerie satellite, radar, radiofréquences et analyse géospatiale par IA",
+     "scope": "Imagerie optique, radar, radiofréquences et analyse géospatiale par IA",
      "cos": [
       {
        "n": "Planet Labs",
@@ -182,13 +151,8 @@
        "k": "k"
       },
       {
-       "n": "Maxar Intelligence",
+       "n": "Vantor",
        "c": "US",
-       "k": "k"
-      },
-      {
-       "n": "ICEYE",
-       "c": "FI",
        "k": "k"
       },
       {
@@ -197,17 +161,22 @@
        "k": "k"
       },
       {
-       "n": "Spire Global",
-       "c": "US",
+       "n": "Satellogic",
+       "c": "AR",
+       "k": "e"
+      },
+      {
+       "n": "ICEYE",
+       "c": "FI",
        "k": "k"
       },
       {
-       "n": "HawkEye 360",
+       "n": "Capella Space",
        "c": "US",
        "k": "e"
       },
       {
-       "n": "Capella Space",
+       "n": "HawkEye 360",
        "c": "US",
        "k": "e"
       },
@@ -217,21 +186,16 @@
        "k": "e"
       },
       {
-       "n": "Satellogic",
-       "c": "AR",
-       "k": "e"
-      },
-      {
-       "n": "Loft Orbital",
-       "c": "FR",
-       "k": "e"
+       "n": "Spire Global",
+       "c": "US",
+       "k": "k"
       }
      ]
     },
     {
      "id": "space-primes",
-     "name": "Espace · Industriels et défense spatiale",
-     "scope": "Maîtres d'œuvre de satellites, lanceurs et défense spatiale",
+     "name": "Espace · Équipementiers et maîtres d'œuvre",
+     "scope": "Maîtres d'œuvre de satellites, défense spatiale, plateformes et sous-systèmes",
      "cos": [
       {
        "n": "Lockheed Martin",
@@ -276,23 +240,28 @@
        "n": "MDA Space",
        "c": "CA",
        "k": "k"
-      }
-     ]
-    },
-    {
-     "id": "space-infra",
-     "name": "Espace · Stations, exploration et services en orbite",
-     "scope": "Stations commerciales, atterrisseurs lunaires, entretien et retrait de satellites",
-     "cos": [
-      {
-       "n": "Intuitive Machines",
-       "c": "US",
-       "k": "k"
       },
       {
        "n": "Redwire",
        "c": "US",
        "k": "e"
+      },
+      {
+       "n": "Loft Orbital",
+       "c": "FR",
+       "k": "e"
+      }
+     ]
+    },
+    {
+     "id": "space-orbital",
+     "name": "Espace · Logistique orbitale, maintenance et exploration",
+     "scope": "Entretien, ravitaillement, retrait de débris, atterrisseurs lunaires et stations privées",
+     "cos": [
+      {
+       "n": "Intuitive Machines",
+       "c": "US",
+       "k": "k"
       },
       {
        "n": "Axiom Space",
@@ -306,21 +275,46 @@
        "w": 1
       },
       {
+       "n": "The Exploration Company",
+       "c": "EU",
+       "k": "e"
+      },
+      {
+       "n": "Impulse Space",
+       "c": "US",
+       "k": "e"
+      },
+      {
        "n": "Astroscale",
        "c": "JP",
+       "k": "e"
+      },
+      {
+       "n": "ClearSpace",
+       "c": "CH",
        "k": "e"
       },
       {
        "n": "D-Orbit",
        "c": "IT",
        "k": "e"
+      },
+      {
+       "n": "Orbit Fab",
+       "c": "US",
+       "k": "e"
+      },
+      {
+       "n": "Starfish Space",
+       "c": "US",
+       "k": "e"
       }
      ]
     },
     {
-     "id": "space-cloud",
-     "name": "Espace · Cloud et IA pour le spatial",
-     "scope": "Géants du cloud et de l'analyse de données quand leur actualité touche aux satellites ou à l'espace",
+     "id": "space-sol",
+     "name": "Espace · Segment sol et logiciel",
+     "scope": "Stations sol, cloud spatial et fusion de données quand leur actualité touche aux satellites",
      "cos": [
       {
        "n": "AWS",
@@ -350,6 +344,651 @@
      "go": "infrastructure/orbite"
     }
    ],
+   "chain": {
+    "title": "Écosystème space tech et new space : cartographie par domaines",
+    "title_en": "Space tech and new space ecosystem: map by field",
+    "stages": [
+     {
+      "id": "acces",
+      "label": "Accès à l'orbite",
+      "label_en": "Access to orbit",
+      "subs": [
+       {
+        "label": "Lanceurs lourds et moyens",
+        "label_en": "Heavy and medium launchers",
+        "cos": [
+         {
+          "n": "SpaceX",
+          "co": "SpaceX",
+          "ids": [
+           "f55adfb2ee47",
+           "957542c3ffc3",
+           "87ce320f905d",
+           "ca29f0f3743a",
+           "13a8741c4f58",
+           "106ee950e6d4",
+           "3e2e9079c8d1",
+           "22b2486f4568",
+           "05970ecd1279",
+           "8c30d37c4c02",
+           "ec2ab930c98c",
+           "75c99495dcce",
+           "e12a03511db1",
+           "16c72d975646",
+           "900b9122bf12",
+           "d17873b7fc13",
+           "1279722fa7de",
+           "1405cbf45bae",
+           "6cca4df00706",
+           "f6e7ac0607b4"
+          ],
+          "d7": 20,
+          "total": 20
+         },
+         {
+          "n": "Blue Origin",
+          "co": "Blue Origin",
+          "ids": [
+           "208e4c2405c8"
+          ],
+          "d7": 1,
+          "total": 1
+         },
+         {
+          "n": "ArianeGroup",
+          "co": "ArianeGroup",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "ULA",
+          "co": "United Launch Alliance",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "CASC (Chine)",
+          "co": "CASC",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         }
+        ]
+       },
+       {
+        "label": "Petits lanceurs et réutilisables",
+        "label_en": "Small and reusable launchers",
+        "cos": [
+         {
+          "n": "Rocket Lab",
+          "co": "Rocket Lab",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Firefly Aerospace",
+          "co": "Firefly Aerospace",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "LandSpace",
+          "co": "LandSpace",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Galactic Energy",
+          "co": "Galactic Energy",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "iSpace",
+          "co": "iSpace",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Space Pioneer",
+          "co": "Space Pioneer",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         }
+        ]
+       }
+      ],
+      "ids": [
+       "f55adfb2ee47",
+       "957542c3ffc3",
+       "87ce320f905d",
+       "ca29f0f3743a",
+       "13a8741c4f58",
+       "106ee950e6d4",
+       "3e2e9079c8d1",
+       "22b2486f4568",
+       "05970ecd1279",
+       "8c30d37c4c02",
+       "ec2ab930c98c",
+       "75c99495dcce",
+       "e12a03511db1",
+       "16c72d975646",
+       "900b9122bf12",
+       "d17873b7fc13",
+       "1279722fa7de",
+       "1405cbf45bae",
+       "6cca4df00706",
+       "f6e7ac0607b4",
+       "208e4c2405c8"
+      ],
+      "d7": 21,
+      "total": 21
+     },
+     {
+      "id": "connect",
+      "label": "Connectivité et télécoms",
+      "label_en": "Connectivity and telecoms",
+      "subs": [
+       {
+        "label": "Internet haut débit (LEO / MEO)",
+        "label_en": "Broadband internet (LEO / MEO)",
+        "cos": [
+         {
+          "n": "Starlink (SpaceX)",
+          "co": "Starlink",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Amazon Leo",
+          "co": "Amazon Leo",
+          "ids": [
+           "ab1860e128d6"
+          ],
+          "d7": 1,
+          "total": 1
+         },
+         {
+          "n": "Eutelsat Group (OneWeb)",
+          "co": "Eutelsat Group",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "SES",
+          "co": "SES",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Viasat",
+          "co": "Viasat",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Telesat",
+          "co": "Telesat",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "China SatNet",
+          "co": "China SatNet",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Shanghai Spacecom",
+          "co": "Shanghai Spacecom",
+          "ids": [
+           "fb57d9b20ea3"
+          ],
+          "d7": 1,
+          "total": 1
+         }
+        ]
+       },
+       {
+        "label": "Connectivité mobile (Direct-to-Device)",
+        "label_en": "Direct-to-device mobile connectivity",
+        "cos": [
+         {
+          "n": "AST SpaceMobile",
+          "co": "AST SpaceMobile",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Starlink (SpaceX)",
+          "co": "Starlink",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Globalstar",
+          "co": "Globalstar",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Rocket Lab (Iridium)",
+          "co": "Rocket Lab",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         }
+        ]
+       }
+      ],
+      "ids": [
+       "ab1860e128d6",
+       "fb57d9b20ea3"
+      ],
+      "d7": 2,
+      "total": 2
+     },
+     {
+      "id": "eo",
+      "label": "Observation de la Terre et renseignement",
+      "label_en": "Earth observation and intelligence",
+      "subs": [
+       {
+        "label": "Imagerie optique",
+        "label_en": "Optical imagery",
+        "cos": [
+         {
+          "n": "Planet Labs",
+          "co": "Planet Labs",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Vantor (ex-Maxar Intelligence)",
+          "co": "Vantor",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "BlackSky Technology",
+          "co": "BlackSky Technology",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Airbus Defence and Space",
+          "co": "Airbus Defence and Space",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Satellogic",
+          "co": "Satellogic",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         }
+        ]
+       },
+       {
+        "label": "Imagerie radar (SAR)",
+        "label_en": "Radar imagery (SAR)",
+        "cos": [
+         {
+          "n": "ICEYE",
+          "co": "ICEYE",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Capella Space",
+          "co": "Capella Space",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "MDA Space",
+          "co": "MDA Space",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         }
+        ]
+       },
+       {
+        "label": "Renseignement radiofréquence (RF / SIGINT)",
+        "label_en": "Radio-frequency intelligence (RF / SIGINT)",
+        "cos": [
+         {
+          "n": "HawkEye 360",
+          "co": "HawkEye 360",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Unseenlabs",
+          "co": "Unseenlabs",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Spire Global",
+          "co": "Spire Global",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         }
+        ]
+       }
+      ],
+      "ids": [],
+      "d7": 0,
+      "total": 0
+     },
+     {
+      "id": "primes",
+      "label": "Infrastructure et équipementiers satellites",
+      "label_en": "Satellite infrastructure and suppliers",
+      "subs": [
+       {
+        "label": "Maîtres d'œuvre et primes défense",
+        "label_en": "Prime contractors and defense primes",
+        "cos": [
+         {
+          "n": "Lockheed Martin",
+          "co": "Lockheed Martin",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Northrop Grumman",
+          "co": "Northrop Grumman",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Boeing",
+          "co": "Boeing",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "L3Harris Technologies",
+          "co": "L3Harris Technologies",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Airbus Defence and Space",
+          "co": "Airbus Defence and Space",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Thales Alenia Space",
+          "co": "Thales Alenia Space",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "OHB",
+          "co": "OHB",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         }
+        ]
+       },
+       {
+        "label": "Plateformes modulaires et sous-systèmes",
+        "label_en": "Modular platforms and subsystems",
+        "cos": [
+         {
+          "n": "MDA Space",
+          "co": "MDA Space",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Rocket Lab (Space Systems)",
+          "co": "Rocket Lab",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Redwire",
+          "co": "Redwire",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Loft Orbital",
+          "co": "Loft Orbital",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         }
+        ]
+       }
+      ],
+      "ids": [],
+      "d7": 0,
+      "total": 0
+     },
+     {
+      "id": "orbital",
+      "label": "Logistique orbitale, maintenance et exploration",
+      "label_en": "Orbital logistics, servicing and exploration",
+      "subs": [
+       {
+        "label": "Maintenance, ravitaillement et débris",
+        "label_en": "Servicing, refuelling and debris",
+        "cos": [
+         {
+          "n": "Northrop Grumman (SpaceLogistics)",
+          "co": "Northrop Grumman",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Astroscale",
+          "co": "Astroscale",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "ClearSpace",
+          "co": "ClearSpace",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "D-Orbit",
+          "co": "D-Orbit",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Orbit Fab",
+          "co": "Orbit Fab",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Starfish Space",
+          "co": "Starfish Space",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Impulse Space",
+          "co": "Impulse Space",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         }
+        ]
+       },
+       {
+        "label": "Exploration lunaire et stations privées",
+        "label_en": "Lunar exploration and private stations",
+        "cos": [
+         {
+          "n": "Intuitive Machines",
+          "co": "Intuitive Machines",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Blue Origin",
+          "co": "Blue Origin",
+          "ids": [
+           "208e4c2405c8"
+          ],
+          "d7": 1,
+          "total": 1
+         },
+         {
+          "n": "Firefly Aerospace",
+          "co": "Firefly Aerospace",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Axiom Space",
+          "co": "Axiom Space",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Vast",
+          "co": "Vast",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "The Exploration Company",
+          "co": "The Exploration Company",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         }
+        ]
+       }
+      ],
+      "ids": [
+       "208e4c2405c8"
+      ],
+      "d7": 1,
+      "total": 1
+     },
+     {
+      "id": "sol",
+      "label": "Segment sol et logiciel (aval)",
+      "label_en": "Ground segment and software (downstream)",
+      "subs": [
+       {
+        "label": "Stations sol et cloud spatial",
+        "label_en": "Ground stations and space cloud",
+        "cos": [
+         {
+          "n": "AWS Ground Station",
+          "co": "AWS",
+          "ids": [
+           "ab1860e128d6"
+          ],
+          "d7": 1,
+          "total": 1
+         },
+         {
+          "n": "Microsoft Azure Space",
+          "co": "Microsoft",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         }
+        ]
+       },
+       {
+        "label": "Fusion de données et IA",
+        "label_en": "Data fusion and AI",
+        "cos": [
+         {
+          "n": "Palantir Technologies",
+          "co": "Palantir Technologies",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "Vantor (Tensorglobe)",
+          "co": "Vantor",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         },
+         {
+          "n": "BlackSky (Spectra)",
+          "co": "BlackSky Technology",
+          "ids": [],
+          "d7": 0,
+          "total": 0
+         }
+        ]
+       }
+      ],
+      "ids": [
+       "ab1860e128d6"
+      ],
+      "d7": 1,
+      "total": 1
+     }
+    ]
+   },
    "counts": {
     "d7": 26,
     "d30": 26,
@@ -358,5 +997,5 @@
    "last_ts": "2026-12-25T14:20:45.000Z"
   }
  ],
- "generated_at": "2026-12-26T16:57:57.406Z"
+ "generated_at": "2026-12-26T18:24:55.135Z"
 }

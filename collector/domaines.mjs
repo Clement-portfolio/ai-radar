@@ -4,9 +4,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { compileWatchlist, tagText, itemText, titleText } from "./watch.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const CFG = JSON.parse(fs.readFileSync(path.join(HERE, "listes", "domaines.json"), "utf8"));
+
+export const CHAINS = Object.fromEntries(cfgChains());
+function cfgChains() { const out = []; for (const d of CFG.domains) { try { out.push([d.id, JSON.parse(fs.readFileSync(path.join(HERE, "listes", `chaine-${d.id === "space" ? "espace" : d.id}.json`), "utf8"))]); } catch {} } return out; }
 
 const esc = (x) => String(x).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** Groupes de la watchlist rattachés à un domaine : entreprises suivies, noms utilisables dans une regex (hors alias sensibles à la casse et entreprises « larges »), contexte. */
@@ -21,7 +25,21 @@ export function compile(d) { return { ...d, re: new RegExp(d.pattern, "i"), srcS
 const textOf = (it) => [it.orig, it.title_en, it.title].filter(Boolean).join(" ");
 export const inDomain = (it, c) => c.srcSet.has(it.source) || c.re.test(textOf(it));
 
-export function buildDomaines({ cfg = CFG, items, now = Date.now(), watchlist = null, watch = null }) {
+/** Chaîne de valeur d'un domaine : par étage et sous-segment, les entreprises avec les articles du domaine qui les nomment (titre seul, règles de la watchlist). */
+export function buildChain(chain, mine, watchlist, now) {
+  if (!chain) return null;
+  const W = watchlist ? compileWatchlist(watchlist) : null, byCo = new Map();
+  if (W) for (const it of [...mine].sort((a, b) => b.ts.localeCompare(a.ts))) for (const n of tagText(itemText(it), W, titleText(it)).cos) { if (!byCo.has(n)) byCo.set(n, []); byCo.get(n).push(it); }
+  const day = 86400e3, tsOf = new Map(mine.map((it) => [it.id, it.ts])), stat = (ids) => ({ ids, d7: ids.filter((i) => now - Date.parse(tsOf.get(i)) <= 7 * day).length, total: ids.length });
+  const stages = chain.stages.map((st) => {
+    const all = new Set();
+    const subs = st.subs.map((sb) => ({ label: sb.label, label_en: sb.label_en, cos: sb.cos.map((c) => { const ids = (byCo.get(c.co) || []).map((it) => it.id); ids.forEach((i) => all.add(i)); return { n: c.n, co: c.co, ...stat(ids) }; }) }));
+    return { id: st.id, label: st.label, label_en: st.label_en, subs, ...stat([...all]) };
+  });
+  return { title: chain.title, title_en: chain.title_en, stages };
+}
+
+export function buildDomaines({ cfg = CFG, items, now = Date.now(), watchlist = null, watch = null, chains = CHAINS }) {
   const seen = new Set(), uniq = [];
   for (const it of items) if (!seen.has(it.id)) { seen.add(it.id); uniq.push(it); }
   const day = 86400e3;
@@ -33,7 +51,7 @@ export function buildDomaines({ cfg = CFG, items, now = Date.now(), watchlist = 
     const age = (it) => now - Date.parse(it.ts);
     const last = mine.reduce((m, it) => (it.ts > m ? it.ts : m), "");
     const { id, label, label_en, intro, intro_en, sources, pattern, links } = d;
-    return { id, label, label_en, intro, intro_en, sources, pattern, ids, groups: wg.map(({ names, ...g }) => g), links: links || [], counts: { d7: mine.filter((it) => age(it) <= 7 * day).length, d30: mine.filter((it) => age(it) <= 30 * day).length, total: mine.length }, last_ts: last || null };
+    return { id, label, label_en, intro, intro_en, sources, pattern, ids, groups: wg.map(({ names, ...g }) => g), links: links || [], chain: buildChain(chains[id], mine, watchlist, now), counts: { d7: mine.filter((it) => age(it) <= 7 * day).length, d30: mine.filter((it) => age(it) <= 30 * day).length, total: mine.length }, last_ts: last || null };
   });
   return { v: 1, domains };
 }
