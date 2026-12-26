@@ -28,15 +28,18 @@ for (const [g, n] of [["smr", "Oklo"], ["smr", "X-Energy"], ["cooling", "Vertiv"
 // étiquetage
 const tag = (t) => tagText(t, W, t);
 // groupes de l'espace : entreprises nommées, entreprises « larges » seulement avec le contexte spatial, homonymes écartés
-assert.ok(tag("SpaceX Starship completes ninth flight").g.includes("space-launch"));
+assert.ok(tag("SpaceX Starship completes ninth flight").g.includes("space-acces"));
 assert.ok(tag("Boeing Starliner crew capsule returns").g.includes("space-primes"));
 assert.deepEqual(tag("Boeing 737 MAX deliveries rise in November").g, [], "Boeing sans contexte spatial");
-assert.ok(tag("Vast Haven-1 space station passes review").g.includes("space-infra"));
+assert.ok(tag("Vast Haven-1 space station passes review").g.includes("space-orbital"));
 assert.deepEqual(tag("A vast amount of data in the cloud").g, [], "« vast » n'est pas Vast");
-assert.ok(tag("AWS opens ground station service for satellite operators").g.includes("space-cloud"));
+assert.ok(tag("AWS opens ground station service for satellite operators").g.includes("space-sol"));
 assert.deepEqual(tag("Microsoft leads the AI space with new Copilot").g, [], "« the AI space » n'est pas l'espace");
-assert.ok(tag("Amazon Leo begins service in five countries").g.includes("space-sat"));
+assert.ok(tag("Amazon Leo begins service in five countries").g.includes("space-connect"));
 assert.ok(tag("Planet Labs wins satellite imagery contract").g.includes("space-eo"));
+assert.ok(tag("Vantor wins new geospatial intelligence deal").cos.includes("Vantor") && tag("Maxar Intelligence rebrands imagery arm").cos.includes("Vantor"), "Vantor reprend les alias Maxar");
+assert.ok(tag("Starfish Space completes first docking").g.includes("space-orbital") && tag("ClearSpace signs debris removal contract").g.includes("space-orbital"));
+assert.ok(tag("Orbit Fab demonstrates in-orbit refuelling").cos.includes("Orbit Fab"));
 assert.deepEqual(tag("SES reports record cloud revenue").g, [], "SES sans contexte satellite");
 assert.deepEqual(tag("Oklo signs fuel deal with Centrus").g, ["smr"]);
 assert.ok(tag("Vertiv unveils 800 VDC power architecture").g.includes("cooling"));

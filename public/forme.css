@@ -73,7 +73,20 @@ html.fin .pg-carte .row .arw{background:#2C2C2E}
 /* catégories : filtres dans la ligne de l'en-tête (IA · Infrastructure IA · Modèles et Clouds · Applications de l'IA) ; sous le logo sur mobile */
 .cats{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding:0 0 0 8px;align-self:center}
 .cats::-webkit-scrollbar{display:none}
-.cat{flex:none;min-height:34px;padding:0 14px;border:1px solid var(--hair);border-radius:999px;background:transparent;font-size:14px;color:var(--ink);cursor:pointer;white-space:nowrap}
-.cat.on{background:var(--ink);color:var(--card);border-color:var(--ink);font-weight:500}
+.cat{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);font:500 14px var(--ui);color:var(--ink);cursor:pointer;white-space:nowrap;transition:background .2s ease}
+.cat:hover{background:#F5F5F7}
+.cat.on,.cat.on:hover{background:var(--ink);color:#fff;box-shadow:none}
 .nav .tab[hidden]{display:none}
-@media(max-width:720px){.top .wrap:not(.mgrid){flex-wrap:wrap;row-gap:0;padding-bottom:8px}.cats{order:3;flex-basis:100%;padding:8px 0 0}.hact{margin-left:auto}.cat{padding:0 11px;font-size:13px;min-height:32px}}
+@media(max-width:720px){.top .wrap:not(.mgrid){flex-wrap:wrap;row-gap:0;padding-bottom:8px}.cats{order:3;flex-basis:100%;padding:8px 0 0}.hact{margin-left:auto}.cat{padding:0 14px}}
+
+/* chaîne de valeur d'un domaine */
+.chain-s{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:0 0 24px}
+.chain-st{padding:16px}
+.chain-st.on{box-shadow:inset 0 0 0 2px var(--ink)}
+.chain-h{display:flex;justify-content:space-between;gap:12px;width:100%;padding:0;border:0;background:none;font:500 15px var(--ui);color:var(--ink);text-align:left;cursor:pointer}
+.chain-h span{font-weight:400;color:var(--mute,#6e6e73)}
+.chain-st{display:block}.chain-st p{margin:0}.chain-st .chain-sb{margin:16px 0 8px;color:var(--mute,#6e6e73)}
+.chain-c{display:flex;flex-wrap:wrap;gap:6px}
+.chain-c .chip{min-height:30px;padding:0 10px;font-size:13px}
+.chain-c .chip.nil{opacity:.55}
+.chain-c .chip span{margin-left:4px;font-weight:500}

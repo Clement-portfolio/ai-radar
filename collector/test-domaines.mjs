@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { CFG, compile, inDomain, buildDomaines, watchGroups } from "./domaines.mjs";
+import { CFG, CHAINS, compile, inDomain, buildDomaines, watchGroups } from "./domaines.mjs";
 
 const space = compile(CFG.domains.find((d) => d.id === "space"));
 const it = (o) => ({ id: Math.random().toString(36).slice(2), ts: "2026-12-26T10:00:00Z", source: "X", title: "", ...o });
@@ -33,4 +33,18 @@ assert.deepEqual(doc2.domains[0].ids, ["w1"]);
 assert.equal(doc2.domains[0].counts.total, 2, "w1 (par la watchlist) et Planet Labs (par son nom)");
 assert.ok(doc2.domains[0].groups.length >= 5 && !("names" in doc2.domains[0].groups[0]));
 new RegExp(doc2.domains[0].pattern, "i");
+
+// chaîne de valeur de l'espace : six étages, chaque entreprise renvoie à une société de la watchlist, aucun étage orphelin
+const ch = CHAINS.space;
+assert.equal(ch.stages.length, 6);
+const wnames = new Set(wg.flatMap((g) => g.cos.map((c) => c.n)));
+for (const st of ch.stages) { assert.ok(st.label && st.label_en && st.subs.length >= 2, st.id); for (const sb of st.subs) { assert.ok(sb.label && sb.label_en && sb.cos.length, `${st.id} : sous-segment vide`); for (const c of sb.cos) assert.ok(wnames.has(c.co), `${c.n} : société « ${c.co} » absente de la watchlist space-*`); } }
+const listed = new Set(ch.stages.flatMap((st) => st.subs.flatMap((sb) => sb.cos.map((c) => c.co))));
+for (const n of ["SpaceX", "Rocket Lab", "Planet Labs", "Vantor", "ClearSpace", "Orbit Fab", "Starfish Space", "AWS", "Palantir Technologies"]) assert.ok(listed.has(n), `${n} absent de la chaîne`);
+const doc3 = buildDomaines({ now, watchlist: wl, watch: null, items: [it({ id: "s1", ts: iso(1), orig: "SpaceX Starship flight ends in catch" }), it({ id: "s2", ts: iso(2), orig: "Starfish Space completes first docking in orbit" }), it({ id: "s3", ts: iso(40), orig: "Vantor wins imagery contract" }), it({ id: "s4", ts: iso(1), orig: "AWS outage hits retailers" })] });
+const c3 = doc3.domains[0].chain, byName = (n) => c3.stages.flatMap((st) => st.subs.flatMap((sb) => sb.cos)).filter((c) => c.co === n)[0];
+assert.deepEqual(byName("SpaceX").ids, ["s1"]);
+assert.deepEqual(byName("Starfish Space").ids, ["s2"]);
+assert.equal(byName("AWS").total, 0, "AWS sans contexte spatial ne compte pas");
+assert.equal(c3.stages[0].d7, 1);
 console.log("test-domaines : OK");
