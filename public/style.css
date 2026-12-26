@@ -425,7 +425,7 @@ html{overscroll-behavior-y:contain}
 
 .lmain{display:flex;flex-direction:column;gap:3px;min-width:0}.lstat{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:1060px){.lstat{white-space:normal}}
-#chain-frame,#carte-frame{width:100%;border:0;display:block;background:transparent}
+#chain-frame,#sp-frame,#carte-frame{width:100%;border:0;display:block;background:transparent}
 #v-infrastructure .details{margin-top:32px}
 
 /* Une : chiffres clés sous le briefing, même carte que le Marché */
@@ -716,7 +716,7 @@ h1.page,h2.sec{font-family:var(--display);font-size:clamp(44px,6vw,80px);font-we
 .lname{font:600 19px var(--display);letter-spacing:-.015em}
 .meter i{border-radius:999px}
 .leader{border:0;border-radius:999px;background:var(--pill);padding:4px 10px;font-size:12px}
-#chain-frame,#carte-frame{border-radius:0;background:transparent}
+#chain-frame,#sp-frame,#carte-frame{border-radius:0;background:transparent}
 .actors{gap:16px}.actor{padding:20px}
 .actor .aph{border-radius:16px}
 .agrid{gap:12px}.acard{padding:16px 18px;border:0;border-radius:var(--r-l);background:var(--card)}
@@ -1653,3 +1653,6 @@ body.fin .row:hover .rtog,body.fin .vrow:hover .rtog,body.fin .lhead:hover .lgo,
 .tile .src-list{columns:3;column-gap:28px;margin-top:0}
 .tile>.lede{text-align:center;max-width:none}
 @media(max-width:900px){.tile .steps,.tile .src-list{columns:1}}
+/* Domaines > filtre par étage replié (la chaîne de valeur a sa propre page) */
+details.dfilt{margin:14px 0}
+details.dfilt>summary{cursor:pointer;font-size:14px;color:var(--mute,#6b6b76);padding:6px 0}

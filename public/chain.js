@@ -4,7 +4,8 @@
 var qs=new URLSearchParams(location.search),LANG=qs.get("lang")==="en"?"en":"fr";
 function get(u){return fetch(u,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(u+" "+r.status);return r.json()})}
 function fail(e){var s=document.getElementById("sc");if(s)s.innerHTML='<p class="hint" style="padding:24px">Le schéma n\'a pas pu être chargé. Rechargez la page.</p>';try{console.error(e)}catch(x){}}
-Promise.all([get("data/chain.json"),get("data/layers.json"),get("data/en.json").catch(function(){return {}}),get("data/watch.json").catch(function(){return null}),get("data/tension-history.json").catch(function(){return null}),get("data/tension.json").catch(function(){return null})]).then(function(r){
+var DOM=qs.get("d")==="espace"?"espace":"";
+Promise.all([get(DOM?"data/chain-"+DOM+".json":"data/chain.json"),DOM?Promise.resolve({layers:[]}):get("data/layers.json"),get("data/en.json").catch(function(){return {}}),get("data/watch.json").catch(function(){return null}),DOM?Promise.resolve(null):get("data/tension-history.json").catch(function(){return null}),DOM?Promise.resolve(null):get("data/tension.json").catch(function(){return null})]).then(function(r){
   THIST=r[4]&&r[4].parts||{};TENS=r[5]&&r[5].keys||{};
   var ten={};(r[1].layers||[]).forEach(function(l){ten[l.id]={t:l.tension,lab:l.tension_label,key:l.key_stat,note:l.note,leaders:l.leaders,src:l.sources}});
   run(r[0],ten,r[3]);
@@ -193,6 +194,7 @@ var SITES=[
  {id:"datacenter",n:"Datacenters",rl:"Campus",ly:"datacenters",b:"Le bâtiment, son refroidissement et la fibre qui en sort. Double-cliquez le bâtiment pour entrer dans la salle.",ic:'<rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/>'},
  {id:"modeles",n:"Modèles",ly:"modeles",b:"Entraînés et servis dans les datacenters, les grands modèles de langage (LLM) tirent la demande de calcul de toute la chaîne.",ic:'<path d="M11 3l1.9 5.6L18.5 10.5l-5.6 1.9L11 18l-1.9-5.6L3.5 10.5l5.6-1.9z"/><path d="M19 15l.7 2.1 2.1.7-2.1.7L19 20.6l-.7-2.1-2.1-.7 2.1-.7z"/>'}
 ];
+if(DOM&&window.CHAIN_SPACE){var X=window.CHAIN_SPACE({box:box,flat:flat,G:G,dc:dc,Z:Z});LV=X.LV;SITES=X.SITES;PF=X.PF;FC=X.FC;FAM=X.FAM;GRP=X.GRP;ZOOM=X.ZOOM||{}}
 function siteOf(i){for(var k=0;k<SITES.length;k++)if(SITES[k].id===LV[i].site)return k;return 0}
 function LVN(i){var v=LV[i];return v.parent!=null?SITES[siteOf(i)].n+" › "+v.name:v.name}
 function siteName(k){var S=SITES[k];return(k===siteOf(cur)&&LV[cur].orb)?LV[cur].name:S.n}
@@ -228,7 +230,7 @@ function dockBuild(){
  dk.querySelectorAll("button").forEach(function(e){e.classList.toggle("on",e.getAttribute("data-dp")===sel.part)})}
 function go(i,quiet){
  cur=i;var past={},k;for(k=LV[i].parent;k!=null;k=LV[k].parent)past[k]=1;
- sc.classList.toggle("orbd",!!LV[i].orb);
+ sc.classList.toggle("orbd",!!LV[i].orb||!!LV[i].dark);
  LV.forEach(function(v,j){v.el.className="lvl "+(v.parent!=null?"deep":"site")+(j===i?" on":(past[j]?" past":""))});
  bz.classList.toggle("hide",LV[i].zi==null);bz.textContent=LV[i].lvZoom;
  exw.classList.toggle("hide",LV[i].id!=="pkg");
@@ -473,7 +475,7 @@ function lineChart(d){
  var W=340,H=206,pl=36,pr=36,pt=34,pb=34,n=d.pts.length,mx=0;d.pts.forEach(function(p){mx=Math.max(mx,p.v)});mx*=1.12;
  function X(i){return n===1?W/2:pl+(W-pl-pr)*i/(n-1)}function Y(v){return pt+(H-pt-pb)*(1-v/mx)}
  var C='var(--c1)',g='<line x1="'+pl+'" y1="'+(H-pb)+'" x2="'+(W-pr)+'" y2="'+(H-pb)+'" class="gl2"/><line x1="'+pl+'" y1="'+pt+'" x2="'+(W-pr)+'" y2="'+pt+'" class="gl"/>';
- if(d.bars){var bw=Math.min(84,(W-pl-pr)/n*.5);d.pts.forEach(function(p,i){var x=n===1?W/2:pl+(W-pl-pr)*(i+.5)/n,y=Y(p.v);g+='<rect x="'+(x-bw/2).toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(H-pb-y).toFixed(1)+'" rx="4" style="fill:'+(i?C:'var(--cg)')+'"/><text class="vl" x="'+x.toFixed(1)+'" y="'+(y-8).toFixed(1)+'" text-anchor="middle">'+esc(p.l||fmt(p.v))+'</text><text class="ax" x="'+x.toFixed(1)+'" y="'+(H-pb+19)+'" text-anchor="middle">'+esc(p.x)+'</text>'});return'<svg class="lc ln" viewBox="0 0 '+W+' '+H+'">'+g+'</svg>'}
+ if(d.bars){var bw=Math.min(84,(W-pl-pr)/n*.5);d.pts.forEach(function(p,i){var x=n===1?W/2:pl+(W-pl-pr)*(i+.5)/n,y=Y(p.v);g+='<rect x="'+(x-bw/2).toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(H-pb-y).toFixed(1)+'" rx="4" style="fill:'+(i||d.same?C:'var(--cg)')+'"/><text class="vl" x="'+x.toFixed(1)+'" y="'+(y-8).toFixed(1)+'" text-anchor="middle">'+esc(p.l||fmt(p.v))+'</text><text class="ax" x="'+x.toFixed(1)+'" y="'+(H-pb+19)+'" text-anchor="middle">'+esc(p.x)+'</text>'});return'<svg class="lc ln" viewBox="0 0 '+W+' '+H+'">'+g+'</svg>'}
  if(d.ref){var ry=Y(d.ref.v).toFixed(1);g+='<line x1="'+pl+'" y1="'+ry+'" x2="'+(W-pr)+'" y2="'+ry+'" class="rf"/><text class="ax rl" x="'+pl+'" y="'+(ry-6)+'" text-anchor="start">'+esc(d.ref.l)+'</text>'}
  for(var i=0;i<n-1;i++){var a=d.pts[i],b=d.pts[i+1],dash=(b.proj||b.calc||a.calc)?' stroke-dasharray="5 4"':'';g+='<line x1="'+X(i)+'" y1="'+Y(a.v)+'" x2="'+X(i+1)+'" y2="'+Y(b.v)+'" style="stroke:'+C+'" stroke-width="2"'+dash+'/>'}
  d.pts.forEach(function(p,i){var hollow=p.calc||p.proj,an=i===0&&n>2?"start":(i===n-1&&n>2?"end":"middle");g+='<circle cx="'+X(i)+'" cy="'+Y(p.v)+'" r="4.2" style="fill:'+(hollow?'#fff':C)+';stroke:'+C+'" stroke-width="2"/><text class="vl" x="'+X(i)+'" y="'+(Y(p.v)-11)+'" text-anchor="middle">'+(p.min&&!p.l?'> ':'')+esc(p.l||fmt(p.v))+'</text><text class="ax" x="'+X(i)+'" y="'+(H-pb+19)+'" text-anchor="'+an+'">'+esc(p.x)+'</text>'});
@@ -580,20 +582,29 @@ function newsHtml(){
  return'<summary>'+tx("Actualités du composant","Component news")+' <em>'+esc(nm0)+' · '+its.length+' '+(its.length>1?"articles":"article")+'</em></summary><div class="nwb">'+h+
   '<details class="wlst"><summary>'+tx("Entreprises suivies","Companies tracked")+' ('+(F.key.length+F.em.length)+')</summary><div class="wlb"><div class="wlr"><b>'+tx("Acteurs clés","Key players")+'</b>'+chips(F.key,"k")+'</div>'+
   (F.em.length?'<div class="wlr"><b>'+tx("Émergents","Emerging")+'</b>'+chips(F.em,"e")+'</div>':'')+'</div></details></div>'}
-function paintNews(){var el=document.getElementById("nw");if(el){el.innerHTML=newsHtml();report()}}
+function paintNews(){var el=document.getElementById("nw");if(el&&DOM){el.style.display="none";return}if(el){el.innerHTML=newsHtml();report()}}
 document.addEventListener("click",function(e){
  var t=e.target.closest&&e.target.closest("#nw [data-nt]");
  if(t){var id=t.getAttribute("data-nt");nwOpen[id]=!nwOpen[id];t.closest(".row").classList.toggle("open",!!nwOpen[id]);report();return}
  if(e.target.closest&&e.target.closest("#nw .nmore")){nwLimit+=120;paintNews()}});
 document.addEventListener("toggle",function(){report()},true);
 window.ChainFrame.refresh=function(){duo()};
-var HINT='<p class="hint fnote">Schéma simplifié : nombre de racks, de piles HBM, de turbines et de liaisons illustratif, pas celui d\'un site ou d\'un produit précis. Les modèles tournent dans les datacenters ; ils sont dessinés à part pour montrer qui profite du calcul.</p>';
+var HINT0='<p class="hint fnote">Schéma simplifié : nombre de racks, de piles HBM, de turbines et de liaisons illustratif, pas celui d\'un site ou d\'un produit précis. Les modèles tournent dans les datacenters ; ils sont dessinés à part pour montrer qui profite du calcul.</p>';
+var HINT=CH.hint?'<p class="hint fnote">'+esc(CH.hint)+'</p>':HINT0;
+function iaPanel(part){
+ var a=CH.ia&&CH.ia[part];
+ if(!a)return noViz();
+ var sf=a.u?'<a href="'+esc(a.u)+'" target="_blank" rel="noopener">'+esc(a.src)+' ↗</a> · '+esc(a.as_of):'<span>Description générale, sans chiffre daté ni source unique</span>';
+ return mcol("Rôle de l'IA","Ce qu'elle change ici",'<div class="iat"><p>'+esc(a.t)+'</p>'+(a.k?'<div class="iak"><b>'+esc(a.k[0])+'</b><span>'+esc(a.k[1])+'</span></div>':'')+'</div>',sf,"iacol")}
+function stagePanel(bid){
+ var b=(CH.blocks||[]).filter(function(x){return x.id===bid})[0];if(!b)return noViz();
+ return mcol("Où ça coince","Étage : "+esc(b.name),'<div class="iat"><p>'+esc(b.goulot)+'</p><div class="iak"><b>'+tx("Repère","Landmark")+'</b><span>'+esc(b.key)+'</span></div></div>','<span>'+tx("Sources : liste « Où ça coince » sous le schéma","Sources: see the stage list below the diagram")+'</span>',"iacol")}
 function mkHtml(part){
  var P=PARTS[part],key=FMAP[part],f=key&&FM[key],m=MKT[part]||{},nm=f?f.name:P.n;
  var pie=f?f.pie:sPie(m.s),ch=f?(f.chart||null):null,rv=f?(f.rev||null):(m.d||null),ti=tensInfo(part);
  return'<div class="fmh"><span class="kicker">Fiche marché</span>'+(FMVIA[part]?'<span class="via">'+esc(FMVIA[part])+'</span>':'')+'</div>'+
-  '<div class="g3">'+piePanel(pie)+chartPanel(ch,rv)+tensPanel(ti,part)+'</div>'+HINT+
-  notesHtml(f,pie,ch,rv,ti)+'</section>'+(WT?'<section class="tile nwt"><details class="nwd" id="nw"'+(nwDetOpen?' open':'')+'>'+newsHtml()+'</details></section>':'')}
+  '<div class="g3">'+(DOM&&!pie?stagePanel(P.b):piePanel(pie))+chartPanel(ch,rv)+(CH.ia?iaPanel(part):tensPanel(ti,part))+'</div>'+HINT+
+  notesHtml(f,pie,ch,rv,ti)+'</section>'+(WT&&!DOM?'<section class="tile nwt"><details class="nwd" id="nw"'+(nwDetOpen?' open':'')+'>'+newsHtml()+'</details></section>':'')}
 var nwDetOpen=false,lastPart=null;
 
 function duo(){
@@ -611,7 +622,7 @@ function duo(){
  var left='<div class="fzl"><span class="kicker">Zoom sur le composant</span>'+(mh?'<div class="mini">'+mh+'</div><p class="mlg"><i class="mk1" style="background:#0071E3"></i>Coloré : le composant <i class="mk2"></i>Gris : son environnement direct</p>':'<p class="big">'+esc(P.r)+'</p>')+det+'</div>';
  var right='<div class="fzr"><span class="kicker">Fiche technique</span><div class="ft">'+
   '<div class="blk"><div class="st">Ce que c\'est</div><p>'+esc(P.r)+'</p></div>'+
-  '<div class="blk"><div class="st">À quoi ça sert dans l\'infrastructure</div><p>'+esc(b.why)+'</p></div>'+
+  '<div class="blk"><div class="st">'+esc(CH.lab||"À quoi ça sert dans l'infrastructure")+'</div><p>'+esc(b.why)+'</p></div>'+
   depBlk(tx("Dépend de","Depends on"),dp.n,tx("Rien en amont dans ce schéma.","Nothing upstream in this diagram."))+
   depBlk(tx("Alimente","Feeds"),dp.f,tx("Dernier maillon du schéma.","Last link in the diagram."))+'</div></div>';
  F.innerHTML='<section class="tile"><div class="fhd"><span class="eb">Composant sélectionné</span><h3>'+esc(P.n)+'</h3><p class="fl2">'+esc(cap(P.c))+' · '+esc(b.name)+'</p></div><div class="fz">'+left+right+'</div>'+mkHtml(part);
@@ -644,6 +655,7 @@ function centerMini(box){
 }
 window.addEventListener("resize",function(){var m=document.querySelector("#fc .mini");if(m)centerMini(m)});
 
+window.ChainFrame.level=function(id){for(var q=0;q<LV.length;q++)if(LV[q].id===id){go(q);return}};
 window.ChainFrame.select=function(p){if(!PARTS[p])return;var lv=[];LV.forEach(function(v,i){if(v.L.some(function(l){return l[0]===p}))lv.push(i)});if(lv.length&&lv.indexOf(cur)<0)go(nearest(lv));pick(p,null)};
 init();setGap(0);
 if(qs.get("sel"))window.ChainFrame.select(qs.get("sel"));

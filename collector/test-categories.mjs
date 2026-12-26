@@ -25,7 +25,9 @@ for (const c of CATS) {
 }
 assert.equal(CATS[0].layers, null, "la vue macro ne filtre rien");
 // la vue macro donne accès à tous les onglets du menu ; chaque bouton du menu est dans au moins une catégorie
-for (const t of navTabs) assert.ok(CATS[0].tabs.includes(t), `onglet du menu ${t} absent de la vue macro`);
+// exception : « chaine-espace » (Chaîne de valeur de l'Espace) n'existe que dans Applications, pour ne pas doubler le bouton « Chaîne de valeur » de la vue macro
+const SEULEMENT_APPLICATIONS = ["chaine-espace"];
+for (const t of navTabs) if (!SEULEMENT_APPLICATIONS.includes(t)) assert.ok(CATS[0].tabs.includes(t), `onglet du menu ${t} absent de la vue macro`);
 for (const c of CATS) for (const t of c.tabs) if (!["une", c.home].includes(t)) assert.ok(navTabs.includes(t), `${c.id} : ${t} n'a pas de bouton dans le menu`);
 // les couches hors catégories (financement, régulation…) ne sont visibles qu'en vue macro : la liste doit rester explicite
 const hors = LAYERS.filter((l) => !seen.has(l));
@@ -34,4 +36,6 @@ assert.deepEqual(hors.sort(), ["Autre", "Financement", "Recherche", "Régulation
 const dom = JSON.parse(rd("collector/listes/domaines.json"));
 assert.ok(CATS.find((c) => c.id === "infra").label === "Infrastructure IA" && CATS.find((c) => c.id === "plateformes").label === "Modèles et Clouds" && CATS.find((c) => c.id === "applications").label === "Applications de l'IA");
 assert.ok(dom.domains.length >= 1 && CATS.find((c) => c.id === "applications").tabs.includes("domaines"));
+assert.ok(CATS.find((c) => c.id === "applications").tabs.includes("chaine-espace") && navTabs.includes("chaine-espace") && TABS.includes("chaine-espace"), "la chaîne de valeur de l'Espace doit être dans Applications, le menu et TABS");
+assert.ok(!CATS[0].tabs.includes("chaine-espace"), "pas de doublon du bouton Chaîne de valeur dans la vue macro");
 console.log("test-categories : OK");

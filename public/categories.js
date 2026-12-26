@@ -14,6 +14,6 @@ var CATEGORIES=[
   tabs:["plateformes","actualites","acteurs/voix","acteurs","recherche"]},
  {id:"applications",label:"Applications de l'IA",label_en:"AI applications",home:"domaines",layers:["Applications"],
   intro:"Là où l'IA produit un résultat : espace aujourd'hui, d'autres domaines ensuite.",intro_en:"Where AI delivers results: space today, other fields next.",
-  tabs:["domaines","actualites","recherche"]}
+  tabs:["domaines","chaine-espace","actualites","recherche"]}
 ];
 if(typeof module!=="undefined")module.exports=CATEGORIES;

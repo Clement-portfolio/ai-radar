@@ -1,0 +1,2101 @@
+{
+ "as_of": "2026-12-26",
+ "note": "Chaîne de valeur de l'Espace : chaque chiffre est daté et renvoie à sa source ; les cases sans chiffre sont des descriptions générales, signalées comme telles.",
+ "hint": "Schéma simplifié : le nombre de satellites, de fusées et d'antennes dessiné est illustratif, pas celui d'un site ou d'un engin précis. Les chiffres de la fiche marché viennent des sources indiquées.",
+ "lab": "À quoi ça sert dans la chaîne spatiale",
+ "blocks": [
+  {
+   "id": "acces",
+   "n": 1,
+   "name": "Accès à l'orbite",
+   "short": "Fusées et sites de lancement",
+   "layer": null,
+   "why": "Tout part de là : un satellite n'existe pas tant qu'une fusée ne l'a pas mis sur orbite. La capacité de lancement fixe le rythme de toute la chaîne, et elle est très concentrée.",
+   "goulot": "La capacité de lancement : SpaceX a mis en orbite 85 % des satellites lancés en 2025.",
+   "key": "325 lancements orbitaux en 2025 (+25 % sur 2024), dont près de 51 % par SpaceX",
+   "lead": [
+    {
+     "n": "SpaceX",
+     "c": "us"
+    },
+    {
+     "n": "CASC",
+     "c": "cn"
+    }
+   ],
+   "feeds": [
+    "connect",
+    "obs",
+    "logis"
+   ],
+   "needs": [],
+   "subs": [
+    {
+     "name": "Lanceurs",
+     "why": "Un petit nombre d'acteurs réalise l'essentiel des lancements ; SpaceX domine, la Chine suit, l'Europe et l'Inde sont loin derrière en volume.",
+     "actors": [
+      {
+       "n": "SpaceX",
+       "c": "US"
+      },
+      {
+       "n": "CASC",
+       "c": "CN"
+      },
+      {
+       "n": "Rocket Lab",
+       "c": "US"
+      },
+      {
+       "n": "Roscosmos",
+       "c": "OTHER"
+      },
+      {
+       "n": "Arianespace",
+       "c": "EU"
+      },
+      {
+       "n": "Blue Origin",
+       "c": "US"
+      },
+      {
+       "n": "ISRO",
+       "c": "IN"
+      }
+     ],
+     "figs": [
+      {
+       "v": "325",
+       "l": "lancements orbitaux dans le monde en 2025 (+25 % sur 2024) ; 4 544 engins déployés (+54 %)",
+       "as_of": "2025",
+       "src": "BryceTech via Satellite Today",
+       "u": "https://satellitetoday.com/launch/2026/04/10/brycetech-report-shows-spacex-accounted-for-50-of-launches-in-2025/"
+      },
+      {
+       "v": "165",
+       "l": "lancements SpaceX (près de 51 % du total) ; 85 % des satellites lancés",
+       "as_of": "2025",
+       "src": "BryceTech via Satellite Today",
+       "u": "https://satellitetoday.com/launch/2026/04/10/brycetech-report-shows-spacex-accounted-for-50-of-launches-in-2025/"
+      },
+      {
+       "v": "68",
+       "l": "lancements de CASC (Chine), deuxième rang ; Rocket Lab 18, Roscosmos 17",
+       "as_of": "2025",
+       "src": "BryceTech via Satellite Today",
+       "u": "https://satellitetoday.com/launch/2026/04/10/brycetech-report-shows-spacex-accounted-for-50-of-launches-in-2025/"
+      }
+     ]
+    },
+    {
+     "name": "Réutilisation",
+     "why": "Faire revoler le premier étage est ce qui fait baisser le coût du lancement ; un seul acteur le maîtrise à grande échelle.",
+     "actors": [
+      {
+       "n": "SpaceX",
+       "c": "US"
+      },
+      {
+       "n": "Blue Origin",
+       "c": "US"
+      }
+     ],
+     "figs": [
+      {
+       "v": "37 vols",
+       "l": "record d'un même booster Falcon 9 (B1067)",
+       "as_of": "25 août 2026",
+       "src": "AIAA / Spaceflight Now",
+       "u": "https://aiaa.org/2026/08/25/spacex-falcon-9-booster-sets-reuse-record-with-37th-flight/"
+      },
+      {
+       "v": "40 vols",
+       "l": "objectif de réutilisation annoncé par SpaceX pour chaque booster",
+       "as_of": "juin 2026",
+       "src": "Spaceflight Now",
+       "u": "https://spaceflightnow.com/2026/06/07/live-coverage-spacex-to-launch-falcon-9-rocket-booster-on-record-breaking-35th-flight/"
+      }
+     ]
+    },
+    {
+     "name": "Petits lanceurs",
+     "why": "Les micro- et petits lanceurs servent une part très faible des satellites : l'essentiel part en grappes sur de gros lanceurs.",
+     "actors": [
+      {
+       "n": "Rocket Lab",
+       "c": "US"
+      },
+      {
+       "n": "Isar Aerospace",
+       "c": "EU"
+      },
+      {
+       "n": "Skyroot",
+       "c": "IN"
+      }
+     ],
+     "figs": [
+      {
+       "v": "4 %",
+       "l": "des petits satellites lancés sur des micro- ou petits lanceurs (96 % sur lanceurs moyens à super-lourds)",
+       "as_of": "2025",
+       "src": "BryceTech (Smallsats by the Numbers 2026)",
+       "u": "https://brycetech.com/reports/report-documents/smallsats-2026/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "connect",
+   "n": 2,
+   "name": "Connectivité",
+   "short": "Constellations et direct-vers-mobile",
+   "layer": null,
+   "why": "C'est le premier marché de l'espace par le nombre de satellites : le haut débit en orbite basse représente près de 4 petits satellites lancés sur 5 en 2025.",
+   "goulot": "La cadence de lancement et de fabrication : seul Starlink a déployé à grande échelle ; Amazon Leo a obtenu de la FCC un report de son échéance de mi-2026.",
+   "key": "Starlink : 11 150 satellites en orbite (oct. 2026) ; Amazon Leo 392 ; Qianfan 248 ; Guowang 222",
+   "lead": [
+    {
+     "n": "SpaceX (Starlink)",
+     "c": "us"
+    },
+    {
+     "n": "Amazon Leo",
+     "c": "us"
+    }
+   ],
+   "feeds": [
+    "sol"
+   ],
+   "needs": [
+    "acces",
+    "equip"
+   ],
+   "subs": [
+    {
+     "name": "Constellations en orbite basse",
+     "why": "Des milliers de petits satellites qui se relaient au-dessus de l'utilisateur ; les Chinois et Amazon construisent les leurs pour rattraper Starlink.",
+     "actors": [
+      {
+       "n": "SpaceX (Starlink)",
+       "c": "US"
+      },
+      {
+       "n": "Amazon Leo",
+       "c": "US"
+      },
+      {
+       "n": "Eutelsat OneWeb",
+       "c": "EU"
+      },
+      {
+       "n": "Spacesail (Qianfan)",
+       "c": "CN"
+      },
+      {
+       "n": "China SatNet (Guowang)",
+       "c": "CN"
+      }
+     ],
+     "figs": [
+      {
+       "v": "11 150",
+       "l": "satellites Starlink en orbite",
+       "as_of": "oct. 2026",
+       "src": "KeepTrack",
+       "u": "https://keeptrack.space/top-10/10-satellite-constellations-being-built-right-now"
+      },
+      {
+       "v": "392 / 3 236",
+       "l": "Amazon Leo : satellites en orbite / autorisés par la FCC (échéance de mi-2026 repoussée en juin)",
+       "as_of": "oct. 2026",
+       "src": "KeepTrack",
+       "u": "https://keeptrack.space/top-10/10-satellite-constellations-being-built-right-now"
+      },
+      {
+       "v": "248 · 222",
+       "l": "Qianfan (plus de 15 000 prévus) · Guowang (environ 13 000 prévus)",
+       "as_of": "oct. 2026",
+       "src": "KeepTrack",
+       "u": "https://keeptrack.space/top-10/10-satellite-constellations-being-built-right-now"
+      },
+      {
+       "v": "79 %",
+       "l": "des petits satellites lancés en 2025 sont du haut débit en orbite basse",
+       "as_of": "2025",
+       "src": "BryceTech (Smallsats by the Numbers 2026)",
+       "u": "https://brycetech.com/reports/report-documents/smallsats-2026/"
+      }
+     ]
+    },
+    {
+     "name": "Direct-vers-mobile",
+     "why": "Des satellites qui parlent directement à un téléphone ordinaire, sans antenne dédiée : un marché en démarrage.",
+     "actors": [
+      {
+       "n": "SpaceX (Starlink)",
+       "c": "US"
+      },
+      {
+       "n": "AST SpaceMobile",
+       "c": "US"
+      },
+      {
+       "n": "Globalstar",
+       "c": "US"
+      }
+     ],
+     "figs": []
+    },
+    {
+     "name": "Satellites géostationnaires",
+     "why": "Quelques gros satellites fixes à très haute altitude, pour la diffusion et les liaisons par satellite classiques.",
+     "actors": [
+      {
+       "n": "SES",
+       "c": "EU"
+      },
+      {
+       "n": "Eutelsat",
+       "c": "EU"
+      },
+      {
+       "n": "Viasat",
+       "c": "US"
+      }
+     ],
+     "figs": []
+    }
+   ]
+  },
+  {
+   "id": "obs",
+   "n": 3,
+   "name": "Observation de la Terre",
+   "short": "Imagerie optique, radar et analyse",
+   "layer": null,
+   "why": "Les satellites d'imagerie vendent des images et, de plus en plus, des réponses. La défense achète près des deux tiers des données.",
+   "goulot": "Transformer le flux d'images en information utile : d'où l'IA à bord du satellite et au sol.",
+   "key": "La défense = 65 % du marché des données d'observation ; marché aval commercial de 5,3 Md$ (2024) à 8,4 Md$ (2034, prévu)",
+   "lead": [
+    {
+     "n": "Planet",
+     "c": "us"
+    },
+    {
+     "n": "Airbus",
+     "c": "eu"
+    }
+   ],
+   "feeds": [
+    "sol"
+   ],
+   "needs": [
+    "acces",
+    "equip"
+   ],
+   "subs": [
+    {
+     "name": "Imagerie optique et radar",
+     "why": "Les satellites optiques photographient le jour ; les radars (SAR) voient aussi de nuit et à travers les nuages.",
+     "actors": [
+      {
+       "n": "Planet",
+       "c": "US"
+      },
+      {
+       "n": "Airbus",
+       "c": "EU"
+      },
+      {
+       "n": "ICEYE",
+       "c": "EU"
+      },
+      {
+       "n": "Chang Guang (Jilin-1)",
+       "c": "CN"
+      }
+     ],
+     "figs": [
+      {
+       "v": "65 %",
+       "l": "du marché des données d'observation vient de la défense (32 % des services à valeur ajoutée) ; les États-Unis = 45 % du chiffre d'affaires",
+       "as_of": "2026",
+       "src": "Novaspace (ESA PhiLab)",
+       "u": "https://philab.esa.int/wp-content/uploads/sites/3/2026/06/01_novaspace.pdf"
+      },
+      {
+       "v": "5,3 → 8,4 Md$",
+       "l": "marché aval commercial 2024 → 2034 (prévision)",
+       "as_of": "2026",
+       "src": "Novaspace (ESA PhiLab)",
+       "u": "https://philab.esa.int/wp-content/uploads/sites/3/2026/06/01_novaspace.pdf"
+      }
+     ]
+    },
+    {
+     "name": "Détection radio",
+     "why": "Des satellites qui repèrent et localisent les émissions radio ; un marché surtout militaire.",
+     "actors": [
+      {
+       "n": "HawkEye 360",
+       "c": "US"
+      },
+      {
+       "n": "Unseenlabs",
+       "c": "EU"
+      }
+     ],
+     "figs": []
+    },
+    {
+     "name": "Analyse d'images par IA",
+     "why": "L'IA trie, détecte et compte : au sol, et maintenant à bord du satellite.",
+     "actors": [
+      {
+       "n": "Planet",
+       "c": "US"
+      },
+      {
+       "n": "NVIDIA (Jetson)",
+       "c": "US"
+      }
+     ],
+     "figs": [
+      {
+       "v": "25 mars 2026",
+       "l": "Pelican-4 de Planet détecte des avions à bord (puce NVIDIA Jetson Orin), précision de 80 % sur images brutes",
+       "as_of": "7 avr. 2026",
+       "src": "Planet via Business Wire",
+       "u": "https://www.businesswire.com/news/home/20260407165913/en/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "equip",
+   "n": 4,
+   "name": "Équipementiers",
+   "short": "Constructeurs de satellites et sous-systèmes",
+   "layer": null,
+   "why": "Ils fabriquent les satellites : plateformes, charges utiles, panneaux, propulsion. C'est un marché très cloisonné : l'essentiel de la valeur est réservé à un pays ou à une constellation.",
+   "goulot": "Un marché fermé : 7 % seulement de la valeur de fabrication est ouverte à n'importe quel constructeur.",
+   "key": "Plus de 43 000 satellites à lancer d'ici 2034 ; 70 % de la valeur de fabrication est captive d'un pays",
+   "lead": [
+    {
+     "n": "SpaceX",
+     "c": "us"
+    },
+    {
+     "n": "Airbus",
+     "c": "eu"
+    }
+   ],
+   "feeds": [
+    "connect",
+    "obs",
+    "logis"
+   ],
+   "needs": [],
+   "subs": [
+    {
+     "name": "Constructeurs de satellites",
+     "why": "Quelques constructeurs intégrés (SpaceX, Amazon) font leurs satellites eux-mêmes ; les autres sont des industriels nationaux.",
+     "actors": [
+      {
+       "n": "SpaceX",
+       "c": "US"
+      },
+      {
+       "n": "Airbus Defence and Space",
+       "c": "EU"
+      },
+      {
+       "n": "Thales Alenia Space",
+       "c": "EU"
+      },
+      {
+       "n": "Northrop Grumman",
+       "c": "US"
+      },
+      {
+       "n": "Lockheed Martin",
+       "c": "US"
+      },
+      {
+       "n": "CAST",
+       "c": "CN"
+      }
+     ],
+     "figs": [
+      {
+       "v": "43 000",
+       "l": "satellites à lancer entre 2025 et 2034",
+       "as_of": "2025",
+       "src": "Novaspace via CompositesWorld",
+       "u": "https://www.compositesworld.com/news/novaspace-reports-43000-satellites-to-be-launched-2025-2034"
+      },
+      {
+       "v": "66 % · 11 %",
+       "l": "cinq méga-constellations : part des satellites lancés · part de la valeur du marché",
+       "as_of": "2025–2034",
+       "src": "Novaspace via CompositesWorld",
+       "u": "https://www.compositesworld.com/news/novaspace-reports-43000-satellites-to-be-launched-2025-2034"
+      },
+      {
+       "v": "7 % · 70 %",
+       "l": "de la valeur de fabrication : ouverte à tout constructeur · captive d'un pays",
+       "as_of": "2025–2034",
+       "src": "Novaspace via CompositesWorld",
+       "u": "https://www.compositesworld.com/news/novaspace-reports-43000-satellites-to-be-launched-2025-2034"
+      }
+     ]
+    },
+    {
+     "name": "Énergie et propulsion",
+     "why": "Panneaux solaires, batteries et propulseurs électriques : les organes qui font vivre et manœuvrer un satellite.",
+     "actors": [
+      {
+       "n": "Spectrolab (Boeing)",
+       "c": "US"
+      },
+      {
+       "n": "Rocket Lab (SolAero)",
+       "c": "US"
+      },
+      {
+       "n": "Safran",
+       "c": "EU"
+      }
+     ],
+     "figs": []
+    }
+   ]
+  },
+  {
+   "id": "logis",
+   "n": 5,
+   "name": "Logistique orbitale",
+   "short": "Stations, servicing et Lune",
+   "layer": null,
+   "why": "Une fois en orbite, un satellite ne se répare ni ne se ravitaille. Ces services naissent à peine ; stations privées et atterrisseurs lunaires préparent la suite de l'ISS.",
+   "goulot": "Le calendrier : presque tout glisse vers 2027 (station Haven-1, atterrisseurs lunaires, démonstrations du ravitaillement).",
+   "key": "Premier véhicule de service privé en route vers l'orbite géostationnaire (lancé le 21 juil. 2026) ; trois atterrisseurs lunaires décalés à 2027",
+   "lead": [
+    {
+     "n": "Northrop Grumman",
+     "c": "us"
+    },
+    {
+     "n": "Vast",
+     "c": "us"
+    }
+   ],
+   "feeds": [],
+   "needs": [
+    "acces"
+   ],
+   "subs": [
+    {
+     "name": "Service en orbite",
+     "why": "Prolonger la vie d'un satellite, le ravitailler ou le déplacer : des services qui commencent.",
+     "actors": [
+      {
+       "n": "Northrop Grumman (SpaceLogistics)",
+       "c": "US"
+      },
+      {
+       "n": "Astroscale",
+       "c": "JP"
+      },
+      {
+       "n": "Starfish Space",
+       "c": "US"
+      },
+      {
+       "n": "Orbit Fab",
+       "c": "US"
+      }
+     ],
+     "figs": [
+      {
+       "v": "21 juil. 2026",
+       "l": "lancement du véhicule robotique MRV de Northrop Grumman et de trois capsules de prolongation ; chaque capsule ajoute six ans ou plus",
+       "as_of": "juil. 2026",
+       "src": "Northrop Grumman ; NRL via EurekAlert",
+       "u": "https://www.northropgrumman.com/what-we-do/space/in-orbit-servicing/"
+      },
+      {
+       "v": "25,5 M$ · 37,5 M$",
+       "l": "contrats de l'US Space Force : ravitailleur Astroscale U.S. · remorqueur Starfish, démonstrations visées début 2027",
+       "as_of": "2026",
+       "src": "Aerospace America (AIAA)",
+       "u": "https://aerospaceamerica.aiaa.org/u-s-space-force-now-targeting-early-2027-for-on-orbit-refueling-orbital-transfer-demos/"
+      }
+     ]
+    },
+    {
+     "name": "Stations privées",
+     "why": "Les stations privées veulent prendre la suite de la Station spatiale internationale.",
+     "actors": [
+      {
+       "n": "Vast",
+       "c": "US"
+      },
+      {
+       "n": "Axiom Space",
+       "c": "US"
+      },
+      {
+       "n": "Voyager (Starlab)",
+       "c": "US"
+      },
+      {
+       "n": "Blue Origin",
+       "c": "US"
+      }
+     ],
+     "figs": [
+      {
+       "v": "T1 2027",
+       "l": "au plus tôt : lancement de Haven-1 de Vast (prévu en 2026 à l'origine)",
+       "as_of": "janv. 2026",
+       "src": "Payload",
+       "u": "https://payloadspace.com/vast-delays-haven-1-launch-to-2027/"
+      },
+      {
+       "v": "2028 · 2029",
+       "l": "stations à deux modules d'Axiom et de Starlab",
+       "as_of": "2026",
+       "src": "Payload",
+       "u": "https://payloadspace.com/?p=23090"
+      }
+     ]
+    },
+    {
+     "name": "Atterrisseurs lunaires",
+     "why": "Livrer des charges sur la Lune pour le compte de la NASA et d'entreprises.",
+     "actors": [
+      {
+       "n": "Blue Origin",
+       "c": "US"
+      },
+      {
+       "n": "Intuitive Machines",
+       "c": "US"
+      },
+      {
+       "n": "Firefly Aerospace",
+       "c": "US"
+      },
+      {
+       "n": "ispace",
+       "c": "JP"
+      }
+     ],
+     "figs": [
+      {
+       "v": "début 2027",
+       "l": "Blue Moon Mark 1 (Blue Origin) et Nova-C IM-3 (Intuitive Machines) ; Blue Ghost 2 plus tard en 2027",
+       "as_of": "2026",
+       "src": "Aerospace America (AIAA)",
+       "u": "https://aerospaceamerica.aiaa.org/nasa-expects-one-lunar-launch-this-year-moon-base-manager-says/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sol",
+   "n": 6,
+   "name": "Segment sol",
+   "short": "Stations sol, cloud spatial, données et IA",
+   "layer": null,
+   "why": "Un satellite ne sert à rien tant que ses données ne sont pas reçues, stockées et analysées. Le sol se loue de plus en plus à la minute, via le cloud.",
+   "goulot": "L'accès aux antennes et au traitement : les stations sol deviennent un service loué par les géants du cloud.",
+   "key": "KSAT : plus de 40 sites et plus de 200 antennes, partenaire d'AWS Ground Station",
+   "lead": [
+    {
+     "n": "AWS",
+     "c": "us"
+    },
+    {
+     "n": "KSAT",
+     "c": "eu"
+    }
+   ],
+   "feeds": [],
+   "needs": [
+    "connect",
+    "obs"
+   ],
+   "subs": [
+    {
+     "name": "Stations sol en service",
+     "why": "Des antennes réparties dans le monde qui reçoivent les données et envoient les commandes ; louées à l'usage.",
+     "actors": [
+      {
+       "n": "AWS Ground Station",
+       "c": "US"
+      },
+      {
+       "n": "Microsoft (Azure Orbital)",
+       "c": "US"
+      },
+      {
+       "n": "KSAT",
+       "c": "EU"
+      },
+      {
+       "n": "SSC",
+       "c": "EU"
+      },
+      {
+       "n": "Leaf Space",
+       "c": "EU"
+      }
+     ],
+     "figs": [
+      {
+       "v": "40+ · 200+",
+       "l": "sites · antennes du réseau KSAT, partenaire du programme AWS Ground Station as a Service",
+       "as_of": "juil. 2025",
+       "src": "AWS Public Sector Blog",
+       "u": "https://aws.amazon.com/blogs/publicsector/aws-expands-ground-station-as-a-service-partner-program-with-ksat"
+      }
+     ]
+    },
+    {
+     "name": "Cloud spatial et IA",
+     "why": "Traiter les données au plus près, voire en orbite : un champ qui s'ouvre.",
+     "actors": [
+      {
+       "n": "SpaceX",
+       "c": "US"
+      },
+      {
+       "n": "Starcloud",
+       "c": "US"
+      },
+      {
+       "n": "Planet",
+       "c": "US"
+      }
+     ],
+     "figs": [
+      {
+       "v": "1 million",
+       "l": "de satellites-datacenters autorisés à SpaceX par la FCC",
+       "as_of": "25 nov. 2026",
+       "src": "Satellite Today",
+       "u": "https://satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "parts": {
+  "boost": {
+   "n": "Booster réutilisable",
+   "c": "premier étage, revient au sol",
+   "b": "acces",
+   "s": 0,
+   "r": "Le premier étage de la fusée : il pousse le lanceur hors des couches basses de l'atmosphère, puis revient se poser pour être réutilisé."
+  },
+  "eng": {
+   "n": "Moteurs-fusée",
+   "c": "poussée du booster",
+   "b": "acces",
+   "s": 0,
+   "r": "Les moteurs qui donnent la poussée. Chaque réutilisation du booster demande de les contrôler et de les remettre en état."
+  },
+  "up": {
+   "n": "Étage supérieur",
+   "c": "met la charge sur orbite",
+   "b": "acces",
+   "s": 0,
+   "r": "Le deuxième étage : il se sépare du booster et porte les satellites jusqu'à leur orbite. Sur la plupart des lanceurs, il n'est pas récupéré."
+  },
+  "fair": {
+   "n": "Coiffe et charge utile",
+   "c": "protège les satellites",
+   "b": "acces",
+   "s": 0,
+   "r": "La coiffe protège les satellites pendant la montée puis s'ouvre pour les libérer. Elle contient les satellites que le client a payés pour lancer."
+  },
+  "pad": {
+   "n": "Pas de tir et tour",
+   "c": "site de lancement",
+   "b": "acces",
+   "s": 0,
+   "r": "La dalle et la tour qui portent la fusée avant le décollage : ravitaillement en carburant, bras de maintien, évacuation des flammes."
+  },
+  "land": {
+   "n": "Zone d'atterrissage",
+   "c": "récupération du booster",
+   "b": "acces",
+   "s": 0,
+   "r": "La surface où le booster revient se poser, à terre ou sur une barge en mer, pour être remis en état et relancé."
+  },
+  "small": {
+   "n": "Petit lanceur",
+   "c": "pour les petites charges",
+   "b": "acces",
+   "s": 0,
+   "r": "Une fusée plus petite, pour un ou quelques petits satellites. Elle offre une orbite sur mesure, mais ne lance qu'une faible part des satellites."
+  },
+  "sat1": {
+   "n": "Satellite de constellation",
+   "c": "relais en orbite basse",
+   "b": "connect",
+   "s": 0,
+   "r": "Un petit satellite de quelques centaines de kilos, parmi des milliers : il relaie le trafic entre l'utilisateur et le réseau au sol."
+  },
+  "isl": {
+   "n": "Liaisons laser",
+   "c": "entre satellites",
+   "b": "connect",
+   "s": 0,
+   "r": "Des faisceaux laser relient les satellites entre eux : le trafic traverse l'espace sans repasser par le sol."
+  },
+  "gw": {
+   "n": "Station passerelle",
+   "c": "relie le satellite à Internet",
+   "b": "connect",
+   "s": 0,
+   "r": "Une antenne au sol qui relie la constellation à l'Internet terrestre."
+  },
+  "ut": {
+   "n": "Terminal utilisateur",
+   "c": "antenne chez le client",
+   "b": "connect",
+   "s": 0,
+   "r": "L'antenne et le boîtier installés chez l'utilisateur, orientés vers le satellite qui passe."
+  },
+  "d2d": {
+   "n": "Satellite direct-vers-mobile",
+   "c": "relie un téléphone ordinaire",
+   "b": "connect",
+   "s": 0,
+   "r": "Un satellite à grande antenne plane, qui parle directement aux téléphones sans terminal dédié. Un marché qui démarre."
+  },
+  "geo": {
+   "n": "Satellite géostationnaire",
+   "c": "couverture fixe, haute altitude",
+   "b": "connect",
+   "s": 0,
+   "r": "Un gros satellite fixe au-dessus d'un point de l'équateur, très haut : il couvre une grande zone avec un seul engin."
+  },
+  "eo": {
+   "n": "Satellite optique",
+   "c": "images haute résolution",
+   "b": "obs",
+   "s": 0,
+   "r": "Un satellite équipé d'un télescope qui photographie la Terre de jour ; il survole la même zone à intervalles réguliers."
+  },
+  "sar": {
+   "n": "Satellite radar (SAR)",
+   "c": "voit de nuit et à travers les nuages",
+   "b": "obs",
+   "s": 0,
+   "r": "Un satellite à antenne radar : il émet ses propres ondes, donc il voit aussi de nuit et à travers les nuages."
+  },
+  "rf": {
+   "n": "Satellite de détection radio",
+   "c": "repère les émissions",
+   "b": "obs",
+   "s": 0,
+   "r": "Un satellite qui écoute et localise les émissions radio (navires, radars, brouilleurs). Un usage surtout de défense et de sécurité."
+  },
+  "ai": {
+   "n": "Analyse d'images par IA",
+   "c": "de l'image à l'information",
+   "b": "obs",
+   "s": 0,
+   "r": "La chaîne qui reçoit les images et en tire une information : détecter, compter, comparer dans le temps. De plus en plus à bord du satellite."
+  },
+  "plat": {
+   "n": "Plateforme (bus)",
+   "c": "structure et ordinateur de bord",
+   "b": "equip",
+   "s": 0,
+   "r": "Le châssis du satellite : structure, ordinateur de bord, contrôle d'attitude et liaisons. Elle porte la charge utile."
+  },
+  "pay": {
+   "n": "Charge utile",
+   "c": "instrument ou antenne",
+   "b": "equip",
+   "s": 0,
+   "r": "Ce pour quoi le satellite existe : un télescope, un radar, une antenne de télécommunication."
+  },
+  "sol": {
+   "n": "Panneaux et batteries",
+   "c": "l'énergie du satellite",
+   "b": "equip",
+   "s": 0,
+   "r": "Les ailes solaires produisent le courant, les batteries le stockent pour les passages dans l'ombre de la Terre."
+  },
+  "prop": {
+   "n": "Propulsion électrique",
+   "c": "manœuvres et maintien d'orbite",
+   "b": "equip",
+   "s": 0,
+   "r": "De petits propulseurs à très faible poussée mais très économes : ils placent le satellite sur sa bonne orbite et l'y maintiennent."
+  },
+  "ci": {
+   "n": "Salle d'intégration",
+   "c": "assemblage et essais",
+   "b": "equip",
+   "s": 0,
+   "r": "La salle propre où l'on assemble le satellite puis où l'on teste sa résistance aux vibrations, au vide et aux températures extrêmes."
+  },
+  "stn": {
+   "n": "Station privée",
+   "c": "module habitable en orbite",
+   "b": "logis",
+   "s": 0,
+   "r": "Un module en orbite basse pour accueillir des astronautes et des expériences : la relève prévue de la Station spatiale internationale."
+  },
+  "srv": {
+   "n": "Véhicule de service",
+   "c": "répare et ravitaille",
+   "b": "logis",
+   "s": 0,
+   "r": "Un robot qui s'accroche à un satellite pour l'inspecter, le réparer ou lui poser une capsule de prolongation de vie."
+  },
+  "tug": {
+   "n": "Remorqueur orbital",
+   "c": "déplace un autre satellite",
+   "b": "logis",
+   "s": 0,
+   "r": "Un petit engin qui s'amarre à un satellite pour le déplacer ou le mettre sur une autre orbite."
+  },
+  "dep": {
+   "n": "Dépôt de carburant",
+   "c": "ravitaillement en orbite",
+   "b": "logis",
+   "s": 0,
+   "r": "Un réservoir en orbite d'où un engin de service peut remplir le réservoir d'un satellite client."
+  },
+  "lun": {
+   "n": "Atterrisseur lunaire",
+   "c": "livraisons vers la Lune",
+   "b": "logis",
+   "s": 0,
+   "r": "Un véhicule qui dépose des instruments et des charges sur la Lune ; les premières livraisons privées sont décalées à 2027."
+  },
+  "ant": {
+   "n": "Antenne de station sol",
+   "c": "reçoit et envoie les données",
+   "b": "sol",
+   "s": 0,
+   "r": "Les grandes antennes paraboliques qui suivent le satellite et échangent avec lui quand il passe."
+  },
+  "ctl": {
+   "n": "Centre de contrôle",
+   "c": "pilote la flotte",
+   "b": "sol",
+   "s": 0,
+   "r": "La salle d'où l'on surveille les satellites, planifie leurs manœuvres et leurs prises d'images."
+  },
+  "cld": {
+   "n": "Cloud spatial",
+   "c": "stocke et traite les données",
+   "b": "sol",
+   "s": 0,
+   "r": "Les baies de calcul qui stockent les données reçues du ciel et les traitent. Les stations sol se louent de plus en plus via le cloud."
+  },
+  "fus": {
+   "n": "Données et IA",
+   "c": "fusionne images et alertes",
+   "b": "sol",
+   "s": 0,
+   "r": "Le logiciel qui croise images, radar et radio pour produire une information prête à l'emploi : une alerte, un comptage, un changement."
+  }
+ },
+ "det": {
+  "boost": [
+   [
+    "asm",
+    "Réservoirs",
+    "carburant et comburant ; la plus grande partie de la fusée"
+   ],
+   [
+    "calc",
+    "Jupe de séparation",
+    "relie le booster à l'étage supérieur et s'ouvre à la séparation"
+   ]
+  ],
+  "eng": [
+   [
+    "cool",
+    "Moteurs",
+    "groupés à la base, ils allument la poussée au décollage"
+   ]
+  ],
+  "up": [
+   [
+    "asm",
+    "Réservoirs",
+    "plus petits que ceux du booster"
+   ],
+   [
+    "cool",
+    "Moteur",
+    "optimisé pour fonctionner dans le vide"
+   ]
+  ],
+  "fair": [
+   [
+    "calc",
+    "Coiffe",
+    "deux demi-coques qui s'écartent en altitude"
+   ],
+   [
+    "calc",
+    "Satellites",
+    "fixés sur un support d'éjection"
+   ]
+  ],
+  "pad": [
+   [
+    "bld",
+    "Dalle",
+    "reçoit les flammes et les évacue"
+   ],
+   [
+    "bld",
+    "Tour",
+    "alimente la fusée et la retient jusqu'à l'allumage"
+   ]
+  ],
+  "land": [
+   [
+    "bld",
+    "Surface d'atterrissage",
+    "dalle à terre ou barge en mer"
+   ],
+   [
+    "calc",
+    "Jambes",
+    "se déploient juste avant le contact"
+   ]
+  ],
+  "small": [
+   [
+    "asm",
+    "Corps",
+    "un ou deux étages, sans réutilisation"
+   ],
+   [
+    "calc",
+    "Charge",
+    "quelques satellites seulement"
+   ]
+  ],
+  "sat1": [
+   [
+    "asm",
+    "Corps",
+    "électronique de bord et antenne"
+   ],
+   [
+    "en",
+    "Ailes solaires",
+    "deux ailes déployées"
+   ]
+  ],
+  "isl": [
+   [
+    "op",
+    "Terminal laser",
+    "pointé avec une grande précision vers le voisin"
+   ]
+  ],
+  "gw": [
+   [
+    "op",
+    "Parabole",
+    "suit le satellite pendant son passage"
+   ],
+   [
+    "bld",
+    "Local technique",
+    "relié à la fibre terrestre"
+   ]
+  ],
+  "ut": [
+   [
+    "op",
+    "Antenne",
+    "orientée vers le ciel"
+   ],
+   [
+    "bld",
+    "Boîtier",
+    "routeur et alimentation"
+   ]
+  ],
+  "d2d": [
+   [
+    "calc",
+    "Antenne plane",
+    "grande surface pour capter un téléphone ordinaire"
+   ],
+   [
+    "en",
+    "Ailes solaires",
+    "alimentent l'antenne"
+   ]
+  ],
+  "geo": [
+   [
+    "asm",
+    "Plateforme",
+    "bien plus massive qu'un satellite de constellation"
+   ],
+   [
+    "calc",
+    "Antennes",
+    "couvrent une région entière"
+   ]
+  ],
+  "eo": [
+   [
+    "calc",
+    "Télescope",
+    "dirigé vers le sol"
+   ],
+   [
+    "en",
+    "Ailes solaires",
+    "alimentent la caméra et la transmission"
+   ]
+  ],
+  "sar": [
+   [
+    "calc",
+    "Antenne radar",
+    "grande surface plane qui émet et reçoit"
+   ]
+  ],
+  "rf": [
+   [
+    "calc",
+    "Antennes",
+    "captent les fréquences à écouter"
+   ]
+  ],
+  "ai": [
+   [
+    "use2",
+    "Calcul",
+    "processeurs et accélérateurs d'images"
+   ],
+   [
+    "op",
+    "Liaison",
+    "reçoit les images de la station sol"
+   ]
+  ],
+  "plat": [
+   [
+    "asm",
+    "Structure",
+    "porte tous les sous-systèmes"
+   ],
+   [
+    "calc",
+    "Ordinateur de bord",
+    "commande le satellite"
+   ]
+  ],
+  "pay": [
+   [
+    "calc",
+    "Instrument",
+    "la raison d'être de la mission"
+   ],
+   [
+    "op",
+    "Antenne",
+    "transmet ou reçoit"
+   ]
+  ],
+  "sol": [
+   [
+    "en",
+    "Ailes solaires",
+    "cellules déployées sur des bras"
+   ],
+   [
+    "en",
+    "Batteries",
+    "alimentent le satellite à l'ombre"
+   ]
+  ],
+  "prop": [
+   [
+    "cool",
+    "Réservoir",
+    "gaz rare sous pression (xénon, par exemple)"
+   ],
+   [
+    "cool",
+    "Propulseurs",
+    "poussée très faible mais continue"
+   ]
+  ],
+  "ci": [
+   [
+    "bld",
+    "Salle propre",
+    "air filtré, personnel équipé"
+   ],
+   [
+    "asm",
+    "Portique",
+    "soulève le satellite sans le heurter"
+   ]
+  ],
+  "stn": [
+   [
+    "asm",
+    "Modules",
+    "habités ou de service"
+   ],
+   [
+    "en",
+    "Ailes solaires",
+    "grandes surfaces d'énergie"
+   ]
+  ],
+  "srv": [
+   [
+    "calc",
+    "Bras robotisé",
+    "saisit le satellite client"
+   ],
+   [
+    "cool",
+    "Capsule de prolongation",
+    "ajoute de la poussée au client"
+   ]
+  ],
+  "tug": [
+   [
+    "cool",
+    "Moteur",
+    "pour déplacer l'ensemble"
+   ],
+   [
+    "calc",
+    "Système d'amarrage",
+    "se fixe au client"
+   ]
+  ],
+  "dep": [
+   [
+    "cool",
+    "Réservoir",
+    "carburant stocké en orbite"
+   ]
+  ],
+  "lun": [
+   [
+    "asm",
+    "Corps",
+    "cargaison et électronique"
+   ],
+   [
+    "cool",
+    "Moteur",
+    "freine pour se poser en douceur"
+   ],
+   [
+    "calc",
+    "Jambes",
+    "absorbent l'impact à l'atterrissage"
+   ]
+  ],
+  "ant": [
+   [
+    "op",
+    "Parabole",
+    "suit le satellite"
+   ],
+   [
+    "asm",
+    "Mât",
+    "oriente l'antenne en continu"
+   ]
+  ],
+  "ctl": [
+   [
+    "bld",
+    "Salle de contrôle",
+    "écrans et postes d'opérateurs"
+   ],
+   [
+    "calc",
+    "Murs d'écrans",
+    "affichent l'état de la flotte"
+   ]
+  ],
+  "cld": [
+   [
+    "calc",
+    "Baies",
+    "stockage et calcul"
+   ],
+   [
+    "op",
+    "Fibre",
+    "reliée au réseau"
+   ]
+  ],
+  "fus": [
+   [
+    "use2",
+    "Plateforme",
+    "croise plusieurs sources de données"
+   ],
+   [
+    "use2",
+    "Modèles d'IA",
+    "détection et classement"
+   ]
+  ]
+ },
+ "u": {},
+ "mkt": {},
+ "fm": {
+  "launch": {
+   "name": "Lancement orbital",
+   "pie": {
+    "t": "Lancements orbitaux par opérateur",
+    "m": "Nombre de lancements en 2025",
+    "items": [
+     {
+      "n": "SpaceX",
+      "v": 165
+     },
+     {
+      "n": "CASC (Chine)",
+      "v": 68
+     },
+     {
+      "n": "Rocket Lab",
+      "v": 18
+     },
+     {
+      "n": "Roscosmos",
+      "v": 17
+     },
+     {
+      "n": "Autres (calculé)",
+      "v": 57
+     }
+    ],
+    "as_of": "2025",
+    "src": "BryceTech via Satellite Today",
+    "u": "https://satellitetoday.com/launch/2026/04/10/brycetech-report-shows-spacex-accounted-for-50-of-launches-in-2025/",
+    "note": "325 lancements au total en 2025 ; « Autres » = 325 moins les quatre opérateurs cités (calcul)."
+   },
+   "rev": {
+    "t": "Vols d'un même booster",
+    "u": "Nombre de vols",
+    "same": true,
+    "bars": true,
+    "pts": [
+     {
+      "x": "B1069 · juil. 2026",
+      "v": 32,
+      "l": "32"
+     },
+     {
+      "x": "B1067 · août 2026",
+      "v": 37,
+      "l": "37"
+     },
+     {
+      "x": "Objectif annoncé",
+      "v": 40,
+      "l": "40",
+      "proj": true
+     }
+    ],
+    "url": "https://aiaa.org/2026/08/25/spacex-falcon-9-booster-sets-reuse-record-with-37th-flight/",
+    "src": "AIAA / Spaceflight Now",
+    "as_of": "août 2026",
+    "note": "B1069 a volé 32 fois avant son retrait (21 juil. 2026, Spaceflight Now) ; B1067 a fait son 37e vol le 25 août 2026 (AIAA) ; 40 vols est l'objectif de réutilisation avancé par SpaceX (Spaceflight Now, juin 2026)."
+   }
+  },
+  "constel": {
+   "name": "Constellations et connectivité",
+   "pie": {
+    "t": "Missions des petits satellites lancés",
+    "m": "Part des déploiements 2025",
+    "items": [
+     {
+      "n": "Haut débit orbite basse",
+      "v": 79
+     },
+     {
+      "n": "Autres missions (calculé)",
+      "v": 21
+     }
+    ],
+    "as_of": "2025",
+    "src": "BryceTech (Smallsats by the Numbers 2026)",
+    "u": "https://brycetech.com/reports/report-documents/smallsats-2026/",
+    "note": "4 466 petits satellites lancés en 2025 ; le haut débit en orbite basse (Starlink, OneWeb, Amazon Leo, Qianfan, Guowang) en représente 79 %."
+   },
+   "rev": {
+    "t": "Satellites en orbite",
+    "u": "Nombre de satellites, oct. 2026",
+    "same": true,
+    "bars": true,
+    "pts": [
+     {
+      "x": "Starlink",
+      "v": 11150,
+      "l": "11 150"
+     },
+     {
+      "x": "OneWeb*",
+      "v": 654,
+      "l": "654"
+     },
+     {
+      "x": "Amazon Leo",
+      "v": 392,
+      "l": "392"
+     },
+     {
+      "x": "Qianfan",
+      "v": 248,
+      "l": "248"
+     },
+     {
+      "x": "Guowang",
+      "v": 222,
+      "l": "222"
+     }
+    ],
+    "url": "https://keeptrack.space/top-10/10-satellite-constellations-being-built-right-now",
+    "src": "KeepTrack",
+    "as_of": "oct. 2026",
+    "note": "Catalogue KeepTrack, octobre 2026. *OneWeb : 654 satellites de première génération (KeepTrack, juillet 2026)."
+   }
+  },
+  "eo": {
+   "name": "Observation de la Terre",
+   "pie": {
+    "t": "Qui achète les données d'observation",
+    "m": "Part du marché des données",
+    "items": [
+     {
+      "n": "Défense",
+      "v": 65
+     },
+     {
+      "n": "Civil et commercial (calculé)",
+      "v": 35
+     }
+    ],
+    "as_of": "2026",
+    "src": "Novaspace (ESA PhiLab)",
+    "u": "https://philab.esa.int/wp-content/uploads/sites/3/2026/06/01_novaspace.pdf",
+    "note": "La défense représente 65 % du marché des données et 32 % de celui des services à valeur ajoutée (Novaspace). « Civil et commercial » = le reste (calcul)."
+   },
+   "rev": {
+    "t": "Marché aval commercial",
+    "u": "Md$",
+    "same": true,
+    "bars": true,
+    "pts": [
+     {
+      "x": "2024",
+      "v": 5.3,
+      "l": "5,3"
+     },
+     {
+      "x": "2034 (prévu)",
+      "v": 8.4,
+      "l": "8,4",
+      "proj": true
+     }
+    ],
+    "url": "https://philab.esa.int/wp-content/uploads/sites/3/2026/06/01_novaspace.pdf",
+    "src": "Novaspace (ESA PhiLab)",
+    "as_of": "2026",
+    "note": "Les tailles de marché publiées divergent selon la définition retenue (images seules, services, marché aval) : seul le chiffre Novaspace, avec sa définition, est repris ici."
+   }
+  },
+  "manuf": {
+   "name": "Fabrication de satellites",
+   "pie": {
+    "t": "Qui peut vendre aux constructeurs",
+    "m": "Part de la valeur de fabrication 2025–2034",
+    "items": [
+     {
+      "n": "Captif d'un pays",
+      "v": 70
+     },
+     {
+      "n": "Ouvert à tous",
+      "v": 7
+     },
+     {
+      "n": "Le reste : intégration verticale (calculé)",
+      "v": 23
+     }
+    ],
+    "as_of": "2025",
+    "src": "Novaspace via CompositesWorld",
+    "u": "https://www.compositesworld.com/news/novaspace-reports-43000-satellites-to-be-launched-2025-2034",
+    "note": "Novaspace : 70 % est « captif national » et 7 % « ouvert à tout constructeur » ; le texte attribue le reste à l'intégration verticale des constellations (23 %, calculé ici)."
+   },
+   "rev": {
+    "t": "Cinq méga-constellations",
+    "u": "% du total 2025–2034",
+    "same": true,
+    "bars": true,
+    "pts": [
+     {
+      "x": "Satellites lancés",
+      "v": 66,
+      "l": "66 %"
+     },
+     {
+      "x": "Valeur du marché",
+      "v": 11,
+      "l": "11 %"
+     }
+    ],
+    "url": "https://www.compositesworld.com/news/novaspace-reports-43000-satellites-to-be-launched-2025-2034",
+    "src": "Novaspace via CompositesWorld",
+    "as_of": "2025",
+    "note": "Les cinq méga-constellations représentent 66 % des satellites lancés entre 2025 et 2034, mais seulement 11 % de la valeur du marché."
+   }
+  },
+  "logis": {
+   "name": "Logistique orbitale",
+   "rev": {
+    "t": "Contrats de l'US Space Force",
+    "u": "M$",
+    "same": true,
+    "bars": true,
+    "pts": [
+     {
+      "x": "Astroscale U.S. · ravitailleur",
+      "v": 25.5,
+      "l": "25,5"
+     },
+     {
+      "x": "Starfish · remorqueur",
+      "v": 37.5,
+      "l": "37,5"
+     }
+    ],
+    "url": "https://aerospaceamerica.aiaa.org/u-s-space-force-now-targeting-early-2027-for-on-orbit-refueling-orbital-transfer-demos/",
+    "src": "Aerospace America (AIAA)",
+    "as_of": "2026",
+    "note": "Deux démonstrations visées début 2027 sur la mission USSF-23 (lancement sur Vulcan, date encore incertaine)."
+   }
+  },
+  "sol": {
+   "name": "Segment sol"
+  }
+ },
+ "fmap": {
+  "boost": "launch",
+  "eng": "launch",
+  "up": "launch",
+  "fair": "launch",
+  "pad": "launch",
+  "land": "launch",
+  "small": "launch",
+  "sat1": "constel",
+  "isl": "constel",
+  "gw": "constel",
+  "ut": "constel",
+  "d2d": "constel",
+  "geo": "constel",
+  "eo": "eo",
+  "sar": "eo",
+  "rf": "eo",
+  "ai": "eo",
+  "plat": "manuf",
+  "pay": "manuf",
+  "sol": "manuf",
+  "prop": "manuf",
+  "ci": "manuf",
+  "stn": "logis",
+  "srv": "logis",
+  "tug": "logis",
+  "dep": "logis",
+  "lun": "logis",
+  "ant": "sol",
+  "ctl": "sol",
+  "cld": "sol",
+  "fus": "sol"
+ },
+ "fmvia": {},
+ "bmk": {
+  "acces": "boost",
+  "connect": "sat1",
+  "obs": "eo",
+  "equip": "plat",
+  "logis": "stn",
+  "sol": "ctl"
+ },
+ "rule": "",
+ "dep": {
+  "boost": {
+   "n": [
+    [
+     "eng",
+     "pousse"
+    ],
+    [
+     "pad",
+     "décolle depuis"
+    ]
+   ],
+   "f": [
+    [
+     "up",
+     "porte jusqu'à la séparation"
+    ],
+    [
+     "land",
+     "revient se poser sur"
+    ]
+   ]
+  },
+  "eng": {
+   "n": [],
+   "f": [
+    [
+     "boost",
+     "équipe"
+    ]
+   ]
+  },
+  "up": {
+   "n": [
+    [
+     "boost",
+     "porté par"
+    ]
+   ],
+   "f": [
+    [
+     "fair",
+     "met sur orbite"
+    ]
+   ]
+  },
+  "fair": {
+   "n": [
+    [
+     "up",
+     "portée par"
+    ]
+   ],
+   "f": [
+    [
+     "sat1",
+     "libère"
+    ],
+    [
+     "eo",
+     "libère"
+    ],
+    [
+     "stn",
+     "livre"
+    ]
+   ]
+  },
+  "pad": {
+   "n": [],
+   "f": [
+    [
+     "boost",
+     "porte avant le décollage"
+    ]
+   ]
+  },
+  "land": {
+   "n": [
+    [
+     "boost",
+     "reçoit"
+    ]
+   ],
+   "f": []
+  },
+  "small": {
+   "n": [],
+   "f": [
+    [
+     "eo",
+     "met sur orbite les petits satellites"
+    ]
+   ]
+  },
+  "sat1": {
+   "n": [
+    [
+     "fair",
+     "lancé par"
+    ],
+    [
+     "plat",
+     "construit sur"
+    ],
+    [
+     "sol",
+     "alimenté par"
+    ]
+   ],
+   "f": [
+    [
+     "gw",
+     "relaye vers"
+    ],
+    [
+     "ut",
+     "dessert"
+    ]
+   ]
+  },
+  "isl": {
+   "n": [
+    [
+     "sat1",
+     "porté par"
+    ]
+   ],
+   "f": [
+    [
+     "sat1",
+     "relie"
+    ]
+   ]
+  },
+  "gw": {
+   "n": [
+    [
+     "sat1",
+     "reçoit de"
+    ]
+   ],
+   "f": [
+    [
+     "cld",
+     "envoie vers"
+    ]
+   ]
+  },
+  "ut": {
+   "n": [
+    [
+     "sat1",
+     "reçoit de"
+    ]
+   ],
+   "f": []
+  },
+  "d2d": {
+   "n": [
+    [
+     "fair",
+     "lancé par"
+    ]
+   ],
+   "f": []
+  },
+  "geo": {
+   "n": [
+    [
+     "fair",
+     "lancé par"
+    ],
+    [
+     "srv",
+     "prolongé par"
+    ]
+   ],
+   "f": []
+  },
+  "eo": {
+   "n": [
+    [
+     "fair",
+     "lancé par"
+    ],
+    [
+     "pay",
+     "porte"
+    ]
+   ],
+   "f": [
+    [
+     "ant",
+     "envoie ses images à"
+    ]
+   ]
+  },
+  "sar": {
+   "n": [
+    [
+     "fair",
+     "lancé par"
+    ]
+   ],
+   "f": [
+    [
+     "ant",
+     "envoie ses images à"
+    ]
+   ]
+  },
+  "rf": {
+   "n": [
+    [
+     "fair",
+     "lancé par"
+    ]
+   ],
+   "f": [
+    [
+     "ant",
+     "envoie ses relevés à"
+    ]
+   ]
+  },
+  "ai": {
+   "n": [
+    [
+     "ant",
+     "reçoit de"
+    ],
+    [
+     "cld",
+     "tourne sur"
+    ]
+   ],
+   "f": []
+  },
+  "plat": {
+   "n": [
+    [
+     "sol",
+     "alimenté par"
+    ],
+    [
+     "prop",
+     "manœuvre grâce à"
+    ]
+   ],
+   "f": [
+    [
+     "pay",
+     "porte"
+    ]
+   ]
+  },
+  "pay": {
+   "n": [
+    [
+     "plat",
+     "porté par"
+    ]
+   ],
+   "f": [
+    [
+     "eo",
+     "devient"
+    ],
+    [
+     "sat1",
+     "devient"
+    ]
+   ]
+  },
+  "sol": {
+   "n": [],
+   "f": [
+    [
+     "plat",
+     "alimente"
+    ]
+   ]
+  },
+  "prop": {
+   "n": [],
+   "f": [
+    [
+     "plat",
+     "manœuvre"
+    ]
+   ]
+  },
+  "ci": {
+   "n": [],
+   "f": [
+    [
+     "plat",
+     "assemble"
+    ]
+   ]
+  },
+  "stn": {
+   "n": [
+    [
+     "fair",
+     "livrée par"
+    ]
+   ],
+   "f": []
+  },
+  "srv": {
+   "n": [
+    [
+     "fair",
+     "lancé par"
+    ],
+    [
+     "dep",
+     "ravitaillé par"
+    ]
+   ],
+   "f": [
+    [
+     "geo",
+     "prolonge la vie de"
+    ]
+   ]
+  },
+  "tug": {
+   "n": [
+    [
+     "fair",
+     "lancé par"
+    ]
+   ],
+   "f": []
+  },
+  "dep": {
+   "n": [
+    [
+     "fair",
+     "lancé par"
+    ]
+   ],
+   "f": [
+    [
+     "srv",
+     "ravitaille"
+    ]
+   ]
+  },
+  "lun": {
+   "n": [
+    [
+     "fair",
+     "lancé par"
+    ]
+   ],
+   "f": []
+  },
+  "ant": {
+   "n": [
+    [
+     "sat1",
+     "reçoit de"
+    ],
+    [
+     "eo",
+     "reçoit de"
+    ]
+   ],
+   "f": [
+    [
+     "ctl",
+     "transmet à"
+    ],
+    [
+     "cld",
+     "transmet à"
+    ]
+   ]
+  },
+  "ctl": {
+   "n": [
+    [
+     "ant",
+     "reçoit de"
+    ]
+   ],
+   "f": []
+  },
+  "cld": {
+   "n": [
+    [
+     "ant",
+     "reçoit de"
+    ],
+    [
+     "gw",
+     "reçoit de"
+    ]
+   ],
+   "f": [
+    [
+     "fus",
+     "alimente"
+    ]
+   ]
+  },
+  "fus": {
+   "n": [
+    [
+     "cld",
+     "lit"
+    ]
+   ],
+   "f": []
+  }
+ },
+ "ia": {
+  "boost": {
+   "t": "Le retour du booster est piloté par logiciel, en temps réel. L'IA n'est pas l'élément central ici : c'est la cadence de réutilisation qui compte."
+  },
+  "eng": {
+   "t": "Des capteurs et des modèles de diagnostic aident à décider si un moteur peut revoler ; c'est un usage général de l'analyse de données, pas une nouveauté propre à l'espace."
+  },
+  "up": {
+   "t": "Peu de rôle direct : l'étage est piloté par logiciel de vol. L'IA sert surtout en amont, pour calculer et vérifier les trajectoires."
+  },
+  "fair": {
+   "t": "Peu de rôle direct pour l'IA. Le client qui remplit la coiffe est en revanche de plus en plus un client d'IA : constellations de communication et d'observation."
+  },
+  "pad": {
+   "t": "L'IA aide au suivi des opérations et à la météo de lancement ; c'est un rôle d'appui, sans chiffre public daté."
+  },
+  "land": {
+   "t": "Atterrissage guidé par logiciel. L'IA n'est pas l'élément décisif."
+  },
+  "small": {
+   "t": "Peu de rôle direct pour l'IA."
+  },
+  "sat1": {
+   "t": "L'IA sert à optimiser le routage du trafic et la gestion de la constellation ; description générale, sans chiffre daté."
+  },
+  "isl": {
+   "t": "Les liaisons laser relient les satellites ; le routage entre eux est un problème d'optimisation que l'IA aide à traiter (description générale)."
+  },
+  "gw": {
+   "t": "Peu de rôle direct pour l'IA, hormis la planification des passages."
+  },
+  "ut": {
+   "t": "Peu de rôle direct pour l'IA."
+  },
+  "d2d": {
+   "t": "Peu de rôle direct aujourd'hui ; le défi est radio et réglementaire avant d'être logiciel."
+  },
+  "geo": {
+   "t": "Peu de rôle direct ; la réorientation du trafic en vol gagne à être automatisée (description générale)."
+  },
+  "eo": {
+   "t": "Les satellites de Planet commencent à faire tourner l'IA à bord : le 25 mars 2026, Pelican-4 a détecté des avions sur une image prise quelques instants plus tôt, avec une précision de 80 % sur images brutes.",
+   "k": [
+    "25 mars 2026",
+    "détection d'avions à bord de Pelican-4 (puce NVIDIA Jetson Orin)"
+   ],
+   "src": "Planet via Barchart / Business Wire",
+   "u": "https://www.barchart.com/story/news/1176854/planet-successfully-runs-ai-in-space",
+   "as_of": "7 avr. 2026"
+  },
+  "sar": {
+   "t": "Les images radar sont difficiles à lire à l'œil : l'IA les classe et y repère des changements (description générale)."
+  },
+  "rf": {
+   "t": "L'IA aide à reconnaître les types d'émetteurs dans un flot de signaux (description générale)."
+  },
+  "ai": {
+   "t": "C'est le cœur de l'IA dans l'observation : Planet fait tourner des modèles de détection à bord de ses satellites Pelican, pour réduire le délai entre l'image et l'information.",
+   "k": [
+    "Pelican",
+    "satellites équipés de puces NVIDIA Jetson ; les prochains Owl aussi"
+   ],
+   "src": "Planet (Planet Pulse)",
+   "u": "https://www.planet.com/pulse/how-planetary-intelligence-is-opening-new-geospatial-frontiers",
+   "as_of": "2026"
+  },
+  "plat": {
+   "t": "L'ordinateur de bord pilote le satellite de façon autonome ; l'IA y trouve peu à peu sa place (description générale)."
+  },
+  "pay": {
+   "t": "Le calcul embarqué permet de ne renvoyer que l'information utile, pas toutes les images (description générale ; voir l'exemple Pelican de Planet)."
+  },
+  "sol": {
+   "t": "Peu de rôle direct pour l'IA."
+  },
+  "prop": {
+   "t": "Peu de rôle direct pour l'IA, hormis l'optimisation des manœuvres."
+  },
+  "ci": {
+   "t": "L'IA aide à contrôler la qualité de fabrication et à analyser les résultats d'essais (description générale)."
+  },
+  "stn": {
+   "t": "Peu de rôle direct pour l'IA aujourd'hui."
+  },
+  "srv": {
+   "t": "Un véhicule de service travaille avec une grande autonomie : l'approche et l'accrochage sont assistés par logiciel (description générale)."
+  },
+  "tug": {
+   "t": "L'approche d'un client non coopératif demande beaucoup d'autonomie logicielle (description générale)."
+  },
+  "dep": {
+   "t": "Peu de rôle direct pour l'IA."
+  },
+  "lun": {
+   "t": "L'atterrissage est guidé par logiciel ; l'IA n'est pas l'élément décisif."
+  },
+  "ant": {
+   "t": "L'IA aide à planifier les passages et à partager les antennes entre clients (description générale)."
+  },
+  "ctl": {
+   "t": "L'IA aide à détecter les anomalies de la flotte et à éviter les collisions (description générale)."
+  },
+  "cld": {
+   "t": "Les géants du cloud louent leurs stations sol et traitent les données dans leur cloud ; l'étape suivante est de calculer en orbite : le 25 nov. 2026, la FCC a autorisé SpaceX à lancer jusqu'à 1 million de satellites-datacenters.",
+   "k": [
+    "25 nov. 2026",
+    "autorisation FCC, aucun datacenter orbital n'est encore en service à grande échelle"
+   ],
+   "src": "Satellite Today",
+   "u": "https://satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation",
+   "as_of": "25 nov. 2026"
+  },
+  "fus": {
+   "t": "C'est ici que l'IA fait le plus : croiser images, radar et signaux radio pour produire une alerte ou un comptage prêt à l'emploi. Planet parle de « Planetary Intelligence » ; Planet et Google préparent aussi des essais de calcul d'IA en orbite (Project Suncatcher).",
+   "k": [
+    "Suncatcher",
+    "partenariat Planet–Google pour tester du matériel d'IA en orbite"
+   ],
+   "src": "Planet (Planet Pulse)",
+   "u": "https://www.planet.com/pulse/how-planetary-intelligence-is-opening-new-geospatial-frontiers",
+   "as_of": "2026"
+  }
+ }
+}
