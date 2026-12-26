@@ -27,7 +27,7 @@ function stripAttribution(t){
 var COUNTRIES=[["ALL","Tous"],["US","États-Unis"],["CN","Chine"],["EU","Europe"],["GULF","Golfe"],["JP","Japon"],["KR","Corée du Sud"],["TW","Taïwan"],["IN","Inde"],["OTHER","Autres"]];
 var CLABEL={US:"États-Unis",CN:"Chine",EU:"Europe",GULF:"Golfe",JP:"Japon",KR:"Corée du Sud",TW:"Taïwan",IN:"Inde",OTHER:"Autres",UK:"Royaume-Uni"};
 var CATS={modeles:"LLMs",puces:"Puces",energie:"Énergie",capex:"Finance",politique:"Politique",regul:"Régulation",adoption:"Adoption",recherche:"Recherche"};
-var TABS=["une","actualites","recherche","marche","finance","infrastructure","plateformes","domaines","acteurs","carte","methode"];
+var TABS=["une","actualites","recherche","marche","finance","infrastructure","plateformes","domaines","chaine-espace","acteurs","carte","methode"];
 var S={catg:"ia",xfo:false,xq:"",nq:"",lang:"fr",feed:[],brief:null,sec:null,market:null,layers:null,status:null,country:"ALL",cat:"ALL",top:false,tab:"une",layerSort:"tension",open:{},limit:120,run:null,fo:null,focus:null,figs:null,acteurs:null,voix:null,vc:"ALL",vv:"flux",vfo:null,vq:"",ve:false,vlimit:80,actor:null,aq:"",ab:"ALL",afo:false,arv:false,rech:null,rd:"ALL",rk:"ALL",rtop:false,rfo:null,rlimit:100,vsrc:"decl",xk:"ALL",xnr:false,xlimit:100};
 
 function frameFin(fr){try{var d=fr&&fr.contentDocument;if(d&&d.documentElement)d.documentElement.classList.toggle("fin",!!S.fm)}catch(e){}}
@@ -654,6 +654,43 @@ function chainLang(){
   if(!chainFrame)return;
   try{var w=chainFrame.contentWindow;if(w&&w.ChainFrame)w.ChainFrame.setLang(S.lang)}catch(e){}
 }
+/* Chaîne de valeur de l'Espace : même schéma que l'infrastructure (chain.html), données de data/chain-espace.json */
+var spFrame=null;
+function spSrc(sel){return"chain.html?d=espace&lang="+S.lang+(sel?"&sel="+encodeURIComponent(sel):"")}
+function spHost(sel){
+  var h=$("sp-host");if(!h)return;
+  if(!spFrame){
+    spFrame=document.createElement("iframe");spFrame.id="sp-frame";spFrame.src=spSrc(sel);spFrame.title="Chaîne de valeur de l'Espace : accès à l'orbite, connectivité, observation de la Terre, équipementiers, logistique orbitale, segment sol";spFrame.setAttribute("scrolling","no");spFrame.setAttribute("loading","lazy");spFrame.style.height="900px";spFrame.addEventListener("load",function(){frameFin(spFrame)});
+    h.appendChild(spFrame);
+  }
+}
+function spLevel(id){
+  var f=spFrame;if(!f)return;
+  try{var w=f.contentWindow;if(w&&w.ChainFrame&&w.ChainFrame.level){w.ChainFrame.level(id);return}}catch(e){}
+}
+function spLoad(sel){
+  if(S.chsp){rChaineEspace(sel);return}
+  getJSON("data/chain-espace.json").then(function(d){S.chsp=d;rChaineEspace(sel)}).catch(function(){var el=$("v-chaine-espace");if(el)el.innerHTML='<h2 class="sec">Chaîne de valeur</h2><div class="empty">La chaîne de valeur de l\'Espace n\'a pas pu être chargée. Rechargez la page.</div>'})
+}
+function spSources(b){
+  var seen={},out=[];(b.subs||[]).forEach(function(s){(s.figs||[]).forEach(function(f){if(f.u&&!seen[f.u]){seen[f.u]=1;out.push({t:f.src,u:f.u})}})});return out;
+}
+function rChaineEspace(sel){
+  var el=$("v-chaine-espace"),C=S.chsp;if(!el||!C)return;
+  var en=isEn();
+  if(!$("sp-host")){
+    el.innerHTML='<div class="thead"><span class="eb">'+(en?'AI applications · Space':'Applications de l\'IA · Espace')+'</span><h2>'+(en?'Value chain':'Chaîne de valeur')+'</h2></div>'+
+     '<p class="lede">'+(en?'From launch to the ground segment: where the space sector holds up, and where AI changes things. Each figure is dated and linked to its source; boxes without a figure are general descriptions.':'Du lancement au segment sol : où le secteur spatial coince, et ce que l\'IA y change. Chaque chiffre est daté et renvoie à sa source ; les cases sans chiffre sont des descriptions générales.')+'</p>'+cta("domaines",en?'Space news':'Actualités de l\'Espace')+
+     '<div id="sp-host"></div><section class="lyall"><div class="lyh"><span class="lyk">'+(en?'All stages':'Tous les étages')+'</span><h3 class="lyt">'+(en?'Where it holds up the most.':'Où ça coince.')+'</h3></div><div id="sp-list"></div></section>';
+  }
+  spHost(sel);
+  $("sp-list").innerHTML='<div class="lstack">'+C.blocks.map(function(b){
+    var open=S.open["sp"+b.id]?" open":"";
+    return'<div class="layer'+open+'" id="sp-'+esc(b.id)+'"><button class="lhead" data-toggle="sp'+esc(b.id)+'" aria-label="Ouvrir '+esc(b.name)+'"><span class="lmain"><span class="lname">'+b.n+'. '+esc(b.name)+'</span><span class="lstat">'+esc(b.key)+'</span></span><span class="lgo">'+ARW+'</span></button>'+
+     '<div class="lbody"><div class="leaders">'+b.lead.map(function(x){return'<span class="leader c-'+esc(x.c)+'">'+leaderHtml(x.n)+'</span>'}).join("")+'</div><p>'+esc(b.why)+'</p><p><b>'+(en?'Bottleneck':'Goulot')+'.</b> '+esc(b.goulot)+'</p>'+
+     '<div class="lcap"><button class="pill" data-spgo="'+esc(b.id)+'">'+(en?'See this screen':'Voir l\'écran')+'</button></div><div class="srcs">'+srcLinks(spSources(b))+'</div></div></div>'}).join("")+'</div>';
+}
+function spLang(){if(!spFrame)return;try{var w=spFrame.contentWindow;if(w&&w.ChainFrame)w.ChainFrame.setLang(S.lang)}catch(e){}if(S.chsp)rChaineEspace()}
 var carteFrame=null;
 function carteHost(){
   var h=$("carte-host");if(!h)return;
@@ -668,7 +705,7 @@ function carteLang(){
 }
 window.addEventListener("message",function(e){
   if(e.origin!==location.origin||!e.data)return;
-  if(typeof e.data.chainH==="number"&&chainFrame){var h=Math.max(300,Math.min(4000,e.data.chainH));chainFrame.style.height=h+"px"}
+  if(typeof e.data.chainH==="number"){var h=Math.max(300,Math.min(4000,e.data.chainH));[chainFrame,spFrame].forEach(function(f){if(f&&f.contentWindow===e.source)f.style.height=h+"px"})}
   if(typeof e.data.carteH==="number"&&carteFrame){var k=Math.max(300,Math.min(4000,e.data.carteH));carteFrame.style.height=k+"px"}
 });
 /* Liens entre Infrastructure, Acteurs et Insiders */
@@ -1399,7 +1436,7 @@ function rDomaines(){
   if(ds.length>1)h+='<div class="toolbar frow">'+ds.map(function(x){return'<button class="chip'+(x.id===d.id?' on':'')+'" data-dm="'+esc(x.id)+'">'+esc(tx(x,"label"))+'</button>'}).join("")+'</div>';
   h+='<p class="lede"><b>'+n7+'</b> articles sur 7 jours · <b>'+n30+'</b> articles sur 30 jours'+(items.length?' · dernier article <b>'+esc(ago(items[0].ts))+'</b>':'')+'</p>';
   (d.links||[]).forEach(function(l){h+=cta(l.go,tx(l,"label"))});
-  h+=chainHTML(d);
+  h+='<details class="dfilt"'+(S.dsel&&S.dsel.t?' open':'')+'><summary>'+(isEn()?'Filter by value-chain stage or company':'Filtrer par étage de la chaîne ou par entreprise')+'</summary>'+chainHTML(d)+'</details>';
   if(regs.length)h+=regionsHTML(regs,base,reg);
   if(!items.length)h+='<div class="empty">Aucun article pour l\'instant. Les sources généralistes de ce domaine ne sont retenues que si elles parlent d\'IA ; les entreprises suivies s\'ajoutent après la prochaine collecte.</div>';
   var dayCount={};items.forEach(function(x){var k=dayKey(x.ts);dayCount[k]=(dayCount[k]||0)+1});var day="";
@@ -1458,6 +1495,7 @@ function show(tab){
   if(tab==="marche"){var mk=parts[1]||null;if(mk==="calendrier")mk="perspectives";S.mk=ETAGES.some(function(x){return x[3]===mk})?mk:null;if(S.market)rMarket();if(parts[1]==="calendrier"){var mcl=$("m-cal");if(mcl){mcl.open=true;setTimeout(function(){mcl.scrollIntoView({block:"start"})},0)}}}
   if(tab==="finance"){S.fco=parts[1]||null;if(S.fco==="actualites")S.ff=parts[2]==="haussier"?{bull:1}:parts[2]==="baissier"?{bear:1}:(S.ff||{});if(S.fin)rFinance()}
   if(tab==="domaines"){S.dm=parts[1]||S.dm||null;if(S.dom)rDomaines()}
+  if(tab==="chaine-espace")spLoad(parts[1]);
   if(tab==="acteurs"){S.actor=parts[1]||null;S.vsrc="decl";S.arv=false;if(S.acteurs)rActeurs()}
   if(tab!=="finance")S.fback=location.hash||"#une";
   S.tab=tab;fApply();if(typeof mSet==="function")mSet(false);if(typeof sClose==="function")sClose();
@@ -1475,7 +1513,7 @@ function go(tab){mSet(false);if(location.hash!=="#"+tab)location.hash=tab;else s
 function setLang(l){
   S.lang=l==="en"?"en":"fr";
   try{localStorage.setItem("lang",S.lang)}catch(e){}
-  if(window.I18N)I18N.set(S.lang);chainLang();carteLang();
+  if(window.I18N)I18N.set(S.lang);chainLang();spLang();carteLang();
   [].forEach.call(document.querySelectorAll("[data-lang]"),function(b){b.classList.toggle("on",b.getAttribute("data-lang")===S.lang)});
   if(S.market){freshness();renderAll()}
 }
@@ -1492,7 +1530,7 @@ document.addEventListener("click",function(e){
   var afo=e.target.closest("[data-afo]");if(afo){S.afo=!S.afo;rActeurs();return}
   var ab=e.target.closest("[data-ab]");if(ab){S.ab=ab.getAttribute("data-ab");S.afo=false;rActeurs();return}
   if(e.target.closest("[data-arv]")){S.arv=!S.arv;if(S.tab==="finance")rFinance();else rActeurs();return}
-  var t=e.target.closest("[data-tab],[data-fo],[data-c],[data-cat],[data-top],[data-ls],[data-toggle],[data-go],[data-more],[data-dmore],[data-dm],[data-sect],[data-pmore],[data-dst],[data-dco],[data-dreg],[data-ff],[data-fl]");if(!t)return;if(t.getAttribute("data-tab")==="acteurs"){S.ag="infra";S.ab="ALL"}
+  var t=e.target.closest("[data-tab],[data-fo],[data-c],[data-cat],[data-top],[data-ls],[data-toggle],[data-spgo],[data-go],[data-more],[data-dmore],[data-dm],[data-sect],[data-pmore],[data-dst],[data-dco],[data-dreg],[data-ff],[data-fl]");if(!t)return;if(t.getAttribute("data-tab")==="acteurs"){S.ag="infra";S.ab="ALL"}
   if(t.hasAttribute("data-tab"))return go(t.getAttribute("data-tab"));
   if(t.hasAttribute("data-go")){if(t.getAttribute("data-ag")){S.ag=t.getAttribute("data-ag");S.ab="ALL"}if(t.getAttribute("data-part"))chainSelect(t.getAttribute("data-part"));return go(t.getAttribute("data-go"))}
   if(t.hasAttribute("data-fl")){var flk=t.getAttribute("data-fl");S.fl=S.fl||{};S.fl[flk]=!S.fl[flk];S.limit=120;S.vlimit=80;S.xlimit=100;if(S.tab==="actualites")rFeed();else if(S.tab==="acteurs")rActeurs();else renderAll();return}
@@ -1509,6 +1547,7 @@ document.addEventListener("click",function(e){
   if(t.hasAttribute("data-cat")){S.cat=t.getAttribute("data-cat");S.limit=120;S.fo=null;renderAll();return}
   if(t.hasAttribute("data-top")){S.top=!S.top;S.limit=120;renderAll();return}
   if(t.hasAttribute("data-ls")){S.layerSort=t.getAttribute("data-ls");renderAll();return}
+  if(t.hasAttribute("data-spgo")){var sid=t.getAttribute("data-spgo");spLevel(sid);var sh=$("sp-host");if(sh&&sh.scrollIntoView)sh.scrollIntoView({block:"start",behavior:"smooth"});return}
   if(t.hasAttribute("data-toggle")){var k=t.getAttribute("data-toggle");S.open[k]=!S.open[k];t.parentNode.classList.toggle("open",!!S.open[k])}
 });
 document.addEventListener("click",function(e){

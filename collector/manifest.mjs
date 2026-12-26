@@ -59,6 +59,7 @@ export const FILES = {
   "faits-lus.json": { nature: "calcul", producteur: "lecture.mjs", cadence: "toutes les 3 h", max_age_h: null, sources: ["sec"], interne: true },
   "acteurs.json": { nature: "calcul", producteur: "acteurs.mjs", cadence: "toutes les 3 h", max_age_h: 8, sources: ["sec", "rss_presse", "editorial"] },
   "chain.json": { nature: "editorial", producteur: "à la main (mis à jour par chainauto.mjs)", cadence: "manuelle", max_age_h: null, sources: ["editorial", "sec"] },
+  "chain-espace.json": { nature: "editorial", producteur: "à la main (sources vérifiées, voir chaque chiffre)", cadence: "manuelle", max_age_h: null, sources: ["editorial"] },
   "datacenters.json": { nature: "collecte", producteur: "datacenters.mjs", cadence: "toutes les 3 h", max_age_h: 30, sources: ["epoch", "osm", "editorial"] },
   "dc-extra.json": { nature: "editorial", producteur: "à la main", cadence: "manuelle", max_age_h: null, sources: ["editorial"] },
   "fabs.json": { nature: "editorial", producteur: "à la main", cadence: "manuelle", max_age_h: null, sources: ["editorial"] },
