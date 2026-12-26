@@ -27,7 +27,7 @@ function stripAttribution(t){
 var COUNTRIES=[["ALL","Tous"],["US","États-Unis"],["CN","Chine"],["EU","Europe"],["GULF","Golfe"],["JP","Japon"],["KR","Corée du Sud"],["TW","Taïwan"],["IN","Inde"],["OTHER","Autres"]];
 var CLABEL={US:"États-Unis",CN:"Chine",EU:"Europe",GULF:"Golfe",JP:"Japon",KR:"Corée du Sud",TW:"Taïwan",IN:"Inde",OTHER:"Autres",UK:"Royaume-Uni"};
 var CATS={modeles:"LLMs",puces:"Puces",energie:"Énergie",capex:"Finance",politique:"Politique",regul:"Régulation",adoption:"Adoption",recherche:"Recherche"};
-var TABS=["une","actualites","recherche","marche","finance","infrastructure","acteurs","carte","methode"];
+var TABS=["une","actualites","recherche","marche","finance","infrastructure","domaines","acteurs","carte","methode"];
 var S={xfo:false,xq:"",nq:"",lang:"fr",feed:[],brief:null,sec:null,market:null,layers:null,status:null,country:"ALL",cat:"ALL",top:false,tab:"une",layerSort:"tension",open:{},limit:120,run:null,fo:null,focus:null,figs:null,acteurs:null,voix:null,vc:"ALL",vv:"flux",vfo:null,vq:"",ve:false,vlimit:80,actor:null,aq:"",ab:"ALL",afo:false,arv:false,rech:null,rd:"ALL",rk:"ALL",rtop:false,rfo:null,rlimit:100,vsrc:"decl",xk:"ALL",xnr:false,xlimit:100};
 
 function frameFin(fr){try{var d=fr&&fr.contentDocument;if(d&&d.documentElement)d.documentElement.classList.toggle("fin",!!S.fm)}catch(e){}}
@@ -63,7 +63,7 @@ function srcLinks(a){return (a||[]).map(function(s){return'<a href="'+esc(link(s
 function getJSON(p){return fetch(p+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(p+" "+r.status);return r.json()})}
 
 function loadData(){
-  return Promise.all([getJSON("data/feed.json"),getJSON("data/market.json"),getJSON("data/layers.json"),getJSON("data/status.json"),getJSON("data/brief.json").catch(function(){return null}),getJSON("data/sec.json").catch(function(){return null}),getJSON("data/shares.json").catch(function(){return null}),getJSON("data/series.json").catch(function(){return null}),getJSON("data/focus.json").catch(function(){return null}),getJSON("data/en.json").catch(function(){return {}}),getJSON("data/indicators.json").catch(function(){return null}),getJSON("data/outlook.json").catch(function(){return null}),getJSON("data/chiffres.json").catch(function(){return null}),getJSON("data/acteurs.json").catch(function(){return null}),getJSON("data/voix.json").catch(function(){return null}),getJSON("data/recherche.json").catch(function(){return null}),getJSON("data/chain.json").catch(function(){return null}),getJSON("data/x.json").catch(function(){return null}),getJSON("data/fast-feed.json").catch(function(){return {items:[]}}),getJSON("data/voix-fast.json").catch(function(){return null}),getJSON("data/stories.json").catch(function(){return null}),getJSON("data/resume.json").catch(function(){return null}),getJSON("data/finance.json").catch(function(){return null}),getJSON("data/revue.json").catch(function(){return null})]).then(function(r){
+  return Promise.all([getJSON("data/feed.json"),getJSON("data/market.json"),getJSON("data/layers.json"),getJSON("data/status.json"),getJSON("data/brief.json").catch(function(){return null}),getJSON("data/sec.json").catch(function(){return null}),getJSON("data/shares.json").catch(function(){return null}),getJSON("data/series.json").catch(function(){return null}),getJSON("data/focus.json").catch(function(){return null}),getJSON("data/en.json").catch(function(){return {}}),getJSON("data/indicators.json").catch(function(){return null}),getJSON("data/outlook.json").catch(function(){return null}),getJSON("data/chiffres.json").catch(function(){return null}),getJSON("data/acteurs.json").catch(function(){return null}),getJSON("data/voix.json").catch(function(){return null}),getJSON("data/recherche.json").catch(function(){return null}),getJSON("data/chain.json").catch(function(){return null}),getJSON("data/x.json").catch(function(){return null}),getJSON("data/fast-feed.json").catch(function(){return {items:[]}}),getJSON("data/voix-fast.json").catch(function(){return null}),getJSON("data/stories.json").catch(function(){return null}),getJSON("data/resume.json").catch(function(){return null}),getJSON("data/finance.json").catch(function(){return null}),getJSON("data/revue.json").catch(function(){return null}),getJSON("data/domaines.json").catch(function(){return null})]).then(function(r){
     var merged=new Map();(r[18].items||[]).forEach(function(x){merged.set(x.id||x.url,x)});(r[0].items||[]).forEach(function(x){merged.set(x.id||x.url,x)});S.feed=Array.from(merged.values()).sort(function(a,b){return b.ts.localeCompare(a.ts)});
     S.market=r[1];S.layers=r[2];S.status=r[3];S.brief=r[4];S.sec=r[5];S.shares=r[6];S.series=r[7];S.focus=r[8];S.ind=r[10];S.outlook=r[11];S.figs=r[12];S.acteurs=r[13];
     var voix=r[14]||{people:[]},fastVoix=r[19]||{people:[]},people=new Map((voix.people||[]).map(function(p){return[p.id,p]}));
@@ -75,7 +75,7 @@ function loadData(){
       p.items=Array.from(items.values()).sort(function(a,b){return b.ts.localeCompare(a.ts)}).slice(0,8);
     });
     voix.people=Array.from(people.values());voix.fast_generated_at=fastVoix.generated_at||null;
-    S.voix=voix;S.rech=r[15];S.chain=r[16];S.x=r[17]||null;S.stories=r[20]||null;S.resume=r[21]||null;S.fin=r[22]||null;S.revue=r[23]||null;if(window.I18N)I18N.extra(r[9]);
+    S.voix=voix;S.rech=r[15];S.chain=r[16];S.x=r[17]||null;S.stories=r[20]||null;S.resume=r[21]||null;S.fin=r[22]||null;S.revue=r[23]||null;S.dom=r[24]||null;if(window.I18N)I18N.extra(r[9]);
   });
 }
 function setStatus(kind,txt,title){
@@ -1345,6 +1345,25 @@ function rrowHTML(it){
    '<span class="rsrc">'+esc(it.source)+'</span>'+
    '<a class="rtog" href="'+esc(link(it.url))+'" target="_blank" rel="noopener" aria-label="Lire">'+ARW+'</a></div>';
 }
+function domItems(d){var re=new RegExp(d.pattern,"i"),src={},ids={};(d.sources||[]).forEach(function(n){src[n]=1});(d.ids||[]).forEach(function(i){ids[i]=1});return S.feed.filter(function(x){return ids[x.id]||src[x.source]||re.test([x.orig,x.title_en,x.title].filter(Boolean).join(" "))})}
+function rDomaines(){
+  var el=$("v-domaines");if(!el)return;
+  var ds=(S.dom&&S.dom.domains)||[];
+  if(!ds.length){el.innerHTML='<h2 class="sec">Domaines</h2><div class="empty">Aucun domaine pour l\'instant.</div>';return}
+  var d=ds.filter(function(x){return x.id===S.dm})[0]||ds[0],items=domItems(d),now=Date.now();
+  var n7=items.filter(function(x){return now-Date.parse(x.ts)<=7*864e5}).length,n30=items.filter(function(x){return now-Date.parse(x.ts)<=30*864e5}).length;
+  var h='<div class="thead"><span class="eb">Domaines d\'application de l\'IA</span><h2>'+esc(tx(d,"label"))+'</h2></div><p class="lede">'+esc(tx(d,"intro"))+'</p>';
+  if(ds.length>1)h+='<div class="toolbar frow">'+ds.map(function(x){return'<button class="chip'+(x.id===d.id?' on':'')+'" data-dm="'+esc(x.id)+'">'+esc(tx(x,"label"))+'</button>'}).join("")+'</div>';
+  h+='<p class="lede"><b>'+n7+'</b> articles sur 7 jours · <b>'+n30+'</b> articles sur 30 jours'+(items.length?' · dernier article <b>'+esc(ago(items[0].ts))+'</b>':'')+'</p>';
+  (d.links||[]).forEach(function(l){h+=cta(l.go,tx(l,"label"))});
+  if((d.groups||[]).length)h+='<details class="tile"><summary><b>Entreprises suivies</b> · '+d.groups.reduce(function(a,g){return a+g.cos.length},0)+'</summary>'+d.groups.map(function(g){return'<p class="small"><b>'+esc(g.name)+'</b> : '+esc(g.cos.map(function(c){return c.n}).join(", "))+'</p>'}).join("")+'<p class="small">Seules les actualités sur l\'activité de ces entreprises sont relayées, pas les cours de Bourse.</p></details>';
+  if(!items.length)h+='<div class="empty">Aucun article pour l\'instant. Les sources généralistes de ce domaine ne sont retenues que si elles parlent d\'IA ; les entreprises suivies s\'ajoutent après la prochaine collecte.</div>';
+  var dayCount={};items.forEach(function(x){var k=dayKey(x.ts);dayCount[k]=(dayCount[k]||0)+1});var day="";
+  var rows=groupFeed(items),total=rows.length;rows=rows.slice(0,S.dlimit||60);
+  rows.forEach(function(r){var t=r.g?r.arts[0].ts:r.it.ts,k=dayKey(t);if(k!==day){day=k;h+='<div class="day">'+esc(fmtDay(t))+' <span>'+(dayCount[k]||0)+' articles</span></div>'}h+=r.g?groupHTML(r.g,r.arts,true):rowHTML(r.it,true)});
+  if(total>rows.length)h+='<div style="text-align:center;padding:24px 0"><button class="btn" data-dmore="1">Voir plus d\'articles ('+(total-rows.length)+' restants)</button></div>';
+  el.innerHTML=h;
+}
 function rResearch(){
   var el=$("v-recherche");if(!el)return;el.classList.toggle("essmode",!!S.rtop);
   var R=S.rech,all=(R&&R.items)||[];
@@ -1384,7 +1403,7 @@ function pHome(en){
 }
 function renderAll(){
   if(!S.market)return;fApply();
-  rUne();rFeed();rResearch();rMarket();rFinance();rInfra();rCarte();rActeurs();rMethod();
+  rUne();rFeed();rResearch();rMarket();rFinance();rInfra();rDomaines();rCarte();rActeurs();rMethod();
 }
 function show(tab){
   var parts=String(tab||"").split("/");tab=parts[0];if(tab==="usa-chine")tab="marche";
@@ -1393,6 +1412,7 @@ function show(tab){
   if(S.fm&&tab==="une"){tab="finance";parts=["finance"]}
   if(tab==="marche"){var mk=parts[1]||null;if(mk==="calendrier")mk="perspectives";S.mk=ETAGES.some(function(x){return x[3]===mk})?mk:null;if(S.market)rMarket();if(parts[1]==="calendrier"){var mcl=$("m-cal");if(mcl){mcl.open=true;setTimeout(function(){mcl.scrollIntoView({block:"start"})},0)}}}
   if(tab==="finance"){S.fco=parts[1]||null;if(S.fco==="actualites")S.ff=parts[2]==="haussier"?{bull:1}:parts[2]==="baissier"?{bear:1}:(S.ff||{});if(S.fin)rFinance()}
+  if(tab==="domaines"){S.dm=parts[1]||S.dm||null;if(S.dom)rDomaines()}
   if(tab==="acteurs"){S.actor=parts[1]||null;S.vsrc="decl";S.arv=false;if(S.acteurs)rActeurs()}
   if(tab!=="finance")S.fback=location.hash||"#une";
   S.tab=tab;fApply();if(typeof mSet==="function")mSet(false);if(typeof sClose==="function")sClose();
@@ -1427,12 +1447,14 @@ document.addEventListener("click",function(e){
   var afo=e.target.closest("[data-afo]");if(afo){S.afo=!S.afo;rActeurs();return}
   var ab=e.target.closest("[data-ab]");if(ab){S.ab=ab.getAttribute("data-ab");S.afo=false;rActeurs();return}
   if(e.target.closest("[data-arv]")){S.arv=!S.arv;if(S.tab==="finance")rFinance();else rActeurs();return}
-  var t=e.target.closest("[data-tab],[data-fo],[data-c],[data-cat],[data-top],[data-ls],[data-toggle],[data-go],[data-more],[data-ff],[data-fl]");if(!t)return;if(t.getAttribute("data-tab")==="acteurs"){S.ag="infra";S.ab="ALL"}
+  var t=e.target.closest("[data-tab],[data-fo],[data-c],[data-cat],[data-top],[data-ls],[data-toggle],[data-go],[data-more],[data-dmore],[data-dm],[data-ff],[data-fl]");if(!t)return;if(t.getAttribute("data-tab")==="acteurs"){S.ag="infra";S.ab="ALL"}
   if(t.hasAttribute("data-tab"))return go(t.getAttribute("data-tab"));
   if(t.hasAttribute("data-go")){if(t.getAttribute("data-ag")){S.ag=t.getAttribute("data-ag");S.ab="ALL"}if(t.getAttribute("data-part"))chainSelect(t.getAttribute("data-part"));return go(t.getAttribute("data-go"))}
   if(t.hasAttribute("data-fl")){var flk=t.getAttribute("data-fl");S.fl=S.fl||{};S.fl[flk]=!S.fl[flk];S.limit=120;S.vlimit=80;S.xlimit=100;if(S.tab==="actualites")rFeed();else if(S.tab==="acteurs")rActeurs();else renderAll();return}
   if(t.hasAttribute("data-ff")){var ffk=t.getAttribute("data-ff");S.ff=S.ff||{};S.ff[ffk]=!S.ff[ffk];if(S.tab==="finance")rFinance();else rActeurs();return}
   if(t.hasAttribute("data-more")){S.limit+=120;rFeed();return}
+  if(t.hasAttribute("data-dmore")){S.dlimit=(S.dlimit||60)+60;rDomaines();return}
+  if(t.hasAttribute("data-dm")){S.dm=t.getAttribute("data-dm");S.dlimit=60;rDomaines();return}
   if(t.hasAttribute("data-fo")){var f=t.getAttribute("data-fo");S.fo=S.fo===f?null:f;rFeed();return}
   if(t.hasAttribute("data-c")){S.country=t.getAttribute("data-c");S.limit=120;S.fo=null;renderAll();return}
   if(t.hasAttribute("data-cat")){S.cat=t.getAttribute("data-cat");S.limit=120;S.fo=null;renderAll();return}

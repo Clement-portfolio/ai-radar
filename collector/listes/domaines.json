@@ -1,0 +1,15 @@
+{
+  "_doc": "Domaines d'application de l'IA suivis à côté de l'infrastructure. Un article appartient à un domaine si sa source figure dans « sources » (sources de domaine, déjà filtrées sur l'IA) OU si son texte correspond à « pattern » (regex, insensible à la casse, appliquée aux TITRES, côté serveur ET côté site). Les mots ambigus (space, orbit, moon, mars…) sont volontairement exclus : « weight space » ou « orbital basis » ne parlent pas d'espace.",
+  "domains": [
+    {
+      "id": "space",
+      "label": "Espace",
+      "label_en": "Space",
+      "intro": "L'espace et l'IA : l'actualité des lanceurs, constellations, observation de la Terre et exploration, avec les entreprises suivies (SpaceX, Rocket Lab, Planet Labs…), et l'IA appliquée à ces métiers — dont le calcul embarqué ou en orbite.",
+      "intro_en": "Space and AI: news on launchers, constellations, Earth observation and exploration, covering the tracked companies (SpaceX, Rocket Lab, Planet Labs…), plus AI applied to these trades — including onboard or orbital compute.",
+      "sources": ["SpaceNews", "NASA", "ESA – Space Science", "Ars Technica Espace", "Space.com", "Spaceflight Now", "NASASpaceflight"],
+      "pattern": "\\b(spacex|starship|starlink|starbase|blue origin|rocket lab|arianespace|roscosmos|jaxa|isro|nasa|esa|spacecraft|space (station|agency|force|flight|exploration|industry|economy|tech(nology)?|telescope|based|probe|mission|data ?cent(er|re)s?)|spaceflight|outer space|deep space|in space|satellites?|cubesats?|megaconstellations?|earth observation|low earth orbit|geostationary|in orbit|orbital (data ?cent(er|re)s?|compute|computing|launch(es)?|debris|infrastructure|assembly)|launch vehicles?|rocket (launch(es)?|engines?|boosters?|lab|reuse|startups?)|astronauts?|exoplanets?|lunar (lander|mission|base|surface|orbit)|cislunar|mars (mission|rover|sample|landing|colon\\w+)|on mars)\\b",
+      "links": [{ "label": "Calcul en orbite (infrastructure)", "label_en": "Orbital compute (infrastructure)", "go": "infrastructure/orbite" }]
+    }
+  ]
+}
