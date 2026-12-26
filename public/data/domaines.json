@@ -19,12 +19,25 @@
    "pattern": "(?:\\b(spacex|starship|starlink|starbase|blue origin|rocket lab|arianespace|roscosmos|jaxa|isro|nasa|esa|spacecraft|space (station|agency|force|flight|exploration|industry|economy|tech(nology)?|telescope|based|probe|mission|data ?cent(er|re)s?)|spaceflight|outer space|deep space|in space|satellites?|cubesats?|megaconstellations?|earth observation|low earth orbit|geostationary|in orbit|orbital (data ?cent(er|re)s?|compute|computing|launch(es)?|debris|infrastructure|assembly)|launch vehicles?|rocket (launch(es)?|engines?|boosters?|lab|reuse|startups?)|astronauts?|exoplanets?|lunar (lander|mission|base|surface|orbit)|cislunar|mars (mission|rover|sample|landing|colon\\w+)|on mars)\\b)|\\b(?:SpaceX|Starship|Falcon\\s+9|Falcon\\s+Heavy|Blue\\s+Origin|New\\s+Glenn|United\\s+Launch\\s+Alliance|Vulcan\\s+Centaur|ArianeGroup|Ariane\\s+6|CASC|China\\s+Aerospace\\s+Science\\s+and\\s+Technology\\s+Corporation|Long\\s+March|Rocket\\s+Lab|Firefly\\s+Aerospace|LandSpace|Zhuque|Galactic\\s+Energy|Space\\s+Pioneer|Tianlong-3|Starlink|Amazon\\s+Leo|Project\\s+Kuiper|Amazon\\s+Kuiper|AST\\s+SpaceMobile|Eutelsat\\s+Group|Eutelsat|OneWeb|Viasat|Telesat|Telesat\\s+Lightspeed|Globalstar|China\\s+SatNet|Guowang|China\\s+Satellite\\s+Network\\s+Group|Shanghai\\s+Spacecom|Spacesail|Qianfan|Thousand\\s+Sails|Planet\\s+Labs|Vantor|Maxar\\s+Intelligence|Maxar|Tensorglobe|BlackSky\\s+Technology|BlackSky|Satellogic|ICEYE|Capella\\s+Space|HawkEye\\s+360|Unseenlabs|Spire\\s+Global|Airbus\\s+Defence\\s+and\\s+Space|Airbus\\s+Defense\\s+and\\s+Space|Thales\\s+Alenia\\s+Space|OHB\\s+System|MDA\\s+Space|Redwire|Loft\\s+Orbital|Intuitive\\s+Machines|Axiom\\s+Space|The\\s+Exploration\\s+Company|Impulse\\s+Space|Astroscale|ClearSpace|D-Orbit|Orbit\\s+Fab|Starfish\\s+Space)\\b",
    "ids": [
     "df833aba3044",
+    "68b8c03cc874",
+    "15f03048f4d5",
+    "87267099e590",
     "f55adfb2ee47",
     "957542c3ffc3",
     "0ca7682d34ab",
+    "4a9c442478c2",
+    "79f50e0dcc66",
+    "b94324552331",
     "87ce320f905d",
+    "7971dd16a8e0",
+    "c824a3b96435",
     "ca29f0f3743a",
+    "6e27c640da5e",
+    "205b1fc898a1",
+    "82f067c86d64",
     "13a8741c4f58",
+    "3c90b535325d",
+    "b81a1ea0b487",
     "106ee950e6d4",
     "694940ba46cb",
     "22b2486f4568",
@@ -32,11 +45,13 @@
     "8c30d37c4c02",
     "ec2ab930c98c",
     "16c72d975646",
+    "f3fe2458d024",
     "208e4c2405c8",
     "d17873b7fc13",
     "1279722fa7de",
     "ab1860e128d6",
     "f6e7ac0607b4",
+    "bb7605798ba8",
     "fb57d9b20ea3"
    ],
    "groups": [
@@ -376,41 +391,41 @@
      "id": "eu",
      "label": "Europe",
      "label_en": "Europe",
-     "pattern": "\\b(?:europe\\w*|esa|arianespace|arianegroup|ariane|vega-c|eu space act|eutelsat|oneweb|airbus|thales alenia|ohb|isar aerospace|rfa|pld space|orbex|skyrora|maiaspace|exploration company|cnes|dlr|uk space agency|germany|german|france|french|italy|italian|spain|spanish|britain|british|uk|iris2|galileo|copernicus|sentinel|luxembourg|poland|sweden|norway|esrange|kourou|d-orbit|iceye)\\b",
-     "d7": 0,
-     "total": 0
+     "pattern": "\\b(?:europe\\w*|esa|arianespace|arianegroup|ariane|vega-c|eu space act|eutelsat|oneweb|airbus|thales alenia|ohb|isar aerospace|rfa|pld space|orbex|skyrora|maiaspace|exploration company|cnes|dlr|uk space agency|germany|german|france|french|italy|italian|spain|spanish|britain|british|uk|iris2|galileo|copernicus|sentinel|luxembourg|poland|sweden|norway|esrange|kourou|d-orbit|iceye|denmark|danish|czech|estonia|finland|belgium|belgian|netherlands|dutch|swiss|switzerland|portugal|telespazio|terma)\\b",
+     "d7": 1,
+     "total": 1
     },
     {
      "id": "cn",
      "label": "Chine",
      "label_en": "China",
-     "pattern": "\\b(?:china|chinese|casc|casic|cnsa|long march|tiangong|shenzhou|chang'e|tianwen|beidou|guowang|qianfan|spacesail|china satnet|landspace|galactic energy|space pioneer|wenchang|jiuquan|taikonauts?)\\b",
-     "d7": 3,
-     "total": 3
+     "pattern": "\\b(?:china|chinese|casc|casic|cnsa|long march|tiangong|shenzhou|chang'e|tianwen|beidou|guowang|qianfan|spacesail|china satnet|landspace|galactic energy|space pioneer|wenchang|jiuquan|kuaizhou|hong kong|taikonauts?)\\b",
+     "d7": 9,
+     "total": 9
     },
     {
      "id": "in",
      "label": "Inde",
      "label_en": "India",
      "pattern": "\\b(?:india|indian|isro|in-space|skyroot|agnikul|pixxel|dhruva|gaganyaan|chandrayaan|aditya-l1|nsil|bengaluru|sriharikota|navic)\\b",
-     "d7": 0,
-     "total": 0
+     "d7": 2,
+     "total": 2
     },
     {
      "id": "row",
      "label": "Japon, Corée, Golfe, autres",
      "label_en": "Japan, Korea, Gulf, others",
      "pattern": "\\b(?:japan\\w*|jaxa|ispace|axelspace|interstellar technologies|korea\\w*|kari|nuri|innospace|hanwha aerospace|uae|emirates|emirati|mbrsc|saudi|gulf|qatar|australia\\w*|canad\\w+|brazil\\w*|africa\\w*|russia\\w*|roscosmos|israel\\w*|türkiye|turkey|turkish|taiwan\\w*|pakistan\\w*|indonesia\\w*|new zealand|kazakhstan|baikonur)\\b",
-     "d7": 1,
-     "total": 1
+     "d7": 3,
+     "total": 3
     },
     {
      "id": "us",
      "label": "États-Unis",
      "label_en": "United States",
      "pattern": "\\b(?:nasa|space force|faa|pentagon|golden dome|u\\.s\\b|united states|american|spacex|starship|starlink|blue origin|ula|united launch alliance|rocket lab|firefly|axiom|intuitive machines|ast spacemobile|amazon leo|kuiper|artemis|vandenberg|cape canaveral|congress)\\b",
-     "d7": 23,
-     "total": 23
+     "d7": 24,
+     "total": 24
     }
    ],
    "chain": {
@@ -432,6 +447,7 @@
           "ids": [
            "f55adfb2ee47",
            "957542c3ffc3",
+           "4a9c442478c2",
            "87ce320f905d",
            "ca29f0f3743a",
            "13a8741c4f58",
@@ -452,8 +468,8 @@
            "6cca4df00706",
            "f6e7ac0607b4"
           ],
-          "d7": 21,
-          "total": 21
+          "d7": 22,
+          "total": 22
          },
          {
           "n": "Blue Origin",
@@ -467,9 +483,11 @@
          {
           "n": "ArianeGroup",
           "co": "ArianeGroup",
-          "ids": [],
-          "d7": 0,
-          "total": 0
+          "ids": [
+           "f3fe2458d024"
+          ],
+          "d7": 1,
+          "total": 1
          },
          {
           "n": "ULA",
@@ -539,6 +557,7 @@
       "ids": [
        "f55adfb2ee47",
        "957542c3ffc3",
+       "4a9c442478c2",
        "87ce320f905d",
        "ca29f0f3743a",
        "13a8741c4f58",
@@ -558,10 +577,11 @@
        "1405cbf45bae",
        "6cca4df00706",
        "f6e7ac0607b4",
-       "208e4c2405c8"
+       "208e4c2405c8",
+       "f3fe2458d024"
       ],
-      "d7": 22,
-      "total": 22
+      "d7": 24,
+      "total": 24
      },
      {
       "id": "connect",
@@ -1070,12 +1090,12 @@
     ]
    },
    "counts": {
-    "d7": 29,
-    "d30": 29,
-    "total": 29
+    "d7": 46,
+    "d30": 46,
+    "total": 46
    },
    "last_ts": "2026-12-26T13:12:49.000Z"
   }
  ],
- "generated_at": "2026-12-26T19:26:58.389Z"
+ "generated_at": "2026-12-26T20:03:42.710Z"
 }
