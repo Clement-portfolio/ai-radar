@@ -18,6 +18,7 @@
     <button class="hbtn" id="fbtn" type="button" aria-pressed="false" title="Finance"><i class="fsign" aria-hidden="true">$</i><span>Finance</span></button>
   </div>
 </div>
+<nav class="cats" id="cats" aria-label="Catégories"></nav>
 <div id="mnu" class="mnu" hidden><div class="wrap mgrid">
   <nav class="nav" aria-label="Rubriques">
     <button class="tab" data-tab="actualites">Actualités</button>
@@ -25,6 +26,7 @@
     <button class="tab" data-tab="acteurs/voix">Insiders</button>
     <button class="tab" data-tab="marche">Marché</button>
     <button class="tab" data-tab="infrastructure">Infrastructure</button>
+    <button class="tab" data-tab="plateformes">Plateformes</button>
     <button class="tab" data-tab="domaines">Domaines</button>
     <button class="tab" data-tab="acteurs">Acteurs</button>
     <button class="tab" data-tab="carte">Carte</button>
@@ -39,6 +41,7 @@
   <section class="view" id="v-marche"></section>
   <section class="view" id="v-finance"></section>
   <section class="view" id="v-infrastructure"></section>
+  <section class="view" id="v-plateformes"></section>
   <section class="view" id="v-domaines"></section>
   <section class="view" id="v-carte"></section>
   <section class="view" id="v-acteurs"></section>
@@ -47,6 +50,7 @@
 <footer><div class="wrap"><span>Données collectées automatiquement, classées par IA, à vérifier à la source.</span><span>Ne constitue pas un conseil en investissement.</span></div></footer>
 <div id="sov" hidden><div class="sbk" data-sclose="1"></div><div class="spn" role="dialog" aria-label="Rechercher"><div class="wrap"><div class="sbar"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sq" type="search" placeholder="Rechercher une actu, un acteur, un composant" aria-label="Rechercher" autocomplete="off"><button type="button" class="sx" data-sclose="1" aria-label="Fermer la recherche"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="sres"></div></div></div></div>
 <div id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></div><div id="toast" role="status"></div>
+<script src="categories.js"></script>
 <script src="i18n.js"></script>
 <script src="app.js"></script>
 </body>

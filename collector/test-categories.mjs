@@ -1,0 +1,36 @@
+// Vérifie la cohérence des catégories du site (public/categories.js) avec le code du front, l'HTML et les couches du collecteur.
+import fs from "node:fs";
+import assert from "node:assert/strict";
+import vm from "node:vm";
+const root = new URL("../", import.meta.url);
+const rd = (f) => fs.readFileSync(new URL(f, root), "utf8");
+const app = rd("public/app.js"), html = rd("public/index.html"), col = rd("collector/collect.mjs");
+const CATS = JSON.parse(vm.runInNewContext(rd("public/categories.js") + ";JSON.stringify(CATEGORIES)"));
+const TABS = JSON.parse(app.match(/var TABS=(\[[^\]]*\])/)[1]);
+const LAYERS = JSON.parse(col.match(/const LAYERS = (\[[^\]]*\])/)[1]);
+const navTabs = [...html.matchAll(/class="tab" data-tab="([^"]+)"/g)].map((m) => m[1]);
+
+assert.deepEqual(CATS.map((c) => c.id), ["ia", "infra", "plateformes", "applications"], "catégories attendues, dans cet ordre");
+assert.equal(new Set(CATS.map((c) => c.id)).size, CATS.length);
+const seen = new Map();
+for (const c of CATS) {
+  assert.ok(c.label && c.label_en && c.intro && c.intro_en, `${c.id} : libellés FR/EN et introduction requis`);
+  assert.ok(c.tabs.some((t) => t.split("/")[0] === c.home), `${c.id} : la page d'accueil ${c.home} doit être dans ses onglets`);
+  for (const t of c.tabs) assert.ok(TABS.includes(t.split("/")[0]), `${c.id} : onglet inconnu ${t}`);
+  for (const l of c.layers || []) {
+    assert.ok(LAYERS.includes(l), `${c.id} : couche inconnue ${l}`);
+    assert.ok(!seen.has(l), `couche ${l} dans deux catégories (${seen.get(l)} et ${c.id})`);
+    seen.set(l, c.id);
+  }
+}
+assert.equal(CATS[0].layers, null, "la vue macro ne filtre rien");
+// la vue macro donne accès à tous les onglets du menu ; chaque bouton du menu est dans au moins une catégorie
+for (const t of navTabs) assert.ok(CATS[0].tabs.includes(t), `onglet du menu ${t} absent de la vue macro`);
+for (const c of CATS) for (const t of c.tabs) if (!["une"].includes(t)) assert.ok(navTabs.includes(t), `${c.id} : ${t} n'a pas de bouton dans le menu`);
+// les couches hors catégories (financement, régulation…) ne sont visibles qu'en vue macro : la liste doit rester explicite
+const hors = LAYERS.filter((l) => !seen.has(l));
+assert.deepEqual(hors.sort(), ["Autre", "Financement", "Recherche", "Régulation"].sort(), `couches sans catégorie inattendues : ${hors}`);
+// chaque domaine de domaines.json vit dans Applications
+const dom = JSON.parse(rd("collector/listes/domaines.json"));
+assert.ok(dom.domains.length >= 1 && CATS.find((c) => c.id === "applications").tabs.includes("domaines"));
+console.log("test-categories : OK");
