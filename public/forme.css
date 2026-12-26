@@ -69,3 +69,11 @@ html.fin .pg-carte .alin b{color:#FF453A}
 html.fin .pg-carte .alert>.alin{box-shadow:inset 0 0 0 1px #FF453A}
 html.fin .pg-carte .nsp{background:#2C2C2E}
 html.fin .pg-carte .row .arw{background:#2C2C2E}
+
+/* catégories : barre sous l'en-tête (IA · Infrastructure · Plateformes IA · Applications) */
+.cats{display:flex;gap:6px;padding:0 20px 8px;overflow-x:auto;scrollbar-width:none;max-width:1200px;margin:0 auto}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;min-height:34px;padding:0 14px;border:1px solid var(--hair);border-radius:999px;background:transparent;font-size:14px;color:var(--ink);cursor:pointer}
+.cat.on{background:var(--ink);color:var(--card);border-color:var(--ink);font-weight:500}
+.nav .tab[hidden]{display:none}
+@media(max-width:480px){.cats{gap:4px;padding:0 12px 8px}.cat{padding:0 10px;font-size:13px;min-height:32px}}
