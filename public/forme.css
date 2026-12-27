@@ -95,3 +95,18 @@ html.fin .pg-carte .row .arw{background:#2C2C2E}
 .regs .chip{min-height:30px;padding:0 10px;font-size:13px}
 .regs .chip span{margin-left:4px;font-weight:500}
 .regs .chip.nil{opacity:.55}
+
+/* En-tête : les trois filtres de catégorie prennent la police du bouton Menu (400 14px) */
+.cats .cat{font:400 14px var(--ui);letter-spacing:0;color:var(--ink)}
+.cats .cat.on,.cats .cat.on:hover{color:#fff}
+/* Applications de l'IA : barre des domaines + sous-onglets */
+.dnav{margin:6px 0 22px}
+.dn-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip.dn{min-height:40px;font:400 14px var(--ui);letter-spacing:0}
+.chip.dn.soon{opacity:.55;cursor:default}
+.chip.dn.soon:hover{background:var(--pill)}
+.chip.dn em{font-style:normal;font-size:11px;margin-left:4px;color:var(--mute)}
+.dn-sub{display:flex;justify-content:center;gap:22px;margin-top:14px;border-bottom:1px solid var(--hair)}
+.dsub{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:8px 2px;font:400 15px var(--ui);color:var(--mute);cursor:pointer}
+.dsub:hover{color:var(--ink)}
+.dsub.on{color:var(--ink);font-weight:500;border-bottom-color:var(--ink)}
