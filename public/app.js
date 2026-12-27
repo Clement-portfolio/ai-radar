@@ -731,7 +731,6 @@ function rChaineEspace(sel){
   if(!$("sp-host")){
     el.innerHTML='<h2 class="sec">'+(en?'Value chain':'Chaîne de valeur')+'</h2>'+
      '<p class="lede">'+(en?'From launch to the ground segment: where the space sector holds up, and what AI changes. Every figure is dated and sourced.':'Du lancement au segment sol : où le secteur coince, et ce que l\'IA y change. Chaque chiffre est daté et sourcé.')+'</p>'+
-     cta("infrastructure/orbite",en?'Orbital compute (infrastructure)':'Calcul en orbite (infrastructure)')+
      '<div id="sp-host"></div><section class="lyall"><div class="lyh"><span class="lyk">'+(en?'All stages':'Tous les étages')+'</span><h3 class="lyt">'+(en?'Where it holds up the most.':'Où ça coince.')+'</h3></div><div id="sp-list"></div></section>';
   }
   spHost(sel);
