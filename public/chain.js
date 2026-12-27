@@ -5,8 +5,10 @@ var qs=new URLSearchParams(location.search),LANG=qs.get("lang")==="en"?"en":"fr"
 function get(u){return fetch(u,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(u+" "+r.status);return r.json()})}
 function fail(e){var s=document.getElementById("sc");if(s)s.innerHTML='<p class="hint" style="padding:24px">Le schéma n\'a pas pu être chargé. Rechargez la page.</p>';try{console.error(e)}catch(x){}}
 var DOM=qs.get("d")==="espace"?"espace":"";
+var LIVE=null;
 var DSTG=null,FEEDI={},DSTAGE={acces:"acces",connect:"connect",obs:"eo",equip:"primes",logis:"orbital",sol:"sol"};
-Promise.all([get(DOM?"data/chain-"+DOM+".json":"data/chain.json"),DOM?Promise.resolve({layers:[]}):get("data/layers.json"),get("data/en.json").catch(function(){return {}}),get("data/watch.json").catch(function(){return null}),DOM?Promise.resolve(null):get("data/tension-history.json").catch(function(){return null}),DOM?Promise.resolve(null):get("data/tension.json").catch(function(){return null}),DOM?get("data/domaines.json").catch(function(){return null}):Promise.resolve(null),DOM?get("data/feed.json").catch(function(){return null}):Promise.resolve(null)]).then(function(r){
+Promise.all([get(DOM?"data/chain-"+DOM+".json":"data/chain.json"),DOM?Promise.resolve({layers:[]}):get("data/layers.json"),get("data/en.json").catch(function(){return {}}),get("data/watch.json").catch(function(){return null}),DOM?Promise.resolve(null):get("data/tension-history.json").catch(function(){return null}),DOM?Promise.resolve(null):get("data/tension.json").catch(function(){return null}),DOM?get("data/domaines.json").catch(function(){return null}):Promise.resolve(null),DOM?get("data/feed.json").catch(function(){return null}):Promise.resolve(null),DOM?get("data/espace-live.json").catch(function(){return null}):Promise.resolve(null)]).then(function(r){
+  LIVE=r[8]||null;
   if(DOM&&r[6]&&r[7]){var dd=(r[6].domains||[]).filter(function(x){return x.id==="space"})[0];DSTG=dd&&dd.chain&&dd.chain.stages||null;(r[7].items||r[7]).forEach(function(x){FEEDI[x.id]=x})}
   THIST=r[4]&&r[4].parts||{};TENS=r[5]&&r[5].keys||{};
   var ten={};(r[1].layers||[]).forEach(function(l){ten[l.id]={t:l.tension,lab:l.tension_label,key:l.key_stat,note:l.note,leaders:l.leaders,src:l.sources}});
@@ -606,12 +608,26 @@ function iaPanel(part){
 function stagePanel(bid){
  var b=(CH.blocks||[]).filter(function(x){return x.id===bid})[0];if(!b)return noViz();
  return mcol("Où ça coince","Étage : "+esc(b.name),'<div class="iat"><p>'+esc(b.goulot)+'</p><div class="iak"><b>'+tx("Repère","Landmark")+'</b><span>'+esc(b.key)+'</span></div></div>','<span>'+tx("Sources : liste « Où ça coince » sous le schéma","Sources: see the stage list below the diagram")+'</span>',"iacol")}
+/* ---------- chiffres en direct de l'étage (data/espace-live.json) : lancements (Launch Library 2) et CA sur 12 mois déclaré à la SEC ---------- */
+function lvDate(d){var t=new Date(d+"T12:00:00Z");return isNaN(t)?d:t.toLocaleDateString(LANG==="en"?"en-GB":"fr-FR",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})}
+function lvMoney(v){var m=v/1e6;return m>=1000?(m/1000).toLocaleString(LANG==="en"?"en-GB":"fr-FR",{maximumFractionDigits:1})+" Md$":Math.round(m).toLocaleString(LANG==="en"?"en-GB":"fr-FR")+" M$"}
+function liveHtml(key){
+ if(!DOM||!LIVE||!key)return"";
+ var h="",L=LIVE.launches;
+ if(key==="launch"&&L&&L.years){
+  var ys=Object.keys(L.years).sort().reverse(),names=["total"].concat(Object.keys(L.years[ys[0]]).filter(function(k){return k!=="total"&&k!=="through"}));
+  h+='<p>'+ys.map(function(y){var r=L.years[y];return'<b>'+esc(y)+'</b> ('+tx("au ","to ")+esc(lvDate(r.through))+') : '+names.map(function(k){return(k==="total"?tx("total ","total "):esc(k)+" ")+'<b>'+r[k]+'</b>'}).join(" · ")}).join('<br>')+'</p>'+
+   '<div class="src">'+tx("Tentatives de lancement orbital, réussies ou non","Orbital launch attempts, successful or not")+' · '+esc(lvDate((L.fetched_at||"").slice(0,10)))+' · <a href="'+esc(L.url)+'" target="_blank" rel="noopener">'+esc(L.source)+' ↗</a></div>'}
+ var names2=(LIVE.fm&&LIVE.fm[key])||[],rows=[];
+ names2.forEach(function(n){var c=((LIVE.sec||{}).companies||[]).filter(function(x){return x.name===n})[0],v=c&&c.revenue;if(v&&v.value>0)rows.push('<a href="'+esc(v.url)+'" target="_blank" rel="noopener">'+esc(n)+' '+lvMoney(v.value)+' ↗</a> <span>'+tx("au ","to ")+esc(lvDate(v.end))+'</span>')});
+ if(rows.length)h+=(h?'<div style="margin-top:8px"></div>':'')+'<p>'+tx("Chiffre d'affaires sur 12 mois, déclaré à la SEC par les sociétés cotées de l'étage :","Trailing 12-month revenue filed with the SEC by the stage's listed companies:")+'</p><div class="src">'+rows.join("<br>")+'</div>';
+ return h?'<div class="nb"><div class="st">'+tx("En direct","Live")+'</div>'+h+'</div>':""}
 function mkHtml(part){
  var P=PARTS[part],key=FMAP[part],f=key&&FM[key],m=MKT[part]||{},nm=f?f.name:P.n;
  var pie=f?f.pie:sPie(m.s),ch=f?(f.chart||null):null,rv=f?(f.rev||null):(m.d||null),ti=tensInfo(part);
  return'<div class="fmh"><span class="kicker">Fiche marché</span>'+(FMVIA[part]?'<span class="via">'+esc(FMVIA[part])+'</span>':'')+'</div>'+
   '<div class="g3">'+(DOM&&!pie?stagePanel(P.b):piePanel(pie))+chartPanel(ch,rv)+(CH.ia?iaPanel(part):tensPanel(ti,part))+'</div>'+HINT+
-  notesHtml(f,pie,ch,rv,ti)+'</section>'+((DOM?DSTG:WT)?'<section class="tile nwt"><details class="nwd" id="nw"'+(nwDetOpen?' open':'')+'>'+newsHtml()+'</details></section>':'')}
+  liveHtml(key)+notesHtml(f,pie,ch,rv,ti)+'</section>'+((DOM?DSTG:WT)?'<section class="tile nwt"><details class="nwd" id="nw"'+(nwDetOpen?' open':'')+'>'+newsHtml()+'</details></section>':'')}
 var nwDetOpen=false,lastPart=null;
 
 function duo(){

@@ -126,6 +126,13 @@
    "exposition": "lien_titre",
    "note": "Chiffres cités avec leur source ; pas de republication de tableaux."
   },
+  "ll2": {
+   "nom": "Launch Library 2 (The Space Devs)",
+   "url": "https://thespacedevs.com/llapi",
+   "statut": "a_verifier",
+   "exposition": "brut",
+   "note": "Seuls des comptages de lancements agrégés par année et opérateur sont conservés. Palier gratuit limité (~15 requêtes/h) ; conditions d'usage commercial à confirmer."
+  },
   "editorial": {
    "nom": "Rédaction du site",
    "statut": "libre",
@@ -372,6 +379,21 @@
    "date": "2026-12-27T06:00:41.118Z",
    "as_of": null,
    "count": 5
+  },
+  "espace-live.json": {
+   "nature": "collecte",
+   "producteur": "espace-live.mjs (appelé par collect.mjs)",
+   "cadence": "toutes les 3 h (lancements relus au plus toutes les 20 h)",
+   "max_age_h": 72,
+   "sources": [
+    "ll2",
+    "sec"
+   ],
+   "note": "Lancements orbitaux par année et opérateur ; chiffre d'affaires sur 12 mois des sociétés spatiales cotées.",
+   "taille": 6958,
+   "date": "2026-12-27T14:16:37.083Z",
+   "as_of": null,
+   "count": null
   },
   "sec-acteurs.json": {
    "nature": "collecte",
