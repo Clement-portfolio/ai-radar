@@ -1,8 +1,10 @@
 name: Collecte approfondie — Actualités, Recherche et Insiders Presse (3 h)
 
 on:
+  # GitHub retarde ou saute des déclenchements planifiés (constaté : 4 à 9 h d'écart au lieu de 3 h).
+  # On déclenche donc chaque heure ; le job « barrière » ne laisse passer que si la dernière collecte a plus de 2 h 30.
   schedule:
-    - cron: "17 */3 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -53,8 +55,34 @@ jobs:
           node collector/test-registry.mjs
           node collector/test-usage.mjs
 
-  collect:
+  gate:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.age.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: public/data/status.json
+          sparse-checkout-cone-mode: false
+      - name: Âge de la dernière collecte
+        id: age
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          node -e '
+            const fs=require("fs"); let run=true, age=null;
+            if (process.env.EVENT==="schedule") {
+              try { const s=JSON.parse(fs.readFileSync("public/data/status.json","utf8")); const t=Date.parse(s.last_run&&s.last_run.started_at); if (t) { age=(Date.now()-t)/60000; run = age >= 150; } } catch (e) {}
+            }
+            console.log("event="+process.env.EVENT+" age_min="+(age==null?"?":Math.round(age))+" run="+run);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT,"run="+run+"\n");
+          '
+
+  collect:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
