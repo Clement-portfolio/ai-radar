@@ -204,3 +204,15 @@ html.fin .pg-carte .row .arw{background:#2C2C2E}
 .fpanel .chip.nil{opacity:.45;cursor:default}
 .fpanel .chip.set{box-shadow:inset 0 0 0 1.5px var(--ink)}
 .fpanel.fco{margin-top:8px}
+
+/* Espace > Marché */
+.mstages{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.mstage h4{margin:0 0 4px}.mstage .sm2{margin:0 0 10px;color:var(--ink2)}
+.mchart{margin:12px 0 0}.mchart h5{margin:0;font-size:14px;font-weight:600}.mchart .small{margin:2px 0 8px;color:var(--mute)}
+.mbar{display:grid;grid-template-columns:minmax(80px,38%) 1fr auto;gap:8px;align-items:center;font-size:13px;padding:3px 0}
+.mbar .mt{height:8px;border-radius:4px;background:var(--pill);overflow:hidden}.mbar .mt i{display:block;height:100%;background:var(--ink);border-radius:4px}
+.mbar.proj .mt i{background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px)}
+.mbar .mv{font-variant-numeric:tabular-nums;font-weight:500}
+.mchart .sf{margin-top:6px;font-size:12px}
+.mtab{width:100%;border-collapse:collapse;font-size:14px}.mtab th,.mtab td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--hair)}
+.mtab .num{text-align:right;font-variant-numeric:tabular-nums}.mtab tr.grp th{background:var(--pill);font-weight:600;border-bottom:0}
