@@ -1,0 +1,41 @@
+/* Thème sombre : surcharges des surfaces claires codées en dur (généré à partir de style.css et forme.css, puis retouché à la main plus bas). Les couleurs variables suivent tokens.css. */
+html[data-theme="dark"] .top{background:rgba(11,11,13,.72)}
+html[data-theme="dark"] body.mopen .top{background:rgba(28,28,30,.9)}
+html[data-theme="dark"] #mbtn,html[data-theme="dark"] #fbtn{background:var(--card);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+html[data-theme="dark"] #mbtn:hover,html[data-theme="dark"] #fbtn:hover{background:var(--pill)}
+html[data-theme="dark"] .sbk{background:rgba(11,11,13,.45)}
+html[data-theme="dark"] .spn{background:rgba(28,28,30,.92)}
+html[data-theme="dark"] .scard em{background:var(--card)}
+html[data-theme="dark"] .chip:hover{background:#3A3A3C}
+html[data-theme="dark"] .arw{background:var(--card)}
+html[data-theme="dark"] #v-actualites .frow{background:rgba(28,28,30,.82);border:1px solid rgba(255,255,255,.05)}
+html[data-theme="dark"] .chip.fb.open{background:var(--card);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+html[data-theme="dark"] .fpanel{background:var(--card)}
+html[data-theme="dark"] .toc a:hover{background:#2C2C2E}
+html[data-theme="dark"] .frow{background:rgba(28,28,30,.82);border:1px solid rgba(255,255,255,.05)}
+html[data-theme="dark"] .insl .insa{background:var(--card)}
+html[data-theme="dark"] #v-recherche .rsrcs{background:var(--card)}
+html[data-theme="dark"] .lyall .layer{border-bottom:1px solid rgba(255,255,255,.08)}
+html[data-theme="dark"] .sbar{background:rgba(28,28,30,.96)}
+html[data-theme="dark"] .details{background:var(--card)}
+html[data-theme="dark"] .etage .details .panel,html[data-theme="dark"] .etage .details .share{background:var(--card)}
+html[data-theme="dark"] .details>.panel .note,html[data-theme="dark"] .details .panel .note{background:var(--card)}
+html[data-theme="dark"] .etage .details .note{background:var(--card)}
+html[data-theme="dark"] .details .tlist li{background:var(--card)}
+html[data-theme="dark"] .details .cmp>div{background:var(--card)}
+html[data-theme="dark"] .etage .details .cmp>div{background:var(--card)}
+html[data-theme="dark"] #v-acteurs .back{background:var(--card)}
+html[data-theme="dark"] #v-acteurs .back:hover{background:#2C2C2E}
+html[data-theme="dark"] #v-finance .back{background:var(--card)}
+html[data-theme="dark"] #v-finance .back:hover{background:#2C2C2E}
+html[data-theme="dark"] .frr .rows .row .rtog{background:var(--card)}
+html[data-theme="dark"] #v-marche .back{background:var(--card)}
+html[data-theme="dark"] #v-marche .back:hover{background:#2C2C2E}
+html[data-theme="dark"] .tile .frow.fffil .chip{background:var(--card)}
+html[data-theme="dark"] .rvbox:hover{background:#3A3A3C}
+
+/* — retouches manuelles — */
+html[data-theme="dark"] .lang.seg button.on{background:var(--ink);color:var(--bg)}
+html[data-theme="dark"] .top{background:rgba(11,11,13,.72)}
+html[data-theme="dark"] .tsw[aria-checked="false"] .ts-k i{background:var(--ink)}
+html[data-theme="dark"] .pn-it.sub.sel,html[data-theme="dark"] #pn-dat .pn-it.on{background:var(--card)}

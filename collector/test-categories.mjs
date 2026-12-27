@@ -8,7 +8,10 @@ const app = rd("public/app.js"), html = rd("public/index.html"), col = rd("colle
 const CATS = JSON.parse(vm.runInNewContext(rd("public/categories.js") + ";JSON.stringify(CATEGORIES)"));
 const TABS = JSON.parse(app.match(/var TABS=(\[[^\]]*\])/)[1]);
 const LAYERS = JSON.parse(col.match(/const LAYERS = (\[[^\]]*\])/)[1]);
-const navTabs = [...html.matchAll(/class="tab" data-tab="([^"]+)"/g)].map((m) => m[1]);
+// boutons du panneau « Données » : ils viennent de PN_DATA (app.js), un par page et par secteur
+const PN = vm.runInNewContext(app.match(/var PN_DATA=(\[[\s\S]*?\]);\s*\nfunction pnCur/)[1].replace(/\n/g, " ").replace(/;\s*$/, ""));
+const navTabs = [...new Set(PN.flatMap((it) => Object.values(it.t)))];
+assert.ok(/id="pn-sec"/.test(html) && /id="pn-dat"/.test(html) && /id="tsw"/.test(html) && /data-lang="fr"/.test(html), "le panneau (Secteurs, Données, Langues, Thème) doit être dans index.html");
 
 assert.deepEqual(CATS.map((c) => c.id), ["ia", "infra", "plateformes", "applications"], "catégories attendues, dans cet ordre");
 assert.equal(new Set(CATS.map((c) => c.id)).size, CATS.length);
@@ -26,9 +29,11 @@ for (const c of CATS) {
 assert.equal(CATS[0].layers, null, "la vue macro ne filtre rien");
 // la vue macro donne accès à tous les onglets du menu ; chaque bouton du menu est dans au moins une catégorie
 // exception : « chaine-espace » (Chaîne de valeur de l'Espace) n'existe que dans Applications, pour ne pas doubler le bouton « Chaîne de valeur » de la vue macro
-const SEULEMENT_APPLICATIONS = ["chaine-espace"];
+const SEULEMENT_APPLICATIONS = ["chaine-espace", "domaines"];
 for (const t of navTabs) if (!SEULEMENT_APPLICATIONS.includes(t)) assert.ok(CATS[0].tabs.includes(t), `onglet du menu ${t} absent de la vue macro`);
 for (const c of CATS) for (const t of c.tabs) if (!["une", c.home].includes(t)) assert.ok(navTabs.includes(t), `${c.id} : ${t} n'a pas de bouton dans le menu`);
+// chaque bouton du panneau, pour un secteur, pointe vers un onglet de ce secteur
+for (const it of PN) for (const [k, t] of Object.entries(it.t)) assert.ok(CATS.find((c) => c.id === k).tabs.includes(t), `panneau : ${it.fr} → ${t} absent du secteur ${k}`);
 // les couches hors catégories (financement, régulation…) ne sont visibles qu'en vue macro : la liste doit rester explicite
 const hors = LAYERS.filter((l) => !seen.has(l));
 assert.deepEqual(hors.sort(), ["Autre", "Financement", "Recherche", "Régulation"].sort(), `couches sans catégorie inattendues : ${hors}`);
