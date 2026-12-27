@@ -34,6 +34,7 @@ function frameFin(fr){try{var d=fr&&fr.contentDocument;if(d&&d.documentElement)d
 function fApply(){var on=!!S.fm;if(typeof chainFrame!=="undefined")frameFin(chainFrame);if(typeof carteFrame!=="undefined")frameFin(carteFrame);if(document.body)document.body.classList.toggle("fin",on);var b=document.getElementById("fbtn");if(b)b.setAttribute("aria-pressed",on?"true":"false")}
 try{var ql=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang");if(ql==="en"||ql==="fr")S.lang=ql}catch(e){}
 function isEn(){return S.lang==="en"}
+try{var qt=new URLSearchParams(location.search).get("theme");S.theme=(qt||localStorage.getItem("theme"))==="dark"?"dark":"light"}catch(e){S.theme="light"}
 function loc(){return isEn()?"en-GB":"fr-FR"}
 /* texte d'un article dans la langue choisie (retombe sur le français si la version anglaise n'existe pas encore) */
 function tx(o,k){return(isEn()&&o[k+"_en"])||o[k]}
@@ -271,11 +272,49 @@ function catOfTab(tab){var has=function(k){return k.tabs.some(function(t){return
   var own=CATEGORIES.filter(function(k){return k.id!=="ia"&&k.home===tab})[0];if(own)return own.id;
   var c=curCat();if(has(c))return c.id;
   var f=CATEGORIES.filter(has)[0];return f?f.id:"ia"}
+/* Panneau latéral : Secteurs (filtre) / Données (vues) ; chaque entrée de Données pointe vers l'onglet qui existe pour le secteur choisi, grisée sinon */
+var PN_DATA=[
+ {fr:"Actualités",en:"News",t:{ia:"actualites",infra:"actualites",plateformes:"actualites",applications:"domaines"}},
+ {fr:"Chaîne de valeur",en:"Value chain",t:{ia:"infrastructure",infra:"infrastructure",applications:"chaine-espace"}},
+ {fr:"Recherche",en:"Research",t:{ia:"recherche",plateformes:"recherche",applications:"recherche"}},
+ {fr:"Insiders",en:"Insiders",t:{ia:"acteurs/voix",plateformes:"acteurs/voix"}},
+ {fr:"Marché",en:"Market",t:{ia:"marche",infra:"marche"}},
+ {fr:"Acteurs",en:"Players",t:{ia:"acteurs",plateformes:"acteurs"}},
+ {fr:"Carte",en:"Map",t:{ia:"carte",infra:"carte"}}];
+function pnCur(){return(location.hash||"#une").slice(1)||"une"}
+function pnOn(t,cur){if(t==="acteurs/voix")return cur.indexOf("acteurs/voix")===0;if(t==="acteurs")return cur.indexOf("acteurs")===0&&cur.indexOf("acteurs/voix")!==0;return cur===t||cur.indexOf(t+"/")===0}
 function rCats(){
-  var el=$("cats");if(!el)return;
-  el.innerHTML=CATEGORIES.filter(function(c){return c.id!=="ia"}).map(function(c){return'<button class="cat'+(c.id===S.catg?' on':'')+'" data-sect="'+esc(c.id)+'">'+esc(tx(c,"label"))+'</button>'}).join("");
-  var on=el.querySelector(".on");if(on&&el.scrollWidth>el.clientWidth)el.scrollLeft=Math.max(0,on.offsetLeft-12);
-  var c=curCat();[].forEach.call(document.querySelectorAll(".nav .tab"),function(b){b.hidden=c.tabs.indexOf(b.getAttribute("data-tab"))<0})
+  var sec=$("pn-sec"),dat=$("pn-dat");if(!sec||!dat)return;
+  var en=isEn(),cat=curCat(),cur=pnCur(),dom=(S.dom&&S.dom.domains)||[{id:"space",label:"Espace",label_en:"Space"}],appCat=CATEGORIES.filter(function(k){return k.id==="applications"})[0]||{};
+  var h='<button class="pn-it'+(cat.id==="ia"?' on':'')+'" data-sect="ia">'+(en?'All':'Tout')+'</button>';
+  CATEGORIES.filter(function(c){return c.id!=="ia"}).forEach(function(c){
+    var on=c.id===cat.id;h+='<button class="pn-it'+(on&&cat.id!=="ia"?' on':'')+'" data-sect="'+esc(c.id)+'"'+(on?' aria-current="true"':'')+'>'+esc(tx(c,"label"))+'</button>';
+    if(c.id==="applications"&&on){
+      dom.forEach(function(d){h+='<button class="pn-it sub'+((S.dm||dom[0].id)===d.id?' sel':'')+'" data-pdom="'+esc(d.id)+'">'+esc(tx(d,"label"))+'</button>'});
+      (appCat.soon||[]).forEach(function(d){h+='<button class="pn-it sub soon" type="button" disabled>'+esc(tx(d,"label"))+' <em>'+(en?'soon':'bientôt')+'</em></button>'})}});
+  sec.innerHTML=h;
+  var dh="",curLabel="";
+  PN_DATA.forEach(function(it){
+    var t=it.t[cat.id],lab=en?it.en:it.fr;
+    if(!t){dh+='<button class="pn-it off" type="button" disabled>'+lab+'</button>';return}
+    var on=pnOn(t,cur);if(on)curLabel=lab;
+    dh+='<button class="pn-it'+(on?' on':'')+'" data-go="'+esc(t)+'"'+(on?' aria-current="page"':'')+'>'+lab+'</button>'});
+  dat.innerHTML=dh;
+  var L=[["pn-l1",en?"Sectors":"Secteurs"],["pn-l2",en?"Data":"Données"],["pn-l3",en?"Languages":"Langues"],["pn-l4",en?"Theme":"Thème"]];
+  L.forEach(function(x){var n=$(x[0]);if(n)n.textContent=x[1]});
+  var tsw=$("tsw");if(tsw){tsw.querySelector(".ts-l").textContent=en?"Light":"Clair";tsw.querySelector(".ts-d").textContent=en?"Dark":"Sombre"}
+  var cr=$("crumb");if(cr){
+    var parts=[tx(cat,"label")];if(cat.id==="ia")parts=[en?"All":"Tout"];
+    if(cat.id==="applications"){var d0=dom.filter(function(d){return d.id===(S.dm||dom[0].id)})[0]||dom[0];if(d0)parts.push(tx(d0,"label"))}
+    if(curLabel)parts.push(curLabel);
+    cr.innerHTML=parts.map(function(p,i){return i===parts.length-1?'<b>'+esc(p)+'</b>':'<span>'+esc(p)+'</span>'}).join('<i aria-hidden="true">/</i>');
+    cr.hidden=cur==="une"&&cat.id==="ia"}
+}
+function setTheme(t){
+  S.theme=t==="dark"?"dark":"light";
+  try{localStorage.setItem("theme",S.theme)}catch(e){}
+  document.documentElement.setAttribute("data-theme",S.theme);
+  var sw=$("tsw");if(sw)sw.setAttribute("aria-checked",S.theme==="dark"?"true":"false");
 }
 function rPlateformes(){
   var el=$("v-plateformes");if(!el)return;var c=CATEGORIES.filter(function(k){return k.id==="plateformes"})[0],now=Date.now();
@@ -679,7 +718,7 @@ function rChaineEspace(sel){
   var el=$("v-chaine-espace"),C=S.chsp;if(!el||!C)return;
   var en=isEn();
   if(!$("sp-host")){
-    el.innerHTML=domNav("chaine-espace")+'<div class="thead"><span class="eb">'+(en?'AI applications · Space':'Applications de l\'IA · Espace')+'</span><h2>'+(en?'Value chain':'Chaîne de valeur')+'</h2></div>'+
+    el.innerHTML='<div class="thead"><span class="eb">'+(en?'AI applications · Space':'Applications de l\'IA · Espace')+'</span><h2>'+(en?'Value chain':'Chaîne de valeur')+'</h2></div>'+
      '<p class="lede">'+(en?'From launch to the ground segment: where the space sector holds up, and where AI changes things. Each figure is dated and linked to its source; boxes without a figure are general descriptions.':'Du lancement au segment sol : où le secteur spatial coince, et ce que l\'IA y change. Chaque chiffre est daté et renvoie à sa source ; les cases sans chiffre sont des descriptions générales.')+'</p>'+
      '<div id="sp-host"></div><section class="lyall"><div class="lyh"><span class="lyk">'+(en?'All stages':'Tous les étages')+'</span><h3 class="lyt">'+(en?'Where it holds up the most.':'Où ça coince.')+'</h3></div><div id="sp-list"></div></section>';
   }
@@ -1425,14 +1464,6 @@ function regionsHTML(regs,base,sel){
   regs.forEach(function(r){var n=itemsOfRegion(base,r).length;h+='<button class="chip'+(sel&&sel.id===r.id?' on':'')+(n?'':' nil')+'" data-dreg="'+esc(r.id)+'">'+esc(tx(r,"label"))+' <span>'+n+'</span></button>'});
   return h+'</div>';
 }
-/* Barre de navigation des domaines (Applications de l'IA) : un domaine = ses sous-onglets Actualités / Chaîne de valeur ; les domaines à venir sont grisés */
-function domNav(active){
-  var cat=CATEGORIES.filter(function(k){return k.id==="applications"})[0]||{},ds=(S.dom&&S.dom.domains&&S.dom.domains.length)?S.dom.domains:[{id:"space",label:"Espace",label_en:"Space"}],en=isEn();
-  var live=ds.map(function(d){return'<button class="chip dn'+(d.id==="space"?' on':'')+'" data-go="'+(active==="chaine-espace"?"chaine-espace":"domaines")+'" aria-current="'+(d.id==="space"?"true":"false")+'">'+esc(tx(d,"label"))+'</button>'}).join("");
-  var soon=(cat.soon||[]).map(function(d){return'<button class="chip dn soon" type="button" disabled aria-disabled="true" title="'+(en?'Coming soon':'Bientôt disponible')+'">'+esc(tx(d,"label"))+' <em>'+(en?'soon':'bientôt')+'</em></button>'}).join("");
-  var sub=[["domaines",en?"News":"Actualités"],["chaine-espace",en?"Value chain":"Chaîne de valeur"]].map(function(t){return'<button class="dsub'+(t[0]===active?' on':'')+'" data-go="'+t[0]+'"'+(t[0]===active?' aria-current="page"':'')+'>'+t[1]+'</button>'}).join("");
-  return'<nav class="dnav" aria-label="'+(en?'AI application fields':'Domaines d\'application de l\'IA')+'"><div class="dn-row">'+live+soon+'</div><div class="dn-sub">'+sub+'</div></nav>';
-}
 function rDomaines(){
   var el=$("v-domaines");if(!el)return;
   var ds=(S.dom&&S.dom.domains)||[];
@@ -1440,7 +1471,7 @@ function rDomaines(){
   var d=ds.filter(function(x){return x.id===S.dm})[0]||ds[0],items=domItems(d),now=Date.now(),selIds=chainIds(d,S.dsel);if(selIds)items=items.filter(function(x){return selIds[x.id]});
   var regs=d.regions||[],base=items,reg=regs.filter(function(r){return r.id===S.dreg})[0];if(reg)items=itemsOfRegion(items,reg);
   var n7=items.filter(function(x){return now-Date.parse(x.ts)<=7*864e5}).length,n30=items.filter(function(x){return now-Date.parse(x.ts)<=30*864e5}).length;
-  var h=domNav("domaines")+'<div class="thead"><span class="eb">Domaines d\'application de l\'IA</span><h2>'+esc(tx(d,"label"))+'</h2></div><p class="lede">'+esc(tx(d,"intro"))+'</p>';
+  var h='<div class="thead"><span class="eb">Domaines d\'application de l\'IA</span><h2>'+esc(tx(d,"label"))+'</h2></div><p class="lede">'+esc(tx(d,"intro"))+'</p>';
   if(ds.length>1)h+='<div class="toolbar frow">'+ds.map(function(x){return'<button class="chip'+(x.id===d.id?' on':'')+'" data-dm="'+esc(x.id)+'">'+esc(tx(x,"label"))+'</button>'}).join("")+'</div>';
   h+='<p class="lede"><b>'+n7+'</b> articles sur 7 jours · <b>'+n30+'</b> articles sur 30 jours'+(items.length?' · dernier article <b>'+esc(ago(items[0].ts))+'</b>':'')+'</p>';
   (d.links||[]).forEach(function(l){if(l.go!=="chaine-espace")h+=cta(l.go,tx(l,"label"))});
@@ -1510,12 +1541,12 @@ function show(tab){
   TABS.forEach(function(t){$("v-"+t).classList.toggle("on",t===tab)});
   var hlt=(tab==="finance"&&!parts[1])?"une":tab;
   [].forEach.call(document.querySelectorAll(".tab"),function(b){b.classList.toggle("on",b.getAttribute("data-tab")===hlt)});
-  window.scrollTo(0,0);
+  rCats();window.scrollTo(0,0);
   if(tab==="infrastructure"&&parts[1]){S.open["l"+parts[1]]=true;if(S.layers)rInfra();var dl=$("infra-list");dl=dl&&dl.closest("details");if(dl)dl.open=true;var lye=$("ly-"+parts[1]);if(lye)lye.scrollIntoView({block:"start"})}
   if(tab==="acteurs"&&parts[1]==="voix"&&!parts[2]&&S.vv!=="flux"){S.vv="flux";rActeurs()}
   if(tab==="acteurs"&&parts[1]==="voix"&&parts[2]&&parts[2]!=="x"){S.vc="ALL";S.vv="pers";S.vq="";S.ve=false;S.vfo=null;rActeurs();var pe=document.getElementById("vp-"+parts[2]);if(pe)pe.scrollIntoView({block:"start"})}
 }
-function mSet(o){var m=$("mnu"),b=$("mbtn");if(!m)return;m.hidden=!o;b.setAttribute("aria-expanded",o?"true":"false");document.body.classList.toggle("mopen",!!o)}
+function mSet(o){var b=$("mbtn");if(b)b.setAttribute("aria-expanded",o?"true":"false");document.body.classList.toggle("pnopen",!!o)}
 function go(tab){mSet(false);if(location.hash!=="#"+tab)location.hash=tab;else show(tab)}
 
 function setLang(l){
@@ -1544,6 +1575,7 @@ document.addEventListener("click",function(e){
   if(t.hasAttribute("data-fl")){var flk=t.getAttribute("data-fl");S.fl=S.fl||{};S.fl[flk]=!S.fl[flk];S.limit=120;S.vlimit=80;S.xlimit=100;if(S.tab==="actualites")rFeed();else if(S.tab==="acteurs")rActeurs();else renderAll();return}
   if(t.hasAttribute("data-ff")){var ffk=t.getAttribute("data-ff");S.ff=S.ff||{};S.ff[ffk]=!S.ff[ffk];if(S.tab==="finance")rFinance();else rActeurs();return}
   if(t.hasAttribute("data-more")){S.limit+=120;rFeed();return}
+  if(t.hasAttribute("data-pdom")){S.dm=t.getAttribute("data-pdom");S.dreg=null;S.dlimit=60;S.catg="applications";var pt=S.tab==="chaine-espace"?"chaine-espace":"domaines";if(location.hash==="#"+pt)show(pt);else go(pt);return}
   if(t.hasAttribute("data-sect")){var nc=t.getAttribute("data-sect");if(nc===S.catg)nc="ia";S.catg=nc;var cn2=curCat(),bt=S.tab;if(cn2.tabs.some(function(x){return x.split("/")[0]===bt})){rCats();if(bt==="actualites")rFeed();window.scrollTo(0,0)}else go(cn2.home);return}
   if(t.hasAttribute("data-dst")||t.hasAttribute("data-dco")){var isst=t.hasAttribute("data-dst"),v=t.getAttribute(isst?"data-dst":"data-dco"),cur=S.dsel;S.dsel=(!v||(cur&&cur.t===(isst?"st":"co")&&cur.v===v))?null:{t:isst?"st":"co",v:v};S.dlimit=60;rDomaines();return}
   if(t.hasAttribute("data-dreg")){var rv=t.getAttribute("data-dreg");S.dreg=(!rv||S.dreg===rv)?null:rv;S.dlimit=60;rDomaines();return}
@@ -1661,7 +1693,9 @@ document.addEventListener("click",function(e){
     var fh=(location.hash||"#une").slice(1)||"une";S.fm=!S.fm;
     if(!S.fm&&S.tab==="finance"){go("une");return}
     var fy=window.scrollY;renderAll();show(fh);window.scrollTo(0,fy);return}
-  if(e.target.closest("#mbtn")){var m=$("mnu");mSet(m.hidden);if(!m.hidden)sClose();return}
+  if(e.target.closest("#mbtn")){var po=!document.body.classList.contains("pnopen");mSet(po);if(po)sClose();return}
+  if(e.target.closest("[data-pnclose]")){mSet(false);return}
+  if(e.target.closest("#tsw")){setTheme(S.theme==="dark"?"light":"dark");return}
   if(e.target.closest("#sbtn")){mSet(false);sOpen();return}
   if(e.target.closest("[data-sclose]")){sClose();return}
   var sf=e.target.closest("[data-sf]");if(sf){SF=+sf.getAttribute("data-sf");sRun($("sq").value,true);return}
@@ -1680,6 +1714,7 @@ document.addEventListener("keydown",function(e){
   if(e.key==="Enter"&&e.target&&e.target.id==="sq"){var f=document.querySelector("#sres .sr.kb")||document.querySelector("#sres .sr");if(f)f.click()}
 });
 window.addEventListener("hashchange",function(){show(location.hash.slice(1))});
+setTheme(S.theme);
 setLang(S.lang);
 show(location.hash.slice(1));
 refresh();

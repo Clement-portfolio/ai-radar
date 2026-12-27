@@ -11,3 +11,10 @@
   --ease:cubic-bezier(.32,.72,0,1);
 }
 html{color-scheme:light}
+
+/* Thème sombre : mêmes variables, valeurs inversées (l'interrupteur du panneau pose data-theme sur <html>) */
+html[data-theme="dark"]{color-scheme:dark;
+  --bg:#0B0B0D; --card:#1C1C1E; --ink:#F5F5F7; --ink2:#D1D1D6; --mute:#98989D; --hair:rgba(255,255,255,.12);
+  --fill:#1C1C1E; --pill:#2C2C2E;
+  --accent:#0A84FF; --accent-ink:#5AA9FF;
+  --pos:#30D158; --neg:#FF6B6B; --warn:#FF9F0A}

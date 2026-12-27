@@ -5,34 +5,31 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>What's Going On? — l'état de l'IA, en continu</title>
 <meta name="description" content="Les 10 essentiels du jour, le briefing du jour, les actualités de l'IA par pays, le marché, l'infrastructure, la carte des datacenters.">
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="forme.css">
+<script>try{var q=(location.search.match(/[?&]theme=(\w+)/)||[])[1]||localStorage.getItem("theme");if(q==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script><script>window.addEventListener("storage",function(e){if(e.key==="theme")document.documentElement.setAttribute("data-theme",e.newValue==="dark"?"dark":"light")})</script><link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="forme.css"><link rel="stylesheet" href="theme-dark.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
   <button class="logo" data-tab="une" aria-label="What's Going On? : aller à l'accueil">What's Going On<span>?</span></button>
-  <nav class="cats" id="cats" aria-label="Catégories"></nav>
   <div class="hact">
     <span id="status" hidden></span>
     <button class="hbtn" id="sbtn" type="button" aria-label="Rechercher" title="Rechercher (/)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Rechercher</span></button>
-    <button class="hbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="mnu"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><span>Menu</span></button>
+    <button class="hbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="pn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><span>Menu</span></button>
   </div>
-</div>
-<div id="mnu" class="mnu" hidden><div class="wrap mgrid">
-  <nav class="nav" aria-label="Rubriques">
-    <button class="tab" data-tab="actualites">Actualités</button>
-    <button class="tab" data-tab="recherche">Recherche</button>
-    <button class="tab" data-tab="acteurs/voix">Insiders</button>
-    <button class="tab" data-tab="marche">Marché</button>
-    <button class="tab" data-tab="infrastructure">Chaîne de valeur</button>
-    <button class="tab" data-tab="chaine-espace">Chaîne de valeur</button>
-    <button class="tab" data-tab="acteurs">Acteurs</button>
-    <button class="tab" data-tab="carte">Carte</button>
-  </nav>
-  <div class="mside"><span class="mlab">Langue</span><span class="lang seg" role="group" aria-label="Langue / Language"><button data-lang="fr">FR</button><button data-lang="en">EN</button></span></div>
-</div></div></header>
-
+</div></header>
+<div class="pnbk" data-pnclose="1"></div>
+<div class="shell">
+<aside id="pn" class="pn" aria-label="Navigation">
+  <div class="pn-top"><span>Navigation</span><button class="hbtn" type="button" data-pnclose="1" aria-label="Fermer">✕</button></div>
+  <div class="pn-grp"><div class="pn-lab" id="pn-l1">Secteurs</div><nav id="pn-sec" aria-labelledby="pn-l1"></nav></div>
+  <div class="pn-grp"><div class="pn-lab" id="pn-l2">Données</div><nav id="pn-dat" aria-labelledby="pn-l2"></nav></div>
+  <div class="pn-foot">
+    <div class="pn-row"><span class="pn-lab" id="pn-l3">Langues</span><span class="lang seg" role="group" aria-labelledby="pn-l3"><button data-lang="fr">FR</button><button data-lang="en">EN</button></span></div>
+    <div class="pn-row"><span class="pn-lab" id="pn-l4">Thème</span><button class="tsw" id="tsw" type="button" role="switch" aria-checked="false" aria-labelledby="pn-l4"><span class="ts-l">Clair</span><span class="ts-k"><i></i></span><span class="ts-d">Sombre</span></button></div>
+  </div>
+</aside>
 <main class="wrap">
+  <div id="crumb" class="crumb" aria-label="Fil d'Ariane"></div>
   <section class="view" id="v-une"></section>
   <section class="view" id="v-actualites"></section>
   <section class="view" id="v-recherche"></section>
@@ -46,6 +43,7 @@
   <section class="view" id="v-acteurs"></section>
   <section class="view" id="v-methode"></section>
 </main>
+</div>
 <footer><div class="wrap"><span>Données collectées automatiquement, classées par IA, à vérifier à la source.</span><span>Ne constitue pas un conseil en investissement.</span></div></footer>
 <div id="sov" hidden><div class="sbk" data-sclose="1"></div><div class="spn" role="dialog" aria-label="Rechercher"><div class="wrap"><div class="sbar"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sq" type="search" placeholder="Rechercher une actu, un acteur, un composant" aria-label="Rechercher" autocomplete="off"><button type="button" class="sx" data-sclose="1" aria-label="Fermer la recherche"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="sres"></div></div></div></div>
 <div id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></div><div id="toast" role="status"></div>
