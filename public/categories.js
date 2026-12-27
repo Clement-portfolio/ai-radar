@@ -14,7 +14,7 @@ var CATEGORIES=[
   tabs:["plateformes","actualites","acteurs/voix","acteurs","recherche"]},
  {id:"applications",label:"Applications de l'IA",label_en:"AI applications",home:"applications",layers:["Applications"],
   intro:"Là où l'IA produit un résultat : espace aujourd'hui, d'autres domaines ensuite.",intro_en:"Where AI delivers results: space today, other fields next.",
-  tabs:["applications","espace","domaines","chaine-espace","actualites","recherche"],
+  tabs:["applications","espace","marche-espace","domaines","chaine-espace","actualites","recherche"],
   /* domaines annoncés, grisés dans la barre de navigation tant que leur collecte n'existe pas : à déplacer dans collector/listes/domaines.json une fois construits */
   soon:[{id:"biologie",label:"Biologie",label_en:"Biology"},{id:"robotique",label:"Robotique",label_en:"Robotics"}]}
 ];

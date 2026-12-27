@@ -27,7 +27,7 @@ function stripAttribution(t){
 var COUNTRIES=[["ALL","Tous"],["US","États-Unis"],["CN","Chine"],["EU","Europe"],["GULF","Golfe"],["JP","Japon"],["KR","Corée du Sud"],["TW","Taïwan"],["IN","Inde"],["OTHER","Autres"]];
 var CLABEL={US:"États-Unis",CN:"Chine",EU:"Europe",GULF:"Golfe",JP:"Japon",KR:"Corée du Sud",TW:"Taïwan",IN:"Inde",OTHER:"Autres",UK:"Royaume-Uni"};
 var CATS={modeles:"LLMs",puces:"Puces",energie:"Énergie",capex:"Finance",politique:"Politique",regul:"Régulation",adoption:"Adoption",recherche:"Recherche"};
-var TABS=["une","actualites","recherche","marche","finance","infrastructure","plateformes","applications","espace","domaines","chaine-espace","acteurs","carte","methode"];
+var TABS=["une","actualites","recherche","marche","finance","infrastructure","plateformes","applications","espace","marche-espace","domaines","chaine-espace","acteurs","carte","methode"];
 var S={catg:"ia",xfo:false,xq:"",nq:"",lang:"fr",feed:[],brief:null,sec:null,market:null,layers:null,status:null,country:"ALL",cat:"ALL",top:false,tab:"une",layerSort:"tension",open:{},limit:120,run:null,fo:null,focus:null,figs:null,acteurs:null,voix:null,vc:"ALL",vv:"flux",vfo:null,vq:"",ve:false,vlimit:80,actor:null,aq:"",ab:"ALL",afo:false,arv:false,rech:null,rd:"ALL",rk:"ALL",rtop:false,rfo:null,rlimit:100,vsrc:"decl",xk:"ALL",xnr:false,xlimit:100};
 
 function frameFin(fr){try{var d=fr&&fr.contentDocument;if(d&&d.documentElement)d.documentElement.classList.toggle("fin",!!S.fm)}catch(e){}}
@@ -286,7 +286,7 @@ var PN_DATA=[
  {fr:"Chaîne de valeur",en:"Value chain",dom:1,t:{infra:"infrastructure",applications:"chaine-espace"}},
  {fr:"Recherche",en:"Research",t:{ia:"recherche",plateformes:"recherche",applications:"recherche"}},
  {fr:"Insiders",en:"Insiders",t:{ia:"acteurs/voix",plateformes:"acteurs/voix"}},
- {fr:"Marché",en:"Market",t:{ia:"marche",infra:"marche"}},
+ {fr:"Marché",en:"Market",dom:1,t:{ia:"marche",infra:"marche",applications:"marche-espace"}},
  {fr:"Acteurs",en:"Players",t:{ia:"acteurs",plateformes:"acteurs"}},
  {fr:"Carte",en:"Map",t:{infra:"carte"}}];
 function pnCur(){return(location.hash||"#une").slice(1)||"une"}
@@ -1531,6 +1531,55 @@ function rApplications(){
   el.innerHTML=h+'</div>';
 }
 /* Général d'un domaine (Espace) : chiffres en direct, derniers articles, étages de la chaîne */
+/* Espace > Marché : chiffres clés en direct, une carte par étage, revenus des sociétés cotées (tout vient de chain-espace.json et espace-live.json) */
+var ME_ST={acces:"launch",connect:"constel",obs:"eo",equip:"manuf",logis:"logis",sol:"sol"};
+function meFmt(n,d){return Number(n).toLocaleString("fr-FR",{maximumFractionDigits:d==null?1:d})}
+function meUsd(v){return v>=1e9?meFmt(v/1e9,2)+" Md$":meFmt(v/1e6,1)+" M$"}
+function meBars(t,unit,pts,max,pct){
+  return pts.map(function(p){var w=max>0?Math.max(2,Math.round(p.v/max*100)):0;return'<div class="mbar'+(p.proj?' proj':'')+'"><span class="ml">'+esc(p.x)+'</span><span class="mt"><i style="width:'+w+'%"></i></span><span class="mv">'+esc(p.l||(meFmt(p.v)+(pct?' %':'')))+'</span></div>'}).join("")
+}
+function meChart(c,kind){
+  var pts,pct=false,unit;
+  if(kind==="pie"){pts=c.items.map(function(i){return{x:i.n,v:i.v}});var sum=pts.reduce(function(a,p){return a+p.v},0);pct=Math.abs(sum-100)<0.6;unit=c.m}
+  else{pts=c.pts;unit=c.u}
+  var max=pts.reduce(function(a,p){return Math.max(a,p.v)},0);
+  return'<div class="mchart"><h5>'+esc(c.t)+'</h5><p class="small">'+esc(unit||"")+'</p>'+meBars(c.t,unit,pts,max,pct)+
+   '<div class="sf"><a href="'+esc(link(c.u&&/^https?:/.test(c.u)?c.u:c.url))+'" target="_blank" rel="noopener">'+esc(c.src)+' ↗</a>'+(c.as_of?' <span class="small">'+esc(c.as_of)+'</span>':'')+'</div>'+
+   (c.note?'<details class="why"><summary>'+(isEn()?'Limits':'Limites')+'</summary><div class="sc">'+esc(c.note)+'</div></details>':'')+'</div>'
+}
+function rMarcheEspace(){
+  var el=$("v-marche-espace");if(!el)return;var en=isEn(),C=S.chsp;
+  if(!C){el.innerHTML='<h2 class="sec">'+(en?'Market':'Marché')+'</h2><div class="empty">Chargement…</div>';getJSON("data/chain-espace.json").then(function(d){S.chsp=d;if(S.tab==="marche-espace")rMarcheEspace()}).catch(function(){el.innerHTML='<h2 class="sec">Marché</h2><div class="empty">Les chiffres de l\'Espace n\'ont pas pu être chargés. Rechargez la page.</div>'});return}
+  if(S.esl===undefined){S.esl=null;getJSON("data/espace-live.json").then(function(x){S.esl=x;if(S.tab==="marche-espace")rMarcheEspace()}).catch(function(){S.esl=false})}
+  var L=S.esl,h='<h2 class="sec">'+(en?'Market':'Marché')+'</h2><p class="lede">'+(en?'Space market figures, each dated and linked to its source.':'Les chiffres de marché de l\'Espace, chacun daté et relié à sa source.')+'</p>';
+  /* 1. chiffres clés en direct */
+  var cards="",y=L&&L.launches&&L.launches.years,y6=y&&y["2026"],y5=y&&y["2025"];
+  if(y6&&y5){
+    var asof=(en?'data as of ':'données au ')+new Date(y6.through).toLocaleDateString(en?"en-GB":"fr-FR",{day:"numeric",month:"long",year:"numeric"});
+    cards+=statCard({title:en?'Orbital launches in 2026':'Lancements orbitaux en 2026',value:String(y6.total),sub:(en?'2025, full year: ':'2025, année complète : ')+y5.total,source:"Launch Library 2",url:L.launches.url,confidence:"haute",as_of:asof});
+    cards+=statCard({title:en?'SpaceX share of 2026 launches':'Part de SpaceX dans les lancements 2026',value:meFmt(y6.SpaceX/y6.total*100,0)+" %",sub:y6.SpaceX+(en?' of ':' sur ')+y6.total+(en?' launches (computed)':' lancements (calculé)'),source:"Launch Library 2",url:L.launches.url,confidence:"haute",as_of:asof})}
+  var cos=(L&&L.sec&&L.sec.companies)||[],ok=cos.filter(function(c){return c.revenue&&c.revenue.basis==="ttm"});
+  if(ok.length){var tot=ok.reduce(function(a,c){return a+c.revenue.value},0),ends=ok.map(function(c){return c.revenue.end}).sort();
+    cards+=statCard({title:en?'Revenue of the '+ok.length+' listed space companies tracked':'Chiffre d\'affaires des '+ok.length+' sociétés spatiales cotées suivies',value:meUsd(tot),sub:en?'Sum of the last 12 months reported':'Somme des 12 derniers mois publiés',source:"SEC EDGAR (10-Q)",url:"https://www.sec.gov/edgar/search/",confidence:"haute",as_of:(en?'12 months ending ':'12 mois à fin ')+ends[ends.length-1].slice(0,7).split("-").reverse().join("/"),caveat:en?'Sum of a chosen list, not the size of the market. Some companies have non-space activities (Viasat), and period ends differ by company.':'Somme d\'une liste choisie, pas la taille du marché. Certaines sociétés ont des activités hors espace (Viasat) et les fins de période varient selon la société.'})}
+  if(cards)h+='<h3 class="sec" style="margin-top:28px">'+(en?'Key figures, live':'Chiffres clés en direct')+'</h3><div class="shares">'+cards+'</div>';
+  /* 2. une carte par étage */
+  h+='<h3 class="sec" style="margin-top:28px">'+(en?'Market by value-chain stage':'Le marché étage par étage')+'</h3><div class="mstages">';
+  C.blocks.forEach(function(b){
+    var f=C.fm[ME_ST[b.id]]||{},ch="";
+    if(f.pie)ch+=meChart(f.pie,"pie");if(f.rev&&f.rev.pts)ch+=meChart(f.rev,"rev");
+    if(!ch)ch='<p class="small">'+(en?'No sourced market figure for this stage.':'Pas de chiffre de marché sourcé pour cet étage.')+'</p>';
+    h+='<section class="tile mstage"><h4><b>'+b.n+'.</b> '+esc(b.name)+'</h4><p class="sm2">'+esc(b.key)+'</p>'+ch+'</section>'});
+  h+='</div>';
+  /* 3. revenus des sociétés cotées, par étage */
+  if(cos.length){
+    var by={};cos.forEach(function(c){by[c.name]=c});var fmN=(L&&L.fm)||{},rows="";
+    Object.keys(ME_ST).forEach(function(bid){var names=fmN[ME_ST[bid]]||[],blk=C.blocks.filter(function(b){return b.id===bid})[0];if(!names.length)return;
+      rows+='<tr class="grp"><th colspan="3">'+blk.n+'. '+esc(blk.name)+'</th></tr>';
+      names.forEach(function(n){var c=by[n],r=c&&c.revenue;rows+='<tr><td>'+esc(n)+'</td>'+(r?'<td class="num">'+meUsd(r.value)+'</td><td><a href="'+esc(link(r.url))+'" target="_blank" rel="noopener">'+esc(r.form)+' '+(en?'to ':'à fin ')+esc(r.end.slice(0,7).split("-").reverse().join("/"))+' ↗</a></td>':'<td class="num">—</td><td></td>')+'</tr>'})});
+    h+='<h3 class="sec" style="margin-top:28px">'+(en?'Listed companies, revenue over 12 months':'Sociétés cotées : chiffre d\'affaires sur 12 mois')+'</h3><table class="table mtab"><thead><tr><th>'+(en?'Company':'Société')+'</th><th class="num">'+(en?'Revenue':'CA')+'</th><th>'+(en?'Filing':'Dépôt')+'</th></tr></thead><tbody>'+rows+'</tbody></table>'}
+  h+='<div style="margin-top:28px">'+cta("chaine-espace",en?'See the value chain':'Voir la chaîne de valeur')+'</div>';
+  el.innerHTML=h;
+}
 function rEspace(){
   var el=$("v-espace");if(!el)return;
   var ds=(S.dom&&S.dom.domains)||[];if(!ds.length){el.innerHTML="";return}
@@ -1602,6 +1651,7 @@ function show(tab){
   if(tab==="domaines"){S.dm=parts[1]||S.dm||null;if(S.dom)rDomaines()}
   if(tab==="applications"&&S.dom)rApplications();
   if(tab==="espace"&&S.dom)rEspace();
+  if(tab==="marche-espace")rMarcheEspace();
   if(tab==="chaine-espace")spLoad(parts[1]);
   if(tab==="acteurs"){S.actor=parts[1]||null;S.vsrc="decl";S.arv=false;if(S.acteurs)rActeurs()}
   if(tab!=="finance")S.fback=location.hash||"#une";
