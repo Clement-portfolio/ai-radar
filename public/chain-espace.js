@@ -34,7 +34,23 @@ function buildAcces(){
  h+=box({f:"calc",p:"boost",x:-23,y:-23,w:46,h:46,d:6,b:266});
  h+=box({f:"asm",p:"up",x:-20,y:-20,w:40,h:40,d:120,b:272});
  h+=box({f:"calc",p:"fair",x:-20,y:-20,w:40,h:40,d:62,b:392});
- h+=box({f:"calc",p:"fair",x:-12,y:-12,w:24,h:24,d:30,b:454});
+ h+=box({f:"calc",p:"fair",x:-20,y:-20,w:40,h:40,d:4.6,b:454.0});
+ h+=box({f:"calc",p:"fair",x:-20,y:-20,w:40,h:40,d:4.6,b:458.0});
+ h+=box({f:"calc",p:"fair",x:-19,y:-19,w:39,h:39,d:4.6,b:462.0});
+ h+=box({f:"calc",p:"fair",x:-19,y:-19,w:38,h:38,d:4.6,b:466.0});
+ h+=box({f:"calc",p:"fair",x:-18,y:-18,w:37,h:37,d:4.6,b:470.0});
+ h+=box({f:"calc",p:"fair",x:-18,y:-18,w:36,h:36,d:4.6,b:474.0});
+ h+=box({f:"calc",p:"fair",x:-17,y:-17,w:35,h:35,d:4.6,b:478.0});
+ h+=box({f:"calc",p:"fair",x:-17,y:-17,w:34,h:34,d:4.6,b:482.0});
+ h+=box({f:"calc",p:"fair",x:-16,y:-16,w:32,h:32,d:4.6,b:486.0});
+ h+=box({f:"calc",p:"fair",x:-15,y:-15,w:30,h:30,d:4.6,b:490.0});
+ h+=box({f:"calc",p:"fair",x:-14,y:-14,w:28,h:28,d:4.6,b:494.0});
+ h+=box({f:"calc",p:"fair",x:-13,y:-13,w:26,h:26,d:4.6,b:498.0});
+ h+=box({f:"calc",p:"fair",x:-11,y:-11,w:23,h:23,d:4.6,b:502.0});
+ h+=box({f:"calc",p:"fair",x:-10,y:-10,w:20,h:20,d:4.6,b:506.0});
+ h+=box({f:"calc",p:"fair",x:-7,y:-7,w:15,h:15,d:4.6,b:510.0});
+ h+=box({f:"calc",p:"fair",x:-4,y:-4,w:9,h:9,d:4.6,b:514.0});
+ h+=box({f:"calc",p:"fair",x:-3,y:-3,w:6,h:6,d:8,b:502});
  /* zone d'atterrissage et booster posé */
  h+=box({f:"bld",p:"land",x:240,y:-120,w:220,h:220,d:8,b:0});
  h+=box({f:"asm",p:"land",x:336,y:-18,w:36,h:36,d:190,b:8});
@@ -42,7 +58,16 @@ function buildAcces(){
  /* petit lanceur */
  h+=box({f:"bld",p:"small",x:-440,y:-70,w:120,h:120,d:8,b:0});
  h+=box({f:"asm",p:"small",x:-392,y:-14,w:24,h:24,d:120,b:8});
- h+=box({f:"calc",p:"small",x:-388,y:-10,w:16,h:16,d:34,b:128});
+ h+=box({f:"calc",p:"small",x:-392,y:-14,w:24,h:24,d:4.2,b:128.0});
+ h+=box({f:"calc",p:"small",x:-391,y:-13,w:23,h:23,d:4.2,b:131.6});
+ h+=box({f:"calc",p:"small",x:-391,y:-13,w:23,h:23,d:4.2,b:135.2});
+ h+=box({f:"calc",p:"small",x:-391,y:-13,w:22,h:22,d:4.2,b:138.8});
+ h+=box({f:"calc",p:"small",x:-390,y:-12,w:20,h:20,d:4.2,b:142.4});
+ h+=box({f:"calc",p:"small",x:-389,y:-11,w:19,h:19,d:4.2,b:146.0});
+ h+=box({f:"calc",p:"small",x:-388,y:-10,w:17,h:17,d:4.2,b:149.6});
+ h+=box({f:"calc",p:"small",x:-387,y:-9,w:15,h:15,d:4.2,b:153.2});
+ h+=box({f:"calc",p:"small",x:-385,y:-7,w:11,h:11,d:4.2,b:156.8});
+ h+=box({f:"calc",p:"small",x:-383,y:-5,w:7,h:7,d:4.2,b:160.4});
  return h;
 }
 var ACC_L=[["small",[-380,-2,70,0],0],["pad",[110,0,150,0],0],["eng",[0,0,22,0],0],["boost",[0,23,150,0],1],["up",[0,20,330,0],1],["fair",[0,0,430,0],1],["land",[354,20,100,0],1]];
