@@ -27,6 +27,7 @@ export const SOURCES = {
   polymarket: { nom: "Polymarket (API publique)", url: "https://polymarket.com", statut: "a_verifier", exposition: "brut", note: "Probabilités de marché utilisées pour le calendrier ; conditions d'usage à vérifier." },
   fx: { nom: "Taux de change (jsDelivr)", url: "https://cdn.jsdelivr.net", statut: "a_verifier", exposition: "brut" },
   analystes: { nom: "Counterpoint Research, TrendForce (parts de marché citées)", statut: "a_verifier", exposition: "lien_titre", note: "Chiffres cités avec leur source ; pas de republication de tableaux." },
+  ll2: { nom: "Launch Library 2 (The Space Devs)", url: "https://thespacedevs.com/llapi", statut: "a_verifier", exposition: "brut", note: "Seuls des comptages de lancements agrégés par année et opérateur sont conservés. Palier gratuit limité (~15 requêtes/h) ; conditions d'usage commercial à confirmer." },
   editorial: { nom: "Rédaction du site", statut: "libre", exposition: "brut", note: "Texte propre au site, chaque chiffre est sourcé dans le fichier." },
 };
 
@@ -50,6 +51,7 @@ export const FILES = {
   "watch.json": { nature: "collecte", producteur: "watch.mjs", cadence: "toutes les 3 h", max_age_h: 8, sources: ["rss_presse", "google_news"] },
   "watchlist.json": { nature: "editorial", producteur: "à la main (complété par watch.mjs)", cadence: "manuelle", max_age_h: null, sources: ["editorial"] },
   "sec.json": { nature: "collecte", producteur: "sec.mjs", cadence: "toutes les 3 h", max_age_h: 30, sources: ["sec"] },
+  "espace-live.json": { nature: "collecte", producteur: "espace-live.mjs (appelé par collect.mjs)", cadence: "toutes les 3 h (lancements relus au plus toutes les 20 h)", max_age_h: 72, sources: ["ll2", "sec"], note: "Lancements orbitaux par année et opérateur ; chiffre d'affaires sur 12 mois des sociétés spatiales cotées." },
   "sec-acteurs.json": { nature: "collecte", producteur: "collect.mjs", cadence: "toutes les 3 h", max_age_h: 72, sources: ["sec"], interne: true },
   "segments.json": { nature: "calcul", producteur: "segments.mjs", cadence: "toutes les 3 h", max_age_h: 72, sources: ["sec"], interne: true },
   "chiffres.json": { nature: "calcul", producteur: "chiffres.mjs", cadence: "toutes les 3 h", max_age_h: 30, sources: ["sec", "rss_presse"] },
