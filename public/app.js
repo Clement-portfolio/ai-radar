@@ -679,8 +679,8 @@ function rChaineEspace(sel){
   var el=$("v-chaine-espace"),C=S.chsp;if(!el||!C)return;
   var en=isEn();
   if(!$("sp-host")){
-    el.innerHTML='<div class="thead"><span class="eb">'+(en?'AI applications · Space':'Applications de l\'IA · Espace')+'</span><h2>'+(en?'Value chain':'Chaîne de valeur')+'</h2></div>'+
-     '<p class="lede">'+(en?'From launch to the ground segment: where the space sector holds up, and where AI changes things. Each figure is dated and linked to its source; boxes without a figure are general descriptions.':'Du lancement au segment sol : où le secteur spatial coince, et ce que l\'IA y change. Chaque chiffre est daté et renvoie à sa source ; les cases sans chiffre sont des descriptions générales.')+'</p>'+cta("domaines",en?'Space news':'Actualités de l\'Espace')+
+    el.innerHTML=domNav("chaine-espace")+'<div class="thead"><span class="eb">'+(en?'AI applications · Space':'Applications de l\'IA · Espace')+'</span><h2>'+(en?'Value chain':'Chaîne de valeur')+'</h2></div>'+
+     '<p class="lede">'+(en?'From launch to the ground segment: where the space sector holds up, and where AI changes things. Each figure is dated and linked to its source; boxes without a figure are general descriptions.':'Du lancement au segment sol : où le secteur spatial coince, et ce que l\'IA y change. Chaque chiffre est daté et renvoie à sa source ; les cases sans chiffre sont des descriptions générales.')+'</p>'+
      '<div id="sp-host"></div><section class="lyall"><div class="lyh"><span class="lyk">'+(en?'All stages':'Tous les étages')+'</span><h3 class="lyt">'+(en?'Where it holds up the most.':'Où ça coince.')+'</h3></div><div id="sp-list"></div></section>';
   }
   spHost(sel);
@@ -1425,6 +1425,14 @@ function regionsHTML(regs,base,sel){
   regs.forEach(function(r){var n=itemsOfRegion(base,r).length;h+='<button class="chip'+(sel&&sel.id===r.id?' on':'')+(n?'':' nil')+'" data-dreg="'+esc(r.id)+'">'+esc(tx(r,"label"))+' <span>'+n+'</span></button>'});
   return h+'</div>';
 }
+/* Barre de navigation des domaines (Applications de l'IA) : un domaine = ses sous-onglets Actualités / Chaîne de valeur ; les domaines à venir sont grisés */
+function domNav(active){
+  var cat=CATEGORIES.filter(function(k){return k.id==="applications"})[0]||{},ds=(S.dom&&S.dom.domains&&S.dom.domains.length)?S.dom.domains:[{id:"space",label:"Espace",label_en:"Space"}],en=isEn();
+  var live=ds.map(function(d){return'<button class="chip dn'+(d.id==="space"?' on':'')+'" data-go="'+(active==="chaine-espace"?"chaine-espace":"domaines")+'" aria-current="'+(d.id==="space"?"true":"false")+'">'+esc(tx(d,"label"))+'</button>'}).join("");
+  var soon=(cat.soon||[]).map(function(d){return'<button class="chip dn soon" type="button" disabled aria-disabled="true" title="'+(en?'Coming soon':'Bientôt disponible')+'">'+esc(tx(d,"label"))+' <em>'+(en?'soon':'bientôt')+'</em></button>'}).join("");
+  var sub=[["domaines",en?"News":"Actualités"],["chaine-espace",en?"Value chain":"Chaîne de valeur"]].map(function(t){return'<button class="dsub'+(t[0]===active?' on':'')+'" data-go="'+t[0]+'"'+(t[0]===active?' aria-current="page"':'')+'>'+t[1]+'</button>'}).join("");
+  return'<nav class="dnav" aria-label="'+(en?'AI application fields':'Domaines d\'application de l\'IA')+'"><div class="dn-row">'+live+soon+'</div><div class="dn-sub">'+sub+'</div></nav>';
+}
 function rDomaines(){
   var el=$("v-domaines");if(!el)return;
   var ds=(S.dom&&S.dom.domains)||[];
@@ -1432,10 +1440,10 @@ function rDomaines(){
   var d=ds.filter(function(x){return x.id===S.dm})[0]||ds[0],items=domItems(d),now=Date.now(),selIds=chainIds(d,S.dsel);if(selIds)items=items.filter(function(x){return selIds[x.id]});
   var regs=d.regions||[],base=items,reg=regs.filter(function(r){return r.id===S.dreg})[0];if(reg)items=itemsOfRegion(items,reg);
   var n7=items.filter(function(x){return now-Date.parse(x.ts)<=7*864e5}).length,n30=items.filter(function(x){return now-Date.parse(x.ts)<=30*864e5}).length;
-  var h='<div class="thead"><span class="eb">Domaines d\'application de l\'IA</span><h2>'+esc(tx(d,"label"))+'</h2></div><p class="lede">'+esc(tx(d,"intro"))+'</p>';
+  var h=domNav("domaines")+'<div class="thead"><span class="eb">Domaines d\'application de l\'IA</span><h2>'+esc(tx(d,"label"))+'</h2></div><p class="lede">'+esc(tx(d,"intro"))+'</p>';
   if(ds.length>1)h+='<div class="toolbar frow">'+ds.map(function(x){return'<button class="chip'+(x.id===d.id?' on':'')+'" data-dm="'+esc(x.id)+'">'+esc(tx(x,"label"))+'</button>'}).join("")+'</div>';
   h+='<p class="lede"><b>'+n7+'</b> articles sur 7 jours · <b>'+n30+'</b> articles sur 30 jours'+(items.length?' · dernier article <b>'+esc(ago(items[0].ts))+'</b>':'')+'</p>';
-  (d.links||[]).forEach(function(l){h+=cta(l.go,tx(l,"label"))});
+  (d.links||[]).forEach(function(l){if(l.go!=="chaine-espace")h+=cta(l.go,tx(l,"label"))});
   h+='<details class="dfilt"'+(S.dsel&&S.dsel.t?' open':'')+'><summary>'+(isEn()?'Filter by value-chain stage or company':'Filtrer par étage de la chaîne ou par entreprise')+'</summary>'+chainHTML(d)+'</details>';
   if(regs.length)h+=regionsHTML(regs,base,reg);
   if(!items.length)h+='<div class="empty">Aucun article pour l\'instant. Les sources généralistes de ce domaine ne sont retenues que si elles parlent d\'IA ; les entreprises suivies s\'ajoutent après la prochaine collecte.</div>';
