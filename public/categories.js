@@ -5,7 +5,7 @@
 var CATEGORIES=[
  {id:"ia",label:"IA",label_en:"AI",home:"une",layers:null,
   intro:"Vue d'ensemble : tout ce qui touche à l'IA, de la puce à l'application.",intro_en:"Overview: everything that touches AI, from chip to application.",
-  tabs:["une","actualites","recherche","acteurs/voix","marche","acteurs","carte","infrastructure"]},
+  tabs:["une","actualites","recherche","acteurs/voix","marche","acteurs"]},
  {id:"infra",label:"Infrastructure IA",label_en:"AI infrastructure",home:"infrastructure",layers:["Puces","Mémoire HBM","Fonderie","Datacenters","Énergie"],
   intro:"Puces, mémoire, fonderie, datacenters, énergie : ce qui limite la capacité de calcul.",intro_en:"Chips, memory, foundry, data centers, energy: what limits compute capacity.",
   tabs:["infrastructure","actualites","marche","carte"]},
