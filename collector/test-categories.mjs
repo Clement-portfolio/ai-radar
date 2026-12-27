@@ -29,9 +29,11 @@ for (const c of CATS) {
 assert.equal(CATS[0].layers, null, "la vue macro ne filtre rien");
 // la vue macro donne accès à tous les onglets du menu ; chaque bouton du menu est dans au moins une catégorie
 // exception : « chaine-espace » (Chaîne de valeur de l'Espace) n'existe que dans Applications, pour ne pas doubler le bouton « Chaîne de valeur » de la vue macro
-const SEULEMENT_APPLICATIONS = ["chaine-espace", "domaines", "infrastructure", "carte", "plateformes"];
+const SEULEMENT_APPLICATIONS = ["chaine-espace", "domaines", "applications", "infrastructure", "carte", "plateformes"];
 for (const t of navTabs) if (!SEULEMENT_APPLICATIONS.includes(t)) assert.ok(CATS[0].tabs.includes(t), `onglet du menu ${t} absent de la vue macro`);
-for (const c of CATS) for (const t of c.tabs) if (!["une", c.home].includes(t)) assert.ok(navTabs.includes(t), `${c.id} : ${t} n'a pas de bouton dans le menu`);
+// « espace » (Général d'un domaine) est atteint par le bouton Général quand un domaine est choisi : il n'a pas de bouton propre
+const SANS_BOUTON = ["espace"];
+for (const c of CATS) for (const t of c.tabs) if (!["une", c.home, ...SANS_BOUTON].includes(t)) assert.ok(navTabs.includes(t), `${c.id} : ${t} n'a pas de bouton dans le menu`);
 // chaque bouton du panneau, pour un secteur, pointe vers un onglet de ce secteur
 for (const it of PN) for (const [k, t] of Object.entries(it.t)) assert.ok(CATS.find((c) => c.id === k).tabs.includes(t), `panneau : ${it.fr} → ${t} absent du secteur ${k}`);
 // les couches hors catégories (financement, régulation…) ne sont visibles qu'en vue macro : la liste doit rester explicite

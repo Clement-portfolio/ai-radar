@@ -197,3 +197,10 @@ html.fin .pg-carte .row .arw{background:#2C2C2E}
 .flt .srch input{padding-right:8px;text-overflow:clip}
 @media(max-width:900px){.flt .lay{flex:1 1 100%}}
 .mknote div{margin-top:4px;line-height:1.7}.mknote .tlink{font-size:inherit;font-weight:500;padding:0 6px 0 0;margin:0}
+
+/* Espace > Actualités : panneaux de filtres sous la barre (région, étage, entreprises) */
+.fpanel .small{align-self:center;margin-right:4px;color:var(--mute)}
+.fpanel .chip span{margin-left:4px;font-weight:500;opacity:.6}
+.fpanel .chip.nil{opacity:.45;cursor:default}
+.fpanel .chip.set{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.fpanel.fco{margin-top:8px}
