@@ -182,3 +182,12 @@ html.fin .pg-carte .row .arw{background:#2C2C2E}
 .crumb[hidden]{display:none}
 #v-une .hero{padding-top:22px}
 #v-une .hdate{font:500 12px/18px var(--ui)}
+/* barre de la chaîne de valeur : composants et recherche sur la même ligne */
+.flt{flex-wrap:nowrap}
+.flt .lay{flex:1 1 auto;justify-content:center;flex-wrap:wrap}
+.flt .srch{flex:0 0 220px;width:220px;margin:0}
+@media(max-width:900px){.flt{flex-wrap:wrap}.flt .srch{flex:1 1 100%;width:100%}}
+.flt .lay{gap:6px}
+.flt .lay .chip{padding:0 11px;font-size:13px}
+.flt .srch{flex:0 0 210px;width:210px}
+.flt .srch{flex:0 0 252px;width:252px}.flt .lay .chip{padding:0 10px}
