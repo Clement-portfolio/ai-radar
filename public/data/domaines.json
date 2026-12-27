@@ -18,6 +18,9 @@
    ],
    "pattern": "(?:\\b(spacex|starship|starlink|starbase|blue origin|rocket lab|arianespace|roscosmos|jaxa|isro|nasa|esa|spacecraft|space (station|agency|force|flight|exploration|industry|economy|tech(nology)?|telescope|based|probe|mission|data ?cent(er|re)s?)|spaceflight|outer space|deep space|in space|satellites?|cubesats?|megaconstellations?|earth observation|low earth orbit|geostationary|in orbit|orbital (data ?cent(er|re)s?|compute|computing|launch(es)?|debris|infrastructure|assembly)|launch vehicles?|rocket (launch(es)?|engines?|boosters?|lab|reuse|startups?)|astronauts?|exoplanets?|lunar (lander|mission|base|surface|orbit)|cislunar|mars (mission|rover|sample|landing|colon\\w+)|on mars)\\b)|\\b(?:SpaceX|Starship|Falcon\\s+9|Falcon\\s+Heavy|Blue\\s+Origin|New\\s+Glenn|United\\s+Launch\\s+Alliance|Vulcan\\s+Centaur|ArianeGroup|Ariane\\s+6|CASC|China\\s+Aerospace\\s+Science\\s+and\\s+Technology\\s+Corporation|Long\\s+March|Rocket\\s+Lab|Firefly\\s+Aerospace|LandSpace|Zhuque|Galactic\\s+Energy|Space\\s+Pioneer|Tianlong-3|Starlink|Amazon\\s+Leo|Project\\s+Kuiper|Amazon\\s+Kuiper|AST\\s+SpaceMobile|Eutelsat\\s+Group|Eutelsat|OneWeb|Viasat|Telesat|Telesat\\s+Lightspeed|Globalstar|China\\s+SatNet|Guowang|China\\s+Satellite\\s+Network\\s+Group|Shanghai\\s+Spacecom|Spacesail|Qianfan|Thousand\\s+Sails|Planet\\s+Labs|Vantor|Maxar\\s+Intelligence|Maxar|Tensorglobe|BlackSky\\s+Technology|BlackSky|Satellogic|ICEYE|Capella\\s+Space|HawkEye\\s+360|Unseenlabs|Spire\\s+Global|Airbus\\s+Defence\\s+and\\s+Space|Airbus\\s+Defense\\s+and\\s+Space|Thales\\s+Alenia\\s+Space|OHB\\s+System|MDA\\s+Space|Redwire|Loft\\s+Orbital|Intuitive\\s+Machines|Axiom\\s+Space|The\\s+Exploration\\s+Company|Impulse\\s+Space|Astroscale|ClearSpace|D-Orbit|Orbit\\s+Fab|Starfish\\s+Space)\\b",
    "ids": [
+    "2189c2cfd6f3",
+    "ecc5c9d88c90",
+    "00818ed9a748",
     "df833aba3044",
     "68b8c03cc874",
     "15f03048f4d5",
@@ -26,7 +29,9 @@
     "ef248c8c5c32",
     "957542c3ffc3",
     "0ca7682d34ab",
+    "752eae3a6531",
     "4a9c442478c2",
+    "c825054f8a0e",
     "79f50e0dcc66",
     "b94324552331",
     "87ce320f905d",
@@ -37,8 +42,6 @@
     "205b1fc898a1",
     "82f067c86d64",
     "13a8741c4f58",
-    "3c90b535325d",
-    "b81a1ea0b487",
     "106ee950e6d4",
     "694940ba46cb",
     "22b2486f4568",
@@ -52,7 +55,6 @@
     "1279722fa7de",
     "ab1860e128d6",
     "f6e7ac0607b4",
-    "bb7605798ba8",
     "fb57d9b20ea3"
    ],
    "groups": [
@@ -406,8 +408,8 @@
      "label": "Chine",
      "label_en": "China",
      "pattern": "\\b(?:china|chinese|casc|casic|cnsa|long march|tiangong|shenzhou|chang'e|tianwen|beidou|guowang|qianfan|spacesail|china satnet|landspace|galactic energy|space pioneer|wenchang|jiuquan|kuaizhou|hong kong|taikonauts?)\\b",
-     "d7": 8,
-     "total": 8
+     "d7": 9,
+     "total": 9
     },
     {
      "id": "in",
@@ -430,8 +432,8 @@
      "label": "États-Unis",
      "label_en": "United States",
      "pattern": "\\b(?:nasa|space force|faa|pentagon|golden dome|u\\.s\\b|united states|american|spacex|starship|starlink|blue origin|ula|united launch alliance|rocket lab|firefly|axiom|intuitive machines|ast spacemobile|amazon leo|kuiper|artemis|vandenberg|cape canaveral|congress)\\b",
-     "d7": 25,
-     "total": 25
+     "d7": 26,
+     "total": 26
     }
    ],
    "chain": {
@@ -451,6 +453,7 @@
           "n": "SpaceX",
           "co": "SpaceX",
           "ids": [
+           "2189c2cfd6f3",
            "f55adfb2ee47",
            "ef248c8c5c32",
            "957542c3ffc3",
@@ -475,8 +478,8 @@
            "6cca4df00706",
            "f6e7ac0607b4"
           ],
-          "d7": 23,
-          "total": 23
+          "d7": 24,
+          "total": 24
          },
          {
           "n": "Blue Origin",
@@ -562,6 +565,7 @@
        }
       ],
       "ids": [
+       "2189c2cfd6f3",
        "f55adfb2ee47",
        "ef248c8c5c32",
        "957542c3ffc3",
@@ -588,8 +592,8 @@
        "208e4c2405c8",
        "f3fe2458d024"
       ],
-      "d7": 25,
-      "total": 25
+      "d7": 26,
+      "total": 26
      },
      {
       "id": "connect",
@@ -747,10 +751,11 @@
           "n": "Satellogic",
           "co": "Satellogic",
           "ids": [
+           "752eae3a6531",
            "ad50d3c6c128"
           ],
-          "d7": 1,
-          "total": 1
+          "d7": 2,
+          "total": 2
          }
         ]
        },
@@ -810,10 +815,11 @@
        }
       ],
       "ids": [
-       "ad50d3c6c128"
+       "ad50d3c6c128",
+       "752eae3a6531"
       ],
-      "d7": 1,
-      "total": 1
+      "d7": 2,
+      "total": 2
      },
      {
       "id": "primes",
@@ -1095,12 +1101,12 @@
     ]
    },
    "counts": {
-    "d7": 45,
-    "d30": 45,
-    "total": 45
+    "d7": 49,
+    "d30": 49,
+    "total": 49
    },
-   "last_ts": "2026-12-26T13:12:49.000Z"
+   "last_ts": "2026-12-27T04:30:00.000Z"
   }
  ],
- "generated_at": "2026-12-27T03:07:21.323Z"
+ "generated_at": "2026-12-27T05:45:09.926Z"
 }
