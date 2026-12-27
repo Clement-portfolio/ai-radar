@@ -64,9 +64,9 @@ function srcLinks(a){return (a||[]).map(function(s){return'<a href="'+esc(link(s
 function getJSON(p){return fetch(p+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(p+" "+r.status);return r.json()})}
 
 function loadData(){
-  return Promise.all([getJSON("data/feed.json"),getJSON("data/market.json"),getJSON("data/layers.json"),getJSON("data/status.json"),getJSON("data/brief.json").catch(function(){return null}),getJSON("data/sec.json").catch(function(){return null}),getJSON("data/shares.json").catch(function(){return null}),getJSON("data/series.json").catch(function(){return null}),getJSON("data/focus.json").catch(function(){return null}),getJSON("data/en.json").catch(function(){return {}}),getJSON("data/indicators.json").catch(function(){return null}),getJSON("data/outlook.json").catch(function(){return null}),getJSON("data/chiffres.json").catch(function(){return null}),getJSON("data/acteurs.json").catch(function(){return null}),getJSON("data/voix.json").catch(function(){return null}),getJSON("data/recherche.json").catch(function(){return null}),getJSON("data/chain.json").catch(function(){return null}),getJSON("data/x.json").catch(function(){return null}),getJSON("data/fast-feed.json").catch(function(){return {items:[]}}),getJSON("data/voix-fast.json").catch(function(){return null}),getJSON("data/stories.json").catch(function(){return null}),getJSON("data/resume.json").catch(function(){return null}),getJSON("data/finance.json").catch(function(){return null}),getJSON("data/revue.json").catch(function(){return null}),getJSON("data/domaines.json").catch(function(){return null})]).then(function(r){
+  return Promise.all([getJSON("data/feed.json"),getJSON("data/market.json"),getJSON("data/layers.json"),getJSON("data/status.json"),getJSON("data/brief.json").catch(function(){return null}),getJSON("data/sec.json").catch(function(){return null}),getJSON("data/shares.json").catch(function(){return null}),getJSON("data/series.json").catch(function(){return null}),getJSON("data/focus.json").catch(function(){return null}),getJSON("data/en.json").catch(function(){return {}}),getJSON("data/indicators.json").catch(function(){return null}),getJSON("data/outlook.json").catch(function(){return null}),getJSON("data/chiffres.json").catch(function(){return null}),getJSON("data/acteurs.json").catch(function(){return null}),getJSON("data/voix.json").catch(function(){return null}),getJSON("data/recherche.json").catch(function(){return null}),getJSON("data/chain.json").catch(function(){return null}),getJSON("data/x.json").catch(function(){return null}),getJSON("data/fast-feed.json").catch(function(){return {items:[]}}),getJSON("data/voix-fast.json").catch(function(){return null}),getJSON("data/stories.json").catch(function(){return null}),getJSON("data/resume.json").catch(function(){return null}),getJSON("data/finance.json").catch(function(){return null}),getJSON("data/revue.json").catch(function(){return null}),getJSON("data/domaines.json").catch(function(){return null}),getJSON("data/marche-live.json").catch(function(){return null})]).then(function(r){
     var merged=new Map();(r[18].items||[]).forEach(function(x){merged.set(x.id||x.url,x)});(r[0].items||[]).forEach(function(x){merged.set(x.id||x.url,x)});S.feed=Array.from(merged.values()).sort(function(a,b){return b.ts.localeCompare(a.ts)});
-    S.market=r[1];S.layers=r[2];S.status=r[3];S.brief=r[4];S.sec=r[5];S.shares=r[6];S.series=r[7];S.focus=r[8];S.ind=r[10];S.outlook=r[11];S.figs=r[12];S.acteurs=r[13];
+    S.live=r[25];S.market=r[1];S.layers=r[2];S.status=r[3];S.brief=r[4];S.sec=r[5];S.shares=r[6];S.series=r[7];S.focus=r[8];S.ind=r[10];S.outlook=r[11];S.figs=r[12];S.acteurs=r[13];
     var voix=r[14]||{people:[]},fastVoix=r[19]||{people:[]},people=new Map((voix.people||[]).map(function(p){return[p.id,p]}));
     (fastVoix.people||[]).forEach(function(fp){
       var p=people.get(fp.id);
@@ -442,6 +442,12 @@ function hubCards(){
       else if(h.id==="dc_power"){var past=p.filter(function(x){return x.d<=today}),pa=past[past.length-1],fu=p.filter(function(x){return x.d>today}).pop();if(!pa)return;
         o={title:en?'Data centers’ electricity use':'Électricité consommée par les datacenters',value:nb(pa.v,0)+' TWh',sub:(en?'per year worldwide in ':'par an dans le monde en ')+pa.d.slice(0,4)+(fu?(en?' · '+nb(fu.v,0)+' TWh projected for '+fu.d.slice(0,4)+' (base scenario)':' · '+nb(fu.v,0)+' TWh projetés en '+fu.d.slice(0,4)+' (scénario de base)'):''),source:'IEA, relayé par la presse',url:pa.url,confidence:'moyenne',as_of:'estimation de l’IEA, avril 2026',caveat:c.caveat}}
     }
+    /* chiffres lus à la SEC (data/marche-live.json) : remplacent le texte saisi à la main, qui reste la valeur de repli */
+    var lv=S.live;
+    if(o&&lv&&h.id==="capex2026"&&lv.capex_real&&lv.capex_real.companies){var cr=lv.capex_real,ends=cr.companies.map(function(x){return x.end}).sort(),late=cr.companies.filter(function(x){return x.end!==ends[0]});
+      o={title:en?'Capex of the 5 giants, last 12 months':'Capex des 5 géants, 12 derniers mois',value:nb(cr.value/1e9,0)+' Md$',sub:(en?'filed with the SEC: ':'déclaré à la SEC : ')+cr.companies.map(function(x){return x.name+' '+nb(x.value/1e9,0)}).join(' · ')+(o.value?(en?' · guided for 2026: ':' · prévu pour 2026 : ')+o.value+' ('+o.source+')':''),links:cr.companies.map(function(x){return{t:x.name,u:x.url}}),confidence:"haute",as_of:(en?'to ':'au ')+fmtD(ends[0])+(late.length?' ('+late.map(function(x){return x.name+' : '+fmtD(x.end)}).join(', ')+')':'')}}
+    if(o&&lv&&h.id==="debt_2026"&&lv.debt&&lv.debt.companies){var db=lv.debt;
+      o={title:o.title,value:'≈ '+nb(db.value/1e9,0)+' Md$',sub:(en?'New debt raised from ':'Dette nouvelle levée du ')+fmtD(db.start)+(en?' to ':' au ')+fmtD(db.end)+' · '+db.companies.map(function(x){return x.name+' '+nb(x.value/1e9)}).join(' · ')+(en?'. Microsoft and Oracle not counted.':'. Microsoft et Oracle ne sont pas comptés.'),links:db.companies.map(function(x){return{t:x.name,u:x.url}}),confidence:"haute",as_of:(en?'to ':'au ')+fmtD(db.end)+(en?' (10-Q filings)':' (10-Q déposés)'),caveat:o.caveat}}
     if(o)out.push(o);
   });
   return out;
@@ -625,8 +631,19 @@ var MK_THEMES={1:[
   {eb:"Puces IA",ttl:"Qui conçoit et fabrique les puces IA",ids:["designers","foundry"]},
   {eb:"Mémoire",ttl:"Qui fournit la mémoire HBM",ids:["hbm"]}]};
 function mkSect(eb,ttl,body,cls){return'<section class="etage'+(cls?' '+cls:'')+'">'+tHead(eb,ttl)+body+'</section>'}
+/* composants de la chaîne de valeur liés à un étage du marché (chain.json › fmk) : seulement les liens déclarés, un par carte */
+function mkLinked(et){
+  var C=S.chain;if(!C||!C.fmk)return"";var en=isEn(),by={},order=[];
+  Object.keys(C.fmk).forEach(function(fk){C.fmk[fk].forEach(function(x){if(x.e!==et)return;
+    if(!by[x.id]){by[x.id]={t:x.t,parts:[]};order.push(x.id)}
+    Object.keys(C.fmap||{}).forEach(function(k){if(C.fmap[k]===fk&&by[x.id].parts.indexOf(k)<0)by[x.id].parts.push(k)})})});
+  var rows=order.map(function(id){var o=by[id],chips=o.parts.map(function(k){var p=C.parts&&C.parts[k];return p?'<button type="button" class="tlink" data-go="infrastructure" data-part="'+esc(k)+'">'+esc(p.n)+' ›</button>':""}).join(" ");
+    return chips?'<div><b>'+esc(o.t)+'</b> · '+(en?'components:':'composants :')+' '+chips+'</div>':""}).filter(Boolean);
+  return rows.length?'<div class="note mknote"><b>'+(en?'Linked to the value chain.':'Lié à la chaîne de valeur.')+'</b>'+rows.join("")+'</div>':"";
+}
 function etagePage(e,det){
   var d=etageData(e[0]),pies=d.pies,cur=d.cur,st=d.st,h='';
+  h+=mkLinked(e[3]);
   if(e[0]===5&&S.outlook&&S.outlook.rule)h+='<div class="note mknote"><b>Règle.</b> '+esc(S.outlook.rule)+'</div>';
   var th=MK_THEMES[e[0]];
   if(th&&pies.length){
@@ -756,6 +773,7 @@ function carteLang(){
 window.addEventListener("message",function(e){
   if(e.origin!==location.origin||!e.data)return;
   if(typeof e.data.chainH==="number"){var h=Math.max(300,Math.min(4000,e.data.chainH));[chainFrame,spFrame].forEach(function(f){if(f&&f.contentWindow===e.source)f.style.height=h+"px"})}
+  if(typeof e.data.goMarche==="string"&&/^[a-z]+$/.test(e.data.goMarche))go("marche/"+e.data.goMarche);
   if(typeof e.data.carteH==="number"&&carteFrame){var k=Math.max(300,Math.min(4000,e.data.carteH));carteFrame.style.height=k+"px"}
 });
 /* Liens entre Infrastructure, Acteurs et Insiders */

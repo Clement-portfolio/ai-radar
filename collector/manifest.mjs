@@ -52,6 +52,7 @@ export const FILES = {
   "watchlist.json": { nature: "editorial", producteur: "à la main (complété par watch.mjs)", cadence: "manuelle", max_age_h: null, sources: ["editorial"] },
   "sec.json": { nature: "collecte", producteur: "sec.mjs", cadence: "toutes les 3 h", max_age_h: 30, sources: ["sec"] },
   "espace-live.json": { nature: "collecte", producteur: "espace-live.mjs (appelé par collect.mjs)", cadence: "toutes les 3 h (lancements relus au plus toutes les 20 h)", max_age_h: 72, sources: ["ll2", "sec"], note: "Lancements orbitaux par année et opérateur ; chiffre d'affaires sur 12 mois des sociétés spatiales cotées." },
+  "marche-live.json": { nature: "collecte", producteur: "marche-live.mjs (appelé par collect.mjs)", cadence: "toutes les 3 h (dette relue au plus toutes les 20 h)", max_age_h: 72, sources: ["sec"], note: "Capex réel des cinq géants sur 12 mois (somme de sec.json) et dette nouvelle levée depuis janvier par Amazon, Alphabet et Meta." },
   "sec-acteurs.json": { nature: "collecte", producteur: "collect.mjs", cadence: "toutes les 3 h", max_age_h: 72, sources: ["sec"], interne: true },
   "segments.json": { nature: "calcul", producteur: "segments.mjs", cadence: "toutes les 3 h", max_age_h: 72, sources: ["sec"], interne: true },
   "chiffres.json": { nature: "calcul", producteur: "chiffres.mjs", cadence: "toutes les 3 h", max_age_h: 30, sources: ["sec", "rss_presse"] },
