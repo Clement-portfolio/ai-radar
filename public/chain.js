@@ -622,12 +622,18 @@ function liveHtml(key){
  names2.forEach(function(n){var c=((LIVE.sec||{}).companies||[]).filter(function(x){return x.name===n})[0],v=c&&c.revenue;if(v&&v.value>0)rows.push('<a href="'+esc(v.url)+'" target="_blank" rel="noopener">'+esc(n)+' '+lvMoney(v.value)+' ↗</a> <span>'+tx("au ","to ")+esc(lvDate(v.end))+'</span>')});
  if(rows.length)h+=(h?'<div style="margin-top:8px"></div>':'')+'<p>'+tx("Chiffre d'affaires sur 12 mois, déclaré à la SEC par les sociétés cotées de l'étage :","Trailing 12-month revenue filed with the SEC by the stage's listed companies:")+'</p><div class="src">'+rows.join("<br>")+'</div>';
  return h?'<div class="nb"><div class="st">'+tx("En direct","Live")+'</div>'+h+'</div>':""}
+/* ---------- renvoi vers la page Marché : seulement quand une carte Marché porte vraiment sur cette fiche (chain.json › fmk) ---------- */
+var ETN={compute:"Compute",modeles:"Modèles",adoption:"Adoption",financement:"Financement et revenus",perspectives:"Perspectives et risques"};
+function marcheHtml(key){
+ if(DOM||!key||!CH.fmk||!CH.fmk[key])return"";
+ return'<div class="nb"><div class="st">'+tx("Voir aussi sur la page Marché","See also on the Market page")+'</div>'+CH.fmk[key].map(function(x){return'<p><a href="#" data-mk="'+esc(x.e)+'">'+esc(x.t)+' ↗</a> <span class="src">· '+esc(ETN[x.e]||x.e)+'</span></p>'}).join("")+'</div>'}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-mk]");if(a){e.preventDefault();try{parent.postMessage({goMarche:a.getAttribute("data-mk")},location.origin)}catch(x){}}});
 function mkHtml(part){
  var P=PARTS[part],key=FMAP[part],f=key&&FM[key],m=MKT[part]||{},nm=f?f.name:P.n;
  var pie=f?f.pie:sPie(m.s),ch=f?(f.chart||null):null,rv=f?(f.rev||null):(m.d||null),ti=tensInfo(part);
  return'<div class="fmh"><span class="kicker">Fiche marché</span>'+(FMVIA[part]?'<span class="via">'+esc(FMVIA[part])+'</span>':'')+'</div>'+
   '<div class="g3">'+(DOM&&!pie?stagePanel(P.b):piePanel(pie))+chartPanel(ch,rv)+(CH.ia?iaPanel(part):tensPanel(ti,part))+'</div>'+HINT+
-  liveHtml(key)+notesHtml(f,pie,ch,rv,ti)+'</section>'+((DOM?DSTG:WT)?'<section class="tile nwt"><details class="nwd" id="nw"'+(nwDetOpen?' open':'')+'>'+newsHtml()+'</details></section>':'')}
+  liveHtml(key)+marcheHtml(key)+notesHtml(f,pie,ch,rv,ti)+'</section>'+((DOM?DSTG:WT)?'<section class="tile nwt"><details class="nwd" id="nw"'+(nwDetOpen?' open':'')+'>'+newsHtml()+'</details></section>':'')}
 var nwDetOpen=false,lastPart=null;
 
 function duo(){

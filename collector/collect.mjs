@@ -32,6 +32,7 @@ import { collectEvolution, fmtSeries } from "./evolution.mjs";
 import { updateChain } from "./chainauto.mjs";
 import { staleFigures as staleEspace } from "./espace.mjs";
 import { collectEspaceLive } from "./espace-live.mjs";
+import { collectMarcheLive, staleMarche } from "./marche-live.mjs";
 import { compileWatchlist, watchJobs, watchCandidateOk, buildWatch } from "./watch.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -780,6 +781,11 @@ export async function run(opts = {}) {
   let espLive = { doc: espLivePrev, summary: { launches: { reason: "erreur" }, sec: { reason: "erreur" } } };
   try { espLive = await collectEspaceLive({ ua: env.SEC_USER_AGENT, fetchImpl, prev: espLivePrev, now: nowMs, sleep: opts.sleep, log }); }
   catch (e) { log("Espace en direct : " + String(e.message || e)); }
+  // Page Marché : capex réel des cinq géants et dette levée (SEC) ; une source en échec garde l'ancienne valeur
+  const mlPrev = await readJson("marche-live.json", null);
+  let mlive = { doc: mlPrev, summary: {} };
+  try { mlive = await collectMarcheLive({ ua: env.SEC_USER_AGENT, fetchImpl, sec: secRes.doc, prev: mlPrev, now: nowMs, sleep: opts.sleep, log }); }
+  catch (e) { log("Marché en direct : " + String(e.message || e)); }
   // Revenus par activité IA (communiqués de résultats officiels) ; ne bloque jamais la collecte
   const segPrev = await readJson("segments.json", null);
   let seg = { doc: segPrev, reason: "erreur" };
@@ -866,6 +872,10 @@ export async function run(opts = {}) {
   for (const c of sharesRes.doc?.charts || []) if (c.auto && c.check_error) errors.push(`Parts de marché « ${c.title} » : lecture impossible, ancien chiffre conservé (${c.check_error})`);
   { const ft = espLive.doc?.launches?.fetched_at; if (!ft || nowMs - Date.parse(ft) > 72 * 3600e3) errors.push("Chaîne de valeur Espace : lancements non rafraîchis depuis plus de 72 h (Launch Library 2)"); }
   try {
+    const sm = staleMarche({ market: await readJson("market.json", null), ind: await readJson("indicators.json", null), shares: await readJson("shares.json", null), outlook: await readJson("outlook.json", null), series: await readJson("series.json", null) }, nowMs);
+    if (sm.length) errors.push(`Page Marché : ${sm.length} chiffre(s) à revoir — ` + sm.slice(0, 5).map((x) => `« ${x.label} » (${x.as_of})`).join(" ; ") + (sm.length > 5 ? " …" : ""));
+  } catch { /* fichiers absents en test */ }
+  try {
     const sp = staleEspace(await readJson("chain-espace.json", null), nowMs);
     if (sp.length) errors.push(`Chaîne de valeur Espace : ${sp.length} chiffre(s) à revoir, plus vieux que leur seuil — ` + sp.slice(0, 5).map((x) => `« ${x.label} » (${x.as_of})`).join(" ; ") + (sp.length > 5 ? " …" : ""));
   } catch { /* fichier absent ou illisible : signalé par test-espace */ }
@@ -902,6 +912,7 @@ export async function run(opts = {}) {
     if (seg.doc && JSON.stringify({ ...seg.doc, updated_at: 0 }) !== JSON.stringify({ ...(segPrev || {}), updated_at: 0 })) await fs.writeFile(path.join(dataDir, "segments.json"), JSON.stringify(seg.doc, null, 1));
     if (secAct.doc && JSON.stringify(secAct.doc) !== JSON.stringify(secActPrev)) await fs.writeFile(path.join(dataDir, "sec-acteurs.json"), JSON.stringify(secAct.doc, null, 1));
     if (espLive.doc && JSON.stringify(espLive.doc) !== JSON.stringify(espLivePrev)) await fs.writeFile(path.join(dataDir, "espace-live.json"), JSON.stringify(espLive.doc, null, 1));
+    if (mlive.doc && JSON.stringify({ ...mlive.doc, updated_at: 0 }) !== JSON.stringify({ ...mlPrev, updated_at: 0 })) await fs.writeFile(path.join(dataDir, "marche-live.json"), JSON.stringify(mlive.doc, null, 1));
     if (voix.doc && JSON.stringify({ ...voix.doc, generated_at: 0 }) !== JSON.stringify({ ...(voixPrev || {}), generated_at: 0 })) await fs.writeFile(path.join(dataDir, "voix.json"), JSON.stringify(voix.doc, null, 1));
     if (rech.doc && JSON.stringify({ ...rech.doc, generated_at: 0 }) !== JSON.stringify({ ...(rechPrev || {}), generated_at: 0 })) await fs.writeFile(path.join(dataDir, "recherche.json"), JSON.stringify(rech.doc));
     if (dcRes.doc && JSON.stringify({ ...dcRes.doc, generated_at: 0 }) !== JSON.stringify({ ...(dcPrev || {}), generated_at: 0 })) await fs.writeFile(path.join(dataDir, "datacenters.json"), JSON.stringify(dcRes.doc));
