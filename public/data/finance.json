@@ -1,6 +1,6 @@
 {
  "v": 1,
- "generated_at": "2026-12-28T15:01:19.854Z",
+ "generated_at": "2026-12-28T18:00:55.024Z",
  "note": "Scénarios et libellés rédigés par IA à partir de sources citées ; ce ne sont ni des prévisions ni un conseil en investissement.",
  "companies": [
   {
@@ -585,15 +585,15 @@
     },
     {
      "haussier": 0,
-     "neutre": 3,
-     "baissier": 0,
-     "n": 3
+     "neutre": 6,
+     "baissier": 2,
+     "n": 8
     },
     {
      "haussier": 2,
-     "neutre": 32,
-     "baissier": 2,
-     "n": 36
+     "neutre": 29,
+     "baissier": 0,
+     "n": 31
     }
    ],
    "fund": [
@@ -1256,11 +1256,11 @@
    "n": "Amazon",
    "c": "US",
    "tone": {
-    "haussier": 8,
-    "neutre": 32,
+    "haussier": 9,
+    "neutre": 31,
     "baissier": 0,
     "n": 40,
-    "net": 0.2,
+    "net": 0.23,
     "label": "mitigée"
    },
    "trend": [
@@ -1278,15 +1278,15 @@
     },
     {
      "haussier": 3,
-     "neutre": 7,
+     "neutre": 6,
      "baissier": 0,
-     "n": 10
+     "n": 9
     },
     {
-     "haussier": 5,
+     "haussier": 6,
      "neutre": 25,
      "baissier": 0,
-     "n": 30
+     "n": 31
     }
    ],
    "fund": [
@@ -1310,6 +1310,45 @@
     }
    ],
    "labels": [
+    {
+     "id": "eb2ba05f71bc",
+     "ts": "2026-12-28T17:08:11.000Z",
+     "title": "Introduction d'Amazon Bedrock Managed Agents pour OpenAI (version préliminaire)",
+     "title_en": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
+     "source": "AWS Machine Learning",
+     "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+     "stance": "neutre",
+     "scope": "societe",
+     "main": true,
+     "lv": 2,
+     "why": "L'introduction d'une nouvelle fonctionnalité logicielle sur Bedrock est une mise à jour technique sans impact financier immédiat."
+    },
+    {
+     "id": "f775a3644901",
+     "ts": "2026-12-28T16:30:45.000Z",
+     "title": "Concevoir pour des modèles en mutation rapide : gérer la fin de vie des modèles de fondation sur Amazon Bedrock",
+     "title_en": "Design for fast-changing models: Managing foundation model end-of-life on Amazon Bedrock",
+     "source": "AWS Machine Learning",
+     "url": "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/",
+     "stance": "neutre",
+     "scope": "societe",
+     "main": true,
+     "lv": 2,
+     "why": "La publication de recommandations pour la gestion des modèles est une initiative de support technique sans fait nouveau concret."
+    },
+    {
+     "id": "fdd74ef35146",
+     "ts": "2026-12-28T12:24:33.000Z",
+     "title": "Les permis de construire pour centres de données aux États-Unis ont bondi de 83 % pour atteindre 2 080 en 2026, selon un observateur",
+     "title_en": "US data center permits jumped 83% to 2,080 in 2026, tracker says",
+     "source": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/tech-industry/data-centers/us-data-center-permits-jumped-83-percent-to-2-080-in-2026-tracker-says-nearly-half-were-in-virginia-where-the-busiest-county-has-paused-votes-on-new-projects",
+     "stance": "haussier",
+     "scope": "societe",
+     "main": true,
+     "lv": 2,
+     "why": "La forte hausse des permis de construire pour les centres de données confirme l'expansion active de l'infrastructure d'AWS."
+    },
     {
      "id": "df6b7ea35d6d",
      "ts": "2026-12-28T01:35:02.000Z",
@@ -1790,51 +1829,9 @@
      "main": true,
      "lv": 2,
      "why": "Amazon envisage de financer un projet d'énergie nucléaire porté par Vistra en Pennsylvanie."
-    },
-    {
-     "id": "e8a3a402c6ac",
-     "ts": "2026-12-18T19:10:24.000Z",
-     "title": "Lancement de GLM 5.4 sur Amazon Bedrock",
-     "title_en": "Introducing GLM 5.4 on Amazon Bedrock",
-     "source": "AWS Machine Learning",
-     "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/",
-     "stance": "neutre",
-     "scope": "societe",
-     "main": true,
-     "lv": 2,
-     "why": "Le modèle GLM 5.4 est désormais disponible sur Amazon Bedrock."
-    },
-    {
-     "id": "f297deb1ca68",
-     "ts": "2026-12-18T18:44:55.000Z",
-     "title": "Définition de cibles numériques dans les recommandations d'inférence d'Amazon SageMaker AI",
-     "title_en": "Set numeric targets in Amazon SageMaker AI inference recommendations",
-     "source": "AWS Machine Learning",
-     "url": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
-     "stance": "neutre",
-     "scope": "societe",
-     "main": true,
-     "lv": 2,
-     "why": "Amazon SageMaker AI prend en charge des cibles de performance numériques pour l'inférence."
-    },
-    {
-     "id": "892b55076662",
-     "ts": "2026-12-18T18:17:12.000Z",
-     "title": "Comprendre les coûts des agents IA : visibilité au niveau des agents avec Amazon Bedrock AgentCore",
-     "title_en": "Understanding AI agent costs: Agent-level cost visibility with Amazon Bedrock AgentCore",
-     "source": "AWS Machine Learning",
-     "url": "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/",
-     "stance": "neutre",
-     "scope": "societe",
-     "main": true,
-     "lv": 2,
-     "why": "Un nouvel outil d'Amazon Bedrock AgentCore permet de surveiller les coûts des agents IA."
     }
    ],
    "tries": {
-    "e8a3a402c6ac": 1,
-    "f297deb1ca68": 1,
-    "892b55076662": 1,
     "143d843ce3e1": 1,
     "af1f769e6a4f": 1,
     "6655510a6e81": 1,
@@ -1871,7 +1868,10 @@
     "1cc14ece1c50": 1,
     "90636f7b903b": 1,
     "604378a088a5": 1,
-    "df6b7ea35d6d": 1
+    "df6b7ea35d6d": 1,
+    "eb2ba05f71bc": 1,
+    "f775a3644901": 1,
+    "fdd74ef35146": 1
    },
    "cases": {
     "at": "2026-12-28T15:01:19.854Z",
@@ -2678,6 +2678,45 @@
    "fund": [],
    "labels": [
     {
+     "id": "4987e2d196ce",
+     "ts": "2026-12-28T16:27:53.000Z",
+     "title": "Un ingénieur d'Anthropic déclare que Claude « devrait être autorisé à tuer dans certaines circonstances »",
+     "title_en": "Anthropic engineer says Claude 'should be allowed to kill in some circumstances'",
+     "source": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-engineer-says-claude-should-be-allowed-to-kill-in-some-circumstances-compares-lethal-ai-autonomy-to-police-military-and-congressionally-authorized-acts-of-war",
+     "stance": "neutre",
+     "scope": "societe",
+     "main": true,
+     "lv": 2,
+     "why": "Les propos d'un ingénieur sur les capacités éthiques d'un modèle constituent une opinion sans impact opérationnel direct."
+    },
+    {
+     "id": "a9f598d53743",
+     "ts": "2026-12-28T15:42:26.000Z",
+     "title": "Les développeurs ripostent alors qu'Anthropic restreint la recherche sur l'IA",
+     "title_en": "Developers Fight Back as Anthropic Restricts AI Research",
+     "source": "조선일보",
+     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQZXVtNUlOX2RuNFctR2hJYTJERlN0SHoxVmY4NEFJTEROeEQ4U0ZfNWVNMXFMRS1valZ3cUlsbGw0VkJlcWUySHZuVUtxenQ3dE9yWjJLN0pLNng1dUZ0alUtcENPWFVTZHMyU1kwc0V1bnJMdUxKZHNra0s0eWl2OTQwQjdlUDA3?oc=5",
+     "stance": "neutre",
+     "scope": "societe",
+     "main": true,
+     "lv": 2,
+     "why": "La contestation par des développeurs des restrictions de recherche est une controverse sans fait nouveau sur l'activité."
+    },
+    {
+     "id": "39bbefdf7054",
+     "ts": "2026-12-28T15:05:00.000Z",
+     "title": "Anthropic désactive un test d'inspection d'appareil caché dans Claude Desktop après des accusations de « logiciel espion »",
+     "title_en": "Anthropic disables hidden Claude Desktop device-inspection test following 'spyware' accusations",
+     "source": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-disables-hidden-claude-desktop-device-inspection-test-following-spyware-accusations-umber-finch-component-could-tally-keypresses-check-open-ports-and-scan-hardware-to-detect-misuse",
+     "stance": "neutre",
+     "scope": "societe",
+     "main": true,
+     "lv": 2,
+     "why": "La désactivation d'un composant logiciel suite à des critiques est une réponse technique sans impact financier ou commercial."
+    },
+    {
      "id": "a0c1f53e64b0",
      "ts": "2026-12-28T02:16:54.000Z",
      "title": "Des plateformes chinoises restreignent l'accès à Claude et excluent Anthropic des licences",
@@ -3157,51 +3196,9 @@
      "main": true,
      "lv": 2,
      "why": "L'article rapporte des résultats de tests d'évaluation sur le comportement des agents sans fait concret sur les revenus ou coûts."
-    },
-    {
-     "id": "1a828460a0fc",
-     "ts": "2026-12-23T03:43:31.000Z",
-     "title": "L'IA d'Anthropic ne peut pas être entièrement surveillée par les humains seuls, selon un évaluateur",
-     "title_en": "Anthropic AI can't be fully monitored by humans alone, says evaluator",
-     "source": "Business Standard",
-     "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNSVZ3akFoN3kwWGd6U1lwSEJLWHF2d2Z6SU9ubWJkS0ladHduUkRPN2ptLXZwMVVRMXJVbjNmbjVvakxIaFRsOW9Fb3JLaFFUWEhlUVQySHpmMGRVN1RNcDNoeWlWSE1yRzhzTTNHdVJkSnp1MWY1QnpWaE9xbTRYbS1kdmh3OHRGM1BXbnJBUEFneHN3aWtJYTFHdTFqYVFjZFVFZkFTYkVyQ1FCWTM1YnFkRG85R0xNWlRuUmkwY0gxZ0hqRE9BSG5hWkJXeEJNYmJ6MXR1ZTY5YXRlbnZEYnFHNnZEd1RkdnBMeldR0gHzAUFVX3lxTFB0WjdWX2NtYW5jSEhQUVh3TV9QcmdmTEwxSk9XMEVTdEM5dFh1YmVISGlZNVhXenZBUkQ3bHB6aGk0WUFhaXAxM3M0LVNfcjNhaTIzNVZoUkF3eDQ1QmcyT0YwMUtXWHhJNzlaWnJzakNVNUN2N242ZGVyQ0pISVZ6dE8ta0xDOVBZU0dlOEl1M2NVemVPaWlsVzNuUDBUOG9Pa1gzcm5OdWhiQ3ZIZGF1WVJGOE9lUTFycGIwUWlvLURSTEg2cDI3Q3ZJV2dXeVM3OW9JTTNwRzNVVnVQbFBkbVBaZWM2VHkwdk52bElmM3M3SQ?oc=5",
-     "stance": "neutre",
-     "scope": "societe",
-     "main": true,
-     "lv": 2,
-     "why": "Un expert souligne les limites de la surveillance humaine face à la complexité des modèles d'Anthropic."
-    },
-    {
-     "id": "52b8e0d2f796",
-     "ts": "2026-12-23T01:00:00.000Z",
-     "title": "Quatre géants et un mariage : OpenAI, Anthropic, Synopsys et Cadence compriment les startups d'automatisation EDA",
-     "title_en": "EE Times: Four Giants and a Wedding",
-     "source": "EE Times",
-     "url": "https://www.eetimes.com/four-giants-and-a-wedding/",
-     "stance": "neutre",
-     "scope": "secteur",
-     "main": false,
-     "lv": 2,
-     "why": "Anthropic est cité comme l'un des géants consolidant le marché de l'automatisation EDA sans fait nouveau concret."
-    },
-    {
-     "id": "ea7752c9a76e",
-     "ts": "2026-12-22T23:56:51.000Z",
-     "title": "Jim Cramer recommande ces 5 actions comme cadeaux de Noël pour vos enfants",
-     "title_en": "CNBC Tech: Jim Cramer says these 5 stocks would make great Christmas gifts for your kids",
-     "source": "CNBC Tech",
-     "url": "https://www.cnbc.com/2026/12/22/jim-cramer-these-5-stocks-could-be-the-best-christmas-gifts-for-kids.html",
-     "stance": "neutre",
-     "scope": "societe",
-     "main": false,
-     "lv": 2,
-     "why": "Anthropic est simplement cité dans une liste de recommandations boursières par un analyste."
     }
    ],
    "tries": {
-    "52b8e0d2f796": 1,
-    "ea7752c9a76e": 1,
-    "1a828460a0fc": 1,
     "86aa7c0d1700": 1,
     "1afe9f19cd3c": 1,
     "6413ac86b59d": 1,
@@ -3238,7 +3235,10 @@
     "0611ba88094d": 1,
     "46d4f77e1a84": 1,
     "08a93352591e": 1,
-    "a0c1f53e64b0": 1
+    "a0c1f53e64b0": 1,
+    "4987e2d196ce": 1,
+    "a9f598d53743": 1,
+    "39bbefdf7054": 1
    },
    "cases": {
     "at": "2026-12-28T12:00:58.533Z",
@@ -3597,9 +3597,9 @@
     },
     {
      "haussier": 0,
-     "neutre": 8,
+     "neutre": 7,
      "baissier": 1,
-     "n": 9
+     "n": 8
     },
     {
      "haussier": 0,
@@ -5764,9 +5764,9 @@
     },
     {
      "haussier": 1,
-     "neutre": 1,
+     "neutre": 2,
      "baissier": 0,
-     "n": 2
+     "n": 3
     }
    ],
    "fund": [
@@ -5790,6 +5790,19 @@
     }
    ],
    "labels": [
+    {
+     "id": "578b37eee6cb",
+     "ts": "2026-12-28T15:00:00.000Z",
+     "title": "Pourquoi Microsoft et les sociétés de capital-investissement devraient envisager d'acheter CoreWeave",
+     "title_en": "Why Microsoft, Private Equity Firms Should Consider Buying CoreWeave",
+     "source": "The Information",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPZnZ2Y1hkTG1NbjZ6NEtCelM3UHF3cjlEMTdlN1gzekdkR04zblJRbTRJa1hTXzJ0R0NmTGFjYU10azJHY1VMUk9TRVlVNk5kV215cHR4UlBQLVdQRjZXYjhKOTZxVUFtalRxZWwyaVhlam03ejMyNmt1eG9nY2ptdEVQSk5XSWdDMy1tMDI2SFFIdjU5M1UzbTJMWG8?oc=5",
+     "stance": "neutre",
+     "scope": "societe",
+     "main": true,
+     "lv": 2,
+     "why": "L'article présente une analyse spéculative sur une acquisition potentielle sans accord ou discussion concrète."
+    },
     {
      "id": "f3da657f4068",
      "ts": "2026-12-23T18:50:01.000Z",
@@ -5893,23 +5906,9 @@
      "main": true,
      "lv": 2,
      "why": "CoreWeave se tourne vers des structures ad hoc et des prets adosses a des puces."
-    },
-    {
-     "id": "cfa22a357350",
-     "ts": "2026-11-28T17:58:01.000Z",
-     "title": "CoreWeave a chuté de 40 % cette année. Est-ce une opportunité d'achat unique ?",
-     "title_en": "CoreWeave Is Down 40% This Year. Is This a Once-in-a-Lifetime Buying Opportunity?",
-     "source": "The Globe and Mail",
-     "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQSjFPT2VqNEdxbDNJeVZueEllTW1PNzJXVEFJbmgxdGtSYVpKVjd4eFVvekJISG9zN2hBM0ZieF9fYkNCemN3el94NnhjaVkxelo0VlNjSmJVV3E5d1J3ejc2ZkpPbTlzanVFOTU3Y2JWWW0ybjZkWnpqQk5mcHR1YWxycDhjOFZnbEQxaFl0QmszWEh0RnRsaXJrRFNxeFIyQ3lGV1RtYWd6QXplMm5COGg0RFMwNXV5S3BmQm8zU2xBNmJDSWF1VjBEbXBYd1MzVUZtMHMxNWdsZWNHY0w3R0t3THdqT19EVEppQ2VmSjZZX05ybXp1Vw?oc=5",
-     "stance": "neutre",
-     "scope": "societe",
-     "main": true,
-     "lv": 2,
-     "why": "Analyse de la baisse de 40 % de l'action CoreWeave et évaluation de son potentiel d'investissement."
     }
    ],
    "tries": {
-    "cfa22a357350": 1,
     "e80f90ca0b4b": 1,
     "537b6f32c87d": 1,
     "21d7a1fae691": 1,
@@ -5917,81 +5916,82 @@
     "63c50850a2d5": 1,
     "55ba463aa0e5": 1,
     "6b840e5e7b88": 1,
-    "f3da657f4068": 1
+    "f3da657f4068": 1,
+    "578b37eee6cb": 1
    },
    "cases": {
-    "at": "2026-12-27T12:00:50.136Z",
+    "at": "2026-12-28T18:00:55.024Z",
     "bear": [
      {
-      "t": "Les investissements sur douze mois s'élèvent à 27,6 milliards de dollars, soit 279 % des revenus.",
+      "t": "Le niveau élevé des investissements, atteignant 279 % des revenus, pourrait accroître la dépendance au financement par la dette.",
       "ref": "f3"
      }
     ],
     "base": [
      {
-      "t": "CoreWeave prévoit un centre de données de 192,5 MW en Floride.",
-      "ref": "n4"
+      "t": "La croissance des revenus se poursuit avec une hausse de 42,2 % sur le dernier trimestre clos.",
+      "ref": "f1"
+     },
+     {
+      "t": "La société continue de planifier l'expansion de ses campus de centres de données pour répondre aux besoins en infrastructure IA.",
+      "ref": "n6"
      }
     ],
     "bull": [
      {
-      "t": "CoreWeave investit jusqu'à 6,1 milliards de dollars dans un datacenter de 140 MW dans le Mississippi.",
-      "ref": "n2"
+      "t": "L'obtention de financements adossés à des contrats majeurs, comme celui avec Meta, sécurise le développement des capacités GPU.",
+      "ref": "n7"
      },
      {
-      "t": "La société obtient un prêt de 3,45 milliards de dollars adossé à un contrat Meta.",
-      "ref": "n6"
-     },
-     {
-      "t": "CoreWeave obtient une facilité de crédit de 4,3 milliards de dollars pour l'achat de GPU.",
+      "t": "L'investissement massif dans de nouveaux datacenters, tel que le projet de 140 MW dans le Mississippi, renforcerait sa position sur le marché.",
       "ref": "n3"
      }
     ],
     "ids": [
+     "578b37eee6cb",
      "f3da657f4068",
      "6b840e5e7b88",
      "55ba463aa0e5",
      "63c50850a2d5",
      "9434b8509ee7",
      "537b6f32c87d",
-     "21d7a1fae691",
-     "e80f90ca0b4b"
+     "21d7a1fae691"
     ],
     "refs": [
      [
       "n1",
-      "f3da657f4068"
+      "578b37eee6cb"
      ],
      [
       "n2",
-      "6b840e5e7b88"
+      "f3da657f4068"
      ],
      [
       "n3",
-      "55ba463aa0e5"
+      "6b840e5e7b88"
      ],
      [
       "n4",
-      "63c50850a2d5"
+      "55ba463aa0e5"
      ],
      [
       "n5",
-      "9434b8509ee7"
+      "63c50850a2d5"
      ],
      [
       "n6",
-      "537b6f32c87d"
+      "9434b8509ee7"
      ],
      [
       "n7",
-      "21d7a1fae691"
+      "537b6f32c87d"
      ],
      [
       "n8",
-      "e80f90ca0b4b"
+      "21d7a1fae691"
      ]
     ],
-    "sig": "[[\"Revenus du trimestre clos le 30/9/2026 : 3,7 Md$ (+168,2 % sur un an, +42,2 % sur le trimestre).\",\"Revenus sur les douze derniers mois (au 30/9/2026) : 9,9 Md$.\",\"Investissements (capex) sur douze mois (au 30/9/2026) : 27,6 Md$, soit 279 % des revenus.\"],[\"f3da657f4068\",\"6b840e5e7b88\",\"55ba463aa0e5\",\"63c50850a2d5\",\"9434b8509ee7\",\"537b6f32c87d\",\"21d7a1fae691\",\"e80f90ca0b4b\"]]"
+    "sig": "[[\"Revenus du trimestre clos le 30/9/2026 : 3,7 Md$ (+168,2 % sur un an, +42,2 % sur le trimestre).\",\"Revenus sur les douze derniers mois (au 30/9/2026) : 9,9 Md$.\",\"Investissements (capex) sur douze mois (au 30/9/2026) : 27,6 Md$, soit 279 % des revenus.\"],[\"578b37eee6cb\",\"f3da657f4068\",\"6b840e5e7b88\",\"55ba463aa0e5\",\"63c50850a2d5\",\"9434b8509ee7\",\"537b6f32c87d\",\"21d7a1fae691\"]]"
    }
   },
   {
@@ -6296,11 +6296,11 @@
    "n": "CXMT",
    "c": "CN",
    "tone": {
-    "haussier": 5,
+    "haussier": 6,
     "neutre": 4,
     "baissier": 0,
-    "n": 9,
-    "net": 0.56,
+    "n": 10,
+    "net": 0.6,
     "label": "haussière"
    },
    "trend": [
@@ -6323,14 +6323,40 @@
      "n": 6
     },
     {
-     "haussier": 1,
+     "haussier": 2,
      "neutre": 0,
      "baissier": 0,
-     "n": 1
+     "n": 2
     }
    ],
    "fund": [],
    "labels": [
+    {
+     "id": "2b1f0228218b",
+     "ts": "2026-12-28T17:15:00.000Z",
+     "title": "Les États-Unis lèvent l'interdiction visant le fabricant chinois CXMT pour autoriser plus de DRAM aux sous-traitants fédéraux",
+     "title_en": "US removes ban from China’s premiere memory chip maker to allow more DRAM to flow to federal contractors — CXMT removed from list of barred Chinese military companies",
+     "source": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/pc-components/dram/us-removes-ban-from-chinas-premiere-memory-chip-maker-to-allow-more-dram-to-flow-to-federal-contractors-cxmt-removed-from-list-of-barred-chinese-military-companies",
+     "stance": "haussier",
+     "scope": "societe",
+     "main": true,
+     "lv": 2,
+     "why": "Le retrait de la liste noire du Pentagone facilite l'accès de la société aux marchés et aux sous-traitants fédéraux américains."
+    },
+    {
+     "id": "631a7f8b1fc0",
+     "ts": "2026-12-28T17:00:49.000Z",
+     "title": "Les États-Unis retirent CXMT de la liste du Pentagone des entreprises militaires chinoises",
+     "title_en": "US removes CXMT from Pentagon's list of Chinese military companies, notice shows",
+     "source": "Reuters",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUXFnSzlNNDFHM3p1WWEzd28tNlFRQndXX1ItT0YyRHlvTWk2dzhFWTRLN0RnaGRESk9QX0NQbUxwUU0xem83VE52R2JXQkNieWpiQk1CdEVjY0VibVhtbl9pMURVS1NaYXYzT2tESlNnQm92dDJuSGEyUFI2aWFpSmx4b1NqRkVDMHhTMUk0S3lDTkZYRnMyV1F2ajZpUkVfT2hQazVnMFZrd2E3aHZxVjBlSnJmbUF2?oc=5",
+     "stance": "haussier",
+     "scope": "societe",
+     "main": true,
+     "lv": 2,
+     "why": "Le retrait de la liste noire du Pentagone lève des restrictions commerciales significatives pour le fabricant de puces."
+    },
     {
      "id": "f151fb7ab741",
      "ts": "2026-12-23T05:20:21.000Z",
@@ -6458,73 +6484,79 @@
     "a8c7ccbfb83c": 1,
     "b6b1a32e6b8c": 1,
     "45510f929302": 1,
-    "f151fb7ab741": 1
+    "f151fb7ab741": 1,
+    "2b1f0228218b": 1,
+    "631a7f8b1fc0": 1
    },
    "cases": {
-    "at": "2026-12-23T12:00:44.518Z",
+    "at": "2026-12-28T18:00:55.024Z",
     "bear": [
      {
-      "t": "Des désaccords à Washington pourraient menacer la société d'un placement sur une liste noire commerciale.",
-      "ref": "n4"
+      "t": "La demande des hyperscalers chinois pour la mémoire pourrait fléchir, malgré l'augmentation de la production locale.",
+      "ref": "n5"
      }
     ],
     "base": [
      {
-      "t": "CXMT verrait sa production locale augmenter tandis que la demande de la part des hyperscalers chinois fléchirait.",
+      "t": "La société continue d'investir ses profits dans la chaîne d'approvisionnement locale pour renforcer son autonomie technologique.",
       "ref": "n3"
      }
     ],
     "bull": [
      {
-      "t": "CXMT pourrait étendre la distribution mondiale de sa DRAM pour serveurs afin de profiter pleinement du cycle de l'intelligence artificielle.",
-      "ref": "n8"
+      "t": "Le retrait de la liste noire du Pentagone faciliterait l'accès de la société aux marchés et aux sous-traitants fédéraux américains.",
+      "ref": "n1"
+     },
+     {
+      "t": "L'intégration de la mémoire dans des smartphones grand public et la prise de participation dans ZTE soutiendraient la croissance.",
+      "ref": "n4"
      }
     ],
     "ids": [
+     "2b1f0228218b",
+     "631a7f8b1fc0",
      "f151fb7ab741",
      "45510f929302",
      "a8c7ccbfb83c",
      "b6b1a32e6b8c",
      "df151f31957c",
-     "26d1a8e642b8",
-     "41d2ac1e5ab3",
-     "6d8ab33afda1"
+     "26d1a8e642b8"
     ],
     "refs": [
      [
       "n1",
-      "f151fb7ab741"
+      "2b1f0228218b"
      ],
      [
       "n2",
-      "45510f929302"
+      "631a7f8b1fc0"
      ],
      [
       "n3",
-      "a8c7ccbfb83c"
+      "f151fb7ab741"
      ],
      [
       "n4",
-      "b6b1a32e6b8c"
+      "45510f929302"
      ],
      [
       "n5",
-      "df151f31957c"
+      "a8c7ccbfb83c"
      ],
      [
       "n6",
-      "26d1a8e642b8"
+      "b6b1a32e6b8c"
      ],
      [
       "n7",
-      "41d2ac1e5ab3"
+      "df151f31957c"
      ],
      [
       "n8",
-      "6d8ab33afda1"
+      "26d1a8e642b8"
      ]
     ],
-    "sig": "[[],[\"f151fb7ab741\",\"45510f929302\",\"a8c7ccbfb83c\",\"b6b1a32e6b8c\",\"df151f31957c\",\"26d1a8e642b8\",\"41d2ac1e5ab3\",\"6d8ab33afda1\"]]"
+    "sig": "[[],[\"2b1f0228218b\",\"631a7f8b1fc0\",\"f151fb7ab741\",\"45510f929302\",\"a8c7ccbfb83c\",\"b6b1a32e6b8c\",\"df151f31957c\",\"26d1a8e642b8\"]]"
    }
   },
   {
@@ -6542,27 +6574,27 @@
    "trend": [
     {
      "haussier": 0,
-     "neutre": 0,
+     "neutre": 1,
      "baissier": 0,
-     "n": 0
+     "n": 1
     },
     {
      "haussier": 0,
-     "neutre": 12,
+     "neutre": 14,
      "baissier": 0,
-     "n": 12
+     "n": 14
     },
     {
      "haussier": 1,
-     "neutre": 16,
+     "neutre": 14,
      "baissier": 0,
-     "n": 17
+     "n": 15
     },
     {
      "haussier": 1,
-     "neutre": 10,
+     "neutre": 9,
      "baissier": 0,
-     "n": 11
+     "n": 10
     }
    ],
    "fund": [],
@@ -7760,15 +7792,15 @@
     },
     {
      "haussier": 7,
-     "neutre": 3,
+     "neutre": 4,
      "baissier": 0,
-     "n": 10
+     "n": 11
     },
     {
      "haussier": 4,
-     "neutre": 14,
+     "neutre": 13,
      "baissier": 2,
-     "n": 20
+     "n": 19
     },
     {
      "haussier": 4,
@@ -9624,9 +9656,9 @@
    "trend": [
     {
      "haussier": 1,
-     "neutre": 6,
+     "neutre": 5,
      "baissier": 1,
-     "n": 8
+     "n": 7
     },
     {
      "haussier": 1,
@@ -9948,15 +9980,15 @@
     },
     {
      "haussier": 0,
-     "neutre": 3,
-     "baissier": 0,
-     "n": 3
+     "neutre": 5,
+     "baissier": 1,
+     "n": 6
     },
     {
      "haussier": 2,
-     "neutre": 21,
-     "baissier": 5,
-     "n": 28
+     "neutre": 19,
+     "baissier": 4,
+     "n": 25
     },
     {
      "haussier": 0,
@@ -11327,20 +11359,20 @@
     {
      "haussier": 1,
      "neutre": 7,
-     "baissier": 0,
-     "n": 8
+     "baissier": 1,
+     "n": 9
     },
     {
      "haussier": 1,
      "neutre": 13,
-     "baissier": 2,
-     "n": 16
+     "baissier": 3,
+     "n": 17
     },
     {
      "haussier": 0,
      "neutre": 14,
-     "baissier": 2,
-     "n": 16
+     "baissier": 0,
+     "n": 14
     }
    ],
    "fund": [
@@ -11364,6 +11396,19 @@
     }
    ],
    "labels": [
+    {
+     "id": "578b37eee6cb",
+     "ts": "2026-12-28T15:00:00.000Z",
+     "title": "Pourquoi Microsoft et les sociétés de capital-investissement devraient envisager d'acheter CoreWeave",
+     "title_en": "Why Microsoft, Private Equity Firms Should Consider Buying CoreWeave",
+     "source": "The Information",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPZnZ2Y1hkTG1NbjZ6NEtCelM3UHF3cjlEMTdlN1gzekdkR04zblJRbTRJa1hTXzJ0R0NmTGFjYU10azJHY1VMUk9TRVlVNk5kV215cHR4UlBQLVdQRjZXYjhKOTZxVUFtalRxZWwyaVhlam03ejMyNmt1eG9nY2ptdEVQSk5XSWdDMy1tMDI2SFFIdjU5M1UzbTJMWG8?oc=5",
+     "stance": "neutre",
+     "scope": "secteur",
+     "main": false,
+     "lv": 2,
+     "why": "La société est mentionnée comme un acquéreur potentiel dans une analyse spéculative sans fait nouveau."
+    },
     {
      "id": "d15a11906c56",
      "ts": "2026-12-28T02:23:57.000Z",
@@ -11870,24 +11915,10 @@
      "main": false,
      "lv": 2,
      "why": "Microsoft est cité dans un contexte général sur les risques de cybersécurité liés à l'IA."
-    },
-    {
-     "id": "703283178650",
-     "ts": "2026-12-11T03:02:37.000Z",
-     "title": "Inside Nvidia and Microsoft's fight against open-weight AI rules",
-     "title_en": "",
-     "source": "Politico",
-     "url": "https://www.politico.com/news/2026/12/10/nvidia-microsoft-tech-execs-against-new-ai-rules-01203888",
-     "stance": "neutre",
-     "scope": "secteur",
-     "main": false,
-     "lv": 2,
-     "why": "Microsoft est cité dans une lutte contre des règles sur l'IA sans fait nouveau."
     }
    ],
    "tries": {
     "153ddc5807e5": 1,
-    "703283178650": 1,
     "377cb28c0751": 1,
     "f3210ef49dc5": 1,
     "592c53676d53": 1,
@@ -11925,7 +11956,8 @@
     "16c72d975646": 1,
     "d6353f594e20": 1,
     "ca2e907ae431": 1,
-    "d15a11906c56": 1
+    "d15a11906c56": 1,
+    "578b37eee6cb": 1
    },
    "cases": {
     "at": "2026-12-28T02:50:45.546Z",
@@ -12350,16 +12382,16 @@
    },
    "trend": [
     {
-     "haussier": 1,
+     "haussier": 2,
      "neutre": 1,
      "baissier": 0,
-     "n": 2
+     "n": 3
     },
     {
-     "haussier": 1,
+     "haussier": 0,
      "neutre": 0,
      "baissier": 0,
-     "n": 1
+     "n": 0
     },
     {
      "haussier": 1,
@@ -12525,11 +12557,11 @@
    "n": "Nvidia",
    "c": "US",
    "tone": {
-    "haussier": 3,
+    "haussier": 2,
     "neutre": 33,
-    "baissier": 0,
+    "baissier": 1,
     "n": 36,
-    "net": 0.08,
+    "net": 0.03,
     "label": "mitigée"
    },
    "trend": [
@@ -12552,9 +12584,9 @@
      "n": 0
     },
     {
-     "haussier": 3,
+     "haussier": 2,
      "neutre": 33,
-     "baissier": 0,
+     "baissier": 1,
      "n": 36
     }
    ],
@@ -12579,6 +12611,19 @@
     }
    ],
    "labels": [
+    {
+     "id": "6147f7f73196",
+     "ts": "2026-12-28T17:35:00.000Z",
+     "title": "Un cartel irlandais sanctionné par les États-Unis aurait corrompu un employé de Nvidia pour obtenir des puces d'IA",
+     "title_en": "U.S.-sanctioned Irish Kinahan cartel allegedly bribed senior Nvidia employee for AI chips for Middle Eastern supply chain — report cites $100,000 cash payment, perks, and fixer photo",
+     "source": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/tech-industry/big-tech/u-s-sanctioned-irish-kinahan-cartel-allegedly-bribed-senior-nvidia-employee-for-ai-chips-for-middle-eastern-supply-chain-report-cites-usd100-000-cash-payment-perks-and-fixer-photo",
+     "stance": "baissier",
+     "scope": "societe",
+     "main": true,
+     "lv": 2,
+     "why": "La corruption d'un employé pour détourner des puces d'IA constitue un risque opérationnel et de conformité majeur pour la société."
+    },
     {
      "id": "2af4a8f007c5",
      "ts": "2026-12-28T13:50:00.000Z",
@@ -12630,6 +12675,19 @@
      "main": true,
      "lv": 2,
      "why": "L'article évoque les performances de Nvidia et les événements de l'année sans fait nouveau précis."
+    },
+    {
+     "id": "3f8e9b989d62",
+     "ts": "2026-12-28T10:01:52.000Z",
+     "title": "Comment un trader a tenté de traverser la tempête Nvidia",
+     "title_en": "How One Trader Tried to Ride Out the Nvidia Storm",
+     "source": "The New York Times",
+     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE10ZDI4ZG5PeXppejBMREhNMy1OVk5pUWZWeUlXVnFtV2Z5YXhPTkIyZ1BRdmVpbkZjUFNrVVlvLVFJNERVTncycUNzc1R2elZYNEZCOW9Da3BEYXBJU0xIMkk4U3hHNDRtTjdVZmVIbTlEdV9WVDNkTWlCdlc?oc=5",
+     "stance": "neutre",
+     "scope": "societe",
+     "main": true,
+     "lv": 2,
+     "why": "Le récit d'un trader sur ses fluctuations boursières ne concerne pas l'activité opérationnelle de la société."
     },
     {
      "id": "ec78050d5acf",
@@ -13072,37 +13130,9 @@
      "main": true,
      "lv": 2,
      "why": "Analyse financiere sur les actions et mouvements d'investisseurs sans contrat signe."
-    },
-    {
-     "id": "0c427da97627",
-     "ts": "2026-12-26T01:00:19.000Z",
-     "title": "Marchés américains aujourd'hui : Anthropic vs Nvidia vs Broadcom vs AMD : quelle action de puce IA acheter pendant le rallye de Noël ? Avis d'experts",
-     "title_en": "US markets today: Anthropic vs Nvidia vs Broadcom vs AMD: Which AI chip stock to buy amid Santa rally? Experts' views",
-     "source": "Livemint",
-     "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxQc1FvNFltNkRDTGZOSEVVYjMybHdGZzJxT1dkU05ZTWxCYzFKcmFIUWROTHRNN1Z3RG5pYWNtUWtzRHNYQ3hRekF1Y291SHExZUJIVzMwclZPWDZucHAzSGFTYWNkUjk0WVMzZldCMklLcUU4WkdiaUlCUDFXeWg0c3ljTDU2ZVFBZzA3SV9wUldGTjd5WERmNl9KTWRYQVlYcmtwVUFUa1ZMQ3VVT1ZNVG1pVzZWTE1aSEZIRHgwYWpsOW8yTjNhSFFpYzlUZUNmQmplWjhnUXJ0d0Y3b1B6U3RMZ2Jpc0Q1aTR4Y0d2TTlfTHJKOWowaWVDRXhleV9VM2I1UEhEOW84ajJWT1c5TtIBlgJBVV95cUxNc1MzaXVLaDhrUWdjUXVpQkZ6WTJPTi00d1laRUZ1OTV6Ymp2Y21tZ1lpeUdjRTdhdHhyOHUzazljSWY0Sm1yTUpzaDlaM01mRFYwcnhNSlF4Q2syclpnLWlWNFZhaUs4VjhWTGlmZ0RjOFNQbHpWbWhBLURzVVZQZjQ0cnE1bzdXbVdmMjh6akh2OFBKWTl2Tl9nRmJNc0Z4RFlOaFJueENHMUZKZ1hTWmYxbFRGN0ZZTVBGT05nY0NQcTYtTW1YdENHSzd0MmlaSjNjMUpaczJKY1JpQU9qeUlEWFQ0Uzh0ZERXRUZwVEM1ZTVlVDZ5MUNCZjc0SDJrMXROYlgxN2NkUXctcmtHUU1CdVdFdw?oc=5",
-     "stance": "neutre",
-     "scope": "secteur",
-     "main": false,
-     "lv": 2,
-     "why": "L'article propose une analyse boursière sans fait nouveau sur l'activité opérationnelle de la société."
-    },
-    {
-     "id": "40d57e4f6290",
-     "ts": "2026-12-26T00:45:50.000Z",
-     "title": "Un partenaire majeur de Nvidia prévoit des achats massifs de semi-conducteurs pour soutenir le développement de l'IA",
-     "title_en": "“We will buy 334 trillion won worth of semiconductors”… The big purchase of Jensen Huang’s true partner",
-     "source": "매일경제",
-     "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1lbENiLUQ3MTl4NWdnV0J0bjhwZ25wYTl1VkYtTC05NUdDUFcxQTl2OVhlbjhpa0FaYjBWbFdkYnlDVWVFZElPYy1QTy16dw?oc=5",
-     "stance": "haussier",
-     "scope": "societe",
-     "main": true,
-     "lv": 2,
-     "why": "Un partenaire prévoit des achats massifs de semi-conducteurs, ce qui soutient la demande pour les produits de la société."
     }
    ],
    "tries": {
-    "0c427da97627": 1,
-    "40d57e4f6290": 1,
     "7d44986110bf": 1,
     "1a5b91e8d008": 1,
     "47313d91edeb": 1,
@@ -13140,7 +13170,9 @@
     "66162f5d547c": 1,
     "ed975481aa94": 1,
     "2af4a8f007c5": 1,
-    "3f8940e945c9": 1
+    "3f8940e945c9": 1,
+    "6147f7f73196": 1,
+    "3f8e9b989d62": 1
    },
    "cases": {
     "at": "2026-12-28T15:01:19.854Z",
@@ -13240,15 +13272,15 @@
     },
     {
      "haussier": 1,
-     "neutre": 1,
+     "neutre": 2,
      "baissier": 0,
-     "n": 2
+     "n": 3
     },
     {
      "haussier": 0,
-     "neutre": 1,
+     "neutre": 0,
      "baissier": 0,
-     "n": 1
+     "n": 0
     }
    ],
    "fund": [
@@ -13457,6 +13489,19 @@
    ],
    "fund": [],
    "labels": [
+    {
+     "id": "eb2ba05f71bc",
+     "ts": "2026-12-28T17:08:11.000Z",
+     "title": "Introduction d'Amazon Bedrock Managed Agents pour OpenAI (version préliminaire)",
+     "title_en": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
+     "source": "AWS Machine Learning",
+     "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+     "stance": "neutre",
+     "scope": "secteur",
+     "main": false,
+     "lv": 2,
+     "why": "La société est citée comme partenaire technologique dans le cadre d'une mise à jour logicielle sur une plateforme tierce."
+    },
     {
      "id": "46d4f77e1a84",
      "ts": "2026-12-27T19:34:00.000Z",
@@ -13963,19 +14008,6 @@
      "main": true,
      "lv": 2,
      "why": "L'accélération du rythme de sortie de modèles est une tendance opérationnelle sans fait nouveau concret."
-    },
-    {
-     "id": "c0efd3bb69fc",
-     "ts": "2026-12-22T12:00:00.000Z",
-     "title": "Mise à jour sur l'approche d'OpenAI concernant les dossiers de sécurité",
-     "title_en": "An update on OpenAI’s approach to safety cases",
-     "source": "OpenAI",
-     "url": "https://openai.com/index/openai-safety-cases-update",
-     "stance": "neutre",
-     "scope": "societe",
-     "main": true,
-     "lv": 2,
-     "why": "OpenAI détaille l'utilisation de dossiers de sécurité pour décider du lancement de ses modèles."
     }
    ],
    "tries": {
@@ -13984,7 +14016,6 @@
     "c84183436ef9": 1,
     "a9332cfb44ad": 1,
     "aeb6ccc70b9b": 1,
-    "c0efd3bb69fc": 1,
     "1e2f7da354f7": 1,
     "52b8e0d2f796": 1,
     "6341022c7e24": 1,
@@ -14018,7 +14049,8 @@
     "76a0d3540318": 1,
     "34084240ac29": 1,
     "0355dbc4a475": 1,
-    "46d4f77e1a84": 1
+    "46d4f77e1a84": 1,
+    "eb2ba05f71bc": 1
    },
    "cases": {
     "at": "2026-12-28T12:00:58.533Z",
@@ -15776,15 +15808,15 @@
     },
     {
      "haussier": 0,
-     "neutre": 0,
+     "neutre": 1,
      "baissier": 0,
-     "n": 0
+     "n": 1
     },
     {
      "haussier": 1,
-     "neutre": 17,
+     "neutre": 16,
      "baissier": 0,
-     "n": 18
+     "n": 17
     },
     {
      "haussier": 3,
@@ -17147,15 +17179,15 @@
     },
     {
      "haussier": 0,
-     "neutre": 0,
-     "baissier": 0,
-     "n": 0
-    },
-    {
-     "haussier": 0,
      "neutre": 1,
      "baissier": 0,
      "n": 1
+    },
+    {
+     "haussier": 0,
+     "neutre": 0,
+     "baissier": 0,
+     "n": 0
     }
    ],
    "fund": [
@@ -17343,10 +17375,10 @@
      "n": 4
     },
     {
-     "haussier": 0,
+     "haussier": 1,
      "neutre": 0,
      "baissier": 0,
-     "n": 0
+     "n": 1
     },
     {
      "haussier": 2,
@@ -17355,10 +17387,10 @@
      "n": 4
     },
     {
-     "haussier": 3,
+     "haussier": 2,
      "neutre": 1,
      "baissier": 0,
-     "n": 4
+     "n": 3
     }
    ],
    "fund": [
@@ -17654,16 +17686,16 @@
      "n": 1
     },
     {
-     "haussier": 2,
+     "haussier": 3,
      "neutre": 4,
      "baissier": 0,
-     "n": 6
+     "n": 7
     },
     {
-     "haussier": 2,
+     "haussier": 1,
      "neutre": 3,
      "baissier": 0,
-     "n": 5
+     "n": 4
     }
    ],
    "fund": [],
@@ -17983,6 +18015,54 @@
  ],
  "general": [
   {
+   "id": "acd46df5e482",
+   "ts": "2026-12-28T18:00:55.024Z",
+   "title": "Le déficit commercial des États-Unis atteint un record en raison de la flambée des importations liées à l'IA",
+   "title_en": "US goods trade deficit hits record on AI-led imports surge",
+   "source": "Nikkei Asia",
+   "url": "https://asia.nikkei.com/economy/us-goods-trade-deficit-hits-record-on-ai-led-imports-surge",
+   "stance": "neutre",
+   "scope": "macro",
+   "lv": 2,
+   "why": "Le déficit commercial des marchandises aux États-Unis atteint un record sous l'effet de la hausse des importations liées à l'IA."
+  },
+  {
+   "id": "9e49d4d42713",
+   "ts": "2026-12-28T18:00:00.000Z",
+   "title": "La Chine appelle à la « coopération internationale » dans une nouvelle loi exhaustive de 81 articles",
+   "title_en": "China calls for ‘international cooperation’ in new all-encompassing 81-article law — draft guardrails have been in development since 2017",
+   "source": "Tom's Hardware",
+   "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/china-calls-for-international-cooperation-in-new-all-encompassing-ai-bill-draft-guardrails-have-been-in-development-since-2017",
+   "stance": "neutre",
+   "scope": "macro",
+   "lv": 2,
+   "why": "La Chine s'apprête à examiner un projet de loi global sur l'IA visant à unifier la réglementation et fixer des normes de sécurité."
+  },
+  {
+   "id": "f0ebed5d8fcf",
+   "ts": "2026-12-28T16:54:06.000Z",
+   "title": "La bataille mondiale des centres de données s'invite devant les tribunaux",
+   "title_en": "Global Data Center Battle Spills into Courts",
+   "source": "Data Center Knowledge",
+   "url": "https://www.datacenterknowledge.com/business/global-data-center-battle-spills-into-courts",
+   "stance": "baissier",
+   "scope": "secteur",
+   "lv": 2,
+   "why": "Des riverains au Japon et en Virginia portent les développeurs de centres de données en justice sur fond de tensions énergétiques."
+  },
+  {
+   "id": "f6634ed47098",
+   "ts": "2026-12-28T15:13:10.000Z",
+   "title": "Trump refuse de signer le projet de loi plus strict sur le contrôle des exportations d'IA, mais le laisse devenir loi",
+   "title_en": "Trump refuses to sign tougher AI export control bill — but will let it become law",
+   "source": "The Verge IA",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+   "stance": "neutre",
+   "scope": "macro",
+   "lv": 2,
+   "why": "Le président Donald Trump refuse de signer le projet de loi sur les contrôles à l'exportation tout en le laissant entrer en vigueur."
+  },
+  {
    "id": "7d894b2a168c",
    "ts": "2026-12-28T15:00:08.000Z",
    "title": "Dans le nouveau projet de loi américain sur les puces : cibles, représailles chinoises et perspectives",
@@ -17993,6 +18073,30 @@
    "scope": "macro",
    "lv": 2,
    "why": "Le président Trump laisse entrer en vigueur une loi de renforcement des contrôles à l'exportation de puces vers la Chine."
+  },
+  {
+   "id": "83c3934cb9b4",
+   "ts": "2026-12-28T14:43:33.000Z",
+   "title": "L'IA a un problème d'électricité et l'IA peut aider à le résoudre",
+   "title_en": "AI Has an Electricity Problem and AI Can Help Solve It",
+   "source": "POWER Magazine",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOWjdnTFdzNjdHUzFMTTdzY1F2dzJRSG45cThfcUtMUDI0bFdUdERxOXRvM05nUV9Mb09ISFJQN0UxZXJyRnZtc0Q2aVV3Z2tUQ21rWVoxamZkMUxMUmpkaS1PUTM0M2ltUGpTOXVHaktsckVuZDQ1aHhYMnFwNUhfem1rdHRLUWc?oc=5",
+   "stance": "neutre",
+   "scope": "secteur",
+   "lv": 2,
+   "why": "Un article examine les défis énergétiques posés par les centres de données d'IA et la façon dont l'intelligence artificielle optimise."
+  },
+  {
+   "id": "282e57072379",
+   "ts": "2026-12-28T14:27:43.000Z",
+   "title": "Le Congrès adopte les contrôles à l'exportation de puces",
+   "title_en": "The Morning Risk Report: Congress Passes Chip Export Controls",
+   "source": "WSJ",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWE9CZ3FBSkhzcGNJM3dZb0VUZWVNSWlQRzVuTTdkanBJanJiRFR3S2JPNnlLMFZkZUl3ZTdsRlFWemFGTVNQQlBnMkJiSUI5Szd6NmwxbW1oVWVhakRKblVMOXJkSGlkQWUwQXNtMHJ4YmNtU2laZXhQNTJ4UHhMc1NKVzVYcS12MzkweDlEanFoU1F6N0dHbFItYm10ZThCUVh3Rks3WXRiak9oS3ZsUFRvVQ?oc=5",
+   "stance": "baissier",
+   "scope": "macro",
+   "lv": 2,
+   "why": "Le Congrès américain vote de nouvelles mesures de contrôle sur l'exportation des puces électroniques."
   },
   {
    "id": "c2a380ef2f9b",
@@ -18343,6 +18447,18 @@
    "why": "Critiques sur les conséquences géopolitiques de la nouvelle loi américaine."
   },
   {
+   "id": "bca46be717a8",
+   "ts": "2026-12-28T06:00:01.000Z",
+   "title": "Comment les ultra-riches investissent en 2027 — et ce qu'ils évitent",
+   "title_en": "How the world’s super rich are investing in 2027 — and what they’re avoiding",
+   "source": "Cnbc",
+   "url": "https://www.cnbc.com/2026/12/28/billionaire-investing-2027.html",
+   "stance": "neutre",
+   "scope": "macro",
+   "lv": 2,
+   "why": "Les investisseurs fortunés adoptent une approche plus sélective envers les paris sur l'intelligence artificielle pour l'année 2027."
+  },
+  {
    "id": "b1458f952c33",
    "ts": "2026-12-28T06:00:00.000Z",
    "title": "Comment la bulle de l'IA pourrait faire couler votre retraite",
@@ -18353,6 +18469,42 @@
    "scope": "macro",
    "lv": 2,
    "why": "Analyse des risques financiers liés à l'exposition des fonds de retraite à la bulle."
+  },
+  {
+   "id": "0163511a76e8",
+   "ts": "2026-12-28T05:41:13.000Z",
+   "title": "L'IA passe de la rivalité aux revenus, mettant en lumière les ETF d'infrastructure",
+   "title_en": "AI Shifts From Rivalry to Revenue, Spotlighting Infrastructure ETFs",
+   "source": "서울경제",
+   "url": "https://en.sedaily.com/market/2026/12/28/ai-shifts-from-rivalry-to-revenue-spotlighting",
+   "stance": "neutre",
+   "scope": "secteur",
+   "lv": 2,
+   "why": "Korea Investment Management souligne que les investissements se diversifient vers les leaders des modèles et les puces d'infrastructure."
+  },
+  {
+   "id": "6e1d6210d98d",
+   "ts": "2026-12-28T05:39:33.000Z",
+   "title": "Trump déclare qu'il ne signera pas le projet de loi sur le contrôle des exportations de puces",
+   "title_en": "Trump says he won’t sign chips export control bill",
+   "source": "Euronews",
+   "url": "https://www.euronews.com/2026/12/28/trump-says-he-wont-sign-chips-export-control-bill",
+   "stance": "neutre",
+   "scope": "macro",
+   "lv": 2,
+   "why": "Donald Trump annonce qu'il refuse de signer le projet de loi sur les exportations de puces, qui entrera en vigueur sans signature."
+  },
+  {
+   "id": "2658da25e61d",
+   "ts": "2026-12-28T05:21:27.000Z",
+   "title": "Taïwan rejette la prétendue affirmation de Trump selon laquelle il fait partie de la Chine",
+   "title_en": "Taiwan pushes back against Trump's reported claim that it is part of China",
+   "source": "Focus Taiwan",
+   "url": "https://focustaiwan.tw/politics/202612280007",
+   "stance": "neutre",
+   "scope": "macro",
+   "lv": 2,
+   "why": "Le ministère taïwanais réaffirme sa souveraineté et sa coopération avec les États-Unis dans la chaîne d'approvisionnement en IA."
   },
   {
    "id": "b13a9201e19f",
@@ -18413,6 +18565,18 @@
    "scope": "macro",
    "lv": 2,
    "why": "Taïwan réagit aux déclarations de Trump estimant que de nouveaux contrôles à l'exportation pourraient inciter la Chine à envahir l'île."
+  },
+  {
+   "id": "8843cc9ea87c",
+   "ts": "2026-12-28T04:36:32.000Z",
+   "title": "Nadella : L'IA doit améliorer la vie dès maintenant, pas seulement les performances",
+   "title_en": "Nadella: AI must improve lives now, not just benchmarks",
+   "source": "Gulf News",
+   "url": "https://gulfnews.com/business/nadella-ai-must-improve-lives-now-not-just-benchmarks-1.500797849",
+   "stance": "neutre",
+   "scope": "secteur",
+   "lv": 2,
+   "why": "Satya Nadella insiste sur le fait que l'intelligence artificielle doit privilégier l'amélioration concrète plutôt que les benchmarks."
   },
   {
    "id": "bf7029812401",
@@ -18813,134 +18977,86 @@
   {
    "id": "62e1f14c80bb",
    "ts": "2026-12-28T00:11:15.000Z",
-   "title": "Trump refuse de signer l'effort du Congrès américain pour restreindre les ventes de puces à la Chine",
-   "title_en": "Trump refuses to sign US Congress’s effort to restrict chip sales to China",
-   "source": "Al Jazeera",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPLUxMeF84NkZvWTlzSUEySFlLTDFvRXkxZUVyTHFmeC1lYUF5MmpNNjlZNlg1YkhPLWZiTVFNSFI5M3N5VW5lbFdoTXNUVzBTVVFmbDBWb0wycUFwcUV4M3ZsQkVZNXdXU0N0TnU1UE1nbjllbUJxbDRDN3lMbWZ5ZTc5MnhBdmN1YzlzTUlONVZULUIxSFl0OERmUkhEMVMzaWxhdW5rQndOanFOTlBUQmF0d0lDZ9IBuwFBVV95cUxNd09XQ2hTYnVwZS05bUw1YXdfZ2c3dEpfd0ZYQXJENXRqYVNxa081UDB5dDdTTzZMOWUyNExDZnRYMnczTUlyQ3VxSjE2N3NGUGtqVHdDMV9EQlRYQTZ6UnN4R0dPb0Nrb1JaS0hhWVJsZjlveTJ2XzZNT2RkWWJnaDE0Q3h6WHA4MVhIaUF2OUdfRDFhbldyZFhhc2l5TVM3RDlESXVybHozMmZVQ1VFNG5kbE9FY0cyTDBB?oc=5",
    "stance": "baissier",
    "scope": "macro",
-   "lv": 2,
-   "why": "Le président Trump permet l'application de la loi restreignant les ventes de puces à la Chine."
+   "lv": 2
   },
   {
    "id": "20dd4008d74b",
    "ts": "2026-12-28T00:10:03.000Z",
-   "title": "Les entreprises d'IA ne sont pas des intermédiaires, déclare Vaishnaw alors que l'Inde pèse de nouvelles règles technologiques",
-   "title_en": "AI firms are not intermediaries, says Vaishnaw as India weighs new tech rules",
-   "source": "Livemint",
-   "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQdkVwYnVqdktubmNqQ1ByaEN2ZFRKNmRkZGYtcnVTVEZZQVVxZG9ybXJ3azFOZkFwNzFuODFCREFLaW1udXVJb3gtYUlqMWJJUlQwUjBDcld0cXI2Y3FFVExpZ1R4MjFPSkVobEg0RGNiRHBTVmp6U014b3dqVDM5VjAta3RsSzBDbDZnaC1TTTRxNDIzR0RrWHRjWkNaSmZQZGJiRzQ1TWV2MHFHbHJuc0NUTVdva3RyaElKc2k3ZTREZEVFMDRaUU9qc1hiS1ZvQ0pGOFFMUGtSX3JWN2N5YjN1TURQaXNmOE5SZ09QMkXSAfYBQVVfeXFMTlVtUU0zb29FN0o3Nm1oVWJRdGg4c0FkMDd1ekVpV1RrTGNEVV9WYW1kbUptTFBIUWEyY0xuYTdkUzd2VGZ4R2dCb2hHU3F4THFURVN1cWtXUTZmYmFRb05GYjd3dVBvdnFUQllZRHAwUmkycXdqTkpwUThRMkZRTjBRanMtVXV1ODE1TXFXcDF6REZCbmwwNkpENVRvX3dwSldjQmxhRUdJa1lRaGpfZ3RZaEJMekdQX3BlaWlRUEI1TFVHZFZfOTRaM0NhWVdpdTF3a0M3NFRfLXVONFpKQUxWdjVnclZ0TF9HbmtmMWQtcnlJTlVn?oc=5",
    "stance": "neutre",
    "scope": "macro",
-   "lv": 2,
-   "why": "Le ministre indien Ashwini Vaishnaw affirme que les entreprises d'IA ne peuvent être considérées comme de simples intermédiaires."
+   "lv": 2
   },
   {
    "id": "b91bd4380724",
    "ts": "2026-12-28T00:10:00.000Z",
-   "title": "Trump avertit qu'une invasion chinoise de Taïwan est « inévitable » à cause de la loi sur les puces",
-   "title_en": "Trump Warns Chinese Invasion of Taiwan ‘Inevitable’ Due to Chip Bill",
-   "source": "WSJ",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOREJRNHRtRFUtZlJPOUI0YUxTTzFaU1RuRkgxQTMzVUhQRlI3MjJZXzAxY2xQVDNtOUFWalZWOWdVR2NrQm5zbmhWeW5fNjZGLThHYWpUd29CVWFMUFNsS21hSUVhNmQ3cW1SNUE4S01ValcyZzhNWUdqZWxTamZYUnJtWGFQMUtRblFCOXJWcXJuV1ZZNlZ4cFdXVEwwV2NsTTRqSGVyOEZYTU1ZWk1VZ2x4UloyOVJ4MFU4dVpqVQ?oc=5",
    "stance": "neutre",
    "scope": "macro",
-   "lv": 2,
-   "why": "Le président Trump lie les tensions géopolitiques autour de Taïwan aux législations."
+   "lv": 2
   },
   {
    "id": "74239db59d89",
    "ts": "2026-12-27T23:57:53.000Z",
-   "title": "La société française Mistral signale un incident de sécurité ayant touché ses bacs à sable",
-   "title_en": "France's Mistral says security incident hit sandboxes",
-   "source": "CNA",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOa2JFXzhqUUxHaTRmejNoaFZlZERZemNEa19kTTZteTVJX2VjLXNtWko0Q0NxTkYzOGVoNk5EbUxKM01tUHdvQWp0eFNSM280bC1NRFBMeW1vQm0zS3p4Sl9qYl9FR0N3N21VZ0hiNVdNN0hMWkU1aVlsdEtGM3V1RlVUX2ZSUzhNdmlEM0FJcVJVQkRiU1BiejhyM3NtZzZuUk9R?oc=5",
    "stance": "neutre",
    "scope": "secteur",
-   "lv": 2,
-   "why": "Mistral AI a été victime d'un incident de sécurité affectant ses environnements de test."
+   "lv": 2
   },
   {
    "id": "eac82f9b1473",
    "ts": "2026-12-27T23:48:44.000Z",
-   "title": "Lunit remporte le programme national de dépistage du cancer du sein en Égypte",
-   "title_en": "Lunit Wins Egypt's National Breast Cancer Screening Program",
-   "source": "서울경제",
-   "url": "https://en.sedaily.com/business/2026/12/28/lunit-wins-egypts-national-breast-cancer-screening-program",
    "stance": "neutre",
    "scope": "secteur",
-   "lv": 2,
-   "why": "L'utilisation d'une technologie d'IA dans un programme de santé est un déploiement logiciel hors infrastructure matérielle."
+   "lv": 2
   },
   {
    "id": "59d68367285e",
    "ts": "2026-12-27T23:42:29.000Z",
-   "title": "Des chercheurs japonais développent un empilement de mémoire sans TSV pour réduire les coûts des puces IA",
-   "title_en": "Japanese researchers develop TSV-free memory stacking to cut AI chip costs",
-   "source": "Digitimes",
-   "url": "https://www.digitimes.com/news/a20261224VL220/ai-chip-hbm-dram-technology-capacity.html",
    "stance": "neutre",
    "scope": "secteur",
-   "lv": 2,
-   "why": "Une nouvelle technologie d'empilement de mémoire sans TSV permet d'utiliser de la DRAM standard pour les applications HBM."
+   "lv": 2
   },
   {
    "id": "c3f351f3de49",
    "ts": "2026-12-27T23:41:58.000Z",
-   "title": "Bilan 2026 : les modèles ouverts chinois gagnent en usage mais les laboratoires américains dominent les dépenses",
-   "title_en": "2026 review: Chinese open AI models win in usage but US labs still win in spending",
-   "source": "Digitimes",
-   "url": "https://www.digitimes.com/news/a20261224VL210/2026-deepseek-price.html",
    "stance": "neutre",
    "scope": "secteur",
-   "lv": 2,
-   "why": "En 2026, les modèles ouverts chinois ont gagné en popularité, tandis que les investissements massifs restent concentrés aux États-Unis."
+   "lv": 2
   },
   {
    "id": "a8fd6e862168",
    "ts": "2026-12-27T23:34:00.000Z",
-   "title": "Trump laissera le projet de loi sur l'exportation de puces IA devenir loi sans le signer",
-   "title_en": "Trump to allow AI chip export bill to become law without signing",
-   "source": "USA Today",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNTFpzZXRGM0RGWjJCVEhwcnJsMWVCZk5McFR0aDllWlkwbWJ5MTRqX0lJQWdvMWJuNHV2Zzhoa21GZFlUUWM5VnZ5NDBlMUxkMzlySU5HeHZsbUppYlEtV1R5SG9JaWttZDZyNXpELU1LSk9zVmphMlVxU1kwWVBkOGF3S0ZMQUtGaUVIT2U2TDFYdkJWbkphM2FMQ2FqNWxXWXdZSF9Gbw?oc=5",
    "stance": "neutre",
    "scope": "secteur",
-   "lv": 2,
-   "why": "Le projet de loi sur l'exportation de puces IA devient loi automatiquement sans la signature du président Trump."
+   "lv": 2
   },
   {
    "id": "ee7f56c1b2f2",
    "ts": "2026-12-27T23:30:10.000Z",
-   "title": "Trump déclare qu'il ne signera pas le projet de loi sur le contrôle des exportations de puces",
-   "title_en": "Trump says he won’t sign chips export control bill but it can become law without him",
-   "source": "Arab News",
-   "url": "https://www.arabnews.com/world/trump-says-he-wont-sign-chips-export-control-bill-but-it-can-become-law-without-him-3017990",
    "stance": "neutre",
    "scope": "secteur",
-   "lv": 2,
-   "why": "Le président Trump refuse de signer le projet de loi sur les exportations de puces, qui est adopté automatiquement."
+   "lv": 2
   },
   {
    "id": "3a3e4754ac8a",
    "ts": "2026-12-27T23:20:28.000Z",
-   "title": "Trump prévient que les nouvelles restrictions sur les puces pourraient pousser la Chine à envahir Taïwan",
-   "title_en": "Trump warns new chip export bands could spur China to invade Taiwan, trigger World War III",
-   "source": "Tom's Hardware",
-   "url": "https://www.tomshardware.com/tech-industry/semiconductors/trump-warns-new-chip-export-restrictions-could-spur-china-to-invade-taiwan-trigger-world-war-iii-says-taiwan-is-china-demands-emergency-meeting-with-congress",
    "stance": "neutre",
    "scope": "macro",
-   "lv": 2,
-   "why": "Trump estime que les restrictions sur les processeurs avancés pourraient inciter la Chine à l'indépendance technologique."
+   "lv": 2
+  },
+  {
+   "id": "9c7a6d15338c",
+   "ts": "2026-12-27T23:05:00.000Z",
+   "stance": "haussier",
+   "scope": "secteur",
+   "lv": 2
   },
   {
    "id": "5e73ceddee77",
    "ts": "2026-12-27T23:01:55.000Z",
-   "title": "Trump ne signera pas le projet de loi sur les puces IA pour la Chine mais le laissera devenir loi",
-   "title_en": "Trump won't sign China AI chip bill but will let it become law",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMlI1em1EMVhDMS1PYVhCSktsS0hUQUNaSHdIeUw5dTQyUTlHOF8tRlc3ZG1JRnFHNnBGallLSERvYnJNT1VHeWJNajBsUFhSaExGeXBYdGx0UnlIZE5fQVRRX0d1anBkbkVGdTZSbjhCejdIM2NUUjBlV3dhaDlPbGFydFRqUDd6cC1oWTl5RUQwSDd6eHNRZm9uVzNLM2VYOC1nTjlOV1lUaUpLMmh2RlJBa0tQUnZ2WXVEag?oc=5",
    "stance": "neutre",
    "scope": "secteur",
-   "lv": 2,
-   "why": "Le projet de loi sur les exportations de puces IA vers la Chine devient loi sans la signature du président Trump."
+   "lv": 2
   },
   {
    "id": "d076a56fc1bc",
@@ -18961,6 +19077,13 @@
    "ts": "2026-12-27T22:55:00.000Z",
    "stance": "neutre",
    "scope": "secteur",
+   "lv": 2
+  },
+  {
+   "id": "c153317b3a23",
+   "ts": "2026-12-27T22:46:40.000Z",
+   "stance": "neutre",
+   "scope": "macro",
    "lv": 2
   },
   {
@@ -20217,6 +20340,13 @@
    "lv": 2
   },
   {
+   "id": "bdf39758de80",
+   "ts": "2026-12-25T01:54:55.000Z",
+   "stance": "neutre",
+   "scope": "secteur",
+   "lv": 2
+  },
+  {
    "id": "0342a8c6a284",
    "ts": "2026-12-25T00:41:47.000Z",
    "stance": "neutre",
@@ -20462,6 +20592,13 @@
    "lv": 2
   },
   {
+   "id": "c4fa8a8178ae",
+   "ts": "2026-12-24T17:52:15.000Z",
+   "stance": "neutre",
+   "scope": "secteur",
+   "lv": 2
+  },
+  {
    "id": "cd3527ccb6ad",
    "ts": "2026-12-24T17:33:00.000Z",
    "stance": "baissier",
@@ -20634,6 +20771,13 @@
    "ts": "2026-12-24T12:00:22.000Z",
    "stance": "neutre",
    "scope": "secteur",
+   "lv": 2
+  },
+  {
+   "id": "abeddc075390",
+   "ts": "2026-12-24T11:57:49.000Z",
+   "stance": "neutre",
+   "scope": "macro",
    "lv": 2
   },
   {
@@ -22744,6 +22888,13 @@
    "lv": 2
   },
   {
+   "id": "8426a1b67f6d",
+   "ts": "2026-12-22T23:26:22.000Z",
+   "stance": "neutre",
+   "scope": "secteur",
+   "lv": 2
+  },
+  {
    "id": "0b3c94099dc5",
    "ts": "2026-12-22T23:20:25.000Z",
    "stance": "neutre",
@@ -23162,140 +23313,10 @@
    "stance": "neutre",
    "scope": "secteur",
    "lv": 2
-  },
-  {
-   "id": "b56062b26f3c",
-   "ts": "2026-12-22T16:00:00.000Z",
-   "stance": "neutre",
-   "scope": "secteur",
-   "lv": 2
-  },
-  {
-   "id": "83cc84f6eb26",
-   "ts": "2026-12-22T15:37:00.000Z",
-   "stance": "baissier",
-   "scope": "secteur",
-   "lv": 2
-  },
-  {
-   "id": "26e178db62bc",
-   "ts": "2026-12-22T15:33:22.000Z",
-   "stance": "neutre",
-   "scope": "secteur",
-   "lv": 2
-  },
-  {
-   "id": "428404b9b5d4",
-   "ts": "2026-12-22T15:01:00.000Z",
-   "stance": "neutre",
-   "scope": "macro",
-   "lv": 2
-  },
-  {
-   "id": "a2ee5f701926",
-   "ts": "2026-12-22T15:00:51.577Z",
-   "stance": "baissier",
-   "scope": "macro",
-   "lv": 2
-  },
-  {
-   "id": "520c04e3cccb",
-   "ts": "2026-12-22T15:00:00.000Z",
-   "stance": "neutre",
-   "scope": "secteur",
-   "lv": 2
-  },
-  {
-   "id": "735232dd9ca8",
-   "ts": "2026-12-22T14:55:00.000Z",
-   "stance": "haussier",
-   "scope": "secteur",
-   "lv": 2
-  },
-  {
-   "id": "0f01bcfae582",
-   "ts": "2026-12-22T14:44:01.000Z",
-   "stance": "haussier",
-   "scope": "secteur",
-   "lv": 2
-  },
-  {
-   "id": "82aa2857470b",
-   "ts": "2026-12-22T14:43:18.000Z",
-   "stance": "neutre",
-   "scope": "secteur",
-   "lv": 2
-  },
-  {
-   "id": "24a98f7e9df6",
-   "ts": "2026-12-22T14:42:21.000Z",
-   "stance": "haussier",
-   "scope": "secteur",
-   "lv": 2
-  },
-  {
-   "id": "018f44c30a70",
-   "ts": "2026-12-22T14:40:34.000Z",
-   "stance": "neutre",
-   "scope": "secteur",
-   "lv": 2
-  },
-  {
-   "id": "c04b3b8af14a",
-   "ts": "2026-12-22T14:38:33.000Z",
-   "stance": "baissier",
-   "scope": "secteur",
-   "lv": 2
-  },
-  {
-   "id": "0f230a55a16d",
-   "ts": "2026-12-22T14:38:00.000Z",
-   "stance": "neutre",
-   "scope": "macro",
-   "lv": 2
-  },
-  {
-   "id": "4d68deed7211",
-   "ts": "2026-12-22T14:23:00.000Z",
-   "stance": "baissier",
-   "scope": "macro",
-   "lv": 2
-  },
-  {
-   "id": "237c247ff589",
-   "ts": "2026-12-22T14:21:53.000Z",
-   "stance": "neutre",
-   "scope": "secteur",
-   "lv": 2
-  },
-  {
-   "id": "a1cbbd8026f6",
-   "ts": "2026-12-22T14:12:34.000Z",
-   "stance": "neutre",
-   "scope": "macro",
-   "lv": 2
-  },
-  {
-   "id": "ad09ecf43ddf",
-   "ts": "2026-12-22T14:09:00.000Z",
-   "stance": "neutre",
-   "scope": "secteur",
-   "lv": 2
   }
  ],
  "general_tries": {
-  "a2ee5f701926": 1,
-  "520c04e3cccb": 1,
-  "0f01bcfae582": 1,
-  "24a98f7e9df6": 1,
-  "c04b3b8af14a": 1,
-  "4d68deed7211": 1,
-  "a1cbbd8026f6": 1,
   "dd88b3860c74": 1,
-  "26e178db62bc": 1,
-  "428404b9b5d4": 1,
-  "0f230a55a16d": 1,
-  "ad09ecf43ddf": 1,
   "5d64f3552523": 1,
   "6349a15b43aa": 1,
   "2699bc2b1431": 1,
@@ -23304,7 +23325,6 @@
   "d8749c67d79b": 1,
   "b245b45c3ca3": 1,
   "7289c1904cef": 1,
-  "b56062b26f3c": 1,
   "5ac45f18cf99": 1,
   "6909ea9c697b": 1,
   "768f6c2403e8": 1,
@@ -23317,7 +23337,6 @@
   "c6a6cb6477c4": 1,
   "a54ba2ff9a4d": 1,
   "50fde6c5206e": 1,
-  "83cc84f6eb26": 1,
   "19ff9366fb0b": 1,
   "a3bf153f65b9": 1,
   "2a37ba5cedea": 1,
@@ -23351,7 +23370,6 @@
   "12744306bad0": 1,
   "2b815e2d5642": 1,
   "911825113b9a": 1,
-  "82aa2857470b": 1,
   "01c5cfe8b2df": 1,
   "5b9d57add810": 1,
   "8540f32a7d23": 1,
@@ -23395,8 +23413,6 @@
   "c03e4dbca03d": 1,
   "8c1a6ad93c74": 1,
   "45c337c07293": 1,
-  "018f44c30a70": 1,
-  "237c247ff589": 1,
   "839c7e4236c3": 1,
   "aa3f4097a762": 1,
   "0e7bdd769186": 1,
@@ -23559,7 +23575,6 @@
   "11af01232ac1": 1,
   "c84183436ef9": 1,
   "2861dbab71df": 1,
-  "735232dd9ca8": 1,
   "c9915cf86a1b": 1,
   "46860d3402b7": 1,
   "438bbe73be51": 1,
@@ -23966,20 +23981,6 @@
   "eac82f9b1473": 1,
   "1f007aaecd61": 1,
   "359a08670152": 1,
-  "8f29dce60638": 2,
-  "aff9da8a4a7b": 2,
-  "b03006041f85": 2,
-  "67c1792a9b25": 2,
-  "2353b9da97e0": 2,
-  "4e8a1d22b2fc": 2,
-  "208e4c2405c8": 2,
-  "4ea940749257": 2,
-  "a61d6e499775": 2,
-  "4bec09efa36a": 2,
-  "05703babb94e": 2,
-  "be7a9ea1f584": 2,
-  "2a54bb2c0b1d": 2,
-  "a9bac2602946": 2,
   "7d894b2a168c": 1,
   "c2a380ef2f9b": 1,
   "ee228b29c374": 1,
@@ -23998,19 +23999,78 @@
   "c1e8535c1ed1": 1,
   "8dc3852d1ac9": 1,
   "648b921cfd75": 1,
-  "61225f7fa593": 1,
-  "89ef39eb0c8b": 1,
-  "52cec5fb3686": 1,
-  "c0efd3bb69fc": 1,
-  "83e7d258cd27": 1,
-  "5486c9ab4abf": 1,
-  "b00ab1a8700d": 1,
-  "593f6e150b3c": 1
+  "61225f7fa593": 2,
+  "89ef39eb0c8b": 2,
+  "52cec5fb3686": 2,
+  "c0efd3bb69fc": 2,
+  "83e7d258cd27": 2,
+  "5486c9ab4abf": 2,
+  "b00ab1a8700d": 2,
+  "acd46df5e482": 1,
+  "9e49d4d42713": 1,
+  "f0ebed5d8fcf": 1,
+  "f6634ed47098": 1,
+  "83c3934cb9b4": 1,
+  "282e57072379": 1,
+  "bca46be717a8": 1,
+  "0163511a76e8": 1,
+  "6e1d6210d98d": 1,
+  "2658da25e61d": 1,
+  "8843cc9ea87c": 1,
+  "9c7a6d15338c": 1,
+  "c153317b3a23": 1,
+  "bdf39758de80": 1,
+  "c4fa8a8178ae": 1,
+  "abeddc075390": 1,
+  "8426a1b67f6d": 1,
+  "05b4320b4b5f": 1,
+  "ebf1fefc70e5": 1,
+  "0fe02c87c760": 1,
+  "2115bba04d30": 1,
+  "2b1f90ce26eb": 1,
+  "b19f85903df5": 1,
+  "568d67e6a0a6": 1,
+  "503e7f7cb164": 1,
+  "3c18a8b8a6cf": 1,
+  "a08bf6ca4124": 1,
+  "89eabfcbc139": 1,
+  "5c29342e155c": 1,
+  "dd1fcaa2c4e3": 1,
+  "dc15e0dce81f": 1,
+  "606b2121cda4": 1,
+  "46ecb40c15df": 1,
+  "e02405bddce8": 1,
+  "e29b6c4ffbae": 1
  },
  "insiders": [
   {
+   "id": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQLXVXTmh3cE9BMEhoZENkdTdHSWRCOTRxQ1ZUdzE2dkQtanpWM3lNUXE3cmE1aTlfRnhNZmZVenFrYnJuVzRLX0RyUjJ2Z0l3djQzYmRLTktJOE9pT0hiVnFtd2JWNEhVTkpsRGtNSDBWSWtNSUY0NjVrTzlnb0tjb3QtNExJd0ZqY2pSSzlnb2phWnhmRmNITkRFRHNJSmt3?oc=5",
+   "ts": "2026-12-28T17:22:48.000Z",
+   "stance": "neutre"
+  },
+  {
+   "id": "https://news.google.com/rss/articles/CBMia0FVX3lxTE8xLWV3VlpCQmJNQmxZRWVrNzl1Y1NpQS1TM0l3MTZWazQzSnhsS1N3UlBLOXRTdXlrV2FhWWVqNUxfelpOVjlfMFluY2o5b29JaFFUWlNFcXpHb3V2eVlfRzBpYXctaldXeVhF?oc=5",
+   "ts": "2026-12-28T17:01:00.000Z",
+   "stance": "neutre"
+  },
+  {
+   "id": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQSDkzOF9QenV2N1lTY1hzS3ZqOEFBLTRVVndMWTViRzIyeldQMVlIVXdvUkJXRVphMVY5T29Ja3A2TXlFbWM1QU5RRDZVTDZrUEdKZDJiU3lXNjZaUHlpRnpaTzBlRzktaFlhYmtEamxYUEltLW1xM2c1Y3NLdW9fbTdId0VrNmlwb0l3UzhSUXRvRGpLWnJmNVpRSnF1VHpJVVhtODlmSEpLcllkelpVLW45TXhzVW1SZ3lheXlGYlA1MXc?oc=5",
+   "ts": "2026-12-28T16:11:00.000Z",
+   "stance": "neutre"
+  },
+  {
    "id": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5LYm1OMlY1SFFvX0owMkJPTFRsQ2g3OGpsN0RGNERhV2pYRmlUdE5nQmRPa054ZzNPNy1FMVRZV2g4Nm9wdlMyN1F5WjU5VnZHcFJCZmlRSzJyMGtweFFnMDVWUWx0SzJIVmFRUTAzNWtyc3MyTkNJZUFtdWY?oc=5",
    "ts": "2026-12-28T15:02:03.000Z",
+   "stance": "neutre"
+  },
+  {
+   "id": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQaTFHM3FkdmJfV0hjZ1IxbW9RaEZIQVJNWi05NmVLSHpVbV9tTTc1OElrN04xY3NRYS1SMUZua0NnblZxZ3dxWUpWQzZFQjNLVVMxYnUtT29FTU9QNk1HOGhoT2dhaS1SeFpfVHF5djBjWGllSTF4RURYUW1yT04xMGpWRGEydmhKaHhEMmtEZlB3MTNhbmZLY2RPTnhfMmliQzZXTUtHWjRaZw?oc=5",
+   "ts": "2026-12-28T12:57:50.000Z",
+   "stance": "neutre"
+  },
+  {
+   "id": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5EWVpFa3A4bnRxZ3B5U3o1ZWt5ZTZkM2R1dWpkQ1EtVllkejdBdUZUU2Q3Wl81Qnp5X0VxWEk1dlp1RmduYkxUcnZBbU9rT01XUEdjTWdyelZnSWhEZ3hEUXZIRlRZbDlsRWNIWlAyR1hXNVBfT0E?oc=5",
+   "ts": "2026-12-28T12:21:31.000Z",
    "stance": "neutre"
   },
   {
@@ -24052,6 +24112,11 @@
    "id": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNeGg0SXVCVC1OMGVOTEhja2JvQjQycEY4Yy1mbnlFelJRUVBOdE1VODk1RVk4am0xLUNSc3NYNzRBQ3NqOXlmTVc4TUZoMlA1NlFVM205MUdpbVlsOVJRclVHbjJEYkZxalRVOThzN2JTWVpOVXlTVWZEZHdLNjNuRlpsd25QM3dGNE5LWTRrNjNtQk16aE0wV0pnVXV3eFZMYW5BZWlCLUVrRXFuakJqT0g2ZUFyNXNadlVwQnFGM1h5Z1NLalE?oc=5",
    "ts": "2026-12-28T06:36:40.000Z",
    "stance": "neutre"
+  },
+  {
+   "id": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxQOWxVd1RpVWtCTkhab3hFXzFGbVU0RngxcGRuSmtnVXFMT1lVYjZPYnNxei1TLTJBSUtVZGtaa3VQSVFqZ24yRUd0VGsxd1pleUZZaWZnVzN3YVJXUXB1YlVoaVZPVXoyM1RmNWxKbkM2ZnBnOXFrNUZrMU0wbkNIcmxfaW9VQl9ieXpPakNvWFRYZjF3cG56dHowU3AwNFdPQnpUVTZpbWJpS051bmJ4S25lbmtRbFVIREwtdnlVdF81TUllYXhyMXVBd2dKU0V3b05nUXB3WFdtX1hKN3JwRmZ5aGVHUmVlNnBCdHVzVnBEdkdyN2pVeFpQNVZpR1A0YzF5cWlyOURpbV9RaDBjNE5LWi1PMTYwQ3BqZGJNS2MyRVpOc3dVZ2pwbGtXQndtdUE1TUxNNHpxREJaWmZCdEtn0gHHAkFVX3lxTE9aN2QwMUZ3X2pmUFRKMmR5VEQzOWwtYXV1cFJtSnlHUGRyTGJnc0cyRGpYV1kydnNSU3dzWjRNbS1WR1pwdWF6anFPRklmMkNGQ2hNaUVQdEZDQjJ0LU82anZ3WXpRbnJFT2E1TTQ4UnVHNy0tMkQxdGNuZUVHd0xzWHVBUUJEaFNWUzZFMDl4ckJmRWV4elpvcUZveVBEUnM0Wi1iVDJoalJVVDEwVnYySTZOaXRYMjF5NEV1RTdod25remctV3JuMG5HNGxiY005VWRKeHdIYUsyNF9GMXk0QW03OHVBU25YNWJUcElDaXlKakVJazI0LWo3MXo4aE1vLXRtVlFFeEFmeWpNa3A1S0VjU3drS252aF9OVTVtdjFfNjZiOUpaX0dfT3RnQUVpVVpCV3g1R0pxdkd4NldZU0phSzJ5OA?oc=5",
+   "ts": "2026-12-28T06:30:00.000Z",
+   "stance": "haussier"
   },
   {
    "id": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPMEx0OWlQbjBzdGlSb3FtX2xaTm41ME9wX3lPREhUOG1nNDAwVEU3ZEN4QUF6N21aV21ubmluWVE3enE4TmpDMFVpUWxuek04U1Z1Q2FVVGJiS1lycFBpSlRpSkFYc2ZwTlBqcEZtcGg1dEszaHkwNVJraElRNUxkMnFCWDNKRXp3Qzh4Q0NmVQ?oc=5",
@@ -24106,6 +24171,11 @@
   {
    "id": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNdVlzVDNFOTFLZEdXUXJXSDNDRmJsaklfaW1IRDZDR0NiY1prbFdZQzljMDlNZjJmX1M0NTduMEkyN255M2J1UzVJZ0cwX1N3TEpERWlScWU2bUZ6OFhFOHZPa3otQk1QZFBlLU15cTVxX0VuWUhSLXp6ODY1SktfWHV4M1d5MTNNUGg2OVBIOG5oVHZaTFlYOWRCRzYwR25Ddmc?oc=5",
    "ts": "2026-12-28T00:16:08.000Z",
+   "stance": "neutre"
+  },
+  {
+   "id": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE1vdnpsMDFKY1dVSnJnWHZiSkRUU1kwTUtUSEZEN25fS2VMWk01MTJUSXJURmZPeUxna01HNGNNZWQ1UQ?oc=5",
+   "ts": "2026-12-27T23:17:16.000Z",
    "stance": "neutre"
   },
   {
@@ -24337,6 +24407,11 @@
    "id": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPT1QxbnladUxzNjdMeExuUUppTk8wT3IwZHBTOG93LUNrNlNXVTh4OFN0WndieUhTVmtaYVpVX1NpM3gxbG11d05kdTVhUEE2QlRubEJNS2VpTVNibnlGSkZVQU1CMHlneW5xbFJ1QTZOeV9mMkdoclFWQ2ZLVG13Q1BIZzVoSmI3X19BNXNDcEdPbmtLc19GWWJzZWRFeUw1QXZic0lISjNkaHlWdE5SMjd1VFZTX3JsQ3NDamd0Z3U4WW95WVdMZ0hpWlozVDhERDlkUXRRRVNLWVE?oc=5",
    "ts": "2026-12-25T08:00:00.000Z",
    "stance": "haussier"
+  },
+  {
+   "id": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNdks3UzdQQ1g4Mi15ZFVrUFRQeGNETWRrOGp6RWZuOGJXejI3UHkxU3pDMVBLcGRxUEFfTFQwNWRPZ2FyQjRGYTdXamIzQ1pDdWdTVnJuNGhCeEZUbjl0TlpZN2FJQjV2XzByZUg1emxDTl9GSVVMMkZFWG55aHRNQzlsRGNsSk5VSE9Qd0c3WkRobXA5VmlRZFFxSVNHUVZERkNHcFUyeTROQUFrdG1RNVF5Rm1ncU5RYkJPeERMaXE?oc=5",
+   "ts": "2026-12-25T07:55:26.000Z",
+   "stance": "neutre"
   },
   {
    "id": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8zUDViaE1Zc3M0cE9RcFZ1ay10YlJQLVppMHdQZkZIOHExUHlvZDdrN0x5SzFNdGlNZWJHNlNLNE5CRl9MdVRfdDZEU3RNSUhVMWphUlk4NXR6ZWhXdXZmdTFHdTd4SHpDVURCZDdlcG9NZDQtZFE?oc=5",
@@ -24626,6 +24701,11 @@
   {
    "id": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBDTHc0b0hUanM5anJPY1hVTGY3WTNDSGtOeDY2RkdTdWE1YU9mOGNOWnhHVmlfdjdNZXg2TzNFeWVpdkRTcGQtVUJmNVVzbHZPTkdVMml3N1ZycHRB?oc=5",
    "ts": "2026-12-23T16:31:00.000Z",
+   "stance": "neutre"
+  },
+  {
+   "id": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQdExQSUhtQXQ0QWk1QnBiT1hQNEhfMjRnbExTaTdQYjNFUUx3ZEhtTHNEdGpMc1RCZ2lzeWZNbUdRM2VaZXJvQ3g0SndRaGREelhMTjhEeWpJenRLVEFVQ2lDRDRoSUtQLUxfZE9jSEpxRDdZd3FfcnpJUnlCTEpBVTJXM2gzX1FmS1E4RUZzVEJVVGFzaTA2RHhEdWFDX3lLMTRpMGRTNUdQUVdueW56T2lZWkx3NlZyS1VFZkd3NHpDOUJuWjhqVVItYnN3c0NIXzZtZVQ0Wk95VFQ5dVlxbTVOTkw3aTBrUy1EUU5qUXIyRkpzOGtHbm1faFNDTDQ?oc=5",
+   "ts": "2026-12-23T16:05:47.000Z",
    "stance": "neutre"
   },
   {
@@ -24937,56 +25017,6 @@
    "id": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOWnFQTjlyLW95ZW9zSktDeHBCWDVaYXlYV3E2bHN2RkxRNXJyY1hvLWVWRTgwbHhnRktvZzgyOVAwRmZSSUo0anRxYzdra3NjdDFxbzJnRHNsZG02WkNEaWNDUTFSOXg0TGtTTUs1czVGSEw1eThRZUI5UzRkbTJkOWhqMmJ6b0I3NnI3MkFKZTB1VWNHLXNDc1pQNm9vQm0zWDRLRXRLTXFEbEpsNkRTYlhTODlWMTdGVVA1bjVBMUZGWGV6WTdQX3VpMTg1Tjd0ZXJkbU9n?oc=5",
    "ts": "2026-12-21T18:03:00.000Z",
    "stance": "neutre"
-  },
-  {
-   "id": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQUUFCNDdaMGdhUzNNQ1M0THlvWVJyRmFjWnpoZzgxX0ZTajI4MGlQU214cGZSSjNHTTFSTnlJdEoyb0ZfeGdTOWVKM05FaXY5OU5qcVctMmh1cVctR0VHMEJXUUd2N21PT0htajhTOTVrTWlvV1J3QldnSWZSY2VXNnplcTMteFZ1LWtkdXdsNGpBdVdRSldxc1NhYkl6QXd1MExsV0dPMU03dFJaVmppZjAzYlJUUmczcGlnYkFmZ0lHdld1T0NQcGdOdjVBeEJjbFVra3hzel90TVNF?oc=5",
-   "ts": "2026-12-21T16:55:08.000Z",
-   "stance": "baissier"
-  },
-  {
-   "id": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPek81QTNkQmlPY3pEV2FLM0QyS2xidENNLW4xYUN0QjVGbkRsR2twRktSZy00NHhOb3VQUUw5c3Z2ZlUxY2ZQeXQ2V0g1WHMwUHFvWjEwTXdjMmJPa3hfc2ctM19aTmdjQjJjXzlncVRBVUZFa0FIcHdEU0ZzbG5OVktEOThFWk5iTEF2SndCMGNlenZYM1gtZ01LVTZZenZubXl6OHdKMEloWFg1RzQzLU55d2hwSmtzZHhpNGhXSnlRZDBWUURHTjVKNTFWZw?oc=5",
-   "ts": "2026-12-21T16:30:38.000Z",
-   "stance": "baissier"
-  },
-  {
-   "id": "https://news.google.com/rss/articles/CBMijwJBVV95cUxONTBTMDJwYzI5WjUzTUQ4dXkzNTNKOEJDcThDRl85Y2Y1YUt1cDN4Ulp4ZHo2NF90eVpSUHNGd01xTzMwWm5US3g3UEUzbHo4Tm1wZmdUYk1JVEVuQWpQTkNrbFE2Z2N4WExnaDhvcWlMZ0VsaUFVWGxUYmM0OWc2NlNhOWRyaTNFV1o4a3BSQkF6bElsbTFTNmNvUXlaZzgxWGNWdXcwTEg2dnRRRDh4NVEzRXVOdkY5SzdhdG56SmZ6dmJGaFVDNDNrWERLandYa1VCMy04ZDVXQkdTXzhMZlpPUlJKLVA1bXJZbUl0dTNSeXE1VmY4ZDFZbm1xQzlTYzFPUUxuTGtfdmNDcmhV?oc=5",
-   "ts": "2026-12-21T16:30:06.000Z",
-   "stance": "neutre"
-  },
-  {
-   "id": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPVU5ucGkwSHlsZUJXYlR1UWxPV0JYS25RVmR6eTFKa2VVd1YxR3Y3RFYtM1dnb1FENFVZWG9tRjZlWWxNS0hnWElVZ3ZSRlhOb2xHblNsS21OLVZUUWJjeW1IVTdCbVB4ODBBM2RHZWFlLVBsXzVNVWtLckczR1QxLXhsWU44YWx4MGJ5MzNZS1RqSnh0amZKZ3NZZUFVV0ZZN1ZDWHdfSmNibGxNMjFPMHBWcW5xZExiQTdVMDd6emY?oc=5",
-   "ts": "2026-12-21T16:17:29.000Z",
-   "stance": "neutre"
-  },
-  {
-   "id": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQWE94NW8ySVlDNE54aHQ1alRZREVtSGZiaWpsSE5lMHdDZkNkSGF6T29PeHRvUGUzbkNXcTNvU3g3TUQ4UlBzZjk3RWVlQVAxcVp5QUhXZ0xlLVFOYXBMT3h6bTR4RjNCZHZ4UVdFTUh2OUxSZC1vbExKbzJHaDZ3OWFWT1BVMC1YY2Zyd281eHBvMWJkTE5yQ2RiaVNpeW1FVV81aXMwZm5BQTBXTVE?oc=5",
-   "ts": "2026-12-21T16:00:00.000Z",
-   "stance": "haussier"
-  },
-  {
-   "id": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQdTMxNGlINzlVS0ZxTmZXMjZBS1YwTTJJSGdjM0Q0SWxuNEo5dFF6Tjg4cVBNTEw4S09YTUZYMWhqbWJlcEU5S21ZRTZpN01WMmF2SzJoZm9IaWx6TVAtWDBGeXpZRUJNVHdFUmpUNmM4V1NncnRNb2lialRuRl8tbURFTllJZ1YtX0p6ZW9Zd2RBZw?oc=5",
-   "ts": "2026-12-21T15:58:07.000Z",
-   "stance": "baissier"
-  },
-  {
-   "id": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPUkRLcUFNM0JRNEZYQ0ZyY3huYXNBdUxpd2EwckpoYXRDUXp3bXdzdU5hSXNON214bk43Q3lPX2wybzRwU0hRY1BaSW1iY2NTMlBpdld3NmtmNmlQemFVTHY4TzUxajBMUzVnYWFqb1NEZ2xzTjByYlB2c0YwYlMzNEV0SEhhZVU2MFJBQ1Y5VjJJVXFRNEp0bmhhZUg?oc=5",
-   "ts": "2026-12-21T15:55:51.000Z",
-   "stance": "neutre"
-  },
-  {
-   "id": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOTVlEYUl1OU1kNFhfTE5HTFctNzAyUjB3YUV4Wnh1UXlYOWhoSlZ2YW1uTkN4OGtFR3d0SW9BdkZhaTBtQmxpOFBBbl9SRkItQk0zTUZBR25VRkN3X3ZJM2xENUJKMld3RXBrc2oxc1pkUnZjNjhSOHM4ZEQ3Y2dxenlYdzY4dFBNRE1TWg?oc=5",
-   "ts": "2026-12-21T15:51:00.000Z",
-   "stance": "neutre"
-  },
-  {
-   "id": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQRXpmMmQ3U0xpVFJsbnR2LVZweUdFdzNqeWRla1JLRnRTbmU3WkdwYkJ1eTVFVjlCZ0p3NElUeHdLaWpUZWlSb3pPZjVRdlJTYUdFV0ZmWERZYVdYLW5UalExTDJGb2pfWkVJOUdyUUR2MFlfbDVNQmN6YTY1cE0zc0xJd1dGb2R5aGZkTHFDcHEyMzZwSUt3?oc=5",
-   "ts": "2026-12-21T15:38:06.000Z",
-   "stance": "baissier"
-  },
-  {
-   "id": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOaHU5dXl3aDhHX0VnQ1FnY1Y3OV9MWU5Ea0JidlgtMTZoU0Q4M2xFVTFXNzBIVWw4X2x2a2kteGNfNGc2NENPZXp6QXoxckEyRWhqZG5rMFFrQi1QSmZtdF8zUHhzbWoxWmdsV0k5NDd6T3M3OXktMkJTYTBYTTVRc1k2LVZGUXBzT25UZzhwXzFMV1l6SzljbTNXakRCYUc4SWN1QlZ2U3hMNDhENGdZTmhOLW8xLWFGdVpwSkpyeTVtY05Ienh3Vjg4ZWJyTmRINzBzbQ?oc=5",
-   "ts": "2026-12-21T15:22:53.000Z",
-   "stance": "baissier"
   }
  ],
  "insiders_tries": {
@@ -24995,15 +25025,6 @@
   "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPZVdrbFFQZlkwRktjOVp2ejlwMUFNMGlncm5DOWRUam9fQ3dLa3lCWUdYS3pSOW5zMkpEU2RxZEJ0OUlQSDU0dHUtYU9GRGdfZFU2eW9DVDdFY1dZWG85bHFlXzBsNk1VdEhVcURhYUxTQzJ1c2dRUDJFRkgtcEdVcTFNVjFEd1d2YV9kQm1qWm5yWjNiLWVUVnhxTUh3MjZ6OEZQYlYzZG5uYTQ1TmN4VG9TRnZJRl9GeFp5bEM1M1JRREEzbUo5dkZBdXNoNDVFS3VOaUtwaEVpaktpZ2pOU1dBeXY?oc=5": 1,
   "https://news.google.com/rss/articles/CBMiigFBVV95cUxOVWVmMlpTUTQ5c2dZQS1oemlnUU5md1U2TWdxUFNBUnR1MDREZG0zNXAzeDFlQU9aM05udkNnYzc4U21NZUk1a09JSlVrSXgxUU9yTENqTHZ4YXhDSk1BSzN2Sk1GbUJOOHVKM2FqYTBfMnVWZk1KcG5yMnVzMEVuWDBnWDZqZWFDNVE?oc=5": 1,
   "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOWnFQTjlyLW95ZW9zSktDeHBCWDVaYXlYV3E2bHN2RkxRNXJyY1hvLWVWRTgwbHhnRktvZzgyOVAwRmZSSUo0anRxYzdra3NjdDFxbzJnRHNsZG02WkNEaWNDUTFSOXg0TGtTTUs1czVGSEw1eThRZUI5UzRkbTJkOWhqMmJ6b0I3NnI3MkFKZTB1VWNHLXNDc1pQNm9vQm0zWDRLRXRLTXFEbEpsNkRTYlhTODlWMTdGVVA1bjVBMUZGWGV6WTdQX3VpMTg1Tjd0ZXJkbU9n?oc=5": 1,
-  "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQUUFCNDdaMGdhUzNNQ1M0THlvWVJyRmFjWnpoZzgxX0ZTajI4MGlQU214cGZSSjNHTTFSTnlJdEoyb0ZfeGdTOWVKM05FaXY5OU5qcVctMmh1cVctR0VHMEJXUUd2N21PT0htajhTOTVrTWlvV1J3QldnSWZSY2VXNnplcTMteFZ1LWtkdXdsNGpBdVdRSldxc1NhYkl6QXd1MExsV0dPMU03dFJaVmppZjAzYlJUUmczcGlnYkFmZ0lHdld1T0NQcGdOdjVBeEJjbFVra3hzel90TVNF?oc=5": 1,
-  "https://news.google.com/rss/articles/CBMizgFBVV95cUxPek81QTNkQmlPY3pEV2FLM0QyS2xidENNLW4xYUN0QjVGbkRsR2twRktSZy00NHhOb3VQUUw5c3Z2ZlUxY2ZQeXQ2V0g1WHMwUHFvWjEwTXdjMmJPa3hfc2ctM19aTmdjQjJjXzlncVRBVUZFa0FIcHdEU0ZzbG5OVktEOThFWk5iTEF2SndCMGNlenZYM1gtZ01LVTZZenZubXl6OHdKMEloWFg1RzQzLU55d2hwSmtzZHhpNGhXSnlRZDBWUURHTjVKNTFWZw?oc=5": 1,
-  "https://news.google.com/rss/articles/CBMijwJBVV95cUxONTBTMDJwYzI5WjUzTUQ4dXkzNTNKOEJDcThDRl85Y2Y1YUt1cDN4Ulp4ZHo2NF90eVpSUHNGd01xTzMwWm5US3g3UEUzbHo4Tm1wZmdUYk1JVEVuQWpQTkNrbFE2Z2N4WExnaDhvcWlMZ0VsaUFVWGxUYmM0OWc2NlNhOWRyaTNFV1o4a3BSQkF6bElsbTFTNmNvUXlaZzgxWGNWdXcwTEg2dnRRRDh4NVEzRXVOdkY5SzdhdG56SmZ6dmJGaFVDNDNrWERLandYa1VCMy04ZDVXQkdTXzhMZlpPUlJKLVA1bXJZbUl0dTNSeXE1VmY4ZDFZbm1xQzlTYzFPUUxuTGtfdmNDcmhV?oc=5": 1,
-  "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPVU5ucGkwSHlsZUJXYlR1UWxPV0JYS25RVmR6eTFKa2VVd1YxR3Y3RFYtM1dnb1FENFVZWG9tRjZlWWxNS0hnWElVZ3ZSRlhOb2xHblNsS21OLVZUUWJjeW1IVTdCbVB4ODBBM2RHZWFlLVBsXzVNVWtLckczR1QxLXhsWU44YWx4MGJ5MzNZS1RqSnh0amZKZ3NZZUFVV0ZZN1ZDWHdfSmNibGxNMjFPMHBWcW5xZExiQTdVMDd6emY?oc=5": 1,
-  "https://news.google.com/rss/articles/CBMirgFBVV95cUxQWE94NW8ySVlDNE54aHQ1alRZREVtSGZiaWpsSE5lMHdDZkNkSGF6T29PeHRvUGUzbkNXcTNvU3g3TUQ4UlBzZjk3RWVlQVAxcVp5QUhXZ0xlLVFOYXBMT3h6bTR4RjNCZHZ4UVdFTUh2OUxSZC1vbExKbzJHaDZ3OWFWT1BVMC1YY2Zyd281eHBvMWJkTE5yQ2RiaVNpeW1FVV81aXMwZm5BQTBXTVE?oc=5": 1,
-  "https://news.google.com/rss/articles/CBMikgFBVV95cUxQdTMxNGlINzlVS0ZxTmZXMjZBS1YwTTJJSGdjM0Q0SWxuNEo5dFF6Tjg4cVBNTEw4S09YTUZYMWhqbWJlcEU5S21ZRTZpN01WMmF2SzJoZm9IaWx6TVAtWDBGeXpZRUJNVHdFUmpUNmM4V1NncnRNb2lialRuRl8tbURFTllJZ1YtX0p6ZW9Zd2RBZw?oc=5": 1,
-  "https://news.google.com/rss/articles/CBMijAFBVV95cUxOTVlEYUl1OU1kNFhfTE5HTFctNzAyUjB3YUV4Wnh1UXlYOWhoSlZ2YW1uTkN4OGtFR3d0SW9BdkZhaTBtQmxpOFBBbl9SRkItQk0zTUZBR25VRkN3X3ZJM2xENUJKMld3RXBrc2oxc1pkUnZjNjhSOHM4ZEQ3Y2dxenlYdzY4dFBNRE1TWg?oc=5": 1,
-  "https://news.google.com/rss/articles/CBMilwFBVV95cUxQRXpmMmQ3U0xpVFJsbnR2LVZweUdFdzNqeWRla1JLRnRTbmU3WkdwYkJ1eTVFVjlCZ0p3NElUeHdLaWpUZWlSb3pPZjVRdlJTYUdFV0ZmWERZYVdYLW5UalExTDJGb2pfWkVJOUdyUUR2MFlfbDVNQmN6YTY1cE0zc0xJd1dGb2R5aGZkTHFDcHEyMzZwSUt3?oc=5": 1,
-  "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOaHU5dXl3aDhHX0VnQ1FnY1Y3OV9MWU5Ea0JidlgtMTZoU0Q4M2xFVTFXNzBIVWw4X2x2a2kteGNfNGc2NENPZXp6QXoxckEyRWhqZG5rMFFrQi1QSmZtdF8zUHhzbWoxWmdsV0k5NDd6T3M3OXktMkJTYTBYTTVRc1k2LVZGUXBzT25UZzhwXzFMV1l6SzljbTNXakRCYUc4SWN1QlZ2U3hMNDhENGdZTmhOLW8xLWFGdVpwSkpyeTVtY05Ienh3Vjg4ZWJyTmRINzBzbQ?oc=5": 1,
   "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBqUy1jUm8zeDFBOTVjOUtfZ3puTlNPZ0xUOGRGc2xKLWRoSjdkalJ5RW9pY3lBUnpEZlF2Nm5GTXI3YmVjcm5ZUDdZaHVIU0F4bzFHVkNn?oc=5": 1,
   "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5kd0dKYkRudHRZT1Rqelk4VjQ4Y2ZNS2FCZnZVVkdMLTE1MzloT21uRWFDUVJRZXhfQXJfUzVvTXAtZ2ZlVTJnTExqRnRnWTVhR2xfZ2ZzY2Q?oc=5": 1,
   "https://news.google.com/rss/articles/CBMixwFBVV95cUxNS25zZ0V6Z3hIckIwRlI1OUJvemVsVHpLbm5EaFdXdnVteUZleHZXSU50YTRtc2JjWEU1WUtEc0M1aTUtaExsN01BUmlnSXBrS21iRjAyOGlKUk1BaWYyVjRFWXZZaHlZaVRoTWV6ckVUV0ZEZWJLSFMzazNJbmN1M1ZUVTU3eUp6WW8taHVocEhxbHFNVFpsLURMaG5NdkFKTDdrWVJPNmJsdzlXWm9jdW4zWHJOOS1ZUF9pTHFjei1PcXpQcjJJ0gHDAUFVX3lxTE5oTTRsYi1oZjhvSXlFMEdyVlUxdnlzUEMwbHNVcEdvMVdmb3RGNzE5SGlRQ0VHbzdldTkzc2NJdFp0RFFhbHd1Y2psSlJ4YkVuTFZMZktaWmlwc2pkcGJ0WGtidmd2TUU3eUtpajRhbGNrTXBaUVJuYmxEbTk2X0dRTHU4RmpubFZCYVNfRm1HdnJnWllmSmFjRE40akRFN09YemVvVFp0TTVqekEzN3V1VmxqWk94THB6ZlBIa2ZHYTRuNA?oc=5": 1,
@@ -25046,7 +25067,6 @@
   "https://news.google.com/rss/articles/CBMixAFBVV95cUxQb3lCZG90d1NGWS02Y3VrSFUyY1Z0UjZCT2tWbzBySjZjYUdHcVFSV25ObGVGQk5IQ0F5RG1kb3E0Q2tmVXlodjIxOHJYLS0zaUhPMTBfSWJGMmpJOHhxSEtUZkFHOFo1cmlfZ0hpb1hPVFlOWVlHTXdMb3hWT0tNV19oenJGY205a3VtRmQ4ZFc1d2hSazNwQmc2UlR5ay1qNl9MZWwxcHRDbi1zVWVBMWp5ZUtyR2Q2S2Y5OGJmamlLcGRD?oc=5": 1,
   "https://news.google.com/rss/articles/CBMioAFBVV95cUxQNEJGdGhhSnVzX0U2VWJwMmR2d05rLTRlM2wwMHE1Zm5xeENOMUNHTWZsMVY4enU4aGd0UEs2QU5Vb1ZZNmN2RjZZRE1qNHRHcWdVSmtmUlNFenBoSXV2NkdoV3VuSDkzUEplaUt0cWtCbTJ5UWJQZGduR05rLUZfU1ktT2JVcEVONHhtemowT0xSaWNrZkZtb2ZVU2NvT2tS?oc=5": 1,
   "https://news.google.com/rss/articles/CBMipwFBVV95cUxNYlhrNlFZbTVlVUZ5c1VCYTljTm9pSTIwOUpkcUt2UUE1czR2bTBoQUY5RF92bnZDdjVIM0lkZUEyaW9yTHBDY2I5dWUxRHdhb3pMUmdNT2h0MkNkdFp0THlad1VLbXQtN21ScTNTN2N3UlJUXzVzSF9tRTR2b0lOVHNtVTM5V0dBZGJBT1Z4eGpYUnVRTlpfaW4xUUp4UHo2NzdVX3dLNA?oc=5": 1,
-  "https://news.google.com/rss/articles/CBMinAFBVV95cUxPUkRLcUFNM0JRNEZYQ0ZyY3huYXNBdUxpd2EwckpoYXRDUXp3bXdzdU5hSXNON214bk43Q3lPX2wybzRwU0hRY1BaSW1iY2NTMlBpdld3NmtmNmlQemFVTHY4TzUxajBMUzVnYWFqb1NEZ2xzTjByYlB2c0YwYlMzNEV0SEhhZVU2MFJBQ1Y5VjJJVXFRNEp0bmhhZUg?oc=5": 1,
   "https://news.google.com/rss/articles/CBMimAFBVV95cUxNYUxhLVdBbnNZazliUHNtNzZjRmNITzFRTzZ2SXlPQWhKQnM4VVNNejUyZzVFVUNYXzRmM3I0MlAwaG1tLUJuTlBRWE9zbzJsUG9SVXM5VjRnakZYMGE0UEtoaWEza25UaU9aRDRGckozTFVNRlhuMmVCNXRSaE8tVDg3ZHZOVGpDZS0zMHdENnBtLWpMMG5vUg?oc=5": 1,
   "https://news.google.com/rss/articles/CBMirgFBVV95cUxOMzNYZWROYmlQNHhwdkMwOVhrUG1HRjU1a21ELXNPbjgwcUFHSU1PUUFMbC1sQUh3U3k3SzZYT2k1OERzYW9pTVNUbGlFbW0zMEtjNmw3c1RUUmY3eEhOSDdwTHdWdmFlUGZmMjE2X2VkSEQ4RG85NmhVZzZSa2tFM3RqRjczRW54YVBBaUFVTFR0WWZaVzVXOG1zeDJoNGt0QVhVajNxZ0MzZFBzUVE?oc=5": 1,
   "https://news.google.com/rss/articles/CBMingFBVV95cUxNd3cwTFdoYXZCeU1pd2JDcFI4blNuQjdlcFdNUmtGUXBhU0ZmU0E3ZS1Sa283X0ZjY1ctUEdtNjNFZU16ck9IUFhWSEJpRzMxekxBSnljSGNmWmNtQXNoY2M3dUZDNlR3cm93T0FBYVNhOWh4V2o5T1ZlcHdkOC1VaWRJNGtGRmZidHF5Zy1NQUlvcXc4Tm81NGYzbW9OZw?oc=5": 1,
@@ -25185,56 +25205,65 @@
   "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOX2VsYVdhZHM4aGl3ZTNzSUkzN2paZnM1VnNMSHB2ekxBMlc2VWc1dUlSOFJOR2ZIZ1JvLUdYSlBJcHBTX3Z0dE56d1gwN05IeEprWk1CbjBqN0pvWTdDRjNyTXBYY1RISW9DbE15N1U3QUkxZXpuMmdkX2tZOEpudVhwYkVtd1pGbmtXeU4yeEE1RElnX2p4eDVJNFFfYmhKUnVydHRMZXVhTEdkeE52dGo4cnFYemo4cEttS2dINTR6QdIByAFBVV95cUxONkpjenNXSEVWRE4zTUFuSHBqR1pBdnVOTEVVbTFQTjdvTm0yekQ1blJCNVlNTTFhYkIwNXY0a3Z6VjdWdVVaMW9BSzJCZDN1SEpDQXgyemszU245X01DaXJzRGVHRDVrWTlsb1RMOEhmdVZ4OXFEWWV6TG9FMDFEMEUtRFF2RFhjUVVuRVNRdGZjcU9RMTdmWEJMV2ZxQVR6dm1EaW5LdkxPUU1tSURUN3MtazFPbXZXd0FKZ2lVNEpTN2NSNXpiUg?oc=5": 1,
   "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQMUNiWUktY2dITXIxQkpjTi1UUFBzckVvcjh3OEtJX1kwZFVHeWpoTnU1bGFEa0pnNTVmZU5fVHJialRQMDFGWTkxUGRWTEpqWmk3bEJwbV9faDY0aEVQTTA0UXFza2lYcUYxVlZsZEJhUTB0RnhDX2VXRndVTzl5X0luUmNRNHpWRDVoUTVFODQ0eXlld0F2SjVOa1JZbV9EUnhqSDNQNWxxZjdDVjI4NFh6T2xaVGpVYzUxYmVrRHF1VTV5bGZ4UmJvdTVzcTMtQm05ZUY5SkNYZDhZSDJlN19DZmlDdU8y?oc=5": 1,
   "https://news.google.com/rss/articles/CBMilwFBVV95cUxPZlVNSE1WbkJILUU1dzJUeWp2bHdpcFkwSy1CdF94cEtIVUlyYmdZQVZ2WWpVMlhWa3BpbnF1T1Vid01XT0RJbFZSYnZpU3BMTzZmNExfYUFQb1FBWUFmRTEtMmgzcXVSVG5JTTVBU2lCU3l2LWh1WFJCc0xHV0JiVzd3OXhubGthSlNocmJRd0pqNllra0Zr?oc=5": 1,
-  "https://news.google.com/rss/articles/CBMifEFVX3lxTE5LYm1OMlY1SFFvX0owMkJPTFRsQ2g3OGpsN0RGNERhV2pYRmlUdE5nQmRPa054ZzNPNy1FMVRZV2g4Nm9wdlMyN1F5WjU5VnZHcFJCZmlRSzJyMGtweFFnMDVWUWx0SzJIVmFRUTAzNWtyc3MyTkNJZUFtdWY?oc=5": 1
+  "https://news.google.com/rss/articles/CBMifEFVX3lxTE5LYm1OMlY1SFFvX0owMkJPTFRsQ2g3OGpsN0RGNERhV2pYRmlUdE5nQmRPa054ZzNPNy1FMVRZV2g4Nm9wdlMyN1F5WjU5VnZHcFJCZmlRSzJyMGtweFFnMDVWUWx0SzJIVmFRUTAzNWtyc3MyTkNJZUFtdWY?oc=5": 1,
+  "https://news.google.com/rss/articles/CBMioAFBVV95cUxQLXVXTmh3cE9BMEhoZENkdTdHSWRCOTRxQ1ZUdzE2dkQtanpWM3lNUXE3cmE1aTlfRnhNZmZVenFrYnJuVzRLX0RyUjJ2Z0l3djQzYmRLTktJOE9pT0hiVnFtd2JWNEhVTkpsRGtNSDBWSWtNSUY0NjVrTzlnb0tjb3QtNExJd0ZqY2pSSzlnb2phWnhmRmNITkRFRHNJSmt3?oc=5": 1,
+  "https://news.google.com/rss/articles/CBMia0FVX3lxTE8xLWV3VlpCQmJNQmxZRWVrNzl1Y1NpQS1TM0l3MTZWazQzSnhsS1N3UlBLOXRTdXlrV2FhWWVqNUxfelpOVjlfMFluY2o5b29JaFFUWlNFcXpHb3V2eVlfRzBpYXctaldXeVhF?oc=5": 1,
+  "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQSDkzOF9QenV2N1lTY1hzS3ZqOEFBLTRVVndMWTViRzIyeldQMVlIVXdvUkJXRVphMVY5T29Ja3A2TXlFbWM1QU5RRDZVTDZrUEdKZDJiU3lXNjZaUHlpRnpaTzBlRzktaFlhYmtEamxYUEltLW1xM2c1Y3NLdW9fbTdId0VrNmlwb0l3UzhSUXRvRGpLWnJmNVpRSnF1VHpJVVhtODlmSEpLcllkelpVLW45TXhzVW1SZ3lheXlGYlA1MXc?oc=5": 1,
+  "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQaTFHM3FkdmJfV0hjZ1IxbW9RaEZIQVJNWi05NmVLSHpVbV9tTTc1OElrN04xY3NRYS1SMUZua0NnblZxZ3dxWUpWQzZFQjNLVVMxYnUtT29FTU9QNk1HOGhoT2dhaS1SeFpfVHF5djBjWGllSTF4RURYUW1yT04xMGpWRGEydmhKaHhEMmtEZlB3MTNhbmZLY2RPTnhfMmliQzZXTUtHWjRaZw?oc=5": 1,
+  "https://news.google.com/rss/articles/CBMidkFVX3lxTE5EWVpFa3A4bnRxZ3B5U3o1ZWt5ZTZkM2R1dWpkQ1EtVllkejdBdUZUU2Q3Wl81Qnp5X0VxWEk1dlp1RmduYkxUcnZBbU9rT01XUEdjTWdyelZnSWhEZ3hEUXZIRlRZbDlsRWNIWlAyR1hXNVBfT0E?oc=5": 1,
+  "https://news.google.com/rss/articles/CBMiwgJBVV95cUxQOWxVd1RpVWtCTkhab3hFXzFGbVU0RngxcGRuSmtnVXFMT1lVYjZPYnNxei1TLTJBSUtVZGtaa3VQSVFqZ24yRUd0VGsxd1pleUZZaWZnVzN3YVJXUXB1YlVoaVZPVXoyM1RmNWxKbkM2ZnBnOXFrNUZrMU0wbkNIcmxfaW9VQl9ieXpPakNvWFRYZjF3cG56dHowU3AwNFdPQnpUVTZpbWJpS051bmJ4S25lbmtRbFVIREwtdnlVdF81TUllYXhyMXVBd2dKU0V3b05nUXB3WFdtX1hKN3JwRmZ5aGVHUmVlNnBCdHVzVnBEdkdyN2pVeFpQNVZpR1A0YzF5cWlyOURpbV9RaDBjNE5LWi1PMTYwQ3BqZGJNS2MyRVpOc3dVZ2pwbGtXQndtdUE1TUxNNHpxREJaWmZCdEtn0gHHAkFVX3lxTE9aN2QwMUZ3X2pmUFRKMmR5VEQzOWwtYXV1cFJtSnlHUGRyTGJnc0cyRGpYV1kydnNSU3dzWjRNbS1WR1pwdWF6anFPRklmMkNGQ2hNaUVQdEZDQjJ0LU82anZ3WXpRbnJFT2E1TTQ4UnVHNy0tMkQxdGNuZUVHd0xzWHVBUUJEaFNWUzZFMDl4ckJmRWV4elpvcUZveVBEUnM0Wi1iVDJoalJVVDEwVnYySTZOaXRYMjF5NEV1RTdod25remctV3JuMG5HNGxiY005VWRKeHdIYUsyNF9GMXk0QW03OHVBU25YNWJUcElDaXlKakVJazI0LWo3MXo4aE1vLXRtVlFFeEFmeWpNa3A1S0VjU3drS252aF9OVTVtdjFfNjZiOUpaX0dfT3RnQUVpVVpCV3g1R0pxdkd4NldZU0phSzJ5OA?oc=5": 1,
+  "https://news.google.com/rss/articles/CBMiQkFVX3lxTE1vdnpsMDFKY1dVSnJnWHZiSkRUU1kwTUtUSEZEN25fS2VMWk01MTJUSXJURmZPeUxna01HNGNNZWQ1UQ?oc=5": 1,
+  "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNdks3UzdQQ1g4Mi15ZFVrUFRQeGNETWRrOGp6RWZuOGJXejI3UHkxU3pDMVBLcGRxUEFfTFQwNWRPZ2FyQjRGYTdXamIzQ1pDdWdTVnJuNGhCeEZUbjl0TlpZN2FJQjV2XzByZUg1emxDTl9GSVVMMkZFWG55aHRNQzlsRGNsSk5VSE9Qd0c3WkRobXA5VmlRZFFxSVNHUVZERkNHcFUyeTROQUFrdG1RNVF5Rm1ncU5RYkJPeERMaXE?oc=5": 1,
+  "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQdExQSUhtQXQ0QWk1QnBiT1hQNEhfMjRnbExTaTdQYjNFUUx3ZEhtTHNEdGpMc1RCZ2lzeWZNbUdRM2VaZXJvQ3g0SndRaGREelhMTjhEeWpJenRLVEFVQ2lDRDRoSUtQLUxfZE9jSEpxRDdZd3FfcnpJUnlCTEpBVTJXM2gzX1FmS1E4RUZzVEJVVGFzaTA2RHhEdWFDX3lLMTRpMGRTNUdQUVdueW56T2lZWkx3NlZyS1VFZkd3NHpDOUJuWjhqVVItYnN3c0NIXzZtZVQ0Wk95VFQ5dVlxbTVOTkw3aTBrUy1EUU5qUXIyRkpzOGtHbm1faFNDTDQ?oc=5": 1
  },
  "market": {
   "all": {
-   "haussier": 93,
-   "neutre": 419,
-   "baissier": 149,
-   "n": 661,
+   "haussier": 92,
+   "neutre": 423,
+   "baissier": 147,
+   "n": 662,
    "net": -0.08,
    "label": "mitigée"
   },
   "macro": {
    "haussier": 4,
-   "neutre": 143,
-   "baissier": 78,
-   "n": 225,
-   "net": -0.33,
+   "neutre": 148,
+   "baissier": 77,
+   "n": 229,
+   "net": -0.32,
    "label": "baissière"
   },
   "secteur": {
-   "haussier": 89,
-   "neutre": 278,
-   "baissier": 74,
-   "n": 441,
+   "haussier": 88,
+   "neutre": 277,
+   "baissier": 73,
+   "n": 438,
    "net": 0.03,
    "label": "mitigée"
   }
  },
  "marketWeek": {
   "all": {
-   "haussier": 93,
-   "neutre": 419,
-   "baissier": 149,
-   "n": 661,
+   "haussier": 92,
+   "neutre": 423,
+   "baissier": 147,
+   "n": 662,
    "net": -0.08,
    "label": "mitigée"
   },
   "macro": {
    "haussier": 4,
-   "neutre": 143,
-   "baissier": 78,
-   "n": 225,
-   "net": -0.33,
+   "neutre": 148,
+   "baissier": 77,
+   "n": 229,
+   "net": -0.32,
    "label": "baissière"
   },
   "secteur": {
-   "haussier": 89,
-   "neutre": 278,
-   "baissier": 74,
-   "n": 441,
+   "haussier": 88,
+   "neutre": 277,
+   "baissier": 73,
+   "n": 438,
    "net": 0.03,
    "label": "mitigée"
   }
@@ -25242,8 +25271,16 @@
  "risks": [
   {
    "k": "us-politique",
-   "n": 32,
+   "n": 28,
    "items": [
+    {
+     "id": "282e57072379",
+     "ts": "2026-12-28T14:27:43.000Z",
+     "title": "Le Congrès adopte les contrôles à l'exportation de puces",
+     "title_en": "The Morning Risk Report: Congress Passes Chip Export Controls",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWE9CZ3FBSkhzcGNJM3dZb0VUZWVNSWlQRzVuTTdkanBJanJiRFR3S2JPNnlLMFZkZUl3ZTdsRlFWemFGTVNQQlBnMkJiSUI5Szd6NmwxbW1oVWVhakRKblVMOXJkSGlkQWUwQXNtMHJ4YmNtU2laZXhQNTJ4UHhMc1NKVzVYcS12MzkweDlEanFoU1F6N0dHbFItYm10ZThCUVh3Rks3WXRiak9oS3ZsUFRvVQ?oc=5",
+     "source": "WSJ"
+    },
     {
      "id": "62e1f14c80bb",
      "ts": "2026-12-28T00:11:15.000Z",
@@ -25259,21 +25296,21 @@
      "title_en": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
      "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
      "source": "TechCrunch IA"
-    },
-    {
-     "id": "d9b8fd51ef10",
-     "ts": "2026-12-26T12:38:18.000Z",
-     "title": "Semaine en politique : le Congrès adopte un projet de loi sur l'exportation de puces",
-     "title_en": "Week in Politics: Congress passes chips export bill; Pelosi and McConnell retire",
-     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPMURZVnI3bE5tRTl2UFg0Y2RSeWlPbVFJUld1OTlPVWFUSGFfSVlvUEo5NFFfWWtkWDNuVURmSUx6dlRFaE1kWWZHV0N1aHo2X2dlbDhvc01FYkwzcVRKbW80bmVtUEF3b2plSVN6a2cyMjJmZTJjMTFra0FIc3Zuek5GZVBCTFJkUnZNenFBZkMyZ1NNdXRuVnVPX0YxaDVUenVtSS1hUjNhQ3RDaE9WNTlJN0pJX1lXTXN5RGRKNXE?oc=5",
-     "source": "NPR"
     }
    ]
   },
   {
    "k": "datacenters",
-   "n": 33,
+   "n": 36,
    "items": [
+    {
+     "id": "fdd74ef35146",
+     "ts": "2026-12-28T12:24:33.000Z",
+     "title": "Les permis de construire pour centres de données aux États-Unis ont bondi de 83 % pour atteindre 2 080 en 2026, selon un observateur",
+     "title_en": "US data center permits jumped 83% to 2,080 in 2026, tracker says",
+     "url": "https://www.tomshardware.com/tech-industry/data-centers/us-data-center-permits-jumped-83-percent-to-2-080-in-2026-tracker-says-nearly-half-were-in-virginia-where-the-busiest-county-has-paused-votes-on-new-projects",
+     "source": "Tom's Hardware"
+    },
     {
      "id": "27d82cb5d987",
      "ts": "2026-12-24T15:13:22.000Z",
@@ -25289,20 +25326,12 @@
      "title_en": "PJM's capacity shortfall more than doubles to 16.3GW amid surging data center demand",
      "url": "https://www.datacenterdynamics.com/en/news/pjms-capacity-shortfall-more-than-doubles-to-163gw-amid-surging-data-center-demand/",
      "source": "DatacenterDynamics"
-    },
-    {
-     "id": "a02cc5b85177",
-     "ts": "2026-12-23T02:56:18.000Z",
-     "title": "Le plus grand organisme de surveillance du réseau américain appelle à l'arrêt des raccordements de centres de données",
-     "title_en": "Biggest US grid watchdog calls for halt to data center hookups",
-     "url": "https://www.moneycontrol.com/world/biggest-us-grid-watchdog-calls-for-halt-to-data-center-hookups-article-14109755.html",
-     "source": "Moneycontrol"
     }
    ]
   },
   {
    "k": "taiwan",
-   "n": 10,
+   "n": 11,
    "items": [
     {
      "id": "82fb78fcedec",
@@ -25335,6 +25364,14 @@
    "n": 53,
    "items": [
     {
+     "id": "f6634ed47098",
+     "ts": "2026-12-28T15:13:10.000Z",
+     "title": "Trump refuse de signer le projet de loi plus strict sur le contrôle des exportations d'IA, mais le laisse devenir loi",
+     "title_en": "Trump refuses to sign tougher AI export control bill — but will let it become law",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+     "source": "The Verge IA"
+    },
+    {
      "id": "7d894b2a168c",
      "ts": "2026-12-28T15:00:08.000Z",
      "title": "Dans le nouveau projet de loi américain sur les puces : cibles, représailles chinoises et perspectives",
@@ -25343,26 +25380,18 @@
      "source": "SCMP Tech"
     },
     {
-     "id": "cd43b9b9994b",
-     "ts": "2026-12-28T04:57:46.000Z",
-     "title": "États-Unis : Trump rejette le projet de loi sur les contrôles à l'exportation des puces IA, mais en autorise l'adoption",
-     "title_en": "US: Trump rejects export controls bill on AI chips, but allows passage",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNSkg4ell5TEFybGpJcDE1VUdoTTJBcEhkNUFLNkVRaDdkeFlNcl96QW5YenZreFZwcFJXR1ZadThTZEpUbVhuZFNLd1FmajE2TkpWQ01tT3Z4S1JEbW5OSmdrU05XSlpaZUYtb29ZMHFzSXRHSzJTdi1JTDFjRThKeHZvYXM2bFJnOEFzdG5iTGtkU215aWhocGpaTTdOT29McFpB0gGjAUFVX3lxTE02cFk2VUxiN1NsUm1iTE1KaWtSS1BwdktUdGhNWENLc08zNE53OXB6OGhldUxnVlV2YktpUW8xZDNXOHRkWXVYZVNvQWF1eUw4SzZEVG8yd1hiOW9JSjJ5SDB2NEVBRUt2UENLdUJkVmR5NGZ5dUkwaW8wVkM0cGh3aWZGeTBkQm42OFBNR0pLcFdFal9hMHdjRWFLSWtIYkozbkE?oc=5",
-     "source": "DW.com"
-    },
-    {
-     "id": "82fb78fcedec",
-     "ts": "2026-12-28T04:55:47.000Z",
-     "title": "Taïwan rejette les propos attribués à Trump concernant une invasion chinoise",
-     "title_en": "Taiwan rejects Trump’s reported remarks on Chinese invasion",
-     "url": "https://www.arabnews.com/world/taiwan-rejects-trumps-reported-remarks-on-chinese-invasion-3018000",
-     "source": "Arab News"
+     "id": "282e57072379",
+     "ts": "2026-12-28T14:27:43.000Z",
+     "title": "Le Congrès adopte les contrôles à l'exportation de puces",
+     "title_en": "The Morning Risk Report: Congress Passes Chip Export Controls",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWE9CZ3FBSkhzcGNJM3dZb0VUZWVNSWlQRzVuTTdkanBJanJiRFR3S2JPNnlLMFZkZUl3ZTdsRlFWemFGTVNQQlBnMkJiSUI5Szd6NmwxbW1oVWVhakRKblVMOXJkSGlkQWUwQXNtMHJ4YmNtU2laZXhQNTJ4UHhMc1NKVzVYcS12MzkweDlEanFoU1F6N0dHbFItYm10ZThCUVh3Rks3WXRiak9oS3ZsUFRvVQ?oc=5",
+     "source": "WSJ"
     }
    ]
   },
   {
    "k": "financement",
-   "n": 10,
+   "n": 11,
    "items": [
     {
      "id": "02ca1306c7cc",
@@ -25511,6 +25540,44 @@
     ]
    },
    {
+    "id": "amazon",
+    "n": "Amazon",
+    "bull": 6,
+    "bear": 0,
+    "neu": 25,
+    "total": 31,
+    "top": [
+     {
+      "id": "fdd74ef35146",
+      "title": "Les permis de construire pour centres de données aux États-Unis ont bondi de 83 % pour atteindre 2 080 en 2026, selon un observateur",
+      "title_en": "US data center permits jumped 83% to 2,080 in 2026, tracker says",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/data-centers/us-data-center-permits-jumped-83-percent-to-2-080-in-2026-tracker-says-nearly-half-were-in-virginia-where-the-busiest-county-has-paused-votes-on-new-projects",
+      "ts": "2026-12-28T12:24:33.000Z",
+      "media": 1
+     },
+     {
+      "id": "b91439d1f98f",
+      "title": "Le Texas approuve l'accord de colocalisation nucléaire entre Amazon et Vistra",
+      "title_en": "Texas approves Amazon-Vistra nuclear co-location deal",
+      "source": "Utility Dive",
+      "url": "https://www.utilitydive.com/news/texas-approves-amazon-vistra-nuclear-co-location-deal/886468/",
+      "ts": "2026-12-22T16:17:09.000Z",
+      "media": 1
+     },
+     {
+      "id": "dd1fcaa2c4e3",
+      "title": "Amazon goes nuclear with deal for 12 small modular reactors for AI data centers — up to 960 MW project is Amazon's third nuclear deal toward its 5 GW goal",
+      "title_en": "",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/data-centers/amazon-goes-nuclear-with-deal-for-12-small-modular-reactors-for-ai-data-centers-up-to-960-mw-project-is-amazons-third-nuclear-deal-toward-its-5-gw-goal",
+      "ts": "2026-12-22T12:55:42.000Z",
+      "media": 1
+     }
+    ],
+    "topBear": []
+   },
+   {
     "id": "tsmc",
     "n": "TSMC",
     "bull": 6,
@@ -25543,44 +25610,6 @@
       "source": "Digitimes",
       "url": "https://www.digitimes.com/news/a20261224VL227/revenue-tsmc-taiwan-market-2026.html",
       "ts": "2026-12-25T02:55:19.000Z",
-      "media": 1
-     }
-    ],
-    "topBear": []
-   },
-   {
-    "id": "amazon",
-    "n": "Amazon",
-    "bull": 5,
-    "bear": 0,
-    "neu": 25,
-    "total": 30,
-    "top": [
-     {
-      "id": "b91439d1f98f",
-      "title": "Le Texas approuve l'accord de colocalisation nucléaire entre Amazon et Vistra",
-      "title_en": "Texas approves Amazon-Vistra nuclear co-location deal",
-      "source": "Utility Dive",
-      "url": "https://www.utilitydive.com/news/texas-approves-amazon-vistra-nuclear-co-location-deal/886468/",
-      "ts": "2026-12-22T16:17:09.000Z",
-      "media": 1
-     },
-     {
-      "id": "dd1fcaa2c4e3",
-      "title": "Amazon goes nuclear with deal for 12 small modular reactors for AI data centers — up to 960 MW project is Amazon's third nuclear deal toward its 5 GW goal",
-      "title_en": "",
-      "source": "Tom's Hardware",
-      "url": "https://www.tomshardware.com/tech-industry/data-centers/amazon-goes-nuclear-with-deal-for-12-small-modular-reactors-for-ai-data-centers-up-to-960-mw-project-is-amazons-third-nuclear-deal-toward-its-5-gw-goal",
-      "ts": "2026-12-22T12:55:42.000Z",
-      "media": 1
-     },
-     {
-      "id": "ee7f05f76a6a",
-      "title": "Amazon signe un contrat d'achat d'électricité nucléaire de 20 ans en Pennsylvanie",
-      "title_en": "Amazon Signs 20-Year Nuclear PPA for Pennsylvania’s Beaver Valley, Backs 960-MW Xe-100 Project",
-      "source": "POWER Magazine",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNeGxKcUV3WTlLOE4yQnRUM2lzNmZUeTdXSm9Ud2haNW53VlY0VG5JSzY4V0J3eWI5LVpkU01OcVR6ZUZPZTlQT2tHb3FLWUllS1d5Vmdja0c2TEpad1JJb2hLUklTTGJ3UW1VTjAtbVdHY1pDRUN2Z1JNclgwWFRQZmprWmc0OTZDVjREa29vck5acklVVHFlR29mSkVGbnc3eGppbENodzU?oc=5",
-      "ts": "2026-12-22T05:08:39.000Z",
       "media": 1
      }
     ],
@@ -25663,82 +25692,6 @@
     "topBear": []
    },
    {
-    "id": "nvidia",
-    "n": "Nvidia",
-    "bull": 3,
-    "bear": 0,
-    "neu": 33,
-    "total": 36,
-    "top": [
-     {
-      "id": "00318e767c8a",
-      "title": "Nvidia clôture 2026 entre records de revenus, restrictions américaines sur les puces et défi des clients en 2027",
-      "title_en": "Nvidia chiude il 2026 tra record di ricavi , stretta united states sui chip e sfida dei clienti nel 2027",
-      "source": "it.euronews.com",
-      "url": "https://it.euronews.com/2026/12/27/nvidia-chiude-il-2026-tra-record-di-ricavi-stretta-usa-sui-chip-e-sfida-dei-clienti-nel-20",
-      "ts": "2026-12-27T10:45:00.000Z",
-      "media": 1
-     },
-     {
-      "id": "810fb4677540",
-      "title": "Nvidia termine 2026 sur un bond de ses puces d'IA et fait face à un examen minutieux et à une concurrence accrue",
-      "title_en": "Nvidia ends 2026 with a jump in AI chips and faces scrutiny and increased competition",
-      "source": "Euronews.com",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPOW1tek9JRkRtN2I4WkVIa2RmVzQwTENkMDdMVU8tUzZnOEhqV1lmaDh5UFZZTy1QVGF6eE5TVThFQ0Nka2tucFhESGdXUEdwVEpDWUN5RWRNcVpvUEpUVzgtWmhJQUp2SGxINkJsZU03SldiTmFSMzFuRTVzYlUyUVFIZE1rTUlENlVaRml6VmxMRWFRbmJtRWZ3MU0tV2RGVlc2SHZybXM3T2ZzbHQxT0NfU0t2a0NNVlhyYTEtby0?oc=5",
-      "ts": "2026-12-27T09:00:17.000Z",
-      "media": 1
-     },
-     {
-      "id": "40d57e4f6290",
-      "title": "Un partenaire majeur de Nvidia prévoit des achats massifs de semi-conducteurs pour soutenir le développement de l'IA",
-      "title_en": "“We will buy 334 trillion won worth of semiconductors”… The big purchase of Jensen Huang’s true partner",
-      "source": "매일경제",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1lbENiLUQ3MTl4NWdnV0J0bjhwZ25wYTl1VkYtTC05NUdDUFcxQTl2OVhlbjhpa0FaYjBWbFdkYnlDVWVFZElPYy1QTy16dw?oc=5",
-      "ts": "2026-12-26T00:45:50.000Z",
-      "media": 1
-     }
-    ],
-    "topBear": []
-   },
-   {
-    "id": "vistra",
-    "n": "Vistra",
-    "bull": 3,
-    "bear": 0,
-    "neu": 1,
-    "total": 4,
-    "top": [
-     {
-      "id": "b91439d1f98f",
-      "title": "Le Texas approuve l'accord de colocalisation nucléaire entre Amazon et Vistra",
-      "title_en": "Texas approves Amazon-Vistra nuclear co-location deal",
-      "source": "Utility Dive",
-      "url": "https://www.utilitydive.com/news/texas-approves-amazon-vistra-nuclear-co-location-deal/886468/",
-      "ts": "2026-12-22T16:17:09.000Z",
-      "media": 1
-     },
-     {
-      "id": "ad107210b95d",
-      "title": "Amazon, Vistra et X-energy annoncent un projet de SMR en Pennsylvanie",
-      "title_en": "Amazon, Vistra, X-energy announce Pennsylvania SMR project",
-      "source": "World Nuclear News",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNTHZ0U3Znck0yMkVNTTUyX0NtbHN6ZmoxN2s3NmVHZ3ZzZUtxQmpXdWhKTzZqRjVITmEtOXc5Y2tBdVZhVzJ4bDQwbE5pNUN3WmtIRS0xaWRJRW1hMmIyS0VTZ2hhenJUdTJNV1NJenB0bFFpbDBvaHFaeDRqOUZDeXJwVEZqVmFqSFdmSHVMY1RWMF9fdDJ6WWRJNVVQTEN6bWc?oc=5",
-      "ts": "2026-12-21T20:29:46.000Z",
-      "media": 1
-     },
-     {
-      "id": "08dea0ab3561",
-      "title": "Vistra et X-energy, soutenu par Amazon, signent un accord sur un projet nucléaire américain",
-      "title_en": "Vistra, Amazon-backed X-energy sign agreement on proposed US nuclear project",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOS2lWVldzcHo0bHIxSThFX0NnTnFGdVE0R2FQYlRuaU1LQzYtdUdsejQzYllQR0tyNlAwTmxWS3ZuNlFkQVZidUFIUkxFckJ5X01ITFRMTnFnN0ZzMC1aTEtuV3J4RUZHbnAxWEFtWTc3dEpmOHRpOWIzVjJFblV4b3BtM2N0R2h5SDlITk1RQ3pEeHV3LWFTRkxhNjBwdTM5VnNENGs3TGZpU3RIa2JaWVllRXJHVjRhUE9aRDR2VGpHOGs?oc=5",
-      "ts": "2026-12-21T17:09:40.000Z",
-      "media": 1
-     }
-    ],
-    "topBear": []
-   },
-   {
     "id": "spacex",
     "n": "SpaceX",
     "bull": 3,
@@ -25787,41 +25740,12 @@
     ]
    },
    {
-    "id": "x-energy",
-    "n": "X-Energy",
-    "bull": 2,
-    "bear": 0,
-    "neu": 3,
-    "total": 5,
-    "top": [
-     {
-      "id": "ad107210b95d",
-      "title": "Amazon, Vistra et X-energy annoncent un projet de SMR en Pennsylvanie",
-      "title_en": "Amazon, Vistra, X-energy announce Pennsylvania SMR project",
-      "source": "World Nuclear News",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNTHZ0U3Znck0yMkVNTTUyX0NtbHN6ZmoxN2s3NmVHZ3ZzZUtxQmpXdWhKTzZqRjVITmEtOXc5Y2tBdVZhVzJ4bDQwbE5pNUN3WmtIRS0xaWRJRW1hMmIyS0VTZ2hhenJUdTJNV1NJenB0bFFpbDBvaHFaeDRqOUZDeXJwVEZqVmFqSFdmSHVMY1RWMF9fdDJ6WWRJNVVQTEN6bWc?oc=5",
-      "ts": "2026-12-21T20:29:46.000Z",
-      "media": 1
-     },
-     {
-      "id": "08dea0ab3561",
-      "title": "Vistra et X-energy, soutenu par Amazon, signent un accord sur un projet nucléaire américain",
-      "title_en": "Vistra, Amazon-backed X-energy sign agreement on proposed US nuclear project",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOS2lWVldzcHo0bHIxSThFX0NnTnFGdVE0R2FQYlRuaU1LQzYtdUdsejQzYllQR0tyNlAwTmxWS3ZuNlFkQVZidUFIUkxFckJ5X01ITFRMTnFnN0ZzMC1aTEtuV3J4RUZHbnAxWEFtWTc3dEpmOHRpOWIzVjJFblV4b3BtM2N0R2h5SDlITk1RQ3pEeHV3LWFTRkxhNjBwdTM5VnNENGs3TGZpU3RIa2JaWVllRXJHVjRhUE9aRDR2VGpHOGs?oc=5",
-      "ts": "2026-12-21T17:09:40.000Z",
-      "media": 1
-     }
-    ],
-    "topBear": []
-   },
-   {
     "id": "alphabet",
     "n": "Alphabet",
     "bull": 2,
-    "bear": 2,
-    "neu": 32,
-    "total": 36,
+    "bear": 0,
+    "neu": 29,
+    "total": 31,
     "top": [
      {
       "id": "f3708ec6d904",
@@ -25842,23 +25766,101 @@
       "media": 1
      }
     ],
-    "topBear": [
+    "topBear": []
+   },
+   {
+    "id": "vistra",
+    "n": "Vistra",
+    "bull": 2,
+    "bear": 0,
+    "neu": 1,
+    "total": 3,
+    "top": [
      {
-      "id": "0d20ff5197ef",
-      "title": "Italy competition authority opens probes into Google and Microsoft",
-      "title_en": "",
-      "source": "Channel Newsasia",
-      "url": "https://www.channelnewsasia.com/business/italy-competition-authority-opens-probes-google-and-microsoft-6730406",
-      "ts": "2026-12-21T17:23:39.000Z",
+      "id": "b91439d1f98f",
+      "title": "Le Texas approuve l'accord de colocalisation nucléaire entre Amazon et Vistra",
+      "title_en": "Texas approves Amazon-Vistra nuclear co-location deal",
+      "source": "Utility Dive",
+      "url": "https://www.utilitydive.com/news/texas-approves-amazon-vistra-nuclear-co-location-deal/886468/",
+      "ts": "2026-12-22T16:17:09.000Z",
       "media": 1
      },
      {
-      "id": "ec95963eb82b",
-      "title": "Italy regulator probes Google and Microsoft over AI and Xbox gaming",
-      "title_en": "",
-      "source": "Channel Newsasia",
-      "url": "https://www.channelnewsasia.com/business/italy-regulator-probes-google-and-microsoft-over-ai-and-xbox-gaming-6730406",
-      "ts": "2026-12-21T17:23:39.000Z",
+      "id": "ad107210b95d",
+      "title": "Amazon, Vistra et X-energy annoncent un projet de SMR en Pennsylvanie",
+      "title_en": "Amazon, Vistra, X-energy announce Pennsylvania SMR project",
+      "source": "World Nuclear News",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNTHZ0U3Znck0yMkVNTTUyX0NtbHN6ZmoxN2s3NmVHZ3ZzZUtxQmpXdWhKTzZqRjVITmEtOXc5Y2tBdVZhVzJ4bDQwbE5pNUN3WmtIRS0xaWRJRW1hMmIyS0VTZ2hhenJUdTJNV1NJenB0bFFpbDBvaHFaeDRqOUZDeXJwVEZqVmFqSFdmSHVMY1RWMF9fdDJ6WWRJNVVQTEN6bWc?oc=5",
+      "ts": "2026-12-21T20:29:46.000Z",
+      "media": 1
+     }
+    ],
+    "topBear": []
+   },
+   {
+    "id": "cxmt",
+    "n": "CXMT",
+    "bull": 2,
+    "bear": 0,
+    "neu": 0,
+    "total": 2,
+    "top": [
+     {
+      "id": "2b1f0228218b",
+      "title": "Les États-Unis lèvent l'interdiction visant le fabricant chinois CXMT pour autoriser plus de DRAM aux sous-traitants fédéraux",
+      "title_en": "US removes ban from China’s premiere memory chip maker to allow more DRAM to flow to federal contractors — CXMT removed from list of barred Chinese military companies",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/dram/us-removes-ban-from-chinas-premiere-memory-chip-maker-to-allow-more-dram-to-flow-to-federal-contractors-cxmt-removed-from-list-of-barred-chinese-military-companies",
+      "ts": "2026-12-28T17:15:00.000Z",
+      "media": 2
+     },
+     {
+      "id": "f151fb7ab741",
+      "title": "CXMT utilise sa manne financière DRAM pour investir dans la chaîne d'approvisionnement des puces",
+      "title_en": "CXMT is spending its DRAM windfall on chip supply chain to last beyond current boom",
+      "source": "Digitimes",
+      "url": "https://www.digitimes.com/news/a20261223VL212/cxmt-dram-chip-supply-equipment.html",
+      "ts": "2026-12-23T05:20:21.000Z",
+      "media": 1
+     }
+    ],
+    "topBear": []
+   },
+   {
+    "id": "nvidia",
+    "n": "Nvidia",
+    "bull": 2,
+    "bear": 1,
+    "neu": 33,
+    "total": 36,
+    "top": [
+     {
+      "id": "00318e767c8a",
+      "title": "Nvidia clôture 2026 entre records de revenus, restrictions américaines sur les puces et défi des clients en 2027",
+      "title_en": "Nvidia chiude il 2026 tra record di ricavi , stretta united states sui chip e sfida dei clienti nel 2027",
+      "source": "it.euronews.com",
+      "url": "https://it.euronews.com/2026/12/27/nvidia-chiude-il-2026-tra-record-di-ricavi-stretta-usa-sui-chip-e-sfida-dei-clienti-nel-20",
+      "ts": "2026-12-27T10:45:00.000Z",
+      "media": 1
+     },
+     {
+      "id": "810fb4677540",
+      "title": "Nvidia termine 2026 sur un bond de ses puces d'IA et fait face à un examen minutieux et à une concurrence accrue",
+      "title_en": "Nvidia ends 2026 with a jump in AI chips and faces scrutiny and increased competition",
+      "source": "Euronews.com",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPOW1tek9JRkRtN2I4WkVIa2RmVzQwTENkMDdMVU8tUzZnOEhqV1lmaDh5UFZZTy1QVGF6eE5TVThFQ0Nka2tucFhESGdXUEdwVEpDWUN5RWRNcVpvUEpUVzgtWmhJQUp2SGxINkJsZU03SldiTmFSMzFuRTVzYlUyUVFIZE1rTUlENlVaRml6VmxMRWFRbmJtRWZ3MU0tV2RGVlc2SHZybXM3T2ZzbHQxT0NfU0t2a0NNVlhyYTEtby0?oc=5",
+      "ts": "2026-12-27T09:00:17.000Z",
+      "media": 1
+     }
+    ],
+    "topBear": [
+     {
+      "id": "6147f7f73196",
+      "title": "Un cartel irlandais sanctionné par les États-Unis aurait corrompu un employé de Nvidia pour obtenir des puces d'IA",
+      "title_en": "U.S.-sanctioned Irish Kinahan cartel allegedly bribed senior Nvidia employee for AI chips for Middle Eastern supply chain — report cites $100,000 cash payment, perks, and fixer photo",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/big-tech/u-s-sanctioned-irish-kinahan-cartel-allegedly-bribed-senior-nvidia-employee-for-ai-chips-for-middle-eastern-supply-chain-report-cites-usd100-000-cash-payment-perks-and-fixer-photo",
+      "ts": "2026-12-28T17:35:00.000Z",
       "media": 1
      }
     ]
@@ -25884,26 +25886,6 @@
     "topBear": []
    },
    {
-    "id": "deepseek",
-    "n": "DeepSeek",
-    "bull": 1,
-    "bear": 0,
-    "neu": 10,
-    "total": 11,
-    "top": [
-     {
-      "id": "7d26df3ddf13",
-      "title": "DeepSeek’s new open-weight AI model beats rivals, is able to hack systems for 23 US cents",
-      "title_en": "",
-      "source": "SCMP Tech",
-      "url": "https://www.scmp.com/tech/big-tech/article/3378975/deepseeks-new-open-weight-ai-model-beats-rivals-able-hack-systems-23-us-cents",
-      "ts": "2026-12-22T08:00:18.000Z",
-      "media": 1
-     }
-    ],
-    "topBear": []
-   },
-   {
     "id": "broadcom",
     "n": "Broadcom",
     "bull": 1,
@@ -25918,6 +25900,26 @@
       "source": "THE ELEC, Korea Electronics Industry Media",
       "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9jOHpoVHZqRUdNdmhFQkwxRHhjaHlIOEtremhMdDR0SnlJenlRZ2s3QU5rbFhQaDNDOER0N2pqcEJqbUktXzd6RXlPVUpSMXZ0WHBZWlQtWlBtWE16NHhxTUFIT2RjT0E?oc=5",
       "ts": "2026-12-24T05:17:09.000Z",
+      "media": 1
+     }
+    ],
+    "topBear": []
+   },
+   {
+    "id": "deepseek",
+    "n": "DeepSeek",
+    "bull": 1,
+    "bear": 0,
+    "neu": 9,
+    "total": 10,
+    "top": [
+     {
+      "id": "7d26df3ddf13",
+      "title": "DeepSeek’s new open-weight AI model beats rivals, is able to hack systems for 23 US cents",
+      "title_en": "",
+      "source": "SCMP Tech",
+      "url": "https://www.scmp.com/tech/big-tech/article/3378975/deepseeks-new-open-weight-ai-model-beats-rivals-able-hack-systems-23-us-cents",
+      "ts": "2026-12-22T08:00:18.000Z",
       "media": 1
      }
     ],
@@ -26004,12 +26006,32 @@
     "topBear": []
    },
    {
+    "id": "x-energy",
+    "n": "X-Energy",
+    "bull": 1,
+    "bear": 0,
+    "neu": 3,
+    "total": 4,
+    "top": [
+     {
+      "id": "ad107210b95d",
+      "title": "Amazon, Vistra et X-energy annoncent un projet de SMR en Pennsylvanie",
+      "title_en": "Amazon, Vistra, X-energy announce Pennsylvania SMR project",
+      "source": "World Nuclear News",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNTHZ0U3Znck0yMkVNTTUyX0NtbHN6ZmoxN2s3NmVHZ3ZzZUtxQmpXdWhKTzZqRjVITmEtOXc5Y2tBdVZhVzJ4bDQwbE5pNUN3WmtIRS0xaWRJRW1hMmIyS0VTZ2hhenJUdTJNV1NJenB0bFFpbDBvaHFaeDRqOUZDeXJwVEZqVmFqSFdmSHVMY1RWMF9fdDJ6WWRJNVVQTEN6bWc?oc=5",
+      "ts": "2026-12-21T20:29:46.000Z",
+      "media": 1
+     }
+    ],
+    "topBear": []
+   },
+   {
     "id": "coreweave",
     "n": "CoreWeave",
     "bull": 1,
     "bear": 0,
-    "neu": 1,
-    "total": 2,
+    "neu": 2,
+    "total": 3,
     "top": [
      {
       "id": "6b840e5e7b88",
@@ -26064,26 +26086,6 @@
     "topBear": []
    },
    {
-    "id": "cxmt",
-    "n": "CXMT",
-    "bull": 1,
-    "bear": 0,
-    "neu": 0,
-    "total": 1,
-    "top": [
-     {
-      "id": "f151fb7ab741",
-      "title": "CXMT utilise sa manne financière DRAM pour investir dans la chaîne d'approvisionnement des puces",
-      "title_en": "CXMT is spending its DRAM windfall on chip supply chain to last beyond current boom",
-      "source": "Digitimes",
-      "url": "https://www.digitimes.com/news/a20261223VL212/cxmt-dram-chip-supply-equipment.html",
-      "ts": "2026-12-23T05:20:21.000Z",
-      "media": 1
-     }
-    ],
-    "topBear": []
-   },
-   {
     "id": "nebius",
     "n": "Nebius",
     "bull": 1,
@@ -26101,6 +26103,16 @@
       "media": 1
      }
     ],
+    "topBear": []
+   },
+   {
+    "id": "microsoft",
+    "n": "Microsoft",
+    "bull": 0,
+    "bear": 0,
+    "neu": 14,
+    "total": 14,
+    "top": [],
     "topBear": []
    },
    {
@@ -26124,28 +26136,8 @@
     "topBear": []
    },
    {
-    "id": "oklo",
-    "n": "Oklo",
-    "bull": 0,
-    "bear": 0,
-    "neu": 1,
-    "total": 1,
-    "top": [],
-    "topBear": []
-   },
-   {
     "id": "smic",
     "n": "SMIC",
-    "bull": 0,
-    "bear": 0,
-    "neu": 1,
-    "total": 1,
-    "top": [],
-    "topBear": []
-   },
-   {
-    "id": "vertiv",
-    "n": "Vertiv",
     "bull": 0,
     "bear": 0,
     "neu": 1,
@@ -26189,35 +26181,6 @@
       "source": "Arab News",
       "url": "https://www.arabnews.com/media/dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-over-privacy-concerns-3017671",
       "ts": "2026-12-24T15:07:15.000Z",
-      "media": 1
-     }
-    ]
-   },
-   {
-    "id": "microsoft",
-    "n": "Microsoft",
-    "bull": 0,
-    "bear": 2,
-    "neu": 14,
-    "total": 16,
-    "top": [],
-    "topBear": [
-     {
-      "id": "0d20ff5197ef",
-      "title": "Italy competition authority opens probes into Google and Microsoft",
-      "title_en": "",
-      "source": "Channel Newsasia",
-      "url": "https://www.channelnewsasia.com/business/italy-competition-authority-opens-probes-google-and-microsoft-6730406",
-      "ts": "2026-12-21T17:23:39.000Z",
-      "media": 1
-     },
-     {
-      "id": "ec95963eb82b",
-      "title": "Italy regulator probes Google and Microsoft over AI and Xbox gaming",
-      "title_en": "",
-      "source": "Channel Newsasia",
-      "url": "https://www.channelnewsasia.com/business/italy-regulator-probes-google-and-microsoft-over-ai-and-xbox-gaming-6730406",
-      "ts": "2026-12-21T17:23:39.000Z",
       "media": 1
      }
     ]
