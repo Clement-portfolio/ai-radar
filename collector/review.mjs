@@ -1,6 +1,5 @@
-// Revue hebdomadaire des pages saisies à la main (Marché, Infrastructure).
-// Le robot ne modifie RIEN : il propose, à partir des seuls articles déjà collectés, des mises à jour sourcées,
-// publiées dans une issue GitHub. Clément valide en commentant « /appliquer 1 3 » ou « /appliquer tout ».
+// Revue quotidienne des pages fixes (Marché, Infrastructure, indicateurs).
+// Les chiffres vérifiables sont appliqués automatiquement ; les autres restent des propositions à valider.
 import fs from "node:fs/promises"; import path from "node:path"; import { fileURLToPath } from "node:url";
 import { digitsOf, hasNumberWords } from "./brief.mjs";
 import { fmtSeries } from "./evolution.mjs";
@@ -16,9 +15,10 @@ export const KINDS = {
   capex_cn: { file: "market", path: "capex_cn", fields: ["value", "note"], numeric: [], src: ["source", "url"], asOf: "as_of", title: "Marché › Capex Chine", name: (x) => x.name },
   revenue: { file: "market", path: "revenue", fields: ["value", "num", "note"], numeric: ["num"], src: ["source", "url"], asOf: "as_of", title: "Marché › Revenus", name: (x) => x.name },
   actors: { file: "market", path: "actors", fields: ["note"], numeric: [], src: ["src", "u"], title: "Marché › Acteurs", name: (x) => x.name },
+  indicators: { file: "indicators", path: "stats", fields: ["value", "sub"], numeric: [], src: ["source", "url"], asOf: "as_of", title: "Marché › Indicateurs", name: (x) => x.title, allow: (x) => x.id === "vc_ai" },
   layers: { file: "layers", path: "layers", fields: ["key_stat", "note"], numeric: [], sources: true, title: "Infrastructure", name: (x) => x.name },
 };
-const GROUPS = { market: ["tiles", "capex_us", "capex_cn", "revenue", "actors"], layers: ["layers"] };
+const GROUPS = { market: ["tiles", "capex_us", "capex_cn", "revenue", "actors"], layers: ["layers"], indicators: ["indicators"] };
 
 export const REVIEW_SYSTEM = `Tu relis des pages d'un radar sur l'IA et son économie, saisies à la main. On te donne (1) des éléments {k, name, fields} avec leur valeur actuelle, (2) des articles récents numérotés {i, title, summary, source, ts}.
 Propose une mise à jour d'un élément UNIQUEMENT si un article apporte un chiffre ou un fait plus récent, plus précis ou contradictoire pour CE MÊME élément.
@@ -85,7 +85,7 @@ export function validatePoints(raw, items, articles, now = Date.now()) {
 export function flatten(files) {
   const out = [];
   for (const [kind, def] of Object.entries(KINDS)) {
-    (files[def.file]?.[def.path] || []).forEach((x, i) => out.push({ k: `${kind}:${i}`, kind, i, name: def.name(x), fields: Object.fromEntries(def.fields.filter((f) => x[f] != null).map((f) => [f, x[f]])) }));
+    (files[def.file]?.[def.path] || []).forEach((x, i) => { if (def.allow && !def.allow(x)) return; out.push({ k: `${kind}:${i}`, kind, i, id: x.id, name: def.name(x), fields: Object.fromEntries(def.fields.filter((f) => x[f] != null).map((f) => [f, x[f]])) }); });
   }
   return out;
 }
@@ -112,7 +112,9 @@ export function validate(raw, items, articles) {
     const def = KINDS[it.kind];
     const src = [...new Set((Array.isArray(p.sources) ? p.sources : []).map(Number))].filter((n) => Number.isInteger(n) && n >= 1 && n <= articles.length).slice(0, 3);
     if (!src.length) continue;
-    const ev = src.map((n) => articles[n - 1]), evDigits = set(digitsOf(ev.map((a) => a.title + " " + a.summary).join(" ")));
+    const ev = src.map((n) => articles[n - 1]);
+    if (it.kind === "indicators") ev.sort((a, b) => Number(hostOf(b.url) === "news.crunchbase.com") - Number(hostOf(a.url) === "news.crunchbase.com"));
+    const evDigits = set(digitsOf(ev.map((a) => a.title + " " + a.summary).join(" ")));
     const changes = [];
     for (const c of Array.isArray(p.changes) ? p.changes : []) {
       const field = String(c?.field), value = norm(c?.value), old = norm(it.fields[field]);
@@ -128,7 +130,7 @@ export function validate(raw, items, articles) {
     const lo = changes.find((c) => c.field === "low")?.new ?? it.fields.low, hi = changes.find((c) => c.field === "high")?.new ?? it.fields.high;
     if (lo != null && hi != null && lo > hi) continue;
     seen.add(it.k);
-    out.push({ k: it.k, label: `${def.title} › ${it.name}`, changes, reason: norm(p.reason).slice(0, 240), evidence: ev.map((a) => ({ title: a.title, source: a.source, url: a.url, ts: a.ts })) });
+    out.push({ k: it.k, ...(it.kind === "indicators" ? { item_id: it.id } : {}), label: `${def.title} › ${it.name}`, changes, reason: norm(p.reason).slice(0, 240), evidence: ev.map((a) => ({ title: a.title, source: a.source, url: a.url, ts: a.ts, ...(it.kind === "indicators" ? { summary: a.summary } : {}) })) });
   }
   return out;
 }
@@ -151,13 +153,14 @@ export function applyProposals(files, proposals, pick, today = new Date()) {
       touched.add("series"); applied.push(n); return;
     }
     const [kind, i] = p.k.split(":"), def = KINDS[kind], item = def && files[def.file]?.[def.path]?.[+i];
-    if (!item) return skipped.push({ n, why: "élément introuvable" });
+    if (!item || (def.allow && !def.allow(item)) || (p.item_id && item.id !== p.item_id)) return skipped.push({ n, why: "élément introuvable ou différent" });
     if (p.changes.some((c) => norm(item[c.field]) !== norm(c.old))) return skipped.push({ n, why: "la valeur a changé depuis la proposition" });
     for (const c of p.changes) item[c.field] = c.new;
     const ev = p.evidence[0];
     if (def.src) { item[def.src[0]] = ev.source; item[def.src[1]] = ev.url; }
     if (def.sources) { item.sources = item.sources || []; for (const e of p.evidence) if (!item.sources.some((s) => s.u === e.url)) item.sources.push({ t: e.source, u: e.url }); }
     if (def.asOf) item[def.asOf] = frDate(ev.ts);
+    if (kind === "indicators" && item.id === "vc_ai") item.caveat = "Capital-risque mondial : données Crunchbase, qui classe les start-up par industrie. La part de l’IA dépend de cette définition.";
     touched.add(def.file); applied.push(n);
   });
   for (const f of touched) if (files[f]) files[f].as_of = frDate(today);
@@ -203,9 +206,16 @@ export async function review({ files, feed, generate, now = Date.now(), log = ()
   const proposals = []; let failed = 0;
   for (const kinds of Object.values(GROUPS)) {
     const sub = items.filter((x) => kinds.includes(x.kind));
-    const raw = await generate({ items: sub.map(({ k, name, fields }) => ({ k, name, fields })), articles: articles.map(({ i, title, summary, source, ts }) => ({ i, title, summary, source, ts })) });
+    if (!sub.length) continue;
+    // Ne pas laisser une publication trimestrielle disparaître dans les 120 articles
+    // les plus importants du fil : revue dédiée des rapports de la source primaire.
+    const scoped = kinds.includes("indicators")
+      ? pickArticles(feed.filter(a => hostOf(a.url) === "news.crunchbase.com"), now, 30, 40)
+      : articles;
+    if (!scoped.length) continue;
+    const raw = await generate({ items: sub.map(({ k, name, fields }) => ({ k, name, fields })), articles: scoped.map(({ i, title, summary, source, ts }) => ({ i, title, summary, source, ts })) });
     if (raw == null) { failed++; continue; }
-    proposals.push(...validate(raw, sub, articles));
+    proposals.push(...validate(raw, sub, scoped));
   }
   if (files.series) {
     const pts = flattenPoints(files.series);
@@ -225,8 +235,40 @@ export async function review({ files, feed, generate, now = Date.now(), log = ()
 export const AUTO_KINDS = new Set(["tiles", "capex_us", "capex_cn", "revenue"]);
 const PRIMARY = /(^|\.)(sec\.gov|openai\.com|anthropic\.com|nvidia\.com|microsoft\.com|blog\.google|abc\.xyz|aboutamazon\.com|meta\.com|tsmc\.com|oracle\.com)$|^(ir|investor|investors|newsroom)\./i;
 const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+
+// Le capital-risque mondial est trimestriel. Publication automatique uniquement si la
+// source primaire (Crunchbase News) fournit les valeurs du nouveau trimestre, cohérentes entre elles.
+// On conserve l'ancienne valeur si le périmètre ou l'unité ne permet pas de comparer.
+const quarterOf = (s) => {
+  const m = String(s || "").match(/\bT([1-4])\s+(20\d{2})\b/i);
+  return m ? +m[2] * 4 + +m[1] : null;
+};
+const decNum = (s) => Number(String(s).replace(",", "."));
+function autoVc(p, files) {
+  const i = Number(String(p.k).split(":")[1]), item = files.indicators?.stats?.[i];
+  if (item?.id !== "vc_ai" || p.item_id !== item.id) return false;
+  const primary = p.evidence?.[0];
+  if (hostOf(primary?.url) !== "news.crunchbase.com" || !Number.isFinite(Date.parse(primary.ts))) return false;
+  const fields = Object.fromEntries(p.changes.map(c => [c.field, c.new]));
+  const value = fields.value ?? item.value, sub = fields.sub;
+  if (!sub || !/\bmonde\b/i.test(sub) || !/\btotal mondial\b/i.test(value)) return false;
+  const q0 = quarterOf(item.sub), q1 = quarterOf(sub);
+  if (q0 == null || q1 == null || q1 <= q0) return false;
+  const published = new Date(primary.ts);
+  const qpub = published.getUTCFullYear() * 4 + Math.floor(published.getUTCMonth() / 3) + 1;
+  if (q1 >= qpub) return false; // un trimestre terminé, jamais une comparaison partielle
+  const pct = /([\d]+(?:[,.]\d+)?)\s*%/.exec(value);
+  const sums = /([\d]+(?:[,.]\d+)?)\s*Md\$\s+sur\s+([\d]+(?:[,.]\d+)?)\s*Md\$/.exec(sub);
+  if (!pct || !sums) return false;
+  const [ai, total, ratio] = [decNum(sums[1]), decNum(sums[2]), decNum(pct[1])];
+  if (!(0 < ai && ai <= total && ratio > 0 && ratio <= 100 && Math.abs(ai / total * 100 - ratio) <= 1.5)) return false;
+  const primaryDigits = new Set(digitsOf(primary.title + " " + (primary.summary || "")));
+  // Même les chiffres déjà présents doivent être explicitement confirmés par le nouveau rapport.
+  return digitsOf(value + " " + sub).every(d => primaryDigits.has(d));
+}
 export function autoOk(p, files) {
   const ev = p.evidence || [];
+  if (String(p.k).startsWith("indicators:")) return autoVc(p, files);
   if (!(new Set(ev.map((e) => e.source)).size >= 2 || ev.some((e) => PRIMARY.test(hostOf(e.url))))) return false;
   if (p.point) return true; // nouveau point de courbe : déjà borné par validatePoints (date, ordre de grandeur, chiffres dans l'article)
   const [kind, i] = String(p.k).split(":"); if (!AUTO_KINDS.has(kind)) return false;
@@ -252,7 +294,7 @@ export function applyAuto({ files, proposals, prevLog, now = new Date(), failed 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const { makeClassifier } = await import("./collect.mjs");
   const read = async (f) => JSON.parse(await fs.readFile(path.join(DATA, f), "utf8"));
-  const files = { market: await read("market.json"), layers: await read("layers.json"), series: await read("series.json").catch(() => null) };
+  const files = { market: await read("market.json"), layers: await read("layers.json"), indicators: await read("indicators.json"), series: await read("series.json").catch(() => null) };
   const feed = (await read("feed.json")).items;
   const state = await read("state.json").catch(() => ({}));
   if (!process.env.GEMINI_API_KEY) { console.log("GEMINI_API_KEY absente : revue annulée"); process.exit(0); }
