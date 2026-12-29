@@ -1,6 +1,7 @@
 // Fiches « Acteurs » : assemblées sans IA à partir de données déjà sourcées (chain.json, sec-acteurs.json, feed.json).
 // Rien n'est estimé : un champ sans source reste vide et n'est pas affiché (clients principaux : aucune source collectée à ce jour).
 import crypto from "node:crypto";
+import { projectHbmActor } from "./referentiel/projections.mjs";
 import { WHOLE } from "./segments.mjs";
 import { toUsd, fxCode } from "./fx.mjs";
 
@@ -222,6 +223,9 @@ export function buildActeurs({ chain, feed, sec, releases = [], fiches = {}, seg
     if (Array.isArray(f.clients)) { o.clients = f.clients; o.clients_ranked = f.clients_ranked === true; if (f.clients_note) o.clients_note = f.clients_note; }
   }
   for (const o of by.values()) {
+    // Les parts HBM vérifiées priment sur un classement HBM éditorial obsolète.
+    const updated = projectHbmActor(o, chain.u?.hbmS);
+    if (updated !== o) { Object.assign(o, updated); if (!updated.rank) delete o.rank; }
     o.markets = o.markets.slice(0, 3);
     if (!o.rank) { const t = o.markets.find((m) => m.top && !m.calc); if (t) o.rank = { text: "n° 1 : " + t.t.charAt(0).toLowerCase() + t.t.slice(1), src: t.src, u: t.u, as_of: t.as_of, auto: true }; }
   }

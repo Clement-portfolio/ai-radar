@@ -33,6 +33,7 @@ export function normalize(docs) {
       automation: mode,
       checked_at: iso(meta.checked_at) || iso(meta.fetched_at),
       attempted_at: iso(meta.attempted_at),
+      ...(meta.check_error ? {check_error:String(meta.check_error).slice(0,200)} : {}),
       origin: {file: file + ".json", pointer: path},
       // La présence d'une URL n'est pas une validation de la valeur.
       evidence: src.some(s=>s.url) ? "source_link" : "no_source_link"

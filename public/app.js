@@ -82,19 +82,48 @@ function loadData(){
 function setStatus(kind,txt,title){
   var cls=kind==="ok"?"":(kind==="err"?"err":"stale");
   $("status").innerHTML=kind==="ok"?"":'<span class="dot '+cls+'"></span>';
-  $("status").title=kind==="ok"?"":(txt+(title?" · "+title:""));
+  $("status").title=txt+(title?" · "+title:"");
+}
+function dataHealth(){
+  var q=S.status&&S.status.quality, u=S.status&&S.status.updated_at, en=isEn(), now=Date.now();
+  var at=Date.parse(u||""), audit=Date.parse(q&&q.audited_at||"");
+  var errs=(S.status&&S.status.last_run&&S.status.last_run.errors)||[];
+  var active=q?Object.entries(q.files||{}).filter(function(entry){
+    var v=entry[1],t=Date.parse(v.at||"");
+    return ["missing","late","unknown"].includes(v.state)||(v.max_age_h!=null&&(!Number.isFinite(t)||t>now||now-t>v.max_age_h*3600000));
+  }):[];
+  var badShares=q?(q.shares||[]).filter(function(v){var t=Date.parse(v.checked_at||"");return v.state!=="ok"||!Number.isFinite(t)||t>now||now-t>v.max_age_h*3600000}):[];
+  var stale=!Number.isFinite(at)||at>now||now-at>8*3600*1000||!Number.isFinite(audit)||audit>now||now-audit>3*3600*1000;
+  var degraded=stale||errs.length>0||active.length>0||badShares.length>0||!!(q&&(q.file_warnings||q.source_failures||(q.consistency||[]).length));
+  var text=degraded?(en?"Data: checks pending":"Données : contrôles à revoir"):(en?"Data: monitoring operational":"Données : surveillance opérationnelle");
+  return {text:text,degraded:degraded,active:active,badShares:badShares,q:q,errs:errs,stale:stale};
 }
 function freshness(extra){
-  var u=S.status&&S.status.updated_at;
-  var stale=u&&(Date.now()-new Date(u).getTime())>6*3600*1000;
-  var errs=(S.status&&S.status.last_run&&S.status.last_run.errors)||[];
-  setStatus(stale||errs.length?"stale":"ok",(u?"Dernière mise à jour "+ago(u):"Aucune mise à jour")+(S.status&&S.status.mode==="seed"?" · jeu initial":"")+(extra||""),errs.join(" · "));
+  var h=dataHealth(),en=isEn(),u=S.status&&S.status.updated_at,q=h.q;
+  setStatus(h.degraded?"stale":"ok",h.text,h.errs.join(" · "));
+  var summary=$("health-summary"), content=$("health-detail");
+  if(!summary||!content)return h;
+  summary.textContent=h.text;
+  var lines=[(en?"Last collection: ":"Dernière collecte : ")+(u?ago(u):"—"),(en?"Quality audit: ":"Contrôle qualité : ")+(q&&q.audited_at?ago(q.audited_at):"—")];
+  if(h.stale)lines.push(en?"Collection or quality audit delayed or unavailable.":"Collecte ou contrôle qualité en retard ou indisponible.");
+  if(q){
+    var f=q.freshness||{}, unverified=(f.manual||0)+(f.unknown||0)+(f.checked_without_target||0)+(f.late||0)+(f.failed||0);
+    lines.push((en?"Records without an attested recent check or freshness target: ":"Fiches sans contrôle récent attesté ou sans seuil défini : ")+unverified);
+    lines.push((en?"Source errors on last run: ":"Sources en échec au dernier passage : ")+(q.source_failures||0));
+    lines.push((en?"Files requiring checks (including internal): ":"Fichiers à contrôler (internes compris) : ")+(q.file_warnings||0));
+    h.active.forEach(function(entry){lines.push(entry[0]+" · "+(entry[1].at?ago(entry[1].at):"—"))});
+    h.badShares.forEach(function(x){lines.push(x.id+" · "+(en?"last successful check: ":"dernière lecture réussie : ")+(x.checked_at?ago(x.checked_at):"—"))});
+    (q.consistency||[]).forEach(function(x){lines.push((en?"Consistency: ":"Cohérence : ")+x.scope)});
+  }else lines.push(en?"Quality report not yet available.":"Rapport qualité pas encore disponible.");
+  if(h.errs.length)lines.push((en?"Collection warnings: ":"Alertes de collecte : ")+h.errs.length);
+  content.innerHTML=lines.map(function(l){return '<div>'+esc(l)+'</div>'}).join("");
+  return h;
 }
 function toast(txt){var t=$("toast");t.textContent=txt;t.classList.add("on");clearTimeout(toast.k);toast.k=setTimeout(function(){t.classList.remove("on")},2200)}
 function refresh(){
   if(S.run)return S.run;
   var was=S.status&&S.status.updated_at;$("ptr").classList.add("spin","show");
-  S.run=loadData().then(function(){freshness();renderAll();var now=S.status&&S.status.updated_at;toast(was&&now&&now!==was?"Nouvelles données":"Données à jour")}).catch(function(e){setStatus("err","Données indisponibles");console.error(e);toast("Échec de l'actualisation")})
+  S.run=loadData().then(function(){var h=freshness();renderAll();var now=S.status&&S.status.updated_at;toast(h&&h.degraded?h.text:was&&now&&now!==was?(isEn()?"New data":"Nouvelles données"):(isEn()?"Data loaded":"Données chargées"))}).catch(function(e){setStatus("err","Données indisponibles");console.error(e);toast("Échec de l'actualisation")})
   .then(function(){var p=$("ptr");p.classList.remove("spin","show");p.style.transform="";S.run=null});
   return S.run;
 }
