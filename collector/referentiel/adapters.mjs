@@ -18,7 +18,7 @@ const sources = (x, fallback) => {
   const a = [source(x, fallback), ...list(x.sources).map(s => source(s)), ...list(x.links).map(s => source(s)), ...list(x.srcs).map(s => Array.isArray(s) ? {name:str(s[0]),url:http(s[1])} : source(s))];
   return a.filter(s => s.name || s.url).filter((s,i,all) => all.findIndex(t => t.name===s.name && t.url===s.url)===i);
 };
-const chartMode = (id, f) => f.chart?.auto || (id === "opt" && f.chart?.t === "Chiffre d'affaires trimestriel (société entière)" && f.chart.ser?.map(s=>s.n).sort().join("|")==="Coherent|Lumentum") ? "auto" : "manual";
+const chartMode = (id, f) => (f.chart?.auto_source==="trendforce_dram" || f.chart?.auto || (id==="opt" && f.chart?.t==="Chiffre d\u0027affaires trimestriel (société entière)" && f.chart.ser?.map(s=>s.n).sort().join("|")==="Coherent|Lumentum")) ? "auto" : "manual";
 const autoMode = x => x.auto === true ? "auto" : x.mode === "semi" ? "semi" : "manual";
 
 export function normalize(docs) {
@@ -46,7 +46,10 @@ export function normalize(docs) {
       const fallback = d.source || {};
       add(file,"/"+field+"/"+i,key(x.id),file === "fabs" ? "fabs" : "datacenters","site",x.name,
         pick(x,["id","name","co","owner","owner_conf","users","project","country","cc","kind","status","mw","h100e","cost_bn","chips","lat","lon","prec","next","peak","fr","en"]),
-        x,mode,null,x.as_of || d.as_of,fallback);
+        file==="datacenters"&&d.source?.name==="Epoch AI — Frontier Data Centers" ? {...x,checked_at:d.checked_at||d.generated_at,attempted_at:d.attempted_at,check_error:d.check_error,sources:[{source:d.source.name,url:d.source.url}],caveat:"Date de lecture de la base Epoch ; ne valide pas séparément ses estimations ni les coordonnées."}:x,mode,null,x.as_of || d.as_of,fallback);
+      // Les champs vérifiés sont distincts du contenu éditorial de la fiche.
+      if(file==="dc-extra"&&Number.isFinite(x.capacity_check?.value))add(file,"/"+field+"/"+i+"/capacity_check",key(x.id)+"/capacity","datacenters","site_power_capacity",x.name,x.capacity_check.value,x.capacity_check,"auto","MW",null);
+      if(file==="fabs"&&x.operation_check?.value===true)add(file,"/"+field+"/"+i+"/operation_check",key(x.id)+"/operation","fabs","listed_operating_fab",x.name,true,x.operation_check,"auto",null,null);
     });
   }
   // Parts : conserver l'unité et la métrique (dollars, trafic, compute, etc.).
@@ -71,10 +74,10 @@ export function normalize(docs) {
     for(const [id,f] of entries(d.fm)){
       for(const part of ["pie","rev","chart"]) {
         const x=f[part]; if(!x) continue;
-        const mode=file==="chain" && part==="chart" ? chartMode(id,f) : file==="chain" && part==="pie" && chartMode(id,f)==="auto" ? "semi" : "manual";
+        const mode=x.auto_source==="trendforce_dram"?"auto":file==="chain" && part==="chart" ? chartMode(id,f) : file==="chain" && part==="pie" && chartMode(id,f)==="auto" ? "semi" : "manual";
         // Le mode automatique concerne les chiffres des séries, pas les notes éditoriales.
         add(file,"/fm/"+id+"/"+part,"card/"+key(id)+"/"+part,domain,part,f.name,
-          pick(x,["t","m","items","pts","x","ser","same","bars","conf","note","proj","oth","lag"]),x,mode,part==="rev"||part==="chart"?x.u:x.unit,x.as_of);
+          pick(x,["t","m","items","pts","x","ser","same","bars","conf","note","proj","oth","lag"]),x.auto_source==="trendforce_dram"?{...x,period_key:f.chart.dram_observation?.period_key}:x,mode,part==="rev"||part==="chart"?x.u:x.unit,x.auto_source==="trendforce_dram"?f.chart.dram_observation?.period_key:x.as_of);
       }
     }
     for(const [id,x] of entries(d.ia)) if(x && (x.u || x.url || x.src)) add(file,"/ia/"+id,"ia/"+key(id),domain,"figure",id,pick(x,["t","v","l"]),x);

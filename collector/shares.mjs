@@ -70,39 +70,48 @@ export function parseHbm(html) {
   return { key: keyOf(m[1], m[2]), values };
 }
 
-const COMPANIES = [["TSMC", /\bTSMC\b/], ["Samsung", /\bSamsung\b/], ["SMIC", /\bSMIC\b/], ["UMC", /\bUMC\b/]];
-/** Part de marché citée dans une phrase ; null si ambigu (on préfère échouer que se tromper). */
+const COMPANIES = [["TSMC", /\bTSMC\b/i], ["Samsung", /\bSamsung\b/i], ["SMIC", /\bSMIC\b/i], ["UMC", /\bUMC\b/i]];
+const OTHER_FOUNDRY = /\b(?:GlobalFoundries|Hua\s*hong|Tower|Nexchip|Vanguard|VIS|PSMC)\b/i;
+/** N'accepte que le pourcentage explicitement associé à la part de marché, jamais le QoQ. */
 function shareIn(sentence) {
-  let m = sentence.match(/(\d+(?:\.\d+)?)%\s+(?:market\s+)?share/i);
-  if (m) return num(m[1]);
-  m = sentence.match(/share[\s\S]{0,80}?\bto\s+(\d+(?:\.\d+)?)%/i);
-  if (m) return num(m[1]);
-  if (!/\bfrom\b/i.test(sentence)) { m = sentence.match(/share[^%]{0,40}?(\d+(?:\.\d+)?)%/i); if (m) return num(m[1]); }
-  return null;
+  const pat = /(?:market\s+)?share\s+[^%.]{0,50}?\b(?:of|to|at)\s+(\d+(?:[.,]\d+)?)\s*%/gi;
+  const direct = /(?:market\s+)?share\s+of\s+(\d+(?:[.,]\d+)?)\s*%/gi;
+  const from = /(?:market\s+)?share[^.]{0,60}?\bfrom\s+\d+(?:[.,]\d+)?\s*%\s+to\s+(\d+(?:[.,]\d+)?)\s*%/gi;
+  const prefix = /(\d+(?:[.,]\d+)?)\s*%\s+(?:market\s+)?share\b/gi;
+  const vals = [...sentence.matchAll(from),...sentence.matchAll(direct),...sentence.matchAll(pat),...sentence.matchAll(prefix)].map(m=>num(m[1]));
+  const unique=[...new Set(vals)];
+  if(unique.length>1) throw new Error("parts de marché contradictoires");
+  return unique.length?unique[0]:null;
 }
-/** Communiqué TrendForce sur les fonderies : le classement est dans le texte, pas dans un tableau. */
 export function parseFoundry(html) {
-  const text = strip(html);
-  const pm = text.match(/\b([1-4])Q(\d{2})\b/);
+  const text = strip(html), title=strip(String(html).match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]||"");
+  const pm = (title||text).match(/\b([1-4])Q(\d{2})\b/);
   if (!pm) throw new Error("trimestre introuvable dans le communiqué");
-  const sentences = text.split(/(?<=[a-z0-9%)])\.\s+(?=[A-Z])/);
-  const values = {};
-  for (const [name, re] of COMPANIES) {
-    for (let i = 0; i < sentences.length && values[name] == null; i++) {
-      if (!re.test(sentences[i])) continue;
-      let v = shareIn(sentences[i]);
-      // la part est parfois dans la phrase suivante, qui commence par « Its market share… » (c'est le cas du communiqué du T2 2026)
-      const nx = sentences[i + 1];
-      if (v == null && nx && /^(Its|Their|The company['’]s)\b/.test(nx) && /share/i.test(nx)) v = shareIn(nx);
-      if (v != null) values[name] = v;
+  // Les titres et la navigation peuvent mentionner plusieurs entreprises. On lit les paragraphes
+  // et on conserve le sujet uniquement jusqu'à la société suivante (y compris les fonderies hors top 4).
+  const paragraphs=[...String(html).matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>strip(m[1]));
+  if(!paragraphs.length) throw new Error("paragraphes du communiqué introuvables");
+  const values={};
+  for(const para of paragraphs){
+    let context=null;
+    const sentences=para.split(/(?<=[a-z0-9%)])\.\s+(?=[A-Z])/);
+    for(const sentence of sentences){
+      const mentions=COMPANIES.filter(([,re])=>re.test(sentence)).map(([name])=>name);
+      const possessive=/^(?:Its|Their|The company['’]s)\b/i.test(sentence);
+      if(!possessive && (mentions.length||OTHER_FOUNDRY.test(sentence))) context=mentions.length===1&&!OTHER_FOUNDRY.test(sentence)?mentions[0]:null;
+      if(!context) continue;
+      const v=shareIn(sentence);
+      if(v==null) continue;
+      if(values[context]!=null&&values[context]!==v) throw new Error("part de "+context+" ambiguë");
+      values[context]=v;
     }
-    if (values[name] == null) throw new Error("part de " + name + " introuvable ou ambiguë");
   }
-  const vals = Object.values(values), sum = vals.reduce((a, b) => a + b, 0);
-  if (vals.some((v) => !(v > 0 && v < 100))) throw new Error("part hors bornes");
-  if (values.TSMC !== Math.max(...vals) || values.TSMC < 30) throw new Error("TSMC n'est pas en tête : lecture douteuse");
-  if (sum < 60 || sum >= 100) throw new Error("somme des quatre parts = " + sum + " %");
-  return { key: keyOf(pm[1], 2000 + +pm[2]), values };
+  for(const [name] of COMPANIES) if(values[name]==null) throw new Error("part de "+name+" introuvable ou ambiguë");
+  const vals=Object.values(values), sum=vals.reduce((a,b)=>a+b,0);
+  if(vals.some(v=>!(v>0&&v<100))) throw new Error("part hors bornes");
+  if(values.TSMC!==Math.max(...vals)||values.TSMC<30) throw new Error("TSMC n'est pas en tête : lecture douteuse");
+  if(sum<60||sum>=100) throw new Error("somme des quatre parts = "+sum+" %");
+  return {key:keyOf(pm[1],2000+ +pm[2]),values:Object.fromEntries(COMPANIES.map(([name])=>[name,values[name]]))};
 }
 
 /** Communiqués de la liste TrendForce : [{url,title}] dans l'ordre d'affichage. */
@@ -147,8 +156,9 @@ export async function collectShares({ prev, fetchImpl = fetch, now = Date.now(),
 
   const run = async (id, fn) => {
     const c = by(id); if (!c || !c.auto) return;
-    if (!due(c, CHARTS[id])) { summary.charts[id] = "ignoré (lu récemment)"; return; }
+    if (!due(c, CHARTS[id]) && !(id==="foundry"&&c.check_error&&c.parser_version!==2)) { summary.charts[id] = "ignoré (lu récemment)"; return; }
     c.attempted_at = nowIso;
+    if(id==="foundry")c.parser_version=2;
     try {
       const r = await fn(c);
       if (r === "attente") { delete c.check_error; summary.charts[id] = "pas de nouvelle publication"; return; }

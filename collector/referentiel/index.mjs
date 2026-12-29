@@ -14,7 +14,7 @@ import { recordFreshness, buildQuality, jobSummary } from "./quality.mjs";
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../..");
 const CATALOG_MODE = {
   "x.json":"inactive","brief.json":"inactive","watchlist.json":"editorial",
-  "chain.json":"mixed","chain-espace.json":"manual","dc-extra.json":"manual","fabs.json":"manual",
+  "chain.json":"mixed","chain-espace.json":"manual","dc-extra.json":"mixed","fabs.json":"mixed",
   "shares.json":"mixed","series.json":"mixed","market.json":"mixed","layers.json":"mixed","indicators.json":"mixed",
   "outlook.json":"mixed","tension.json":"mixed","tension-history.json":"mixed"
 };

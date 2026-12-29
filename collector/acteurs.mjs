@@ -224,6 +224,12 @@ export function buildActeurs({ chain, feed, sec, releases = [], fiches = {}, seg
   }
   for (const o of by.values()) {
     // Les parts HBM vérifiées priment sur un classement HBM éditorial obsolète.
+    // Le classement DRAM est issu du même communiqué trimestriel que le graphique.
+    const dram=chain.fm?.hbm?.chart?.dram_observation;
+    if(dram&&o.id==="samsung"&&o.rank&&/\bDRAM\b/i.test(o.rank.text||"")&&Number.isFinite(dram.shares?.Samsung)){
+      if(Object.entries(dram.shares).every(([n,v])=>n==="Samsung"||v<dram.shares.Samsung) && 100-Object.values(dram.shares).reduce((s,v)=>s+v,0)<dram.shares.Samsung)o.rank={text:"n° 1 de la DRAM ("+String(dram.shares.Samsung).replace(".",",")+" % du chiffre d'affaires)",src:dram.source,u:dram.url,as_of:dram.period,auto:true};
+      else delete o.rank;
+    }
     const updated = projectHbmActor(o, chain.u?.hbmS);
     if (updated !== o) { Object.assign(o, updated); if (!updated.rank) delete o.rank; }
     o.markets = o.markets.slice(0, 3);

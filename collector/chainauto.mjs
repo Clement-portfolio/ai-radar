@@ -47,7 +47,7 @@ export function staleCharts(chain, nowMs) {
   for (const [key, f] of Object.entries(chain.fm || {})) {
     const c = f.chart; if (!c) continue;
     const last = idxOf(c.x[c.x.length - 1]), due = dueIdx(nowMs, c.lag ?? 50);
-    if (last != null && due != null && last < due) out.push({ key, name: f.name, last: labelOf(last), due: labelOf(due), auto: !!chartAuto(key, f) });
+    if (last != null && due != null && last < due) out.push({ key, name: f.name, last: labelOf(last), due: labelOf(due), auto: !!chartAuto(key, f)||key==="hbm"&&c.t==="Chiffre d\u0027affaires DRAM trimestriel" });
   }
   return out;
 }

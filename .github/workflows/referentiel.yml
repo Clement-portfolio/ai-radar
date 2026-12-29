@@ -7,7 +7,7 @@ on:
     branches: [main]
     paths: ["collector/referentiel/**", "collector/manifest.mjs", "collector/registry/**", ".github/workflows/referentiel.yml"]
   pull_request:
-    paths: ["collector/referentiel/**", "collector/test-referentiel.mjs", "collector/test-qualite.mjs", "collector/manifest.mjs", "collector/registry/**", ".github/workflows/referentiel.yml"]
+    paths: ["collector/referentiel/**", "collector/test-referentiel.mjs", "collector/test-qualite.mjs", "collector/test-sites-dram.mjs", "collector/site-verified.mjs", "collector/dram.mjs", "collector/shares.mjs", "collector/manifest.mjs", "collector/registry/**", ".github/workflows/referentiel.yml"]
 permissions:
   contents: read
 concurrency:
@@ -24,6 +24,8 @@ jobs:
           node-version: 22
       - run: node collector/test-referentiel.mjs
       - run: node collector/test-qualite.mjs
+      - if: github.event_name == 'pull_request' || github.event_name == 'push'
+        run: node collector/test-sites-dram.mjs && node collector/test-shares.mjs
       - run: node collector/referentiel/index.mjs --check
   publish:
     needs: test

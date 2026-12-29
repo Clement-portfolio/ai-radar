@@ -20,9 +20,9 @@ for(const x of r){
   assert.ok(["auto","semi","manual"].includes(x.automation));
   assert.ok(x.sources.every(s=>s.url===null||/^https?:\/\//.test(s.url)));
 }
-assert.equal(r.filter(x=>x.origin.file==="fabs.json").length,docs.fabs.fabs.length);
-assert.equal(r.filter(x=>x.origin.file==="dc-extra.json").length,docs["dc-extra"].sites.length);
-assert.ok(r.filter(x=>x.origin.file==="fabs.json").every(x=>x.automation==="manual"&&x.checked_at===null));
+assert.equal(r.filter(x=>x.origin.file==="fabs.json"&&x.type==="site").length,docs.fabs.fabs.length);
+assert.equal(r.filter(x=>x.origin.file==="dc-extra.json"&&x.type==="site").length,docs["dc-extra"].sites.length);
+assert.ok(r.filter(x=>x.origin.file==="fabs.json"&&x.type==="site").every(x=>x.automation==="manual"&&x.checked_at===null));
 assert.ok(r.some(x=>x.type==="orbital_launches"&&x.automation==="auto"));
 assert.ok(r.some(x=>x.id==="shares:hbm"&&x.automation==="auto"&&x.unit==="%"));
 const broken=structuredClone(docs);broken.fabs.fabs.push(broken.fabs.fabs[0]);assert.throws(()=>normalize(broken),/dupliqué/);

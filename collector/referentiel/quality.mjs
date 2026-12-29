@@ -4,11 +4,19 @@ const HOUR=3600000;
 const time = x => typeof x==="string" && Number.isFinite(Date.parse(x)) ? Date.parse(x) : null;
 const elapsed = (at, now, max) => { const t=time(at); return t===null || t>now ? "unknown" : now-t>max*HOUR ? "late" : "ok"; };
 const inactive = new Set(["x.json","brief.json"]);
+// Les données trimestrielles ne sont pas périmées avant la fenêtre de publication suivante.
+function waiting(period,now,lag=60) {
+  const m=/^(\d{4})Q([1-4])$/.exec(period||"");
+  return !!m && now < Date.UTC(+m[1],(+m[2]+1)*3,0)+lag*24*HOUR;
+}
 export function recordFreshness(record, now=Date.now()) {
-  const max=record.origin.file==="shares.json" || record.id==="chain:market/hbmS" ? 48 : FILES[record.origin.file]?.max_age_h ?? null;
+  const site=["site_power_capacity","listed_operating_fab"].includes(record.type);
+  const max=site?240:record.origin.file==="shares.json" || record.id==="chain:market/hbmS" ? 48 : FILES[record.origin.file]?.max_age_h ?? null;
   if(record.automation==="manual") return {state:"manual",max_age_h:null};
   if(record.check_error) return {state:"failed",max_age_h:max};
   if(!record.checked_at || time(record.checked_at)===null || time(record.checked_at)>now) return {state:"unknown",max_age_h:max};
+  if((record.id==="shares:foundry"&&waiting(record.period,now)) || (record.id.startsWith("chain:card/hbm/")&&record.automation==="auto"&&waiting(record.period,now,55))) return {state:"waiting_publication",max_age_h:null};
+  if(record.id.startsWith("chain:card/hbm/")&&record.automation==="auto"&&/^\d{4}Q[1-4]$/.test(record.period||""))return {state:"late",max_age_h:null};
   if(max===null) return {state:"checked_without_target",max_age_h:null};
   return {state:elapsed(record.checked_at,now,max),max_age_h:max};
 }
@@ -51,7 +59,7 @@ export function inspectFiles(docs, now=Date.now()) {
 export function buildQuality(docs, records, now=Date.now()) {
   const files=inspectFiles(docs,now), consistency=checkHbm(docs,now), freshness=countFreshness(records,now);
   const sourceFailures=(docs.status?.last_run?.sources||[]).filter(s=>s.ok===false).length;
-  const shares=(docs.shares?.charts||[]).filter(s=>s.auto).map(s=>({id:s.id,period:s.period,checked_at:s.checked_at||null,attempted_at:s.attempted_at||null,state:s.check_error?"failed":elapsed(s.checked_at,now,48),max_age_h:48}));
+  const shares=(docs.shares?.charts||[]).filter(s=>s.auto).map(s=>({id:s.id,period:s.period,checked_at:s.checked_at||null,attempted_at:s.attempted_at||null,state:s.check_error?"failed":s.id==="foundry"&&time(s.checked_at)!==null&&waiting(s.period_key,now)?"waiting_publication":elapsed(s.checked_at,now,48),max_age_h:48}));
   return {v:1,audited_at:new Date(now).toISOString(),files:Object.fromEntries(Object.entries(files).filter(([,x])=>!x.internal).map(([n,{internal,...x}])=>[n,x])),
     freshness,consistency,shares,source_failures:sourceFailures,
     file_warnings:Object.values(files).filter(x=>["missing","late","unknown"].includes(x.state)).length,
