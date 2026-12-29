@@ -65,25 +65,40 @@
      ],
      "figs": [
       {
-       "v": "325",
-       "l": "lancements orbitaux dans le monde en 2025 (+25 % sur 2024) ; 4 544 engins déployés (+54 %)",
+       "v": "324",
+       "l": "tentatives de lancement orbital dans le monde en 2025",
        "as_of": "2025",
-       "src": "BryceTech via Satellite Today",
-       "u": "https://satellitetoday.com/launch/2026/04/10/brycetech-report-shows-spacex-accounted-for-50-of-launches-in-2025/"
+       "src": "Launch Library 2 (The Space Devs)",
+       "u": "https://thespacedevs.com/llapi",
+       "auto": true,
+       "derived_from": "espace-live.json#launches/total",
+       "checked_at": "2026-12-29T15:18:47.832Z",
+       "attempted_at": "2026-12-29T15:18:47.832Z",
+       "period_key": "2025"
       },
       {
        "v": "165",
-       "l": "lancements SpaceX (près de 51 % du total) ; 85 % des satellites lancés",
+       "l": "tentatives de lancement orbital de SpaceX en 2025",
        "as_of": "2025",
-       "src": "BryceTech via Satellite Today",
-       "u": "https://satellitetoday.com/launch/2026/04/10/brycetech-report-shows-spacex-accounted-for-50-of-launches-in-2025/"
+       "src": "Launch Library 2 (The Space Devs)",
+       "u": "https://thespacedevs.com/llapi",
+       "auto": true,
+       "derived_from": "espace-live.json#launches/spacex",
+       "checked_at": "2026-12-29T15:18:47.832Z",
+       "attempted_at": "2026-12-29T15:18:47.832Z",
+       "period_key": "2025"
       },
       {
-       "v": "68",
-       "l": "lancements de CASC (Chine), deuxième rang ; Rocket Lab 18, Roscosmos 17",
+       "v": "69",
+       "l": "tentatives de lancement orbital de CASC (Chine) en 2025 ; Rocket Lab : 18",
        "as_of": "2025",
-       "src": "BryceTech via Satellite Today",
-       "u": "https://satellitetoday.com/launch/2026/04/10/brycetech-report-shows-spacex-accounted-for-50-of-launches-in-2025/"
+       "src": "Launch Library 2 (The Space Devs)",
+       "u": "https://thespacedevs.com/llapi",
+       "auto": true,
+       "derived_from": "espace-live.json#launches/casc",
+       "checked_at": "2026-12-29T15:18:47.832Z",
+       "attempted_at": "2026-12-29T15:18:47.832Z",
+       "period_key": "2025"
       }
      ]
     },
@@ -1277,7 +1292,7 @@
    "name": "Lancement orbital",
    "pie": {
     "t": "Lancements orbitaux par opérateur",
-    "m": "Nombre de lancements en 2025",
+    "m": "Nombre de tentatives de lancement orbital en 2025",
     "items": [
      {
       "n": "SpaceX",
@@ -1285,25 +1300,26 @@
      },
      {
       "n": "CASC (Chine)",
-      "v": 68
+      "v": 69
      },
      {
       "n": "Rocket Lab",
       "v": 18
      },
      {
-      "n": "Roscosmos",
-      "v": 17
-     },
-     {
       "n": "Autres (calculé)",
-      "v": 57
+      "v": 72
      }
     ],
     "as_of": "2025",
-    "src": "BryceTech via Satellite Today",
-    "u": "https://satellitetoday.com/launch/2026/04/10/brycetech-report-shows-spacex-accounted-for-50-of-launches-in-2025/",
-    "note": "325 lancements au total en 2025 ; « Autres » = 325 moins les quatre opérateurs cités (calcul)."
+    "src": "Launch Library 2 (The Space Devs)",
+    "u": "https://thespacedevs.com/llapi",
+    "note": "324 tentatives orbitales, réussies ou non, hors vols suborbitaux ; Autres = solde après les trois opérateurs suivis. L'année en cours reste disponible dans le bloc En direct.",
+    "auto": true,
+    "derived_from": "espace-live.json#launches",
+    "checked_at": "2026-12-29T15:18:47.832Z",
+    "attempted_at": "2026-12-29T15:18:47.832Z",
+    "period_key": "2025"
    },
    "rev": {
     "t": "Vols d'un même booster",

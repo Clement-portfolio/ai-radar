@@ -535,11 +535,16 @@
      ],
      "figs": [
       {
-       "v": "50 % / 33 % / 18 %",
+       "v": "44 % / 35 % / 21 %",
        "l": "parts de revenu HBM : SK Hynix, Samsung, Micron",
-       "as_of": "T2 2026",
+       "as_of": "T3 2026",
        "src": "Counterpoint Research",
-       "u": "https://counterpointresearch.com/insights/global-dram-and-hbm-market-share"
+       "u": "https://counterpointresearch.com/en/insights/global-dram-and-hbm-market-share",
+       "auto": true,
+       "derived_from": "shares.json#hbm",
+       "checked_at": "2026-12-29T09:01:18.479Z",
+       "attempted_at": "2026-12-29T09:01:18.479Z",
+       "period_key": "2026Q3"
       },
       {
        "v": "fin 2027",
@@ -2044,106 +2049,147 @@
    "name": "Puces IA (GPU et ASIC)",
    "pie": {
     "t": "Part du chiffre d'affaires des vendeurs de puces IA qui publient",
-    "m": "Dernier trimestre (clos vers juillet 2026) · ≈ 115 Md$ au total",
+    "m": "T3 26 · ≈ 141 Md$ au total",
     "items": [
      {
       "n": "Nvidia",
-      "v": 89
+      "v": 107.6
      },
      {
       "n": "Broadcom",
-      "v": 16.7
+      "v": 22.3
      },
      {
       "n": "AMD",
-      "v": 6.7
+      "v": 8.5
      },
      {
       "n": "Marvell",
-      "v": 2.172
+      "v": 2.6504
      }
     ],
-    "as_of": "17 nov. 2026",
-    "src": "Nvidia, Broadcom, AMD, Marvell (résultats trimestriels)",
-    "u": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027",
+    "as_of": "2026-12-09",
+    "src": "Communiqués de résultats (SEC)",
+    "u": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm",
     "conf": 1,
-    "note": "Ce n'est pas la part de marché de toutes les puces IA : seulement la part des quatre vendeurs qui publient un chiffre (Nvidia 89,0 Md$, Broadcom 16,7 dont les TPU de Google et les puces de Meta, OpenAI et Anthropic, AMD 6,7, Marvell 2,17). Il n'y a pas de ligne « Autres » : leur total n'est pas connu. Amazon (Trainium), Google (TPU) et Huawei ne vendent pas leurs puces : celles d'Amazon et de Google n'apparaissent qu'à travers leurs fournisseurs (Broadcom, Marvell), et Huawei ne publie pas de chiffre trimestriel. AMD inclut ses processeurs de serveurs, Marvell ses composants optiques, Nvidia et Broadcom leur réseau : la part de l'IA pure est plus faible pour AMD et Marvell."
+    "note": "Répartition des revenus publiés des quatre vendeurs seulement, pas une part du marché mondial des puces IA. Les périmètres diffèrent et incluent selon le vendeur des activités non exclusivement IA.",
+    "srcs": [
+     [
+      "Nvidia (communiqué SEC)",
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm"
+     ],
+     [
+      "Broadcom (communiqué SEC)",
+      "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm"
+     ],
+     [
+      "AMD (communiqué SEC)",
+      "https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm"
+     ],
+     [
+      "Marvell (communiqué SEC)",
+      "https://www.sec.gov/Archives/edgar/data/1835632/000110465926133339/tm2630963d1_ex99-1.htm"
+     ]
+    ],
+    "auto": true,
+    "derived_from": "segments.json#ai-chip-revenue",
+    "checked_at": "2026-12-29T19:12:20.009Z",
+    "attempted_at": "2026-12-29T19:12:20.009Z",
+    "period_key": "2026Q3"
    },
    "chart": {
     "t": "Chiffre d'affaires IA / data center par vendeur",
     "u": "Md$ par trimestre · 8 derniers trimestres",
     "x": [
-     "T3 24",
      "T4 24",
      "T1 25",
      "T2 25",
      "T3 25",
      "T4 25",
      "T1 26",
-     "T2 26"
+     "T2 26",
+     "T3 26"
     ],
     "ser": [
      {
       "n": "Nvidia",
       "v": [
-       30.8,
        35.6,
        39.1,
        41.1,
        51.2,
        62.3,
        75.2,
-       89
+       89,
+       107.6
       ],
       "hol": [
-       4
+       3
       ]
      },
      {
       "n": "Broadcom",
       "v": [
-       3.7,
        4.1,
        4.4,
        5.2,
        6.5,
        8.4,
        10.8,
-       16.7
+       16.7,
+       22.3
       ],
       "hol": [
-       2
+       1
       ]
      },
      {
       "n": "AMD",
       "v": [
-       3.549,
        3.859,
        3.674,
        3.24,
        4.341,
        5.38,
        5.775,
-       6.7
-      ]
+       6.7,
+       8.5
+      ],
+      "hol": []
      },
      {
       "n": "Marvell",
       "v": [
-       1.101,
        1.366,
        1.441,
        1.491,
        1.518,
        1.651,
        1.833,
-       2.172
-      ]
+       2.1715,
+       2.6504
+      ],
+      "hol": []
      }
     ],
-    "as_of": "17 nov. 2026",
+    "as_of": "2026-12-09",
     "srcs": [
+     [
+      "Nvidia (communiqué SEC)",
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm"
+     ],
+     [
+      "Broadcom (communiqué SEC)",
+      "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm"
+     ],
+     [
+      "AMD (communiqué SEC)",
+      "https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm"
+     ],
+     [
+      "Marvell (communiqué SEC)",
+      "https://www.sec.gov/Archives/edgar/data/1835632/000110465926133339/tm2630963d1_ex99-1.htm"
+     ],
      [
       "Nvidia (T2 ex. 2027)",
       "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027"
@@ -2169,7 +2215,7 @@
       "https://www.sec.gov/Archives/edgar/data/0001835632/000183563226000022/q227_8kx812026ex-991.htm"
      ]
     ],
-    "note": "Chiffres d'affaires trimestriels publiés par chaque vendeur ; le camembert en calcule les parts. Trimestres alignés par période : Nvidia, Marvell et Broadcom clôturent entre fin janvier et début février, fin avril/début mai, fin juillet/début août et fin octobre/début novembre ; AMD un mois plus tôt (fin décembre, mars, juin, septembre). Points creux : le chiffre est calculé à partir de la croissance annoncée (Nvidia octobre 2025 : + 21,7 % ; Broadcom mai 2025 : + 143 %). Aucune prévision n'est tracée : AMD ne guide pas son data center seul.",
+    "note": "Revenus publiés des segments data center de Nvidia, AMD et Marvell, et des puces IA de Broadcom. Périmètres différents : réseau, processeurs serveur et connectique inclus selon le vendeur. Trimestres alignés selon les clôtures fiscales ; aucun chiffre prévisionnel. Les points creux historiques sont des estimations calculées à partir des croissances publiées.",
     "proj": [
      {
       "v": "58 → 115 → 230 Md$",
@@ -2209,7 +2255,14 @@
       "u": "https://www.channelinsider.com/ai/news-broadcom-ai-chip-revenue-custom-silicon-nvidia/"
      }
     ],
-    "lag": 75
+    "lag": 75,
+    "src": "Communiqués de résultats (SEC)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm",
+    "auto": true,
+    "derived_from": "segments.json#ai-chip-revenue",
+    "checked_at": "2026-12-29T19:12:20.009Z",
+    "attempted_at": "2026-12-29T19:12:20.009Z",
+    "period_key": "2026Q3"
    },
    "gap": {
     "lo": 20,
