@@ -26,8 +26,10 @@ assert.equal(r.regenerated, true); assert.equal(r.doc.generated_at, new Date(now
 
 // récent : aucun appel
 const before = calls;
+r = await buildResume({ prev: r.doc, stories, voix, x, now: now + 2 * 36e5, generate: gen(good) });
+assert.equal(calls, before, "pas de nouvel appel avant 2 h 30"); assert.equal(r.regenerated, false);
 r = await buildResume({ prev: r.doc, stories, voix, x, now: now + 3 * 36e5, generate: gen(good) });
-assert.equal(calls, before, "pas de nouvel appel avant 11 h"); assert.equal(r.regenerated, false);
+assert.equal(calls, before + 1, "nouvelle collecte approfondie : résumé régénéré"); assert.equal(r.regenerated, true);
 
 // chiffre inventé : rejeté, on garde le précédent
 const prev = { v: 1, generated_at: iso(12), text: "ancien" };
