@@ -1,0 +1,48 @@
+name: Copie de secours Cloudflare — quotidienne
+
+# Le Worker lit les JSON directement sur GitHub. Cloudflare ignore public/data/*
+# pour les builds automatiques. Un push sans changement de fichier déclenche un
+# build Cloudflare (exception officielle aux build watch paths), sans secret.
+# https://developers.cloudflare.com/workers/ci-cd/builds/build-watch-paths/
+on:
+  schedule:
+    - cron: "13 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cloudflare-snapshot-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Déclencher un déploiement quotidien sans changer les données
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name ai-radar-bot
+          git config user.email ai-radar-bot@users.noreply.github.com
+          message="Cloudflare : copie de secours $(date -u +%F)"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            if [ "$(git log -1 --format=%s --fixed-strings --grep="$message")" = "$message" ]; then
+              echo "Copie de secours déjà déclenchée aujourd'hui"
+              exit 0
+            fi
+            git commit --allow-empty -m "$message"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          echo "::error::Le déploiement quotidien n'a pas pu être déclenché"
+          exit 1
