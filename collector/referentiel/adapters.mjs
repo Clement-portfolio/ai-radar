@@ -1,4 +1,5 @@
 // Adaptateurs spécialisés des données déjà produites par les collecteurs du radar.
+import {isIndustrialObservation} from "../industrial.mjs";
 // Ne convertit jamais un libellé approximatif en nombre, ni une prévision en observation.
 export const INPUTS = ["fabs","dc-extra","datacenters","shares","series","chain","chain-espace","market","layers","indicators","sec","marche-live","espace-live"];
 const list = (x) => Array.isArray(x) ? x : [];
@@ -48,6 +49,9 @@ export function normalize(docs) {
         pick(x,["id","name","co","owner","owner_conf","users","project","country","cc","kind","status","mw","h100e","cost_bn","chips","lat","lon","prec","next","peak","fr","en"]),
         file==="datacenters"&&d.source?.name==="Epoch AI — Frontier Data Centers" ? {...x,checked_at:d.checked_at||d.generated_at,attempted_at:d.attempted_at,check_error:d.check_error,sources:[{source:d.source.name,url:d.source.url}],caveat:"Date de lecture de la base Epoch ; ne valide pas séparément ses estimations ni les coordonnées."}:x,mode,null,x.as_of || d.as_of,fallback);
       // Les champs vérifiés sont distincts du contenu éditorial de la fiche.
+      // Aucun changement du mode de la fiche composite : elle reste éditoriale. Une preuve de
+      // statut ou de capacité ne valide pas les coordonnées, les textes ou la capacité historique.
+      if(file!=="datacenters")for(const [metric,v] of Object.entries(x.industrial_observations||{}))if(isIndustrialObservation(v,metric))add(file,"/"+field+"/"+i+"/industrial_observations/"+metric,key(x.id)+"/industrial/"+metric,file==="fabs"?"fabs":"datacenters","industrial_"+metric,x.name,v.value,v,"auto",metric==="announced_power_mw"?"MW":metric==="wafer_capacity_wpm"?"wafers/month":null,v.period);
       if(file==="dc-extra"&&Number.isFinite(x.capacity_check?.value))add(file,"/"+field+"/"+i+"/capacity_check",key(x.id)+"/capacity","datacenters","site_power_capacity",x.name,x.capacity_check.value,x.capacity_check,"auto","MW",null);
       if(file==="fabs"&&x.operation_check?.value===true)add(file,"/"+field+"/"+i+"/operation_check",key(x.id)+"/operation","fabs","listed_operating_fab",x.name,true,x.operation_check,"auto",null,null);
     });
@@ -111,3 +115,4 @@ export function normalize(docs) {
   }
   return records;
 }
+

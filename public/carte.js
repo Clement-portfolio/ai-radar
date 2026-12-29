@@ -240,6 +240,17 @@ function fiche() {
     h = "<h3>" + esc(d.name) + '</h3><div class="sub">' + esc(nm) + " · " + esc(t("kd")[d.kind]) + "</div><dl>" + dl(t("co"), esc(d.co)) + dl(t("status"), esc(t("st")[d.status])) + "</dl><p>" + esc(d[LANG]) + "</p>" +
       "<p>" + (su ? t("src") + ' : <a href="' + esc(su) + '" target="_blank" rel="noopener">' + esc(d.src.t) + "</a>" : "") + " · " + esc(FB.as_of) + "</p>" + (d.operation_check?.value===true? "<p>"+esc(LANG==="fr"?"Exploitation déclarée par l’exploitant, vérifiée le ":"Operation listed by the operator, checked on ")+esc((d.operation_check.checked_at||"").slice(0,10))+" · <a href=\""+esc(safeUrl(d.operation_check.url))+"\" target=\"_blank\" rel=\"noopener\">"+esc(d.operation_check.source||"Source")+"</a></p>":"") + (d.operation_check?.check_error?"<p>"+esc(LANG==="fr"?"Dernier contrôle de présence en échec.":"Latest presence check failed.")+"</p>":"");
   }
+  // Observation industrielle datée, indépendante de la description et de la puissance de carte.
+  if(it.k!=="dc"&&d.industrial_observations){
+    var labels=LANG==="fr"?{status:"Statut déclaré",announced_power_mw:"Puissance électrique annoncée",wafer_capacity_wpm:"Capacité mensuelle déclarée",directory_listing:"Présence dans l’annuaire",directory_status:"Statut selon l’annuaire"}:{status:"Reported status",announced_power_mw:"Announced electrical capacity",wafer_capacity_wpm:"Reported monthly capacity",directory_listing:"Listed in directory",directory_status:"Status in directory"};
+    var stages=LANG==="fr"?{plan:"Projet",build:"En construction",ramp:"Montée en cadence",operating:"En exploitation",mixed:"En exploitation avec phases futures"}:{plan:"Planned",build:"Under construction",ramp:"Ramping",operating:"Operating",mixed:"Operating with future phases"};
+    var obs=Object.keys(labels).map(function(k){var v=d.industrial_observations[k],u=v&&safeUrl(v.url);if(!v||!u||!v.period)return "";
+      var val=k==="directory_listing"?(v.value===true?"✓":""):k==="status"||k==="directory_status"?stages[v.value]:v.value>0?nf(v.value,1)+(k==="announced_power_mw"?" MW":LANG==="fr"?" plaquettes/mois":" wafers/month"):"";
+      if(!val)return "";
+      return "<p><b>"+esc(labels[k])+" : "+esc(val)+"</b> · "+esc(v.period)+" · <a href=\""+esc(u)+"\" target=\"_blank\" rel=\"noopener\">"+esc(v.source||"Source")+"</a>"+(Date.now()-Date.parse(v.period)>(k.startsWith("directory_")?14:120)*86400000?" · "+esc(LANG==="fr"?"historique":"historical"):"")+"</p>";
+    }).filter(Boolean).join("");
+    if(obs)h+="<p><b>"+esc(LANG==="fr"?"Veille industrielle — observations sourcées":"Industrial monitoring — sourced observations")+"</b></p>"+obs+"<p>"+esc(LANG==="fr"?"Les annonces ne valident pas la totalité de la fiche ni la puissance informatique en service.":"The announcements do not validate the entire card or live IT power.")+"</p>";
+  }
   el.innerHTML = h;
 }
 
@@ -325,3 +336,4 @@ window.CarteFrame = { setLang: function (l) { LANG = l === "en" ? "en" : "fr"; d
 document.documentElement.lang = LANG;
 load();
 })();
+
