@@ -35,7 +35,7 @@ export function dueIdx(nowMs, lag = 50) {
 
 // Les revenus de Coherent et Lumentum sont ceux de la société entière, comme dans la fiche optique.
 // Ne jamais substituer des revenus entiers à un chiffre de segment (puces IA, réseau, DRAM...).
-const chartAuto = (key, f) => f.chart?.auto || (
+const chartAuto = (key, f) => (f.chart?.auto && typeof f.chart.auto === "object" ? f.chart.auto : null) || (
   key === "opt" && f.chart?.t === "Chiffre d'affaires trimestriel (société entière)" &&
   f.chart.ser?.map(s => s.n).sort().join("|") === "Coherent|Lumentum"
     ? { sec: { Coherent: 820318, Lumentum: 1633978 } } : null
@@ -47,7 +47,7 @@ export function staleCharts(chain, nowMs) {
   for (const [key, f] of Object.entries(chain.fm || {})) {
     const c = f.chart; if (!c) continue;
     const last = idxOf(c.x[c.x.length - 1]), due = dueIdx(nowMs, c.lag ?? 50);
-    if (last != null && due != null && last < due) out.push({ key, name: f.name, last: labelOf(last), due: labelOf(due), auto: !!chartAuto(key, f)||key==="hbm"&&c.t==="Chiffre d\u0027affaires DRAM trimestriel" });
+    if (last != null && due != null && last < due) out.push({ key, name: f.name, last: labelOf(last), due: labelOf(due), auto: !!chartAuto(key, f)||f.chart?.derived_from==="segments.json#ai-chip-revenue"||key==="hbm"&&c.t==="Chiffre d\u0027affaires DRAM trimestriel" });
   }
   return out;
 }

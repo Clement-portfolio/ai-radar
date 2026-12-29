@@ -10,11 +10,12 @@ import { INPUTS, normalize } from "./adapters.mjs";
 import { discover } from "./watch.mjs";
 import { syncHbm, projectHbmActor, verifiedHbm } from "./projections.mjs";
 import { recordFreshness, buildQuality, jobSummary } from "./quality.mjs";
+import { projectChipRevenue, projectHbmFigure, projectLaunches } from "./chain-projections.mjs";
 
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../..");
 const CATALOG_MODE = {
   "x.json":"inactive","brief.json":"inactive","watchlist.json":"editorial",
-  "chain.json":"mixed","chain-espace.json":"manual","dc-extra.json":"mixed","fabs.json":"mixed",
+  "chain.json":"mixed","chain-espace.json":"mixed","dc-extra.json":"mixed","fabs.json":"mixed",
   "shares.json":"mixed","series.json":"mixed","market.json":"mixed","layers.json":"mixed","indicators.json":"mixed",
   "outlook.json":"mixed","tension.json":"mixed","tension-history.json":"mixed"
 };
@@ -68,7 +69,10 @@ export async function publish(dataDir=path.join(ROOT,"public/data"),now=Date.now
   // Valider les entrées du référentiel avant de toucher aux projections.
   normalize(Object.fromEntries(INPUTS.map(n=>[n,docs[n]])));
   const hbm=syncHbm(docs.chain,docs.shares,now), h=verifiedHbm(docs.shares,now);
-  if(hbm) {docs.chain.u.hbmS=hbm;await writeDoc(path.join(dataDir,"chain.json"),JSON.stringify(docs.chain,null,1));}
+  if(hbm) docs.chain.u.hbmS=hbm;
+  const chipsChanged=projectChipRevenue(docs.chain,docs.segments,now),hbmFigureChanged=projectHbmFigure(docs.chain,docs.shares,now);
+  if(hbm||chipsChanged||hbmFigureChanged) await writeDoc(path.join(dataDir,"chain.json"),JSON.stringify(docs.chain,null,1));
+  if(projectLaunches(docs["chain-espace"],docs["espace-live"],now)) await writeDoc(path.join(dataDir,"chain-espace.json"),JSON.stringify(docs["chain-espace"],null,1));
   const chart=docs.chain.u.hbmS;
   // On ne propage jamais un chiffre antérieur ou non vérifié ; si la projection ne correspond pas,
   // le rapport de cohérence le signale au lieu d'inventer une correction.

@@ -25,6 +25,8 @@ jobs:
       - run: node collector/test-referentiel.mjs
       - run: node collector/test-qualite.mjs
       - if: github.event_name == 'pull_request' || github.event_name == 'push'
+        run: node collector/test-chain-projections.mjs
+      - if: github.event_name == 'pull_request' || github.event_name == 'push'
         run: node collector/test-sites-dram.mjs && node collector/test-shares.mjs
       - run: node collector/referentiel/index.mjs --check
   publish:
@@ -50,7 +52,7 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             node collector/referentiel/index.mjs --publish
-            git add public/data/referentiel.json public/data/chain.json public/data/acteurs.json public/data/status.json
+            git add public/data/referentiel.json public/data/chain.json public/data/chain-espace.json public/data/acteurs.json public/data/status.json
             if git diff --cached --quiet; then exit 0; fi
             git commit -m "Référentiel central : actualisation"
             if git push origin HEAD:main; then exit 0; fi
