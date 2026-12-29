@@ -18,6 +18,10 @@
    ],
    "pattern": "(?:\\b(spacex|starship|starlink|starbase|blue origin|rocket lab|arianespace|roscosmos|jaxa|isro|nasa|esa|spacecraft|space (station|agency|force|flight|exploration|industry|economy|tech(nology)?|telescope|based|probe|mission|data ?cent(er|re)s?)|spaceflight|outer space|deep space|in space|satellites?|cubesats?|megaconstellations?|earth observation|low earth orbit|geostationary|in orbit|orbital (data ?cent(er|re)s?|compute|computing|launch(es)?|debris|infrastructure|assembly)|launch vehicles?|rocket (launch(es)?|engines?|boosters?|lab|reuse|startups?)|astronauts?|exoplanets?|lunar (lander|mission|base|surface|orbit)|cislunar|mars (mission|rover|sample|landing|colon\\w+)|on mars)\\b)|\\b(?:SpaceX|Starship|Falcon\\s+9|Falcon\\s+Heavy|Blue\\s+Origin|New\\s+Glenn|United\\s+Launch\\s+Alliance|Vulcan\\s+Centaur|ArianeGroup|Ariane\\s+6|CASC|China\\s+Aerospace\\s+Science\\s+and\\s+Technology\\s+Corporation|Long\\s+March|Rocket\\s+Lab|Firefly\\s+Aerospace|LandSpace|Zhuque|Galactic\\s+Energy|Space\\s+Pioneer|Tianlong-3|Starlink|Amazon\\s+Leo|Project\\s+Kuiper|Amazon\\s+Kuiper|AST\\s+SpaceMobile|Eutelsat\\s+Group|Eutelsat|OneWeb|Viasat|Telesat|Telesat\\s+Lightspeed|Globalstar|China\\s+SatNet|Guowang|China\\s+Satellite\\s+Network\\s+Group|Shanghai\\s+Spacecom|Spacesail|Qianfan|Thousand\\s+Sails|Planet\\s+Labs|Vantor|Maxar\\s+Intelligence|Maxar|Tensorglobe|BlackSky\\s+Technology|BlackSky|Satellogic|ICEYE|Capella\\s+Space|HawkEye\\s+360|Unseenlabs|Spire\\s+Global|Airbus\\s+Defence\\s+and\\s+Space|Airbus\\s+Defense\\s+and\\s+Space|Thales\\s+Alenia\\s+Space|OHB\\s+System|MDA\\s+Space|Redwire|Loft\\s+Orbital|Intuitive\\s+Machines|Axiom\\s+Space|The\\s+Exploration\\s+Company|Impulse\\s+Space|Astroscale|ClearSpace|D-Orbit|Orbit\\s+Fab|Starfish\\s+Space)\\b",
    "ids": [
+    "68ee951d38d4",
+    "95d106e3a157",
+    "ad403b07c103",
+    "d22c9760208d",
     "cc7a92dcee66",
     "00e3c210b744",
     "ff3e75d77475",
@@ -40,8 +44,6 @@
     "0ca7682d34ab",
     "752eae3a6531",
     "4a9c442478c2",
-    "c825054f8a0e",
-    "79f50e0dcc66",
     "87ce320f905d",
     "c824a3b96435",
     "ca29f0f3743a",
@@ -54,7 +56,6 @@
     "05970ecd1279",
     "d26db2cd7b76",
     "1279722fa7de",
-    "8c30d37c4c02",
     "ec2ab930c98c",
     "16c72d975646",
     "208e4c2405c8",
@@ -414,32 +415,32 @@
      "label": "Chine",
      "label_en": "China",
      "pattern": "\\b(?:china|chinese|casc|casic|cnsa|long march|tiangong|shenzhou|chang'e|tianwen|beidou|guowang|qianfan|spacesail|china satnet|landspace|galactic energy|space pioneer|wenchang|jiuquan|kuaizhou|hong kong|taikonauts?)\\b",
-     "d7": 13,
-     "total": 13
+     "d7": 14,
+     "total": 14
     },
     {
      "id": "in",
      "label": "Inde",
      "label_en": "India",
      "pattern": "\\b(?:india|indian|isro|in-space|skyroot|agnikul|pixxel|dhruva|gaganyaan|chandrayaan|aditya-l1|nsil|bengaluru|sriharikota|navic)\\b",
-     "d7": 3,
-     "total": 3
+     "d7": 4,
+     "total": 4
     },
     {
      "id": "row",
      "label": "Japon, Corée, Golfe, autres",
      "label_en": "Japan, Korea, Gulf, others",
      "pattern": "\\b(?:japan\\w*|jaxa|ispace|axelspace|interstellar technologies|korea\\w*|kari|nuri|innospace|hanwha aerospace|uae|emirates|emirati|mbrsc|saudi|gulf|qatar|australia\\w*|canad\\w+|brazil\\w*|africa\\w*|russia\\w*|roscosmos|israel\\w*|türkiye|turkey|turkish|taiwan\\w*|pakistan\\w*|indonesia\\w*|new zealand|kazakhstan|baikonur)\\b",
-     "d7": 5,
-     "total": 5
+     "d7": 6,
+     "total": 6
     },
     {
      "id": "us",
      "label": "États-Unis",
      "label_en": "United States",
      "pattern": "\\b(?:nasa|space force|faa|pentagon|golden dome|u\\.s\\b|united states|american|spacex|starship|starlink|blue origin|ula|united launch alliance|rocket lab|firefly|axiom|intuitive machines|ast spacemobile|amazon leo|kuiper|artemis|vandenberg|cape canaveral|congress)\\b",
-     "d7": 21,
-     "total": 21
+     "d7": 19,
+     "total": 19
     }
    ],
    "chain": {
@@ -459,6 +460,7 @@
           "n": "SpaceX",
           "co": "SpaceX",
           "ids": [
+           "ad403b07c103",
            "806c873db303",
            "a7f85e90be60",
            "2189c2cfd6f3",
@@ -474,14 +476,10 @@
            "106ee950e6d4",
            "3e2e9079c8d1",
            "7d88dabd1540",
-           "694940ba46cb",
-           "22b2486f4568",
-           "05970ecd1279",
-           "d26db2cd7b76",
-           "1279722fa7de"
+           "694940ba46cb"
           ],
-          "d7": 20,
-          "total": 20
+          "d7": 17,
+          "total": 17
          },
          {
           "n": "Blue Origin",
@@ -563,6 +561,7 @@
        }
       ],
       "ids": [
+       "ad403b07c103",
        "806c873db303",
        "a7f85e90be60",
        "2189c2cfd6f3",
@@ -578,14 +577,10 @@
        "106ee950e6d4",
        "3e2e9079c8d1",
        "7d88dabd1540",
-       "694940ba46cb",
-       "22b2486f4568",
-       "05970ecd1279",
-       "d26db2cd7b76",
-       "1279722fa7de"
+       "694940ba46cb"
       ],
-      "d7": 20,
-      "total": 20
+      "d7": 17,
+      "total": 17
      },
      {
       "id": "connect",
@@ -599,9 +594,11 @@
          {
           "n": "Starlink (SpaceX)",
           "co": "Starlink",
-          "ids": [],
-          "d7": 0,
-          "total": 0
+          "ids": [
+           "95d106e3a157"
+          ],
+          "d7": 1,
+          "total": 1
          },
          {
           "n": "Amazon Leo",
@@ -668,9 +665,11 @@
          {
           "n": "Starlink (SpaceX)",
           "co": "Starlink",
-          "ids": [],
-          "d7": 0,
-          "total": 0
+          "ids": [
+           "95d106e3a157"
+          ],
+          "d7": 1,
+          "total": 1
          },
          {
           "n": "Globalstar",
@@ -689,9 +688,11 @@
         ]
        }
       ],
-      "ids": [],
-      "d7": 0,
-      "total": 0
+      "ids": [
+       "95d106e3a157"
+      ],
+      "d7": 1,
+      "total": 1
      },
      {
       "id": "eo",
@@ -1089,8 +1090,8 @@
     "d30": 51,
     "total": 51
    },
-   "last_ts": "2026-12-29T08:26:00.000Z"
+   "last_ts": "2026-12-29T14:54:15.000Z"
   }
  ],
- "generated_at": "2026-12-29T12:12:47.510Z"
+ "generated_at": "2026-12-29T15:18:12.847Z"
 }
