@@ -2751,71 +2751,77 @@
    "name": "Optique : lasers et modules",
    "pie": {
     "t": "Chiffre d'affaires des deux fabricants qui publient",
-    "m": "T2 2026 (exercice clos fin juin) · total des deux sociétés",
+    "m": "T3 2026 (exercice clos fin juin) · total des deux sociétés",
     "items": [
      {
       "n": "Coherent",
-      "v": 2.046
+      "v": 2.3703
      },
      {
       "n": "Lumentum",
-      "v": 1.0063
+      "v": 1.2626
      }
     ],
-    "as_of": "11 août 2026",
-    "src": "Coherent et Lumentum (résultats de l'exercice 2026)",
-    "u": "https://seekingalpha.com/pr/20615640",
+    "as_of": "4 nov. 2026",
+    "src": "SEC (dépôts 10-Q et 10-K, chiffres XBRL)",
+    "u": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000820318.json",
     "note": "Camembert faible : seuls deux fabricants publient un chiffre trimestriel comparable. Les chiffres sont ceux de toute la société (Coherent inclut des activités industrielles : la part de l'IA y est plus faible). Innolight et Eoptolink (Chine) publient en yuans, Fabrinet et Broadcom ne séparent pas l'optique. Parts de marché sourcées d'autres périmètres : modules (Counterpoint) Innolight 27 %, Coherent 17 %, fabricants chinois 60 % ; lasers EML (TrendForce) : Lumentum, Broadcom et Mitsubishi Electric 72 % à eux trois."
    },
    "chart": {
     "t": "Chiffre d'affaires trimestriel (société entière)",
     "u": "Md$ par trimestre (exercices clos fin juin)",
     "x": [
-     "T3 24",
      "T4 24",
      "T1 25",
      "T2 25",
      "T3 25",
      "T4 25",
      "T1 26",
-     "T2 26"
+     "T2 26",
+     "T3 26"
     ],
     "ser": [
      {
       "n": "Coherent",
       "v": [
-       1.348,
        1.435,
        1.498,
        1.529,
        1.581,
        1.686,
        1.806,
-       2.046
+       2.046,
+       2.3703
       ],
       "hol": [
-       2
+       1
       ]
      },
      {
       "n": "Lumentum",
       "v": [
-       0.3369,
        0.4022,
        0.4252,
        0.4807,
        0.5338,
        0.6655,
        0.8084,
-       1.0063
+       1.0063,
+       1.2626
       ],
-      "hol": [
-       0
-      ]
+      "hol": []
      }
     ],
-    "as_of": "11 août 2026",
+    "as_of": "4 nov. 2026",
     "srcs": [
+     [
+      "Coherent (SEC XBRL, revenus société entière)",
+      "https://data.sec.gov/api/xbrl/companyfacts/CIK0000820318.json"
+     ],
+     [
+      "Lumentum (SEC XBRL, revenus société entière)",
+      "https://data.sec.gov/api/xbrl/companyfacts/CIK0001633978.json"
+     ],
      [
       "Coherent T4 exercice 2026",
       "https://coherent.gcs-web.com/node/17126/pdf"
@@ -2829,7 +2835,7 @@
       "https://semiconductor-today.com/news_items/2026/aug/lumentum-190826.shtml"
      ]
     ],
-    "note": "Trimestres d'exercice alignés sur les trimestres calendaires (septembre 2024 = T3 2024). Points creux : calculés en retranchant les trois autres trimestres du total annuel publié (Lumentum 1 645,0 M$ ; Coherent 5 810 M$ en 2025). Lumentum a presque triplé en huit trimestres (+ 199 %).",
+    "note": "Trimestres d'exercice alignés sur les trimestres calendaires (septembre 2024 = T3 2024). Points creux : calculés en retranchant les trois autres trimestres du total annuel publié (Lumentum 1 645,0 M$ ; Coherent 5 810 M$ en 2025). Entre le T3 2024 et le T2 2026, Lumentum a presque triplé son chiffre d'affaires (+ 199 %).",
     "proj": [],
     "oth": [],
     "lag": 75
