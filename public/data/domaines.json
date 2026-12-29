@@ -18,6 +18,8 @@
    ],
    "pattern": "(?:\\b(spacex|starship|starlink|starbase|blue origin|rocket lab|arianespace|roscosmos|jaxa|isro|nasa|esa|spacecraft|space (station|agency|force|flight|exploration|industry|economy|tech(nology)?|telescope|based|probe|mission|data ?cent(er|re)s?)|spaceflight|outer space|deep space|in space|satellites?|cubesats?|megaconstellations?|earth observation|low earth orbit|geostationary|in orbit|orbital (data ?cent(er|re)s?|compute|computing|launch(es)?|debris|infrastructure|assembly)|launch vehicles?|rocket (launch(es)?|engines?|boosters?|lab|reuse|startups?)|astronauts?|exoplanets?|lunar (lander|mission|base|surface|orbit)|cislunar|mars (mission|rover|sample|landing|colon\\w+)|on mars)\\b)|\\b(?:SpaceX|Starship|Falcon\\s+9|Falcon\\s+Heavy|Blue\\s+Origin|New\\s+Glenn|United\\s+Launch\\s+Alliance|Vulcan\\s+Centaur|ArianeGroup|Ariane\\s+6|CASC|China\\s+Aerospace\\s+Science\\s+and\\s+Technology\\s+Corporation|Long\\s+March|Rocket\\s+Lab|Firefly\\s+Aerospace|LandSpace|Zhuque|Galactic\\s+Energy|Space\\s+Pioneer|Tianlong-3|Starlink|Amazon\\s+Leo|Project\\s+Kuiper|Amazon\\s+Kuiper|AST\\s+SpaceMobile|Eutelsat\\s+Group|Eutelsat|OneWeb|Viasat|Telesat|Telesat\\s+Lightspeed|Globalstar|China\\s+SatNet|Guowang|China\\s+Satellite\\s+Network\\s+Group|Shanghai\\s+Spacecom|Spacesail|Qianfan|Thousand\\s+Sails|Planet\\s+Labs|Vantor|Maxar\\s+Intelligence|Maxar|Tensorglobe|BlackSky\\s+Technology|BlackSky|Satellogic|ICEYE|Capella\\s+Space|HawkEye\\s+360|Unseenlabs|Spire\\s+Global|Airbus\\s+Defence\\s+and\\s+Space|Airbus\\s+Defense\\s+and\\s+Space|Thales\\s+Alenia\\s+Space|OHB\\s+System|MDA\\s+Space|Redwire|Loft\\s+Orbital|Intuitive\\s+Machines|Axiom\\s+Space|The\\s+Exploration\\s+Company|Impulse\\s+Space|Astroscale|ClearSpace|D-Orbit|Orbit\\s+Fab|Starfish\\s+Space)\\b",
    "ids": [
+    "cc7a92dcee66",
+    "00e3c210b744",
     "ff3e75d77475",
     "16b97ef78cf7",
     "af110f2d16df",
@@ -41,7 +43,6 @@
     "79f50e0dcc66",
     "b94324552331",
     "87ce320f905d",
-    "7971dd16a8e0",
     "c824a3b96435",
     "ca29f0f3743a",
     "13a8741c4f58",
@@ -413,16 +414,16 @@
      "label": "Chine",
      "label_en": "China",
      "pattern": "\\b(?:china|chinese|casc|casic|cnsa|long march|tiangong|shenzhou|chang'e|tianwen|beidou|guowang|qianfan|spacesail|china satnet|landspace|galactic energy|space pioneer|wenchang|jiuquan|kuaizhou|hong kong|taikonauts?)\\b",
-     "d7": 11,
-     "total": 11
+     "d7": 12,
+     "total": 12
     },
     {
      "id": "in",
      "label": "Inde",
      "label_en": "India",
      "pattern": "\\b(?:india|indian|isro|in-space|skyroot|agnikul|pixxel|dhruva|gaganyaan|chandrayaan|aditya-l1|nsil|bengaluru|sriharikota|navic)\\b",
-     "d7": 2,
-     "total": 2
+     "d7": 3,
+     "total": 3
     },
     {
      "id": "row",
@@ -458,6 +459,7 @@
           "n": "SpaceX",
           "co": "SpaceX",
           "ids": [
+           "806c873db303",
            "a7f85e90be60",
            "2189c2cfd6f3",
            "f55adfb2ee47",
@@ -481,8 +483,7 @@
            "ec2ab930c98c",
            "75c99495dcce",
            "1405cbf45bae",
-           "c3df344d4a13",
-           "e12a03511db1"
+           "c3df344d4a13"
           ],
           "d7": 25,
           "total": 25
@@ -567,6 +568,7 @@
        }
       ],
       "ids": [
+       "806c873db303",
        "a7f85e90be60",
        "2189c2cfd6f3",
        "f55adfb2ee47",
@@ -590,8 +592,7 @@
        "ec2ab930c98c",
        "75c99495dcce",
        "1405cbf45bae",
-       "c3df344d4a13",
-       "e12a03511db1"
+       "c3df344d4a13"
       ],
       "d7": 25,
       "total": 25
@@ -1042,9 +1043,11 @@
          {
           "n": "AWS Ground Station",
           "co": "AWS",
-          "ids": [],
-          "d7": 0,
-          "total": 0
+          "ids": [
+           "00e3c210b744"
+          ],
+          "d7": 1,
+          "total": 1
          },
          {
           "n": "Microsoft Azure Space",
@@ -1083,19 +1086,21 @@
         ]
        }
       ],
-      "ids": [],
-      "d7": 0,
-      "total": 0
+      "ids": [
+       "00e3c210b744"
+      ],
+      "d7": 1,
+      "total": 1
      }
     ]
    },
    "counts": {
-    "d7": 53,
-    "d30": 53,
-    "total": 53
+    "d7": 55,
+    "d30": 55,
+    "total": 55
    },
-   "last_ts": "2026-12-28T21:08:33.000Z"
+   "last_ts": "2026-12-29T08:26:00.000Z"
   }
  ],
- "generated_at": "2026-12-29T06:12:40.437Z"
+ "generated_at": "2026-12-29T09:24:05.381Z"
 }
