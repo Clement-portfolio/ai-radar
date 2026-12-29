@@ -818,7 +818,7 @@ export async function run(opts = {}) {
     voix.doc.hot = hotVoix(voix.doc, nowMs); // les titres déjà traduits et les liens résolus sont repris tels quels
   } catch (e) { voix.summary.reason = String(e.message || e).slice(0, 120); }
   log(`Voix : ${voix.summary.total} déclaration(s), ${voix.summary.added} nouvelle(s)${voix.summary.reason ? " — " + voix.summary.reason : ""}`);
-  // Résumé du jour : un paragraphe de synthèse (au plus toutes les 11 h) ; ne bloque jamais la collecte
+  // Résumé du jour : un paragraphe de synthèse (à chaque collecte approfondie, au plus toutes les 2 h 30) ; ne bloque jamais la collecte
   const resumePrev = await readJson("resume.json", null);
   let resume = { doc: resumePrev, regenerated: false, reason: "erreur" };
   try {
@@ -870,7 +870,9 @@ export async function run(opts = {}) {
   const status = await readJson("status.json", {});
   const errors = [...evoRes.alerts];
   for (const c of sharesRes.doc?.charts || []) if (c.auto && c.check_error) errors.push(`Parts de marché « ${c.title} » : lecture impossible, ancien chiffre conservé (${c.check_error})`);
-  { const ft = espLive.doc?.launches?.fetched_at; if (!ft || nowMs - Date.parse(ft) > 72 * 3600e3) errors.push("Chaîne de valeur Espace : lancements non rafraîchis depuis plus de 72 h (Launch Library 2)"); }
+  { const ft = espLive.doc?.launches?.fetched_at; if (!ft || nowMs - Date.parse(ft) > 12 * 3600e3) errors.push("Chaîne de valeur Espace : lancements non rafraîchis depuis plus de 12 h (Launch Library 2)"); }
+  { const ft = mlive.doc?.debt?.fetched_at; if (!ft || nowMs - Date.parse(ft) > 36 * 3600e3) errors.push("Marché : dette SEC non vérifiée depuis plus de 36 h"); }
+  { const ft = resume.doc?.generated_at; if (!ft || nowMs - Date.parse(ft) > 8 * 3600e3) errors.push("Résumé du jour : non régénéré depuis plus de 8 h (" + resume.reason + ")"); }
   try {
     const sm = staleMarche({ market: await readJson("market.json", null), ind: await readJson("indicators.json", null), shares: await readJson("shares.json", null), outlook: await readJson("outlook.json", null), series: await readJson("series.json", null) }, nowMs);
     if (sm.length) errors.push(`Page Marché : ${sm.length} chiffre(s) à revoir — ` + sm.slice(0, 5).map((x) => `« ${x.label} » (${x.as_of})`).join(" ; ") + (sm.length > 5 ? " …" : ""));
@@ -879,14 +881,14 @@ export async function run(opts = {}) {
     const sp = staleEspace(await readJson("chain-espace.json", null), nowMs);
     if (sp.length) errors.push(`Chaîne de valeur Espace : ${sp.length} chiffre(s) à revoir, plus vieux que leur seuil — ` + sp.slice(0, 5).map((x) => `« ${x.label} » (${x.as_of})`).join(" ; ") + (sp.length > 5 ? " …" : ""));
   } catch { /* fichier absent ou illisible : signalé par test-espace */ }
-  for (const s of chainRes.stale) errors.push(`Fiche « ${s.name} » : le trimestre ${s.due} est publié, le graphique s'arrête à ${s.last}${s.auto ? " (mise à jour automatique impossible, voir lastRun.chain)" : " (à mettre à jour à la main)"}`);
+  for (const s of chainRes.stale) errors.push(`Fiche « ${s.name} » : le trimestre ${s.due} est attendu, le graphique s'arrête à ${s.last}${s.auto ? " (mise à jour automatique impossible, voir lastRun.chain)" : " (à mettre à jour à la main)"}`);
   if (okCount === 0) errors.push("aucune source n'a répondu");
   if (classifier?.state.error) errors.push(classifier.state.error);
   if (!env.GEMINI_API_KEY) errors.push("GEMINI_API_KEY absente");
   const lastRun = {
     started_at: new Date(started).toISOString(), duration_s: Math.round((Date.now() - started) / 1000),
     candidates: cands.length, new_unique: uniq.length, queued: queue.length, classified_calls: calls, model: classifier?.state.model || null,
-    added: added.length, fallback, watch: watchRes.summary.counts ? { total: watchRes.summary.total, counts: watchRes.summary.counts } : watchRes.summary, rejected: rejectedNow, total_items: keep.length, errors, stories: stories.reason, translate: { changed: tr.changed, reason: tr.reason, left: tr.left || 0 }, gnews: { changed: gl.changed, failed: gl.failed, left: gl.left, reason: gl.reason }, i18n: { added: enRes.added, left: enRes.left, reason: enRes.reason }, focus: { regenerated: focus.regenerated, reason: focus.reason, ...(focus.diag && focus.diag.length ? { diag: focus.diag.slice(0, 8) } : {}) }, figures: { regenerated: figs.regenerated, reason: figs.reason, results: resSrc.reason }, ...(seg.unread && seg.unread.length ? { segments_unread: seg.unread } : {}), sec: secRes.summary, acteurs: { n: acteurs ? acteurs.actors.length : 0, sec: secAct.summary }, voix: voix.summary, datacenters: dcRes.summary, chain: { changes: chainRes.changes, skipped: chainRes.skipped, stale: chainRes.stale.map((s) => s.key) }, shares: sharesRes.summary, evolution: evoRes.summary, gemini: classifier?.state.diag || [], yield: Object.entries(yieldStats).map(([name, v]) => ({ name, k: v.k, r: v.r })).sort((a, b) => (b.k + b.r) - (a.k + a.r)).slice(0, 40), rejected_samples: rejSamples.slice(-30).reverse(), sources: health,
+    added: added.length, fallback, watch: watchRes.summary.counts ? { total: watchRes.summary.total, counts: watchRes.summary.counts } : watchRes.summary, rejected: rejectedNow, total_items: keep.length, errors, stories: stories.reason, translate: { changed: tr.changed, reason: tr.reason, left: tr.left || 0 }, gnews: { changed: gl.changed, failed: gl.failed, left: gl.left, reason: gl.reason }, i18n: { added: enRes.added, left: enRes.left, reason: enRes.reason }, focus: { regenerated: focus.regenerated, reason: focus.reason, ...(focus.diag && focus.diag.length ? { diag: focus.diag.slice(0, 8) } : {}) }, figures: { regenerated: figs.regenerated, reason: figs.reason, results: resSrc.reason }, ...(seg.unread && seg.unread.length ? { segments_unread: seg.unread } : {}), sec: secRes.summary, acteurs: { n: acteurs ? acteurs.actors.length : 0, sec: secAct.summary }, voix: voix.summary, datacenters: dcRes.summary, chain: { changes: chainRes.changes, skipped: chainRes.skipped, stale: chainRes.stale.map((s) => s.key) }, shares: sharesRes.summary, evolution: evoRes.summary, resume: { regenerated: resume.regenerated, reason: resume.reason, generated_at: resume.doc?.generated_at || null }, espace_live: espLive.summary, marche_live: mlive.summary, gemini: classifier?.state.diag || [], yield: Object.entries(yieldStats).map(([name, v]) => ({ name, k: v.k, r: v.r })).sort((a, b) => (b.k + b.r) - (a.k + a.r)).slice(0, 40), rejected_samples: rejSamples.slice(-30).reverse(), sources: health,
   };
   const out = { ...status, last_run: lastRun, last_attempt: new Date().toISOString(), mode: "live" };
   if (okCount > 0) out.updated_at = new Date().toISOString();

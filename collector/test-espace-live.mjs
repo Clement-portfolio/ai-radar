@@ -18,7 +18,10 @@ t(calls.every((u) => u.includes("include_suborbital=false")), "vols suborbitaux 
 
 calls.length = 0;
 const again = await collectLaunches({ fetchImpl: fake(full), prev: r.doc, now: NOW + 3600e3, sleep });
-t(!again.summary.refreshed && calls.length === 0 && again.doc === r.doc, "relu avant 20 h : aucune requête (limite gratuite)");
+t(!again.summary.refreshed && calls.length === 0 && again.doc === r.doc, "relu avant 6 h : aucune requête (limite gratuite)");
+calls.length = 0;
+const due = await collectLaunches({ fetchImpl: fake(full), prev: r.doc, now: NOW + 6 * 3600e3, sleep });
+t(due.summary.refreshed && calls.length === 2 * (1 + OPERATORS.length), "relu à 6 h : nouvelle collecte");
 
 const failing = await collectLaunches({ fetchImpl: fake({ ...full, "2026:88": null }), prev: r.doc, now: NOW + 48 * 3600e3, sleep });
 t(!failing.summary.refreshed && failing.doc === r.doc && /429/.test(failing.summary.reason), "échec : l'ancienne valeur est gardée et la raison notée");

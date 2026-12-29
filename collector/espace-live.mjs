@@ -31,7 +31,7 @@ async function ll2Count(fetchImpl, { from, to, lsp }) {
 }
 
 /** Lancements orbitaux (tentatives, réussies ou non) de l'année précédente et de l'année en cours. Gratuit mais limité à ~15 requêtes/h : relu au plus toutes les maxAgeH heures. */
-export async function collectLaunches({ fetchImpl = fetch, prev = null, now = Date.now(), maxAgeH = 20, sleep = (t) => new Promise((r) => setTimeout(r, t)), log = () => {} } = {}) {
+export async function collectLaunches({ fetchImpl = fetch, prev = null, now = Date.now(), maxAgeH = 6, sleep = (t) => new Promise((r) => setTimeout(r, t)), log = () => {} } = {}) {
   if (prev?.fetched_at && now - Date.parse(prev.fetched_at) < maxAgeH * 3600e3 && prev.years?.[new Date(now).getUTCFullYear()]) return { doc: prev, summary: { refreshed: false, reason: "déjà à jour" } };
   const y = new Date(now).getUTCFullYear(), years = {};
   try {

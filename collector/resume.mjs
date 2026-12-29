@@ -1,10 +1,10 @@
 // Résumé du jour : un court paragraphe de synthèse rédigé par l'IA à partir des actualités regroupées, des déclarations et des posts X.
-// Régénéré environ 2 fois par jour (au plus une fois toutes les `everyH` heures) ; sinon le précédent est conservé, tant qu'il est récent.
+// Régénéré à chaque collecte approfondie si possible (barrière de 2 h 30) ; sinon le précédent est conservé, tant qu'il est récent.
 import { digitsOf } from "./brief.mjs";
 import { foreignScript } from "./translate.mjs";
 import { unitsOk, normalizeFr, stripAmounts, UNITS_RULE } from "./units.mjs";
 
-export const RESUME_RULES = { everyH: 11, maxAgeH: 30, hours: 24, stories: 10, voix: 3, xPosts: 4, minStories: 2, min: 300, max: 1000, upcoming: 3, version: 2 };
+export const RESUME_RULES = { everyH: 2.5, maxAgeH: 30, hours: 24, stories: 10, voix: 3, xPosts: 4, minStories: 2, min: 300, max: 1000, upcoming: 3, version: 2 };
 
 export const RESUME_SYSTEM = `Tu rédiges, pour un site d'actualité sur l'intelligence artificielle, le résumé du jour : UN seul paragraphe de synthèse, neutre et factuel, pour un lecteur pressé qui n'est pas spécialiste.
 Tu reçois les actualités des dernières 24 h (histoires déjà rédigées, avec le nombre de médias qui les reprennent et leur importance), des déclarations de dirigeants, des posts d'experts sur X et les prochains rendez-vous du calendrier. Renvoie :
