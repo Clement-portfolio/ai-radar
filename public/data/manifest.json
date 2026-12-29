@@ -102,6 +102,13 @@
    "exposition": "lien_titre",
    "note": "Seuls le fait et une courte citation sont conservés, jamais le texte lu. Usage interne (tension v2)."
   },
+  "baxtel_public": {
+   "nom": "Baxtel (annuaire public)",
+   "url": "https://baxtel.com/data-centers/coreweave",
+   "statut": "a_verifier",
+   "exposition": "lien_titre",
+   "note": "Seulement présence et libellé de statut visibles sur les fiches publiques ; aucune donnée du dataset payant."
+  },
   "rss_presse": {
    "nom": "Flux RSS de la presse et des blogs (collector/listes/flux-rss.json)",
    "statut": "a_verifier",
@@ -186,7 +193,7 @@
     "federal_register"
    ],
    "note": "Actualités classées par l'IA (Gemini).",
-   "taille": 1735572,
+   "taille": 1735720,
    "date": "2026-12-29T19:33:20.000Z",
    "as_of": null,
    "count": 1500
@@ -255,8 +262,8 @@
     "google_news"
    ],
    "note": "Papiers et laboratoires, sources dans collector/listes/recherche-sources.json.",
-   "taille": 1152157,
-   "date": "2026-12-29T19:43:30.593Z",
+   "taille": 1152577,
+   "date": "2026-12-29T19:54:40.224Z",
    "as_of": null,
    "count": 1200
   },
@@ -271,8 +278,8 @@
     "google_news"
    ],
    "note": "Libellés et scénarios rédigés par l'IA ; ni prévision ni conseil.",
-   "taille": 1157886,
-   "date": "2026-12-29T19:43:30.593Z",
+   "taille": 1158016,
+   "date": "2026-12-29T19:54:40.224Z",
    "as_of": null,
    "count": 48
   },
@@ -285,8 +292,8 @@
     "google_news",
     "youtube"
    ],
-   "taille": 398838,
-   "date": "2026-12-29T19:43:30.593Z",
+   "taille": 398839,
+   "date": "2026-12-29T19:54:40.224Z",
    "as_of": null,
    "count": 100
   },
@@ -325,7 +332,7 @@
     "rss_presse"
    ],
    "taille": 27398,
-   "date": "2026-12-29T19:43:30.593Z",
+   "date": "2026-12-29T19:54:40.224Z",
    "as_of": null,
    "count": null
   },
@@ -350,8 +357,8 @@
    "sources": [
     "rss_presse"
    ],
-   "taille": 13135,
-   "date": "2026-12-29T15:01:15.171Z",
+   "taille": 12718,
+   "date": "2026-12-29T19:54:40.224Z",
    "as_of": null,
    "count": null
   },
@@ -378,7 +385,7 @@
     "google_news"
    ],
    "taille": 317216,
-   "date": "2026-12-29T19:43:30.593Z",
+   "date": "2026-12-29T19:54:40.224Z",
    "as_of": null,
    "count": 343
   },
@@ -590,34 +597,39 @@
     "editorial"
    ],
    "taille": 62802,
-   "date": "2026-12-29T19:43:30.593Z",
+   "date": "2026-12-29T19:54:40.224Z",
    "as_of": "2026-12-29",
    "count": null
   },
   "dc-extra.json": {
    "nature": "editorial",
-   "producteur": "site-verified.mjs + rédaction",
-   "cadence": "hebdomadaire pour les campus IREN ; reste manuel",
+   "producteur": "site-verified.mjs + rédaction + industrial.mjs",
+   "cadence": "hebdomadaire pour les campus IREN ; reste manuel ; veille quotidienne, recherche ciblée en rotation",
    "max_age_h": null,
    "sources": [
     "editorial",
-    "iren"
+    "iren",
+    "rss_presse",
+    "google_news",
+    "baxtel_public"
    ],
-   "taille": 48804,
+   "taille": 58370,
    "date": null,
    "as_of": "2026-11-20",
    "count": null
   },
   "fabs.json": {
    "nature": "editorial",
-   "producteur": "site-verified.mjs + rédaction",
-   "cadence": "hebdomadaire pour les sites TSMC, UMC et GlobalFoundries suivis ; reste manuel",
+   "producteur": "site-verified.mjs + rédaction + industrial.mjs",
+   "cadence": "hebdomadaire pour les sites TSMC, UMC et GlobalFoundries suivis ; reste manuel ; veille quotidienne, recherche ciblée en rotation",
    "max_age_h": null,
    "sources": [
     "editorial",
     "tsmc",
     "umc",
-    "gf"
+    "gf",
+    "rss_presse",
+    "google_news"
    ],
    "taille": 22853,
    "date": null,
@@ -798,7 +810,7 @@
    "max_age_h": null,
    "sources": [],
    "note": "Traductions anglaises produites par l'IA.",
-   "taille": 418980,
+   "taille": 418992,
    "date": null,
    "as_of": null,
    "count": null
@@ -810,8 +822,8 @@
    "max_age_h": 8,
    "sources": [],
    "note": "Santé de la collecte et des sources.",
-   "taille": 47292,
-   "date": "2026-12-29T19:52:43.753Z",
+   "taille": 47270,
+   "date": "2026-12-29T20:03:40.210Z",
    "as_of": null,
    "count": null
   },
@@ -822,7 +834,7 @@
    "max_age_h": null,
    "sources": [],
    "interne": true,
-   "taille": 45015,
+   "taille": 46421,
    "date": null,
    "as_of": null,
    "count": null
@@ -841,7 +853,7 @@
     "rss_presse"
    ],
    "note": "Fiches structurées, couverture et pistes de veille. Les dates de vérification proviennent uniquement des collecteurs sources.",
-   "taille": 956594,
+   "taille": 957116,
    "date": null,
    "as_of": null,
    "count": null
