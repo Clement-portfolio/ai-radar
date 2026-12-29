@@ -112,3 +112,28 @@ export function projectLaunches(space,live,now){
   figures.forEach((f,i)=>sub.figs[sub.figs.indexOf(f)]=nextFigs[i]);
   return true;
 }
+
+
+// Chiffres déjà lus par deux collecteurs. Aucune requête supplémentaire.
+// Le segment Super Intelligence comprend également X : ne pas le qualifier de « revenu IA pur ».
+export function projectSpaceXRevenue(chain,segments,now){
+  const f=chain?.blocks?.find(b=>b.id==="datacenter")?.subs?.find(s=>s.name==="xAI (Grok) et supercalculateurs Colossus")?.figs?.[1];
+  const s=segments?.items?.SpaceX,h=s?.hist?.[0],origin="segments.json#SpaceX";
+  if(!f||!h||s.label!=="Segment Super Intelligence (xAI : calcul, Grok, publicité sur X)")return false;
+  if(s.check_error||s.unread){if(f.derived_from!==origin)return false;f.check_error=s.check_error||"Communiqué non lu";f.attempted_at=s.attempted_at;return true;}
+  if(!(time(s.checked_at)<=now)||!validSec(h.url)||!date(h.end)||!date(h.filed)||h.end>h.filed||time(h.filed)>now||s.value!==h.value||!(h.value>0)||!Number.isFinite(h.value))return false;
+  const q=qOfEnd(h.end),period=q==null?"":Math.floor(q/4)+"Q"+(q%4+1);
+  if(!period||period<(f.period_key||"2026Q3")||time(f.checked_at)>time(s.checked_at))return false;
+  const next=clearError(stamp({...f,v:(h.value/1e9).toLocaleString("fr-FR",{maximumFractionDigits:3})+" Md$",l:"revenu du segment Super Intelligence de SpaceX (xAI, calcul, Grok et publicité sur X)",as_of:"T"+period[5]+" "+period.slice(0,4),src:s.src,u:h.url},s.checked_at,s.attempted_at,period,origin));
+  const changed=JSON.stringify(next)!==JSON.stringify(f);Object.assign(f,next);delete f.check_error;return changed;
+}
+export function projectDramShare(chain,shares,now){
+  const f=chain?.blocks?.find(b=>b.id==="memoire")?.subs?.find(s=>s.name==="DRAM standard")?.figs?.[0];
+  const d=shares?.dram_observation,origin="shares.json#dram";
+  if(!f||!d||f.l!=="parts de revenu DRAM : Samsung, SK Hynix, Micron, CXMT")return false;
+  if(d.check_error){if(f.derived_from!==origin)return false;f.check_error=d.check_error;f.attempted_at=d.attempted_at;return true;}
+  const names=["samsung","sk hynix","micron","cxmt"],p=d.period_key;
+  if(d.source!=="Counterpoint Research"||d.url!=="https://counterpointresearch.com/en/insights/global-dram-and-hbm-market-share"||!/^\d{4}Q[1-4]$/.test(p)||p<(f.period_key||"2026Q3")||!(time(d.checked_at)<=now)||time(f.checked_at)>time(d.checked_at)||!names.every(n=>d.values?.[n]>0&&d.values[n]<100)||names.reduce((a,n)=>a+d.values[n],0)>103)return false;
+  const next=clearError(stamp({...f,v:names.map(n=>String(d.values[n]).replace(".",",")+" %").join(" / "),src:d.source,u:d.url,as_of:"T"+p[5]+" "+p.slice(0,4)},d.checked_at,d.attempted_at,p,origin));
+  const changed=JSON.stringify(next)!==JSON.stringify(f);Object.assign(f,next);delete f.check_error;return changed;
+}

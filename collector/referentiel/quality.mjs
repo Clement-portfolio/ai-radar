@@ -20,11 +20,15 @@ export function recordFreshness(record, now=Date.now()) {
   const site=["site_power_capacity","listed_operating_fab"].includes(record.type);
   const chip=/^chain:card\/dies\/(chart|pie)$/.test(record.id);
   const launchProjection=record.origin.file==="chain-espace.json" && record.automation==="auto";
+  const fleet=record.origin.file==="chain-espace.json"&&(record.id==="chain-espace:card/constel/rev"||record.id.startsWith("chain-espace:connect/Constellations%20en%20orbite%20basse/figure/"))&&record.automation==="auto";
+  const quarterly=record.origin.file==="chain.json"&&record.automation==="auto"&&(/^(chain:card\/(tsmc|euv)\/chart|chain:fabrication\/Fonderie|chain:datacenter\/xAI|chain:memoire\/DRAM)/.test(record.id));
   const hbmFigure=record.origin.file==="chain.json" && record.type==="figure"&&record.value?.label==="parts de revenu HBM : SK Hynix, Samsung, Micron";
-  const max=site?240:launchProjection?30:chip?48:record.origin.file==="shares.json" || record.id==="chain:market/hbmS" || hbmFigure ? 48 : FILES[record.origin.file]?.max_age_h ?? null;
+  const max=site?240:fleet?168:quarterly?null:launchProjection?30:chip?48:record.origin.file==="shares.json" || record.id==="chain:market/hbmS" || hbmFigure ? 48 : FILES[record.origin.file]?.max_age_h ?? null;
   if(record.automation==="manual") return {state:"manual",max_age_h:null};
   if(record.check_error) return {state:"failed",max_age_h:max};
   if(!record.checked_at || time(record.checked_at)===null || time(record.checked_at)>now) return {state:"unknown",max_age_h:max};
+  if(fleet)return {state:elapsed(record.period,now,168),max_age_h:168};
+  if(quarterly&&/^\d{4}Q[1-4]$/.test(record.period||""))return {state:waiting(record.period,now,record.id.includes("DRAM")?75:45)?"waiting_publication":"late",max_age_h:null};
   if((record.id==="shares:foundry"&&waiting(record.period,now)) || (record.id.startsWith("chain:card/hbm/")&&record.automation==="auto"&&waiting(record.period,now,55))) return {state:"waiting_publication",max_age_h:null};
   if(record.id.startsWith("chain:card/hbm/")&&record.automation==="auto"&&/^\d{4}Q[1-4]$/.test(record.period||""))return {state:"late",max_age_h:null};
   if(max===null) return {state:"checked_without_target",max_age_h:null};

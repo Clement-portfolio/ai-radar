@@ -31,6 +31,7 @@ import { collectDatacenters } from "./datacenters.mjs";
 import { collectVerifiedSites } from "./site-verified.mjs";
 import { collectIndustrial, INDUSTRIAL_SYSTEM, INDUSTRIAL_SCHEMA } from "./industrial.mjs";
 import { collectDram } from "./dram.mjs";
+import {collectQuarterReports, collectFleets} from "./chain-sources.mjs";
 import { collectRecherche, RECH_SYSTEM, RECH_SCHEMA } from "./recherche.mjs";
 import { collectEvolution, fmtSeries } from "./evolution.mjs";
 import { updateChain, staleCharts } from "./chainauto.mjs";
@@ -780,6 +781,14 @@ export async function run(opts = {}) {
     dramRes=await collectDram({chain:candidate,fetchImpl,now:nowMs});
     if(dramRes.changed){chainRes.chain=candidate;chainRes.changes.push({key:"dram",added:dramRes.period?[dramRes.period]:[]});chainRes.stale=staleCharts(candidate,nowMs);}
   }
+  // Sources structurées des chaînes : deux rapports financiers et cinq comptages GCAT.
+  // Limite de 7 lectures/jour, fenêtres de résultats pour TSMC/ASML ; aucun modèle.
+  let quarterReports={changed:[],errors:[],requests:0};
+  const chainSpacePrev=await readJson("chain-espace.json",null),chainSpace=chainSpacePrev?structuredClone(chainSpacePrev):null;
+  let fleetRes={changed:false,reason:"non exécuté",requests:0};
+  if(chainRes.chain){const candidate=structuredClone(chainRes.chain);quarterReports=await collectQuarterReports({chain:candidate,fetchImpl,now:nowMs});if(quarterReports.changed.length){chainRes.chain=candidate;chainRes.changes.push(...quarterReports.changed.map(key=>({key,added:[]})));chainRes.stale=staleCharts(candidate,nowMs);}}
+  if(chainSpace)fleetRes=await collectFleets({space:chainSpace,fetchImpl,now:nowMs});
+  log(`Chaînes structurées : ${quarterReports.requests} rapport(s), ${fleetRes.requests} lecture(s) GCAT ; ${fleetRes.reason}`);
   log(`Fiches infrastructure : ${chainRes.changes.length} mise(s) à jour, ${chainRes.stale.length} série(s) à actualiser`);
 
   // Fiches « Acteurs » : chiffres SEC des sociétés cotées de la chaîne (sec-acteurs.json), puis assemblage sans IA (acteurs.json)
@@ -924,7 +933,7 @@ export async function run(opts = {}) {
   const lastRun = {
     started_at: new Date(started).toISOString(), duration_s: Math.round((Date.now() - started) / 1000),
     candidates: cands.length, new_unique: uniq.length, queued: queue.length, classified_calls: calls, model: classifier?.state.model || null,
-    added: added.length, fallback, watch: watchRes.summary.counts ? { total: watchRes.summary.total, counts: watchRes.summary.counts } : watchRes.summary, rejected: rejectedNow, total_items: keep.length, errors, stories: stories.reason, translate: { changed: tr.changed, reason: tr.reason, left: tr.left || 0 }, gnews: { changed: gl.changed, failed: gl.failed, left: gl.left, reason: gl.reason }, i18n: { added: enRes.added, left: enRes.left, reason: enRes.reason }, focus: { regenerated: focus.regenerated, reason: focus.reason, ...(focus.diag && focus.diag.length ? { diag: focus.diag.slice(0, 8) } : {}) }, figures: { regenerated: figs.regenerated, reason: figs.reason, results: resSrc.reason }, ...(seg.unread && seg.unread.length ? { segments_unread: seg.unread } : {}), sec: secRes.summary, acteurs: { n: acteurs ? acteurs.actors.length : 0, sec: secAct.summary }, voix: voix.summary, datacenters: dcRes.summary, sites_verifies:sitesRes.summary, industrial:industrialRes.summary, dram:dramRes, chain: { changes: chainRes.changes, skipped: chainRes.skipped, stale: chainRes.stale.map((s) => s.key) }, shares: sharesRes.summary, evolution: evoRes.summary, resume: { regenerated: resume.regenerated, reason: resume.reason, generated_at: resume.doc?.generated_at || null }, espace_live: espLive.summary, marche_live: mlive.summary, gemini: classifier?.state.diag || [], yield: Object.entries(yieldStats).map(([name, v]) => ({ name, k: v.k, r: v.r })).sort((a, b) => (b.k + b.r) - (a.k + a.r)).slice(0, 40), rejected_samples: rejSamples.slice(-30).reverse(), sources: health,
+    added: added.length, fallback, watch: watchRes.summary.counts ? { total: watchRes.summary.total, counts: watchRes.summary.counts } : watchRes.summary, rejected: rejectedNow, total_items: keep.length, errors, stories: stories.reason, translate: { changed: tr.changed, reason: tr.reason, left: tr.left || 0 }, gnews: { changed: gl.changed, failed: gl.failed, left: gl.left, reason: gl.reason }, i18n: { added: enRes.added, left: enRes.left, reason: enRes.reason }, focus: { regenerated: focus.regenerated, reason: focus.reason, ...(focus.diag && focus.diag.length ? { diag: focus.diag.slice(0, 8) } : {}) }, figures: { regenerated: figs.regenerated, reason: figs.reason, results: resSrc.reason }, ...(seg.unread && seg.unread.length ? { segments_unread: seg.unread } : {}), sec: secRes.summary, acteurs: { n: acteurs ? acteurs.actors.length : 0, sec: secAct.summary }, voix: voix.summary, datacenters: dcRes.summary, sites_verifies:sitesRes.summary, industrial:industrialRes.summary, dram:dramRes, chain_sources:{quarterly:quarterReports,fleets:fleetRes}, chain: { changes: chainRes.changes, skipped: chainRes.skipped, stale: chainRes.stale.map((s) => s.key) }, shares: sharesRes.summary, evolution: evoRes.summary, resume: { regenerated: resume.regenerated, reason: resume.reason, generated_at: resume.doc?.generated_at || null }, espace_live: espLive.summary, marche_live: mlive.summary, gemini: classifier?.state.diag || [], yield: Object.entries(yieldStats).map(([name, v]) => ({ name, k: v.k, r: v.r })).sort((a, b) => (b.k + b.r) - (a.k + a.r)).slice(0, 40), rejected_samples: rejSamples.slice(-30).reverse(), sources: health,
   };
   const out = { ...status, last_run: lastRun, last_attempt: new Date().toISOString(), mode: "live" };
   if (okCount > 0) out.updated_at = new Date().toISOString();
@@ -944,6 +953,7 @@ export async function run(opts = {}) {
     if (dep.doc && JSON.stringify(dep.doc) !== JSON.stringify(depPrev)) await fs.writeFile(path.join(dataDir, "faits-depots.json"), JSON.stringify(dep.doc, null, 1));
     if (watchRes.doc && JSON.stringify({ ...watchRes.doc, updated_at: 0 }) !== JSON.stringify({ ...(watchPrev || {}), updated_at: 0 })) await fs.writeFile(path.join(dataDir, "watch.json"), JSON.stringify(watchRes.doc));
     if (chainRes.changes.length) await fs.writeFile(path.join(dataDir, "chain.json"), JSON.stringify(chainRes.chain, null, 1));
+    if(fleetRes.changed&&chainSpace) await fs.writeFile(path.join(dataDir,"chain-espace.json"),JSON.stringify(chainSpace,null,1));
     if (enRes.changed) await fs.writeFile(path.join(dataDir, "en.json"), JSON.stringify(enRes.dict, null, 1));
     if (secRes.doc) await fs.writeFile(path.join(dataDir, "sec.json"), JSON.stringify(secRes.doc, null, 1));
     if (fxRes.doc && JSON.stringify(fxRes.doc) !== JSON.stringify(fxPrev || {})) await fs.writeFile(path.join(dataDir, "fx.json"), JSON.stringify(fxRes.doc, null, 1));

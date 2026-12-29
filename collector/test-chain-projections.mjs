@@ -34,7 +34,7 @@ assert.equal(problems(space).length,0);
 const invalid=structuredClone(launches);invalid.launches.years[2025].SpaceX=300;
 assert.equal(projectLaunches(space,invalid,now),false);
 const records=normalize({...docs,chain,"chain-espace":space});
-const migrated=records.filter(x=>x.automation==="auto"&&(x.id.startsWith("chain:card/dies/")||x.id==="chain-espace:card/launch/pie"||x.type==="figure"&&["acces","memoire"].some(n=>x.id.includes(n))));
+const migrated=records.filter(x=>x.automation==="auto"&&(x.id.startsWith("chain:card/dies/")||x.id==="chain-espace:card/launch/pie"||x.type==="figure"&&(x.id.startsWith("chain-espace:acces/")||x.id.startsWith("chain:memoire/HBM"))));
 assert.equal(migrated.length,7);
 assert.ok(migrated.every(x=>x.checked_at&&x.sources.some(s=>s.url)));
 assert.equal(recordFreshness(records.find(x=>x.id==="chain:card/dies/chart"),now).state,"late");

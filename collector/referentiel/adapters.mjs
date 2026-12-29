@@ -72,17 +72,17 @@ export function normalize(docs) {
     const d=docs[file], domain=file==="chain"?"ai_chain":"space_chain";
     if (!Array.isArray(d.blocks) || !d.fm) throw new Error(file+": structure manquante");
     d.blocks.forEach((b,i)=>list(b.subs).forEach((s,j)=>list(s.figs).forEach((f,k)=>{
-      add(file,"/blocks/"+i+"/subs/"+j+"/figs/"+k,[key(b.id),key(s.name),"figure",k].join("/"),domain,"figure",s.name,{label:f.l,value:f.v},f, f.auto===true&&((file==="chain"&&b.id==="memoire"&&f.derived_from==="shares.json#hbm")||(file==="chain-espace"&&b.id==="acces"&&/^espace-live\.json#launches\/(total|spacex|casc)$/.test(f.derived_from)))?"auto":"manual");
+      add(file,"/blocks/"+i+"/subs/"+j+"/figs/"+k,[key(b.id),key(s.name),"figure",k].join("/"),domain,"figure",s.name,{label:f.l,value:f.v},f, f.auto===true&&((file==="chain"&&b.id==="memoire"&&f.derived_from==="shares.json#hbm")||(file==="chain"&&b.id==="memoire"&&f.derived_from==="shares.json#dram")||(file==="chain"&&b.id==="datacenter"&&f.derived_from==="segments.json#SpaceX")||(file==="chain"&&b.id==="fabrication"&&f.derived_from==="quarter-report#tsmc")||(file==="chain-espace"&&b.id==="connect"&&/^gcat#constellations\/[0-2]$/.test(f.derived_from))||(file==="chain-espace"&&b.id==="acces"&&/^espace-live\.json#launches\/(total|spacex|casc)$/.test(f.derived_from)))?"auto":"manual");
     })));
-    for(const [id,x] of entries(d.u)) add(file,"/u/"+id,"market/"+key(id),domain,"distribution",x.t,{metric:x.t,items:x.items},x,x.auto===true&&x.derived_from==="shares.json#hbm"?"auto":"manual",x.su);
+    for(const [id,x] of entries(d.u)) add(file,"/u/"+id,"market/"+key(id),domain,"distribution",x.t,{metric:x.t,...pick(x,["items","pts","note"])},x,x.auto===true&&x.derived_from==="shares.json#hbm"?"auto":"manual",x.su);
     for(const [id,f] of entries(d.fm)){
       for(const part of ["pie","rev","chart"]) {
         const x=f[part]; if(!x) continue;
-        const projected=x.auto===true&&((file==="chain"&&id==="dies"&&["chart","pie"].includes(part)&&x.derived_from==="segments.json#ai-chip-revenue")||(file==="chain-espace"&&id==="launch"&&part==="pie"&&x.derived_from==="espace-live.json#launches"));
-        const mode=projected||x.auto_source==="trendforce_dram"?"auto":file==="chain" && part==="chart" ? chartMode(id,f) : file==="chain" && part==="pie" && chartMode(id,f)==="auto" ? "semi" : "manual";
+        const projected=x.auto===true&&((file==="chain"&&part==="chart"&&["tsmc","euv"].includes(id)&&x.derived_from==="quarter-report#"+id)||(file==="chain-espace"&&id==="constel"&&part==="rev"&&x.derived_from==="gcat#constellations")||(file==="chain"&&id==="dies"&&["chart","pie"].includes(part)&&x.derived_from==="segments.json#ai-chip-revenue")||(file==="chain-espace"&&id==="launch"&&part==="pie"&&x.derived_from==="espace-live.json#launches"));
+        const mode=projected||x.auto_source==="trendforce_dram"?"auto":file==="chain" && part==="chart" ? chartMode(id,f) : file==="chain" && part==="pie" && !f.chart?.derived_from?.startsWith("quarter-report#") && chartMode(id,f)==="auto" ? "semi" : "manual";
         // Le mode automatique concerne les chiffres des séries, pas les notes éditoriales.
         add(file,"/fm/"+id+"/"+part,"card/"+key(id)+"/"+part,domain,part,f.name,
-          pick(x,["t","m","items","pts","x","ser","same","bars","conf","note","proj","oth","lag"]),x.auto_source==="trendforce_dram"?{...x,period_key:f.chart.dram_observation?.period_key}:x,mode,part==="rev"||part==="chart"?x.u:x.unit,x.auto_source==="trendforce_dram"?f.chart.dram_observation?.period_key:x.as_of);
+          pick(x,["t","m","items","pts","x","ser","same","bars","conf","note","proj","oth","lag"]),x.auto_source==="trendforce_dram"?{...x,period_key:f.chart.dram_observation?.period_key}:x,mode,part==="rev"||part==="chart"?(http(x.u)?x.unit:x.u):x.unit,x.auto_source==="trendforce_dram"?f.chart.dram_observation?.period_key:x.period_key||x.as_of);
       }
     }
     for(const [id,x] of entries(d.ia)) if(x && (x.u || x.url || x.src)) add(file,"/ia/"+id,"ia/"+key(id),domain,"figure",id,pick(x,["t","v","l"]),x);
