@@ -439,11 +439,31 @@
    "lat": 32.471,
    "lon": -100.4059,
    "prec": "commune",
-   "fr": "Hub de 2 GW en deux sites (Sweetwater 1 : 1,4 GW, Sweetwater 2 : 600 MW, reliés par fibre) ; IREN indique « en construction ». Capacité de raccordement, pas de puissance IT en service.",
-   "en": "2 GW hub across two sites (Sweetwater 1: 1.4 GW, Sweetwater 2: 600 MW, fiber-linked); IREN lists it as under construction. Grid capacity, not IT power in service.",
+   "fr": "Capacité de puissance du site déclarée par IREN : 2 000 MW. En construction selon IREN. Ne représente pas la puissance informatique en service.",
+   "en": "Site power capacity reported by IREN: 2,000 MW. Under construction according to IREN. Not live IT power.",
    "src": {
-    "t": "IREN",
-    "u": "https://iren.com/data-centers/sweetwater"
+    "t": "IREN — Data Centers",
+    "u": "https://www.iren.com/data-centers"
+   },
+   "editorial_snapshot": {
+    "fr": "Hub de 2 GW en deux sites (Sweetwater 1 : 1,4 GW, Sweetwater 2 : 600 MW, reliés par fibre) ; IREN indique « en construction ». Capacité de raccordement, pas de puissance IT en service.",
+    "en": "2 GW hub across two sites (Sweetwater 1: 1.4 GW, Sweetwater 2: 600 MW, fiber-linked); IREN lists it as under construction. Grid capacity, not IT power in service.",
+    "src": {
+     "t": "IREN",
+     "u": "https://iren.com/data-centers/sweetwater"
+    },
+    "mw": 2000,
+    "status": "build"
+   },
+   "capacity_check": {
+    "attempted_at": "2026-12-29T16:26:36.482Z",
+    "value": 2000,
+    "checked_at": "2026-12-29T16:26:36.482Z",
+    "metric": "site_power_capacity",
+    "unit": "MW",
+    "source": "IREN",
+    "url": "https://www.iren.com/data-centers",
+    "status": "build"
    }
   },
   {
@@ -457,11 +477,31 @@
    "lat": 34.7207,
    "lon": -95.8992,
    "prec": "commune",
-   "fr": "Campus de 1,6 GW sur 2 000 acres dans le comté de Pittsburg (Oklahoma), annoncé en février 2026 ; montée en puissance attendue à partir de 2028. Un dossier local cite 1,2 GW.",
-   "en": "1.6 GW campus on 2,000 acres in Pittsburg County, Oklahoma, announced February 2026; power ramp expected from 2028. A local filing cites 1.2 GW.",
+   "fr": "Capacité de puissance du site déclarée par IREN : 1 600 MW. En développement selon IREN. Ne représente pas la puissance informatique en service.",
+   "en": "Site power capacity reported by IREN: 1,600 MW. In development according to IREN. Not live IT power.",
    "src": {
-    "t": "IREN",
-    "u": "https://iren.com/resources/news/iren-oklahoma-1-6gw-data-center-campus"
+    "t": "IREN — Data Centers",
+    "u": "https://www.iren.com/data-centers"
+   },
+   "editorial_snapshot": {
+    "fr": "Campus de 1,6 GW sur 2 000 acres dans le comté de Pittsburg (Oklahoma), annoncé en février 2026 ; montée en puissance attendue à partir de 2028. Un dossier local cite 1,2 GW.",
+    "en": "1.6 GW campus on 2,000 acres in Pittsburg County, Oklahoma, announced February 2026; power ramp expected from 2028. A local filing cites 1.2 GW.",
+    "src": {
+     "t": "IREN",
+     "u": "https://iren.com/resources/news/iren-oklahoma-1-6gw-data-center-campus"
+    },
+    "mw": 1600,
+    "status": "plan"
+   },
+   "capacity_check": {
+    "attempted_at": "2026-12-29T16:26:36.482Z",
+    "value": 1600,
+    "checked_at": "2026-12-29T16:26:36.482Z",
+    "metric": "site_power_capacity",
+    "unit": "MW",
+    "source": "IREN",
+    "url": "https://www.iren.com/data-centers",
+    "status": "plan"
    }
   },
   {
@@ -763,13 +803,33 @@
    "lat": 55.3244,
    "lon": -123.0926,
    "prec": "commune",
-   "fr": "Campus de 80 MW en Colombie-Britannique, alimenté à environ 98 % par l'hydroélectricité ; capacité du site, pas puissance IA en service. Absent d'Epoch.",
-   "en": "80 MW campus in British Columbia, about 98% hydro-powered; site capacity, not AI power in service. Not in Epoch.",
+   "fr": "Capacité de puissance du site déclarée par IREN : 80 MW. Ne représente pas la puissance informatique en service.",
+   "en": "Site power capacity reported by IREN: 80 MW. Not live IT power.",
    "src": {
-    "t": "IREN",
-    "u": "https://iren.com/childress"
+    "t": "IREN — Data Centers",
+    "u": "https://www.iren.com/data-centers"
    },
-   "mw": 80
+   "mw": 80,
+   "editorial_snapshot": {
+    "fr": "Campus de 80 MW en Colombie-Britannique, alimenté à environ 98 % par l'hydroélectricité ; capacité du site, pas puissance IA en service. Absent d'Epoch.",
+    "en": "80 MW campus in British Columbia, about 98% hydro-powered; site capacity, not AI power in service. Not in Epoch.",
+    "src": {
+     "t": "IREN",
+     "u": "https://iren.com/childress"
+    },
+    "mw": 80,
+    "status": "known"
+   },
+   "capacity_check": {
+    "attempted_at": "2026-12-29T16:26:36.482Z",
+    "value": 80,
+    "checked_at": "2026-12-29T16:26:36.482Z",
+    "metric": "site_power_capacity",
+    "unit": "MW",
+    "source": "IREN",
+    "url": "https://www.iren.com/data-centers",
+    "status": null
+   }
   },
   {
    "id": "iren-prince-george",
@@ -781,13 +841,33 @@
    "lat": 53.9129,
    "lon": -122.7454,
    "prec": "commune",
-   "fr": "Campus de 50 MW en Colombie-Britannique ; capacité du site, pas puissance IA en service. Absent d'Epoch.",
-   "en": "50 MW campus in British Columbia; site capacity, not AI power in service. Not in Epoch.",
+   "fr": "Capacité de puissance du site déclarée par IREN : 50 MW. Ne représente pas la puissance informatique en service.",
+   "en": "Site power capacity reported by IREN: 50 MW. Not live IT power.",
    "src": {
-    "t": "IREN",
-    "u": "https://iren.com/childress"
+    "t": "IREN — Data Centers",
+    "u": "https://www.iren.com/data-centers"
    },
-   "mw": 50
+   "mw": 50,
+   "editorial_snapshot": {
+    "fr": "Campus de 50 MW en Colombie-Britannique ; capacité du site, pas puissance IA en service. Absent d'Epoch.",
+    "en": "50 MW campus in British Columbia; site capacity, not AI power in service. Not in Epoch.",
+    "src": {
+     "t": "IREN",
+     "u": "https://iren.com/childress"
+    },
+    "mw": 50,
+    "status": "known"
+   },
+   "capacity_check": {
+    "attempted_at": "2026-12-29T16:26:36.482Z",
+    "value": 50,
+    "checked_at": "2026-12-29T16:26:36.482Z",
+    "metric": "site_power_capacity",
+    "unit": "MW",
+    "source": "IREN",
+    "url": "https://www.iren.com/data-centers",
+    "status": null
+   }
   },
   {
    "id": "iren-canal-flats",
@@ -799,13 +879,33 @@
    "lat": 50.1597,
    "lon": -115.8077,
    "prec": "commune",
-   "fr": "Campus de 30 MW en Colombie-Britannique ; capacité du site, pas puissance IA en service. Absent d'Epoch.",
-   "en": "30 MW campus in British Columbia; site capacity, not AI power in service. Not in Epoch.",
+   "fr": "Capacité de puissance du site déclarée par IREN : 30 MW. Ne représente pas la puissance informatique en service.",
+   "en": "Site power capacity reported by IREN: 30 MW. Not live IT power.",
    "src": {
-    "t": "IREN",
-    "u": "https://iren.com/childress"
+    "t": "IREN — Data Centers",
+    "u": "https://www.iren.com/data-centers"
    },
-   "mw": 30
+   "mw": 30,
+   "editorial_snapshot": {
+    "fr": "Campus de 30 MW en Colombie-Britannique ; capacité du site, pas puissance IA en service. Absent d'Epoch.",
+    "en": "30 MW campus in British Columbia; site capacity, not AI power in service. Not in Epoch.",
+    "src": {
+     "t": "IREN",
+     "u": "https://iren.com/childress"
+    },
+    "mw": 30,
+    "status": "known"
+   },
+   "capacity_check": {
+    "attempted_at": "2026-12-29T16:26:36.482Z",
+    "value": 30,
+    "checked_at": "2026-12-29T16:26:36.482Z",
+    "metric": "site_power_capacity",
+    "unit": "MW",
+    "source": "IREN",
+    "url": "https://www.iren.com/data-centers",
+    "status": null
+   }
   },
   {
    "id": "meta-el-paso",

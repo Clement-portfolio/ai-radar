@@ -42,6 +42,20 @@
    "statut": "a_verifier",
    "exposition": "lien_titre"
   },
+  "iren": {
+   "nom": "IREN (capacités des campus)",
+   "url": "https://www.iren.com/data-centers",
+   "statut": "a_verifier",
+   "exposition": "lien_titre",
+   "note": "Faits numériques annoncés, pas de texte ni d’images republiés."
+  },
+  "tsmc": {
+   "nom": "TSMC (GIGAFAB)",
+   "url": "https://www.tsmc.com/english/dedicatedFoundry/manufacturing/gigafab",
+   "statut": "a_verifier",
+   "exposition": "lien_titre",
+   "note": "Statut d’exploitation déclaré, sans déduire les capacités."
+  },
   "epoch": {
    "nom": "Epoch AI",
    "url": "https://epoch.ai",
@@ -158,8 +172,8 @@
     "federal_register"
    ],
    "note": "Actualités classées par l'IA (Gemini).",
-   "taille": 1725670,
-   "date": "2026-12-29T15:48:03.000Z",
+   "taille": 1728625,
+   "date": "2026-12-29T16:17:00.000Z",
    "as_of": null,
    "count": 1500
   },
@@ -186,7 +200,7 @@
     "rss_presse"
    ],
    "note": "État de la garde sur les gros chiffres : articles en attente de recoupement, écartés et témoins. Non publié sur le site.",
-   "taille": 72754,
+   "taille": 72491,
    "date": null,
    "as_of": null,
    "count": null
@@ -199,10 +213,10 @@
    "sources": [
     "rss_presse"
    ],
-   "taille": 163035,
-   "date": "2026-12-29T15:58:18.448Z",
+   "taille": 165302,
+   "date": "2026-12-29T16:10:58.869Z",
    "as_of": null,
-   "count": 130
+   "count": 132
   },
   "fast-translation.json": {
    "nature": "calcul",
@@ -227,8 +241,8 @@
     "google_news"
    ],
    "note": "Papiers et laboratoires, sources dans collector/listes/recherche-sources.json.",
-   "taille": 1153354,
-   "date": "2026-12-29T15:58:28.071Z",
+   "taille": 1153446,
+   "date": "2026-12-29T16:26:36.482Z",
    "as_of": null,
    "count": 1200
   },
@@ -243,8 +257,8 @@
     "google_news"
    ],
    "note": "Libellés et scénarios rédigés par l'IA ; ni prévision ni conseil.",
-   "taille": 1157988,
-   "date": "2026-12-29T15:58:28.071Z",
+   "taille": 1157076,
+   "date": "2026-12-29T16:26:36.482Z",
    "as_of": null,
    "count": 48
   },
@@ -257,8 +271,8 @@
     "google_news",
     "youtube"
    ],
-   "taille": 401236,
-   "date": "2026-12-29T15:58:28.071Z",
+   "taille": 400095,
+   "date": "2026-12-29T16:26:36.482Z",
    "as_of": null,
    "count": 100
   },
@@ -296,8 +310,8 @@
    "sources": [
     "rss_presse"
    ],
-   "taille": 27018,
-   "date": "2026-12-29T15:58:28.071Z",
+   "taille": 25709,
+   "date": "2026-12-29T16:26:36.482Z",
    "as_of": null,
    "count": null
   },
@@ -349,8 +363,8 @@
     "rss_presse",
     "google_news"
    ],
-   "taille": 318011,
-   "date": "2026-12-29T15:58:28.071Z",
+   "taille": 318470,
+   "date": "2026-12-29T16:26:36.482Z",
    "as_of": null,
    "count": 343
   },
@@ -517,21 +531,22 @@
     "rss_presse",
     "editorial"
    ],
-   "taille": 183402,
-   "date": "2026-12-29T15:58:28.071Z",
+   "taille": 182480,
+   "date": "2026-12-29T16:26:36.482Z",
    "as_of": null,
    "count": 48
   },
   "chain.json": {
    "nature": "editorial",
    "producteur": "chainauto.mjs + rédaction",
-   "cadence": "mixte : contrôle trimestriel automatique pour capex, refroidissement, cuivre, optique ; autres fiches manuelles",
+   "cadence": "mixte : contrôle trimestriel automatique pour capex, refroidissement, cuivre, optique, DRAM ; autres fiches manuelles",
    "max_age_h": null,
    "sources": [
     "editorial",
-    "sec"
+    "sec",
+    "analystes"
    ],
-   "taille": 134331,
+   "taille": 134497,
    "date": null,
    "as_of": "18 nov. 2026",
    "count": null
@@ -559,33 +574,35 @@
     "osm",
     "editorial"
    ],
-   "taille": 62720,
-   "date": "2026-12-29T00:01:10.030Z",
+   "taille": 62802,
+   "date": "2026-12-29T16:26:36.482Z",
    "as_of": "2026-12-29",
    "count": null
   },
   "dc-extra.json": {
    "nature": "editorial",
-   "producteur": "à la main",
-   "cadence": "manuelle",
+   "producteur": "site-verified.mjs + rédaction",
+   "cadence": "hebdomadaire pour les campus IREN ; reste manuel",
    "max_age_h": null,
    "sources": [
-    "editorial"
+    "editorial",
+    "iren"
    ],
-   "taille": 45341,
+   "taille": 48804,
    "date": null,
    "as_of": "2026-11-20",
    "count": null
   },
   "fabs.json": {
    "nature": "editorial",
-   "producteur": "à la main",
-   "cadence": "manuelle",
+   "producteur": "site-verified.mjs + rédaction",
+   "cadence": "hebdomadaire pour les fabs TSMC suivies ; reste manuel",
    "max_age_h": null,
    "sources": [
-    "editorial"
+    "editorial",
+    "tsmc"
    ],
-   "taille": 22266,
+   "taille": 22482,
    "date": null,
    "as_of": "2026-11-19",
    "count": null
@@ -641,7 +658,7 @@
     "analystes",
     "editorial"
    ],
-   "taille": 9735,
+   "taille": 9760,
    "date": null,
    "as_of": "16 nov. 2026",
    "count": null
@@ -763,7 +780,7 @@
    "max_age_h": null,
    "sources": [],
    "note": "Traductions anglaises produites par l'IA.",
-   "taille": 421644,
+   "taille": 421576,
    "date": null,
    "as_of": null,
    "count": null
@@ -775,8 +792,8 @@
    "max_age_h": 8,
    "sources": [],
    "note": "Santé de la collecte et des sources.",
-   "taille": 44795,
-   "date": "2026-12-29T16:14:18.073Z",
+   "taille": 42837,
+   "date": "2026-12-29T16:39:16.951Z",
    "as_of": null,
    "count": null
   },
@@ -787,7 +804,7 @@
    "max_age_h": null,
    "sources": [],
    "interne": true,
-   "taille": 44662,
+   "taille": 44633,
    "date": null,
    "as_of": null,
    "count": null
@@ -806,7 +823,7 @@
     "rss_presse"
    ],
    "note": "Fiches structurées, couverture et pistes de veille. Les dates de vérification proviennent uniquement des collecteurs sources.",
-   "taille": 900098,
+   "taille": 938073,
    "date": null,
    "as_of": null,
    "count": null
