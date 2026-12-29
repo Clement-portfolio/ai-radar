@@ -5,7 +5,23 @@ Site de veille sur l'IA : actualités classées par pays, état du marché, infr
 ## Fonctionnement
 - **Agent de collecte** (`collector/`, GitHub Actions toutes les 3 h) : lit ~44 flux RSS, Google News (11 éditions), GDELT, NewsData.io, Hacker News, Hugging Face, arXiv, SEC EDGAR et le Federal Register ; dédoublonne ; Gemini classe (pays, thème, importance, couche) et résume en français ; les données sont enregistrées dans `public/data/`.
 - **Site** (`worker.js` + `public/`, hébergé sur Cloudflare Workers, déployé à chaque push sur `main`) : sert le site et lit les dernières données directement sur GitHub (cache de 2 min). `server.js` n'est qu'un serveur local pour les tests. Ouvrir le site ou cliquer sur « Actualiser » ne lance aucune collecte : elle tourne uniquement sur GitHub Actions.
-- `public/data/market.json`, `layers.json` : état du marché et couches. Rédigés à la main avec sources ; relus chaque jour par le robot (propositions ouvertes le lundi) (voir `collector/review.mjs`).
+- **Collecte rapide** : cron-job.org déclenche GitHub Actions toutes les 5 min (actualités, insiders presse). Pas de collecte X active.
+- `public/data/market.json`, `layers.json`, `indicators.json` : revue quotidienne des pages fixes ; seuls les changements suffisamment étayés sont publiés automatiquement, les autres sont proposés le lundi (voir `collector/review.mjs`).
+- `collector/manifest.mjs` : inventaire des données, producteurs, sources et fréquence. Le contrôle d'une source et la date de sa dernière publication sont distincts.
+
+## Politique de fraîcheur
+La cible est de vérifier automatiquement toutes les données, pas de modifier un chiffre dont la source n'a pas publié de nouvelle mesure. Pas de donnée inventée, pas d'estimation en remplacement d'une donnée déclarée, pas d'augmentation automatique des coûts API.
+| Nature | Cadence de contrôle cible | Cadence effective / état |
+|---|---|---|
+| Actualités, déclarations presse | 5 min | Collecte rapide existante |
+| Résumé, recherche, finance et calculs | ~3 h | Collecte approfondie ; résumé régénéré à chaque passage utile |
+| Lancements orbitaux | 6 h | Launch Library 2 (quota gratuit) |
+| SEC, résultats, capex, dette et CA | Quotidienne, données à la publication | Collecteurs SEC existants |
+| Séries, parts de marché | Quotidienne, publication mensuelle / trimestrielle / annuelle | Partiellement couverte par evolution.mjs et shares.mjs |
+| Graphiques de chaîne | Quotidienne en période de résultats | Capex, refroidissement, cuivre, optique : source directe ; autres : adaptateurs restant à construire |
+| Capital-risque | Quotidienne, mise à jour trimestrielle | Flux RSS Crunchbase ajouté ; revue des chiffres avec contrôle de source, trimestre, ratio et unités |
+| Fabs, datacenters complémentaires, autres chiffres marché/chaîne Espace | Hebdomadaire ou quotidienne selon la source, publication événementielle/trimestrielle | Données manuelles restantes à migrer vers des adaptateurs vérifiés |
+Les définitions, descriptions, règles de classement et listes de suivi sont des configurations éditoriales ; elles ne sont pas des séries à écraser automatiquement.
 
 ## Configuration
 | Où | Nom | Rôle |
