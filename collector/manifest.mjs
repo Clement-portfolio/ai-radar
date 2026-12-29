@@ -8,6 +8,8 @@ const DATA = path.join(HERE, "..", "public", "data");
 
 // statut : domaine_public | libre | attribution | a_verifier. exposition : brut (republication possible) | lien_titre (lien et titre seulement).
 export const SOURCES = {
+  gcat: { nom: "Jonathan McDowell (GCAT, statistiques de constellations)", url: "https://planet4589.org/space/con/", statut: "attribution", exposition: "brut", note: "Données CC BY ; mention Jonathan McDowell et lien source. Totaux en orbite, actifs ou non." },
+  corporate_results: { nom: "TSMC et ASML (publications de résultats)", statut: "a_verifier", exposition: "lien_titre", note: "Uniquement les chiffres publiés ; aucun tableau reproduit." },
   sec: { nom: "SEC EDGAR", url: "https://www.sec.gov", statut: "domaine_public", exposition: "brut", note: "Œuvre du gouvernement fédéral américain. Un User-Agent identifié est exigé (SEC_USER_AGENT)." },
   federal_register: { nom: "Federal Register", url: "https://www.federalregister.gov", statut: "domaine_public", exposition: "brut", note: "Œuvre du gouvernement fédéral américain." },
   census: { nom: "US Census Bureau", url: "https://www.census.gov", statut: "domaine_public", exposition: "brut", note: "Œuvre du gouvernement fédéral américain." },
@@ -66,8 +68,8 @@ export const FILES = {
   "faits-pages.json": { nature: "calcul", producteur: "lecture-pages.mjs", cadence: "toutes les 3 h", max_age_h: null, sources: ["pages_web"], interne: true },
   "faits-lus.json": { nature: "calcul", producteur: "lecture.mjs", cadence: "toutes les 3 h", max_age_h: null, sources: ["sec"], interne: true },
   "acteurs.json": { nature: "calcul", producteur: "acteurs.mjs", cadence: "toutes les 3 h", max_age_h: 8, sources: ["sec", "rss_presse", "editorial"] },
-  "chain.json": { nature: "editorial", producteur: "chainauto.mjs + rédaction", cadence: "mixte : capex, refroidissement, cuivre, optique, DRAM, HBM et revenus des vendeurs de puces IA ; projection des sources structurées lors de la publication", max_age_h: null, sources: ["editorial", "sec", "analystes"] },
-  "chain-espace.json": { nature: "editorial", producteur: "rédaction + referentiel/chain-projections.mjs", cadence: "lancements : projection après collecte LL2 ; reste manuel", max_age_h: null, sources: ["editorial", "ll2"] },
+  "chain.json": { nature: "editorial", producteur: "chainauto.mjs + chain-sources.mjs + rédaction", cadence: "mixte : collectes existantes, rapports TSMC et ASML en fenêtre trimestrielle, DRAM et SpaceX projetés depuis leurs sources structurées", max_age_h: null, sources: ["editorial", "sec", "analystes", "corporate_results"] },
+  "chain-espace.json": { nature: "editorial", producteur: "rédaction + chain-sources.mjs + referentiel/chain-projections.mjs", cadence: "quotidienne (constellations GCAT), lancements après collecte LL2 ; autres données éditoriales", max_age_h: null, sources: ["editorial", "ll2", "gcat"] },
   "datacenters.json": { nature: "collecte", producteur: "datacenters.mjs", cadence: "toutes les 3 h", max_age_h: 30, sources: ["epoch", "osm", "editorial"] },
   "dc-extra.json": { nature: "editorial", producteur: "site-verified.mjs + rédaction", cadence: "hebdomadaire pour les campus IREN ; reste manuel", max_age_h: null, sources: ["editorial","iren"] },
   "fabs.json": { nature: "editorial", producteur: "site-verified.mjs + rédaction", cadence: "hebdomadaire pour les sites TSMC, UMC et GlobalFoundries suivis ; reste manuel", max_age_h: null, sources: ["editorial","tsmc","umc","gf"] },

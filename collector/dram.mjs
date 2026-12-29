@@ -1,5 +1,5 @@
 // Revenus DRAM totaux (HBM comprise), jamais les seules ventes HBM ou les revenus entiers des sociétés.
-import { parseList } from "./shares.mjs";
+import { parseList, releaseTitle } from "./shares.mjs";
 const DAY=86400000;
 const LIST="https://www.trendforce.com/presscenter/news/Semiconductors";
 // Communiqué identifié lors de la migration. Les trimestres suivants sont recherchés dans la liste officielle.
@@ -16,7 +16,7 @@ const money=/(?:US)?\$\s*(\d+(?:\.\d+)?)\s*billion\b/gi;
 const share=/(?:(?:its|the company's)\s+)?market share[^.%]{0,45}?\b(?:to|of|at)\s*(\d+(?:\.\d+)?)\s*%/gi;
 const unique=a=>[...new Set(a)];
 export function parseDramRelease(html,expected) {
-  const title=strip(String(html).match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]||"");
+  const title=releaseTitle(html,t=>/^Global DRAM Industry Revenue\b/i.test(t)&&/\b[1-4]Q\d{2}\b/i.test(t));
   const m=title.match(/\b([1-4])Q(\d{2})\b/i);
   if(!m||!/^Global DRAM Industry Revenue\b/i.test(title)||keyOf(2000+ +m[2],+m[1])!==expected)throw Error("Titre ou trimestre DRAM incompatible");
   const paragraphs=[...String(html).matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>strip(m[1]));

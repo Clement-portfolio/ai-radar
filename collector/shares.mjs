@@ -70,6 +70,31 @@ export function parseHbm(html) {
   return { key: keyOf(m[1], m[2]), values };
 }
 
+// Le premier H1 peut être « Press Center ». N'accepter que les titres de l'article.
+export function releaseTitle(html,predicate){
+  const headings=[...String(html).matchAll(/<(h[1-3]|title)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(m=>strip(m[2]));
+  const metas=[...String(html).matchAll(/<meta\b[^>]*>/gi)].flatMap(m=>/property\s*=\s*["']og:title["']/i.test(m[0])?[strip(m[0].match(/\bcontent\s*=\s*["']([^"']+)["']/i)?.[1]||"")]:[]);
+  const all=[...new Set([...headings,...metas].filter(predicate))];
+  const keys=[...new Set(all.map(t=>titleKey(t)).filter(Boolean))];
+  if(keys.length!==1)throw Error("Titre ou trimestre du communiqué incompatible");
+  return all[0];
+}
+// Counterpoint : le tableau DRAM total contient CXMT et Nanya, à l'inverse du HBM.
+export function parseDramShare(html){
+  const names=["samsung","sk hynix","micron","cxmt","nanya"];
+  const candidates=parseTables(html).filter(t=>/^Revenue Share$/i.test(t.header[0]||"")&&names.every(n=>t.rows.some(r=>r[0]?.toLowerCase()===n)));
+  if(candidates.length!==1)throw Error("Tableau de parts DRAM absent ou ambigu");
+  const t=candidates[0],i=t.header.length-1,m=t.header[i]?.match(/^Q([1-4])\s+(\d{4})$/i);
+  if(!m)throw Error("Trimestre DRAM illisible");
+  const values={};
+  for(const r of t.rows){const n=r[0]?.toLowerCase(),p=r[i]?.match(/^(\d+(?:[.,]\d+)?)\s*%$/);
+    if(!n||!p||values[n]!==undefined)throw Error("Part DRAM illisible ou dupliquée");
+    values[n]=num(p[1]);}
+  const vals=Object.values(values),sum=vals.reduce((a,b)=>a+b,0);
+  if(vals.some(v=>v<0||v>100)||sum<97||sum>103||!names.every(n=>values[n]>0))throw Error("Parts DRAM incohérentes");
+  return {key:keyOf(m[1],m[2]),values:Object.fromEntries(names.slice(0,4).map(n=>[n,values[n]]))};
+}
+
 const COMPANIES = [["TSMC", /\bTSMC\b/i], ["Samsung", /\bSamsung\b/i], ["SMIC", /\bSMIC\b/i], ["UMC", /\bUMC\b/i]];
 const OTHER_FOUNDRY = /\b(?:GlobalFoundries|Hua\s*hong|Tower|Nexchip|Vanguard|VIS|PSMC)\b/i;
 /** N'accepte que le pourcentage explicitement associé à la part de marché, jamais le QoQ. */
@@ -84,8 +109,8 @@ function shareIn(sentence) {
   return unique.length?unique[0]:null;
 }
 export function parseFoundry(html) {
-  const text = strip(html), title=strip(String(html).match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]||"");
-  const pm = (title||text).match(/\b([1-4])Q(\d{2})\b/);
+  const title=releaseTitle(html,t=>isFoundryTitle(t));
+  const pm = title.match(/\b([1-4])Q(\d{2})\b/);
   if (!pm) throw new Error("trimestre introuvable dans le communiqué");
   // Les titres et la navigation peuvent mentionner plusieurs entreprises. On lit les paragraphes
   // et on conserve le sujet uniquement jusqu'à la société suivante (y compris les fonderies hors top 4).
@@ -171,6 +196,10 @@ export async function collectShares({ prev, fetchImpl = fetch, now = Date.now(),
 
   await run("hbm", async (c) => {
     const html = await getText(COUNTERPOINT_URL, fetchImpl, sleep);
+    // Même lecture HTTP : une erreur DRAM ne doit pas invalider la HBM (et inversement).
+    const old=doc.dram_observation;
+    try {const d=parseDramShare(html);if(old?.period_key&&d.key<old.period_key)throw Error("Trimestre DRAM antérieur");if(quarterEnd(d.key)>now)throw Error("Trimestre DRAM futur");doc.dram_observation={...d,period_key:d.key,source:"Counterpoint Research",url:COUNTERPOINT_URL,checked_at:nowIso,attempted_at:nowIso};}
+    catch(e){if(old)doc.dram_observation={...old,attempted_at:nowIso,check_error:String(e.message||e).slice(0,160)};summary.dram=String(e.message||e).slice(0,160);}
     const p = parseHbm(html);
     if (c.period_key && p.key < c.period_key) throw new Error("trimestre lu (" + p.key + ") antérieur à celui affiché (" + c.period_key + ")");
     apply(c, p, (l) => l.toLowerCase(), COUNTERPOINT_URL, nowIso, null);
