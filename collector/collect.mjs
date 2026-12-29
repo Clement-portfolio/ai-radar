@@ -21,6 +21,7 @@ import { collectDepots } from "./lecture-depots.mjs";
 import { collectSec, SEC_ACTORS } from "./sec.mjs";
 import { buildActeurs } from "./acteurs.mjs";
 import { collectSegments } from "./segments.mjs";
+import { projectFinancialSeries } from "./referentiel/financial-series.mjs";
 import { collectFx } from "./fx.mjs";
 import { guardFlux, idsConnus, purgeIds, readState, noteTemoins, writeState } from "./garde-chiffres.mjs";
 import { buildFinance, LABEL_SYSTEM, LABEL_SCHEMA, GENERAL_SYSTEM, GENERAL_SCHEMA, INSIDER_SYSTEM, INSIDER_SCHEMA, CASES_SYSTEM, CASES_SCHEMA } from "./finance.mjs";
@@ -801,6 +802,12 @@ export async function run(opts = {}) {
   try { seg = await collectSegments({ http, ua: env.SEC_USER_AGENT, now: nowMs, prev: segPrev, log, ...(opts.sleep ? { pause: 0 } : {}) }); }
   catch (e) { seg.reason = String(e.message || e).slice(0, 120); }
   log("Revenus par activité : " + seg.reason);
+  // Réutilisation locale des données SEC déjà collectées, aucun nouvel appel.
+  try {
+    const projected=projectFinancialSeries({series:evoRes.doc||seriesPrev,segments:seg.doc,sec:secAct.doc,now:nowMs});
+    evoRes.doc=projected.doc; evoRes.summary.financial_projection=projected.report;
+    log("Courbes financières (SEC): "+JSON.stringify(projected.report));
+  } catch(e){log("Projection des courbes financières : "+String(e.message||e).slice(0,160));}
   // Taux de change du jour de clôture des revenus en devise locale ; ne bloque jamais la collecte
   const revEd = JSON.parse(await fs.readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "listes", "revenus-editorial.json"), "utf8"));
   const fxPrev = await readJson("fx.json", null);

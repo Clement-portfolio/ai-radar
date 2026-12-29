@@ -135,13 +135,17 @@ export const WHOLE = ["Arista", "Astera Labs", "Credo", "Lumentum", "Coherent", 
  * `http(url, opts)` renvoie le texte (ou le JSON avec opts.json). Un échec garde la valeur précédente. Un communiqué déjà lu n'est pas relu.
  */
 export async function collectSegments({ http, ua, now = Date.now(), prev = null, companies = SEGMENTS, lookbackDays = 470, maxAgeH = 20, pause = 300, log = () => {} }) {
-  const doc = { v: 1, updated_at: new Date(now).toISOString(), items: { ...(prev?.items || {}) } };
+  const doc = { v: 1, updated_at: new Date(now).toISOString(), items: structuredClone(prev?.items || {}) };
   if (!ua) return { doc: prev || doc, changed: 0, failed: 0, reason: "SEC_USER_AGENT absente" };
   const hdr = { "user-agent": ua };
   let changed = 0, failed = 0, fresh = 0; const unread = [];
+  const stamp = new Date(now).toISOString();
+  const markFailed = (old, error) => { if(old) { old.attempted_at=stamp; old.check_error=String(error).slice(0,160); } };
+  const markChecked = old => { old.checked_at=stamp; old.source_checked_at=stamp; old.attempted_at=stamp; delete old.check_error; delete old.unread; };
   for (const c of companies) {
     const old = doc.items[c.name];
-    if (old?.checked_at && now - Date.parse(old.checked_at) < maxAgeH * 3600000 && !(old.hist || []).some((h) => h.end && !plausibleEnd(h.end, h.filed))) { fresh++; continue; }
+    if (old?.check_error && old.attempted_at && now-Date.parse(old.attempted_at)<6*3600000) { fresh++; continue; }
+    if (!old?.check_error && old?.checked_at && now - Date.parse(old.checked_at) < maxAgeH * 3600000 && !(old.hist || []).some((h) => h.end && !plausibleEnd(h.end, h.filed))) { fresh++; continue; }
     try {
       const j = await http(`https://data.sec.gov/submissions/CIK${String(c.cik).padStart(10, "0")}.json`, { json: true, headers: { ...hdr, accept: "application/json" } });
       const r = j.filings?.recent || {};
@@ -151,8 +155,8 @@ export async function collectSegments({ http, ua, now = Date.now(), prev = null,
         const day = Date.parse(r.filingDate[i] + "T12:00:00Z");
         if (day >= now - lookbackDays * DAY && day <= now + DAY) hits.push(i);
       }
-      if (!hits.length) { if (old) old.checked_at = new Date(now).toISOString(); continue; }
-      if (old?.acc && old.hist?.length && String(r.accessionNumber[hits[0]]) === old.acc && !old.hist.some((h) => h.end && !plausibleEnd(h.end, h.filed))) { old.checked_at = new Date(now).toISOString(); continue; }
+      if (!hits.length) { failed++; markFailed(old,"Aucun communiqué 8-K 2.02 récent"); continue; }
+      if (old?.acc && old.hist?.length && String(r.accessionNumber[hits[0]]) === old.acc && !old.hist.some((h) => h.end && !plausibleEnd(h.end, h.filed))) { markChecked(old); continue; }
       // un communiqué par trimestre : ceux déjà lus sont repris tels quels, seuls les nouveaux sont téléchargés
       const entries = [], miss = [];
       for (const i of hits) {
@@ -172,16 +176,16 @@ export async function collectSegments({ http, ua, now = Date.now(), prev = null,
         if (e && !entries.some((x) => x.end && x.end === e.end)) entries.push(e);
         if (!e) miss.push({ acc, filed: r.filingDate[i] });
       }
-      if (!entries.length) { failed++; log(`Segments ${c.name} : phrase attendue introuvable dans le communiqué`); if (old) old.checked_at = new Date(now).toISOString(); continue; }
+      if (!entries.length) { failed++; log(`Segments ${c.name} : phrase attendue introuvable dans le communiqué`); markFailed(old,"Phrase attendue introuvable dans le communiqué"); continue; }
       const head = entries[0], t12 = cumul12(entries);
       if (!t12 && entries.length >= 4) log(`Segments ${c.name} : cumul 12 mois non retenu (trimestres non consécutifs ou incohérents)`);
       // passerelle : un communiqué plus récent que celui affiché mais illisible ne doit jamais passer inaperçu (la fiche resterait sur l'ancien trimestre)
       const newer = miss.filter((m) => !entries.some((x) => x.filed >= m.filed));
       if (newer.length) { failed++; unread.push({ name: c.name, ...newer[0] }); log(`Segments ${c.name} : communiqué du ${newer[0].filed} (${newer[0].acc}) non lu, la fiche reste sur le trimestre précédent : phrase attendue introuvable`); }
-      doc.items[c.name] = { label: c.label, value: head.value, yoy: head.yoy, qoq: head.qoq, end: head.end, filed: head.filed, acc: head.acc, url: head.url, src: "Communiqué de résultats (SEC)", ...(t12 ? { t12: { ...t12, url: head.url, src: "Communiqués de résultats (SEC)" } } : {}), hist: entries, ...(newer.length ? { unread: newer[0] } : {}), checked_at: new Date(now).toISOString() };
+      doc.items[c.name] = { label: c.label, value: head.value, yoy: head.yoy, qoq: head.qoq, end: head.end, filed: head.filed, acc: head.acc, url: head.url, src: "Communiqué de résultats (SEC)", ...(t12 ? { t12: { ...t12, url: head.url, src: "Communiqués de résultats (SEC)" } } : {}), hist: entries, ...(newer.length ? { unread: newer[0],check_error:"Communiqué plus récent non lu",checked_at:old?.checked_at||null,source_checked_at:old?.source_checked_at||null } : {checked_at:stamp,source_checked_at:stamp}), attempted_at:stamp };
       changed++;
       await sleep(pause);
-    } catch (e) { failed++; log(`Segments ${c.name} : ${String(e.message || e).slice(0, 100)}`); }
+    } catch (e) { failed++; markFailed(old,e.message||e); log(`Segments ${c.name} : ${String(e.message || e).slice(0, 100)}`); }
     await sleep(pause);
   }
   return { doc, changed, failed, unread, reason: `${changed} activité(s) lue(s), ${fresh} à jour${failed ? `, ${failed} échec(s)` : ""}` };

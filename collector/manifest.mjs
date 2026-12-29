@@ -70,7 +70,7 @@ export const FILES = {
   "fabs.json": { nature: "editorial", producteur: "site-verified.mjs + rédaction", cadence: "hebdomadaire pour les fabs TSMC suivies ; reste manuel", max_age_h: null, sources: ["editorial","tsmc"] },
   "market.json": { nature: "editorial", producteur: "à la main, relu chaque jour (review.mjs)", cadence: "quotidienne (revue)", max_age_h: null, sources: ["editorial"] },
   "layers.json": { nature: "editorial", producteur: "à la main, relu chaque jour (review.mjs) ; tension de 4 couches : couches.mjs", cadence: "quotidienne (revue)", max_age_h: null, sources: ["editorial"] },
-  "series.json": { nature: "collecte", producteur: "evolution.mjs", cadence: "toutes les 3 h", max_age_h: 30, sources: ["epoch", "sec", "census", "editorial"] },
+  "series.json": { nature: "collecte", producteur: "evolution.mjs + referentiel/financial-series.mjs", cadence: "toutes les 3 h", max_age_h: 30, sources: ["epoch", "sec", "census", "editorial"], note: "Croissance AWS, Google Cloud et CoreWeave : projection locale des communiqués SEC et des revenus XBRL déjà collectés. Les points sans preuve conservent leur statut." },
   "shares.json": { nature: "editorial", producteur: "shares.mjs", cadence: "mixte : relecture quotidienne HBM/fonderies ; autres parts manuelles", max_age_h: null, sources: ["analystes", "editorial"] },
   "indicators.json": { nature: "editorial", producteur: "review.mjs + rédaction", cadence: "revue quotidienne du capital-risque ; données SEC via marche-live.json ; autres événements manuels", max_age_h: null, sources: ["editorial"] },
   "outlook.json": { nature: "calcul", producteur: "calendar.mjs", cadence: "toutes les 3 h", max_age_h: null, sources: ["polymarket", "editorial"] },

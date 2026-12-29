@@ -57,6 +57,7 @@ jobs:
           node collector/test-marche-live.mjs
           node collector/test-registry.mjs
           node collector/test-usage.mjs
+          node collector/test-financial-projections.mjs
 
   gate:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
@@ -121,6 +122,9 @@ jobs:
       - name: Inventaire des données
         continue-on-error: true
         run: node collector/manifest.mjs
+      - name: Actualiser le référentiel central et le contrôle qualité
+        continue-on-error: true
+        run: node collector/referentiel/index.mjs --publish
       - name: Enregistrer les données
         run: |
           git config user.name "ai-radar-bot"

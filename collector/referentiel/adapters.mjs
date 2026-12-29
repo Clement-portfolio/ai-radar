@@ -61,7 +61,7 @@ export function normalize(docs) {
   const sd=docs.series; if(!Array.isArray(sd.curves)) throw new Error("series: courbes manquantes");
   sd.curves.forEach((c,i)=>list(c.series).forEach((s,j)=>list(s.points).forEach((p,k)=>{
     add("series","/curves/"+i+"/series/"+j+"/points/"+k,[key(c.id),key(s.name),key(p.d),key(p.name||"")].join("/"),"market","series_point",s.name,
-      {...pick(p,["v","proj","forecast","name","lo","hi","low","high"]),metric:c.title,series_id:c.id,series_mode:c.mode||null,kind:c.kind||null,nature:c.id==="capex_proj"?(p.d<="2025-12-31"?"estimate":"projection"):c.id==="dc_power"?(p.d<="2025-12-31"?"estimate":"projection"):p.proj||p.forecast?"projection":"as_reported"}, {...c,...p,as_of:null},autoMode(c),c.unit,p.d,source(c));
+      {...pick(p,["v","proj","forecast","name","lo","hi","low","high"]),metric:c.title,series_id:c.id,series_mode:c.mode||null,kind:c.kind||null,nature:c.id==="capex_proj"?(p.d<="2025-12-31"?"estimate":"projection"):c.id==="dc_power"?(p.d<="2025-12-31"?"estimate":"projection"):p.proj||p.forecast?"projection":"as_reported"}, {...c,...p,source:p.auto_source?p.src||p.source||c.source:c.source,as_of:null},c.id==="cloud_growth"&&["sec_segment_yoy","sec_coreweave_yoy"].includes(p.auto_source)?"auto":autoMode(c),c.unit,p.d,source(c));
   })));
   // Chaînes IA et Espace : chiffres sourcés, distributions et graphiques.
   for (const file of ["chain","chain-espace"]) {
