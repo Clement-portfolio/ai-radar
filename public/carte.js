@@ -234,11 +234,11 @@ function fiche() {
   } else if (it.k === "extra") {
     var eu = safeUrl(d.src && d.src.u), en = CC[d.cc] ? CC[d.cc][LANG === "fr" ? 0 : 1] : d.cc;
     h = "<h3>" + esc(d.name) + '</h3><div class="sub">' + esc(en) + " · " + esc(t("kdx")[d.kind]) + "</div><dl>" + dl(t("co"), esc(d.co)) + dl(t("status"), esc(t("st")[d.status])) + dl(t(d.status === "live" ? "annwLive" : "annw"), d.mw > 0 ? pw(d.mw) : "") + "</dl><p>" + esc(d[LANG]) + "</p>" +
-      "<p><b>" + esc(t("warnx")) + "</b></p><p>" + (eu ? t("src") + ' : <a href="' + esc(eu) + '" target="_blank" rel="noopener">' + esc(d.src.t) + "</a>" : "") + " · " + esc(EX.as_of) + "</p>";
+      "<p><b>" + esc(t("warnx")) + "</b></p><p>" + (eu ? t("src") + ' : <a href="' + esc(eu) + '" target="_blank" rel="noopener">' + esc(d.src.t) + "</a>" : "") + " · " + esc((!["live","ramp"].includes(d.status)&&d.capacity_check?.value===d.mw?d.capacity_check?.checked_at?.slice(0,10):null)||EX.as_of) + "</p>" + (d.capacity_check?.check_error?"<p>"+esc(LANG==="fr"?"Dernier contrôle de capacité en échec ; valeur précédente conservée.":"Latest capacity check failed; previous value retained.")+"</p>":"");
   } else {
     var su = safeUrl(d.src && d.src.u), nm = CC[d.cc] ? CC[d.cc][LANG === "fr" ? 0 : 1] : d.cc;
     h = "<h3>" + esc(d.name) + '</h3><div class="sub">' + esc(nm) + " · " + esc(t("kd")[d.kind]) + "</div><dl>" + dl(t("co"), esc(d.co)) + dl(t("status"), esc(t("st")[d.status])) + "</dl><p>" + esc(d[LANG]) + "</p>" +
-      "<p>" + (su ? t("src") + ' : <a href="' + esc(su) + '" target="_blank" rel="noopener">' + esc(d.src.t) + "</a>" : "") + " · " + esc(FB.as_of) + "</p>";
+      "<p>" + (su ? t("src") + ' : <a href="' + esc(su) + '" target="_blank" rel="noopener">' + esc(d.src.t) + "</a>" : "") + " · " + esc(FB.as_of) + "</p>" + (d.operation_check?.value===true? "<p>"+esc(LANG==="fr"?"Exploitation déclarée par TSMC, vérifiée le ":"Operation listed by TSMC, checked on ")+esc(d.operation_check.checked_at.slice(0,10))+" · <a href=\""+esc(safeUrl(d.operation_check.url))+"\" target=\"_blank\" rel=\"noopener\">TSMC</a></p>":"") + (d.operation_check?.check_error?"<p>"+esc(LANG==="fr"?"Dernier contrôle de présence en échec.":"Latest presence check failed.")+"</p>":"");
   }
   el.innerHTML = h;
 }

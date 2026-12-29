@@ -92,7 +92,7 @@ function dataHealth(){
     var v=entry[1],t=Date.parse(v.at||"");
     return ["missing","late","unknown"].includes(v.state)||(v.max_age_h!=null&&(!Number.isFinite(t)||t>now||now-t>v.max_age_h*3600000));
   }):[];
-  var badShares=q?(q.shares||[]).filter(function(v){var t=Date.parse(v.checked_at||"");return v.state!=="ok"||!Number.isFinite(t)||t>now||now-t>v.max_age_h*3600000}):[];
+  var badShares=q?(q.shares||[]).filter(function(v){var t=Date.parse(v.checked_at||"");return v.state!=="waiting_publication"&&(v.state!=="ok"||!Number.isFinite(t)||t>now||now-t>v.max_age_h*3600000)}):[];
   var stale=!Number.isFinite(at)||at>now||now-at>8*3600*1000||!Number.isFinite(audit)||audit>now||now-audit>3*3600*1000;
   var degraded=stale||errs.length>0||active.length>0||badShares.length>0||!!(q&&(q.file_warnings||q.source_failures||(q.consistency||[]).length));
   var text=degraded?(en?"Data: checks pending":"Données : contrôles à revoir"):(en?"Data: monitoring operational":"Données : surveillance opérationnelle");

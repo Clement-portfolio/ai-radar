@@ -28,6 +28,13 @@ assert.throws(() => parseFoundry(rel().replace("Its market share edged up to 5.5
 assert.throws(() => parseFoundry(rel().replace("73.1%", "13.1%")), /en tête|douteuse/);
 assert.throws(() => parseFoundry("<p>Rien sur les fonderies</p>"), /trimestre/);
 
+// Formulation relevée dans le communiqué TrendForce T3 2026 : la part d'UMC
+// est dans une phrase sans nom ni pronom, après une croissance du CA distincte.
+const actualStyle='<h1>Global Top Ten Foundry Revenue in 3Q26</h1><p>TSMC increased quarterly revenue by 16.2% to $46.7 billion. Its market share expanded to 74%.</p><p>Samsung Foundry ranked second. Revenue rose 5.2% to $3.43 billion, with a market share of 5.4%.</p><p>SMIC ranked third with a market share of 5.1%.</p><p>Fourth-ranked UMC benefited from demand. Wafer shipments lifted revenue by 6.7% to $2.32 billion, with a market share of 3.7%.</p><p>GlobalFoundries ranked fifth, accounting for 3% of the global market.</p>';
+assert.deepEqual(parseFoundry(actualStyle).values,{TSMC:74,Samsung:5.4,SMIC:5.1,UMC:3.7});
+assert.throws(()=>parseFoundry(actualStyle.replace('with a market share of 3.7%','with quarterly growth of 3.7%')), /UMC/);
+assert.throws(()=>parseFoundry(actualStyle.replace('Fourth-ranked UMC benefited','Fourth-ranked UMC and Samsung benefited')), /UMC/);
+
 // liste TrendForce
 const li = (d, id, t) => `<div><a href="/presscenter/news/${d}-${id}.html"><h3>${t}</h3></a></div>`;
 const list1 = page(li("20261216", 13400, "Global TV Shipments Decline in 4Q26, Says TrendForce"), li("20261212", 13395, "DRAM Prices Rise, Says TrendForce"));
