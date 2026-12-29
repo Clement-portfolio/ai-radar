@@ -10,6 +10,13 @@ function waiting(period,now,lag=60) {
   return !!m && now < Date.UTC(+m[1],(+m[2]+1)*3,0)+lag*24*HOUR;
 }
 export function recordFreshness(record, now=Date.now()) {
+  // Les dates de lecture ne rajeunissent jamais une annonce industrielle historique.
+  if(record.type?.startsWith("industrial_")){
+    const max=record.type.startsWith("industrial_directory_")?14*24:120*24,proof=time(record.period),checked=time(record.checked_at);
+    if(record.check_error)return {state:"failed",max_age_h:max};
+    if(proof===null||checked===null||proof>now||checked>now||checked<proof)return {state:"unknown",max_age_h:max};
+    return {state:elapsed(record.period,now,max),max_age_h:max};
+  }
   const site=["site_power_capacity","listed_operating_fab"].includes(record.type);
   const chip=/^chain:card\/dies\/(chart|pie)$/.test(record.id);
   const launchProjection=record.origin.file==="chain-espace.json" && record.automation==="auto";
@@ -79,3 +86,4 @@ export function jobSummary(q) {
     "", "| Fichier public | État | Dernière génération / collecte | Seuil (h) |","|---|---|---|---:|",...rows,
     "", "Les quotas réels restent dans les tableaux de bord authentifiés GitHub Billing et Cloudflare ; aucune collecte de facturation ni secret n’est publié.",""].join("\n");
 }
+

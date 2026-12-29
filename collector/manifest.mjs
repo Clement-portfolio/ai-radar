@@ -23,6 +23,7 @@ export const SOURCES = {
   newsdata: { nom: "NewsData.io (palier gratuit)", url: "https://newsdata.io", statut: "a_verifier", exposition: "lien_titre", note: "Usage commercial à confirmer ; un palier payant est prévu." },
   hn: { nom: "Hacker News (Algolia)", url: "https://hn.algolia.com", statut: "a_verifier", exposition: "lien_titre" },
   pages_web: { nom: "Pages publiques gratuites lues par IA (TrendForce, SK hynix) et titres du fil — faits de tension", statut: "a_verifier", exposition: "lien_titre", note: "Seuls le fait et une courte citation sont conservés, jamais le texte lu. Usage interne (tension v2)." },
+  baxtel_public: { nom: "Baxtel (annuaire public)", url: "https://baxtel.com/data-centers/coreweave", statut: "a_verifier", exposition: "lien_titre", note: "Seulement présence et libellé de statut visibles sur les fiches publiques ; aucune donnée du dataset payant." },
   rss_presse: { nom: "Flux RSS de la presse et des blogs (collector/listes/flux-rss.json)", statut: "a_verifier", exposition: "lien_titre", note: "Titre, courte synthèse produite par l'IA et lien vers l'original." },
   x: { nom: "X (API)", url: "https://x.com", statut: "a_verifier", exposition: "lien_titre", note: "Conditions de l'API à respecter ; ne pas republier le contenu brut." },
   youtube: { nom: "YouTube", url: "https://www.youtube.com", statut: "a_verifier", exposition: "lien_titre" },
@@ -91,6 +92,13 @@ export const FILES = {
 
 const DATE_KEYS = ["generated_at", "updated_at", "fetched_at"];
 
+// La veille industrielle ajoute des champs sourcés aux fiches mixtes, sans changer leur producteur éditorial principal.
+for(const f of ["fabs.json","dc-extra.json"]){
+  FILES[f].producteur+=" + industrial.mjs";
+  FILES[f].cadence+=" ; veille quotidienne, recherche ciblée en rotation";
+  FILES[f].sources=[...new Set([...FILES[f].sources,"rss_presse","google_news",...(f==="dc-extra.json"?["baxtel_public"]:[])])];
+}
+
 export function describe(doc) {
   const o = { date: null, as_of: null, count: null };
   if (doc && typeof doc === "object" && !Array.isArray(doc)) {
@@ -133,3 +141,4 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const changed = await write();
   console.log(changed ? "manifest.json mis à jour" : "manifest.json inchangé");
 }
+
