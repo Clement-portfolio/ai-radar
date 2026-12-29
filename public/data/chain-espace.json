@@ -215,25 +215,50 @@
      ],
      "figs": [
       {
-       "v": "11 150",
-       "l": "satellites Starlink en orbite",
-       "as_of": "oct. 2026",
-       "src": "KeepTrack",
-       "u": "https://keeptrack.space/top-10/10-satellite-constellations-being-built-right-now"
+       "v": "11 185",
+       "l": "satellites Starlink en orbite (actifs ou non)",
+       "as_of": "2026-12-28",
+       "src": "Jonathan McDowell (GCAT, CC BY)",
+       "u": "https://planet4589.org/space/con/star/stats.html",
+       "auto": true,
+       "derived_from": "gcat#constellations/0",
+       "period_key": "2026-12-28",
+       "checked_at": "2026-12-29T20:10:46.306Z",
+       "attempted_at": "2026-12-29T20:10:46.306Z"
       },
       {
-       "v": "392 / 3 236",
-       "l": "Amazon Leo : satellites en orbite / autorisés par la FCC (échéance de mi-2026 repoussée en juin)",
-       "as_of": "oct. 2026",
-       "src": "KeepTrack",
-       "u": "https://keeptrack.space/top-10/10-satellite-constellations-being-built-right-now"
+       "v": "452",
+       "l": "satellites Amazon Leo (Kuiper) en orbite (actifs ou non)",
+       "as_of": "2026-12-28",
+       "src": "Jonathan McDowell (GCAT, CC BY)",
+       "u": "https://planet4589.org/space/con/kp/stats.html",
+       "auto": true,
+       "derived_from": "gcat#constellations/1",
+       "period_key": "2026-12-28",
+       "checked_at": "2026-12-29T20:10:46.306Z",
+       "attempted_at": "2026-12-29T20:10:46.306Z"
       },
       {
-       "v": "248 · 222",
-       "l": "Qianfan (plus de 15 000 prévus) · Guowang (environ 13 000 prévus)",
-       "as_of": "oct. 2026",
-       "src": "KeepTrack",
-       "u": "https://keeptrack.space/top-10/10-satellite-constellations-being-built-right-now"
+       "v": "276 · 301",
+       "l": "satellites Qianfan · Guowang (Xingwang) en orbite, précurseurs GCAT inclus",
+       "as_of": "2026-12-28",
+       "src": "Jonathan McDowell (GCAT, CC BY)",
+       "u": "https://planet4589.org/space/con/qf/stats.html",
+       "srcs": [
+        [
+         "Qianfan",
+         "https://planet4589.org/space/con/qf/stats.html"
+        ],
+        [
+         "Guowang",
+         "https://planet4589.org/space/con/xw/stats.html"
+        ]
+       ],
+       "auto": true,
+       "derived_from": "gcat#constellations/2",
+       "period_key": "2026-12-28",
+       "checked_at": "2026-12-29T20:10:46.306Z",
+       "attempted_at": "2026-12-29T20:10:46.306Z"
       },
       {
        "v": "79 %",
@@ -241,6 +266,20 @@
        "as_of": "2025",
        "src": "BryceTech (Smallsats by the Numbers 2026)",
        "u": "https://brycetech.com/reports/report-documents/smallsats-2026/"
+      },
+      {
+       "v": "3 236",
+       "l": "satellites Amazon Leo autorisés par la FCC (plafond rapporté ; non actualisé par le comptage GCAT)",
+       "as_of": "oct. 2026",
+       "src": "KeepTrack",
+       "u": "https://keeptrack.space/top-10/10-satellite-constellations-being-built-right-now"
+      },
+      {
+       "v": "> 15 000 · ≈ 13 000",
+       "l": "objectifs annoncés Qianfan · Guowang (prévisions, non actualisées par le comptage GCAT)",
+       "as_of": "oct. 2026",
+       "src": "KeepTrack",
+       "u": "https://keeptrack.space/top-10/10-satellite-constellations-being-built-right-now"
       }
      ]
     },
@@ -1372,40 +1411,67 @@
    },
    "rev": {
     "t": "Satellites en orbite",
-    "u": "Nombre de satellites, oct. 2026",
+    "u": "Nombre de satellites en orbite",
     "same": true,
     "bars": true,
     "pts": [
      {
       "x": "Starlink",
-      "v": 11150,
-      "l": "11 150"
+      "v": 11185,
+      "l": "11 185"
      },
      {
-      "x": "OneWeb*",
-      "v": 654,
-      "l": "654"
+      "x": "OneWeb",
+      "v": 686,
+      "l": "686"
      },
      {
       "x": "Amazon Leo",
-      "v": 392,
-      "l": "392"
+      "v": 452,
+      "l": "452"
      },
      {
       "x": "Qianfan",
-      "v": 248,
-      "l": "248"
+      "v": 276,
+      "l": "276"
      },
      {
       "x": "Guowang",
-      "v": 222,
-      "l": "222"
+      "v": 301,
+      "l": "301"
      }
     ],
-    "url": "https://keeptrack.space/top-10/10-satellite-constellations-being-built-right-now",
-    "src": "KeepTrack",
-    "as_of": "oct. 2026",
-    "note": "Catalogue KeepTrack, octobre 2026. *OneWeb : 654 satellites de première génération (KeepTrack, juillet 2026)."
+    "url": "https://planet4589.org/space/con/star/stats.html",
+    "src": "Jonathan McDowell (GCAT, CC BY)",
+    "as_of": "2026-12-28",
+    "note": "Satellites présents en orbite, opérationnels ou non, selon GCAT (Jonathan McDowell, CC BY). Dates des instantanés : 2026-12-28 à 2026-12-28. OneWeb inclut tous les satellites en orbite ; Guowang (Xingwang) et Qianfan incluent les précurseurs classés dans la constellation par GCAT.",
+    "attempted_at": "2026-12-29T20:10:46.306Z",
+    "srcs": [
+     [
+      "Starlink",
+      "https://planet4589.org/space/con/star/stats.html"
+     ],
+     [
+      "OneWeb",
+      "https://planet4589.org/space/con/ow/stats.html"
+     ],
+     [
+      "Amazon Leo",
+      "https://planet4589.org/space/con/kp/stats.html"
+     ],
+     [
+      "Qianfan",
+      "https://planet4589.org/space/con/qf/stats.html"
+     ],
+     [
+      "Guowang",
+      "https://planet4589.org/space/con/xw/stats.html"
+     ]
+    ],
+    "auto": true,
+    "derived_from": "gcat#constellations",
+    "period_key": "2026-12-28",
+    "checked_at": "2026-12-29T20:10:46.306Z"
    }
   },
   "eo": {
