@@ -26,6 +26,9 @@ Les définitions, descriptions, règles de classement et listes de suivi sont de
 ## Déploiements et fraîcheur
 Le filtre Cloudflare `public/data/*` exclut les commits de données des déclencheurs de builds. Le Worker continue de lire les JSON de GitHub (cache court) et conserve une copie de secours issue du dernier déploiement. Le workflow `cloudflare-snapshot.yml`, à 03 h 13 UTC, effectue un commit vide quotidien sur `main` pour rafraîchir cette copie. Il est également déclenchable manuellement ; un seul commit de secours est créé par jour UTC. Cette exception aux filtres de build est documentée par Cloudflare. Aucun secret supplémentaire.
 
+## Chargement du site
+L’accueil affiche immédiatement son en-tête et, dès lecture de `status.json` et `resume.json`, son résumé. Il charge le fil et le focus en parallèle (5 fichiers prioritaires), puis les 7 jeux de données des tuiles complémentaires. Les autres vues chargent leurs jeux de données à l’ouverture ; la recherche charge son index à la demande. En français, aucun dictionnaire anglais n’est téléchargé. Le Worker laisse le navigateur réutiliser les lectures GitHub pendant 60, 120 ou 300 secondes selon le type de donnée ; la copie du dernier déploiement est toujours servie sans cache et signalée. L’actualisation manuelle contourne le cache navigateur et revalide uniquement la vue affichée ; le cache amont GitHub reste de 120 secondes. Les collectes et leurs crons sont inchangés.
+
 ## Configuration
 | Où | Nom | Rôle |
 |---|---|---|
@@ -34,7 +37,7 @@ Le filtre Cloudflare `public/data/*` exclut les commits de données des déclenc
 | Cloudflare › Workers › ai-radar | aucune variable obligatoire | le Worker ne fait que servir le site |
 
 ## Commandes
-`npm test` (hors ligne) · `npm run collect` · `npm start`
+`npm test` (hors ligne) · `node collector/test-web-performance.mjs` (chargement et cache, hors ligne) · `npm run collect` · `npm start`
 
 ## Référentiel central des données
 

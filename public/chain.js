@@ -2,7 +2,7 @@
    Données : data/chain.json (pièces, fiches marché) + data/layers.json (tension par couche) + data/en.json (traduction). */
 (function(){
 var qs=new URLSearchParams(location.search),LANG=qs.get("lang")==="en"?"en":"fr";
-function get(u){return fetch(u,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(u+" "+r.status);return r.json()})}
+function get(u){return fetch(u,{cache:"default"}).then(function(r){if(!r.ok)throw new Error(u+" "+r.status);return r.json()})}
 function fail(e){var s=document.getElementById("sc");if(s)s.innerHTML='<p class="hint" style="padding:24px">Le schéma n\'a pas pu être chargé. Rechargez la page.</p>';try{console.error(e)}catch(x){}}
 var DOM=qs.get("d")==="espace"?"espace":"";
 var LIVE=null;
