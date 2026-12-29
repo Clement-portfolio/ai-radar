@@ -238,7 +238,7 @@ function fiche() {
   } else {
     var su = safeUrl(d.src && d.src.u), nm = CC[d.cc] ? CC[d.cc][LANG === "fr" ? 0 : 1] : d.cc;
     h = "<h3>" + esc(d.name) + '</h3><div class="sub">' + esc(nm) + " · " + esc(t("kd")[d.kind]) + "</div><dl>" + dl(t("co"), esc(d.co)) + dl(t("status"), esc(t("st")[d.status])) + "</dl><p>" + esc(d[LANG]) + "</p>" +
-      "<p>" + (su ? t("src") + ' : <a href="' + esc(su) + '" target="_blank" rel="noopener">' + esc(d.src.t) + "</a>" : "") + " · " + esc(FB.as_of) + "</p>" + (d.operation_check?.value===true? "<p>"+esc(LANG==="fr"?"Exploitation déclarée par TSMC, vérifiée le ":"Operation listed by TSMC, checked on ")+esc(d.operation_check.checked_at.slice(0,10))+" · <a href=\""+esc(safeUrl(d.operation_check.url))+"\" target=\"_blank\" rel=\"noopener\">TSMC</a></p>":"") + (d.operation_check?.check_error?"<p>"+esc(LANG==="fr"?"Dernier contrôle de présence en échec.":"Latest presence check failed.")+"</p>":"");
+      "<p>" + (su ? t("src") + ' : <a href="' + esc(su) + '" target="_blank" rel="noopener">' + esc(d.src.t) + "</a>" : "") + " · " + esc(FB.as_of) + "</p>" + (d.operation_check?.value===true? "<p>"+esc(LANG==="fr"?"Exploitation déclarée par l’exploitant, vérifiée le ":"Operation listed by the operator, checked on ")+esc((d.operation_check.checked_at||"").slice(0,10))+" · <a href=\""+esc(safeUrl(d.operation_check.url))+"\" target=\"_blank\" rel=\"noopener\">"+esc(d.operation_check.source||"Source")+"</a></p>":"") + (d.operation_check?.check_error?"<p>"+esc(LANG==="fr"?"Dernier contrôle de présence en échec.":"Latest presence check failed.")+"</p>":"");
   }
   el.innerHTML = h;
 }

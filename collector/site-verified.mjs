@@ -12,6 +12,8 @@ const SITES=[
   {id:"iren-kiowa",slug:"oklahoma",name:"Oklahoma",place:"Oklahoma, USA"}
 ];
 const FABS=[{id:"tsmc-fab20",name:"Fab 20"},{id:"tsmc-fab22",name:"Fab 22"}];
+export const UMC_URL="https://www.umc.com/en/About/about_overview";
+export const GF_URL="https://gf.com/manufacturing/malta/";
 const strip=s=>String(s).replace(/<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;|&#160;|&#xA0;/gi," ").replace(/&amp;/gi,"&").replace(/\s+/g," ").trim();
 const due=(check,now)=>!Number.isFinite(Date.parse(check?.attempted_at))||now-Date.parse(check.attempted_at)>=(check.check_error?RETRY:WEEK);
 function parseLinkPath(url) {
@@ -44,6 +46,15 @@ export function parseTsmc(html) {
   if(!m||!["12","14","15","18"].every(n=>new RegExp("\\bFab "+n+"\\b","i").test(m[1])))return {};
   return Object.fromEntries(FABS.filter(f=>new RegExp("\\b"+f.name+"\\b","i").test(m[1])).map(f=>[f.id,true]));
 }
+// Ces pages officielles attestent le périmètre du site, pas le volume de production réel.
+export function parseUmc(html) {
+  const t=strip(html);
+  return /Fab\s+12i,?\s+is\s+located\s+in\s+Singapore[^.!?]*[.!?]\s*This\s+second-generation\s+12-inch\s+facility\s+is\s+also\s+in\s+volume\s+production\b/i.test(t)?{"umc-12i":true}:{};
+}
+export function parseGf(html) {
+  const t=strip(html).replace(/[\u2010-\u2015]/g,"-").replace(/&(?:#8209|#8211|ndash);/gi,"-");
+  return /\bGF Malta is a highly-automated manufacturing site\b/i.test(t)&&/\bProducts manufactured here enable\b/i.test(t)&&/\b300\s*mm facility\b/i.test(t)?{"gf-malta":true}:{};
+}
 async function get(url,fetchImpl) {
   const r=await fetchImpl(url,{headers:{"user-agent":"AI Radar (https://whatsgoingonwithai.com)","accept":"text/html"},signal:AbortSignal.timeout(15000),redirect:"follow"});
   if(!r.ok)throw Error("HTTP "+r.status);
@@ -54,7 +65,9 @@ export async function collectVerifiedSites({extra,fabs,fetchImpl=fetch,now=Date.
   const at=new Date(now).toISOString();
   const jobs=[
     {doc:out.extra,field:"sites",targets:SITES,check:"capacity_check",url:IREN_URL,parse:parseIren},
-    {doc:out.fabs,field:"fabs",targets:FABS,check:"operation_check",url:TSMC_URL,parse:parseTsmc}
+    {doc:out.fabs,field:"fabs",targets:FABS,check:"operation_check",url:TSMC_URL,parse:parseTsmc,source:"TSMC"},
+    {doc:out.fabs,field:"fabs",targets:[{id:"umc-12i"}],check:"operation_check",url:UMC_URL,parse:parseUmc,source:"UMC"},
+    {doc:out.fabs,field:"fabs",targets:[{id:"gf-malta"}],check:"operation_check",url:GF_URL,parse:parseGf,source:"GlobalFoundries"}
   ];
   for(const j of jobs){
     const rows=(j.doc?.[j.field]||[]).filter(x=>j.targets.some(t=>t.id===x.id));
@@ -86,7 +99,7 @@ export async function collectVerifiedSites({extra,fabs,fetchImpl=fetch,now=Date.
         out.summary.checked++;
       }else{
         check.value=true;check.checked_at=at;check.metric="listed_operating_fab";
-        check.source="TSMC";check.url=j.url;delete check.check_error;
+        check.source=j.source;check.url=j.url;delete check.check_error;
         // Ne déduit pas une capacité, technologie ou phase de production de la présence dans la liste.
         out.summary.checked++;
       }

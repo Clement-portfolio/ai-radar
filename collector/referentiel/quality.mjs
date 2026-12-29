@@ -11,7 +11,10 @@ function waiting(period,now,lag=60) {
 }
 export function recordFreshness(record, now=Date.now()) {
   const site=["site_power_capacity","listed_operating_fab"].includes(record.type);
-  const max=site?240:record.origin.file==="shares.json" || record.id==="chain:market/hbmS" ? 48 : FILES[record.origin.file]?.max_age_h ?? null;
+  const chip=/^chain:card\/dies\/(chart|pie)$/.test(record.id);
+  const launchProjection=record.origin.file==="chain-espace.json" && record.automation==="auto";
+  const hbmFigure=record.origin.file==="chain.json" && record.type==="figure"&&record.value?.label==="parts de revenu HBM : SK Hynix, Samsung, Micron";
+  const max=site?240:launchProjection?30:chip?48:record.origin.file==="shares.json" || record.id==="chain:market/hbmS" || hbmFigure ? 48 : FILES[record.origin.file]?.max_age_h ?? null;
   if(record.automation==="manual") return {state:"manual",max_age_h:null};
   if(record.check_error) return {state:"failed",max_age_h:max};
   if(!record.checked_at || time(record.checked_at)===null || time(record.checked_at)>now) return {state:"unknown",max_age_h:max};

@@ -50,7 +50,7 @@ assert.ok(!("segments.json" in qual.files),"Pas de détail interne dans le statu
 const data=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../public/data");
 const tmp=await fs.mkdtemp(path.join(os.tmpdir(),"qualite-test-"));
 try {
-  for(const n of [...INPUTS,"feed","fast-feed","acteurs","status"]) await fs.copyFile(path.join(data,n+".json"),path.join(tmp,n+".json"));
+  for(const n of [...INPUTS,"segments","feed","fast-feed","acteurs","status"]) await fs.copyFile(path.join(data,n+".json"),path.join(tmp,n+".json"));
   const old=JSON.parse(await fs.readFile(path.join(tmp,"status.json"),"utf8"));
   const liveNow=Date.now();
   await publish(tmp,liveNow);
