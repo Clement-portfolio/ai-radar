@@ -77,3 +77,24 @@ cx.series.find((s) => s.name === "Meta").points.pop();
 r = await updateChain({ chain, series: s2, now: Date.parse("2027-02-20T00:00:00Z") });
 assert.equal(r.changes.length, 0);
 console.log("test-chainauto : OK");
+
+ 
+// L'optique suit deux sociétés entières et ne remplace jamais les segments IA/réseau.
+const optOnly = { fm: { opt: chain.fm.opt } };
+const optStub = async (url) => {
+  const m = /CIK(\d+)\/us-gaap\/(\w+)\.json/.exec(String(url));
+  const nm = { "0000820318": "Coherent", "0001633978": "Lumentum" }[m?.[1]];
+  if (!nm || m[2] !== "RevenueFromContractWithCustomerExcludingAssessedTax") return { ok: false, status: 404, text: async () => "{}" };
+  const vals = chain.fm.opt.chart.ser.find(s => s.n === nm).v.slice(-2);
+  const dates = ["2026-03-31", "2026-06-30", "2026-09-30"];
+  const all = [...vals, vals[1] * 1.15];
+  return { ok: true, status: 200, text: async () => JSON.stringify({ units: { USD: dates.map((end, i) => ({ start: new Date(Date.parse(end) - 89 * 86400000).toISOString().slice(0, 10), end, val: Math.round(all[i] * 1e9), form: "10-Q", filed: "2026-11-15" })) } }) };
+};
+const optics = await updateChain({ chain: optOnly, ua: "t", fetchImpl: optStub, sleep: async () => {}, now: Date.parse("2026-12-29") });
+assert.deepEqual(optics.changes, [{ key: "opt", added: ["T3 26"] }]);
+assert.equal(optics.chain.fm.opt.chart.x.at(-1), "T3 26");
+assert.equal(optics.chain.fm.opt.pie.items[0].v, optics.chain.fm.opt.chart.ser[0].v.at(-1));
+assert.ok(optics.chain.fm.opt.chart.srcs[0][1].startsWith("https://data.sec.gov/"), "source actualisée");
+assert.ok(optics.chain.fm.opt.chart.note.includes("Entre le T3 2024 et le T2 2026"), "ancien commentaire daté");
+assert.equal(optOnly.fm.opt.chart.x.at(-1), "T2 26");
+console.log("test-chainauto optique : OK");
