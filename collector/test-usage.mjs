@@ -70,5 +70,28 @@ const today = () => pacificDayOf(Date.now());
   recordUsage({}, { kind: "ok", model: "m" });
   assert.equal(fs.existsSync(path.join(path.dirname(new URL(import.meta.url).pathname), "..", "public", "data", "usage", "test-usage.json")), before);
 }
+// 7. Toutes les tentatives physiques comptent, même en échec. Un nouveau processus respecte le solde.
+{
+  const e = { ...env, USAGE_AGENT: "budget", GEMINI_RUN_CALLS: "2", GEMINI_DAILY_CALLS: "3" };
+  let n = 0;
+  const f = async () => {n++; return res(okBody("[1]", 40));};
+  const a = await makeClassifier(e, f, () => {});
+  assert.deepEqual(await a.call([], {task:"translation"}), [1]);
+  assert.deepEqual(await a.call([]), [1]);
+  assert.equal(await a.call([]), null); assert.equal(n, 2);
+  const b = await makeClassifier(e, f, () => {});
+  assert.deepEqual(await b.call([]), [1]); assert.equal(await b.call([]), null); assert.equal(n, 3);
+  const d = JSON.parse(fs.readFileSync(path.join(dir,"budget.json"),"utf8")).days[today()];
+  assert.equal(d.calls,3); assert.equal(d.tasks.translation.calls,1);
+}
+// 8. Une saturation ne provoque pas de boucle ; un autre agent lit la pause enregistrée.
+{
+  const e = {...env, USAGE_AGENT:"collect", GEMINI_MODELS:"test-a,test-b,test-c"};
+  let n = 0;
+  const a = await makeClassifier(e, async () => {n++; return res("oops",503);}, () => {});
+  assert.equal(await a.call([]),null); assert.equal(n,2);
+  const b = await makeClassifier({...e, USAGE_AGENT:"fast"}, async url => {assert.ok(url.includes("test-c"));return res(okBody("[4]",10));}, () => {});
+  assert.deepEqual(await b.call([]),[4]);
+}
 fs.rmSync(dir, { recursive: true, force: true });
 console.log("usage Gemini : OK");

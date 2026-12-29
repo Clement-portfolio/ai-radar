@@ -75,16 +75,16 @@ const untranslated=items.filter(x=>(!x.title_fr||foreignScript(x.title)||english
 if(process.env.GEMINI_API_KEY&&untranslated.length&&now>=cooldownUntil){
   translationState.last_attempt_at=new Date(now).toISOString();
   try{
-    untranslated.forEach(x=>{x.tr_try=(x.tr_try||0)+1}); // trois essais au plus par titre
     const clones=untranslated.map(x=>({...x,pending:false,title_en:x.title_fr&&!englishTitle(x.title)?x.title_en:""}));
     const classifier=await makeClassifier(process.env,fetch,(m)=>console.log(m));
     if(!classifier.state.fatal){
       const result=await translateMissing({
         items:clones,
-        generate:inputs=>classifier.call(inputs,{system:TRANSLATE_SYSTEM,schema:TRANSLATE_SCHEMA}),
+        generate:inputs=>classifier.call(inputs,{system:TRANSLATE_SYSTEM,schema:TRANSLATE_SCHEMA,task:"translation"}),
         max:30,
         rounds:1
       });
+      if(classifier.state.calls>0)untranslated.forEach(x=>{x.tr_try=(x.tr_try||0)+1}); // ne pas épuiser les essais quand le budget bloque
       const byId=new Map(clones.map(x=>[x.id,x]));
       for(const item of untranslated){
         const translated=byId.get(item.id);

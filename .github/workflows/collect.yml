@@ -57,12 +57,14 @@ jobs:
           node collector/test-marche-live.mjs
           node collector/test-registry.mjs
           node collector/test-usage.mjs
+          node collector/test-cloud-shares.mjs
           node collector/test-financial-projections.mjs
           node collector/test-industrial.mjs
           node collector/test-chain-sources.mjs
 
+  # Les PR et fusions ne lancent que les tests : jamais d'appels Gemini.
   gate:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     outputs:
       run: ${{ steps.age.outputs.run }}
@@ -79,7 +81,7 @@ jobs:
         run: |
           node -e '
             const fs=require("fs"); let run=true, age=null;
-            if (process.env.EVENT==="schedule") {
+            if (process.env.EVENT==="schedule" || process.env.EVENT==="workflow_dispatch") {
               try { const s=JSON.parse(fs.readFileSync("public/data/status.json","utf8")); const t=Date.parse(s.last_run&&s.last_run.started_at); if (t) { age=(Date.now()-t)/60000; run = age >= 150; } } catch (e) {}
             }
             console.log("event="+process.env.EVENT+" age_min="+(age==null?"?":Math.round(age))+" run="+run);
