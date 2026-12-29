@@ -147,3 +147,28 @@ import { autoOk, applyAuto } from "./review.mjs";
   assert.equal(applyAuto({ files: f2, proposals: [P("revenue:0", rev, ev2)] }).applied.length, 0);
   console.log("test-review auto OK");
 }
+
+ 
+// Indicateur VC : seul le nouveau trimestre achevé et cohérent publié par Crunchbase est automatisé.
+{
+  const files = { ...mkFiles(), indicators: { as_of: "5 oct. 2026", stats: [
+    { id: "vc_ai", title: "Capital-risque : la part de l'IA", value: "≈ 64 % du total mondial", sub: "Environ 102 Md$ sur 159 Md$ levés par les start-up dans le monde au T3 2026.", source: "Crunchbase News", url: "https://news.crunchbase.com/old/", as_of: "5 oct. 2026", caveat: "Ancien chiffre : 159 Md$." },
+    { id: "debt_2026", title: "Dette levée", value: "225 Md$", sub: "Une donnée SEC." }
+  ] } };
+  const it = flatten(files).filter(x => x.kind === "indicators");
+  assert.deepEqual(it.map(x => x.id), ["vc_ai"], "pas de doublon avec la dette SEC");
+  const source = { title: "T4 2026 : 120 Md$ sur 200 Md$ dans l'IA (60 %)", summary: "Capital-risque mondial T4 2026 : 120 Md$ sur 200 Md$ levés par les start-up dans le monde, soit 60 %.", source: "Crunchbase News", url: "https://news.crunchbase.com/new/", ts: "2027-01-12T08:00:00Z" };
+  const prop = { k: "indicators:0", changes: [{ field: "value", value: "≈ 60 % du total mondial" }, { field: "sub", value: "120 Md$ sur 200 Md$ levés par les start-up dans le monde au T4 2026." }], sources: [1], reason: "Nouveau trimestre publié." };
+  const [p] = validate([prop], it, [source]);
+  assert.ok(p && autoOk(p, files), "trimestre complet, source primaire et ratio cohérent");
+  const bad = JSON.parse(JSON.stringify(p)); bad.changes[0].new = "≈ 80 % du total mondial";
+  assert.equal(autoOk(bad, files), false, "ratio incohérent");
+  assert.equal(autoOk({ ...p, evidence: [{ ...p.evidence[0], url: "https://other.example/funding" }] }, files), false, "source secondaire");
+  assert.equal(autoOk({ ...p, evidence: [{ ...p.evidence[0], ts: "2026-12-15T08:00:00Z" }] }, files), false, "trimestre non terminé");
+  const res = applyAuto({ files, proposals: [p], now: new Date("2027-01-12") });
+  assert.equal(res.applied.length, 1); assert.equal(files.indicators.stats[0].value, "≈ 60 % du total mondial");
+  assert.equal(files.indicators.stats[0].url, source.url);
+  assert.ok(!files.indicators.stats[0].caveat.includes("159 Md$"), "caveat historique non recyclé");
+  assert.equal(autoOk(p, files), false, "pas de republication du même trimestre");
+  console.log("test-review indicateur VC : OK");
+}
