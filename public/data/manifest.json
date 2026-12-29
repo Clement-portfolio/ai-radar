@@ -140,6 +140,20 @@
    "exposition": "lien_titre",
    "note": "Chiffres cités avec leur source ; pas de republication de tableaux."
   },
+  "umc": {
+   "nom": "UMC (Fab 12i)",
+   "url": "https://www.umc.com/en/About/about_overview",
+   "statut": "a_verifier",
+   "exposition": "lien_titre",
+   "note": "Seule la présence en production déclarée est conservée."
+  },
+  "gf": {
+   "nom": "GlobalFoundries (Malta)",
+   "url": "https://gf.com/manufacturing/malta/",
+   "statut": "a_verifier",
+   "exposition": "lien_titre",
+   "note": "Seule la présence en production déclarée est conservée."
+  },
   "ll2": {
    "nom": "Launch Library 2 (The Space Devs)",
    "url": "https://thespacedevs.com/llapi",
@@ -172,8 +186,8 @@
     "federal_register"
    ],
    "note": "Actualités classées par l'IA (Gemini).",
-   "taille": 1736180,
-   "date": "2026-12-29T19:00:00.000Z",
+   "taille": 1735572,
+   "date": "2026-12-29T19:33:20.000Z",
    "as_of": null,
    "count": 1500
   },
@@ -200,7 +214,7 @@
     "rss_presse"
    ],
    "note": "État de la garde sur les gros chiffres : articles en attente de recoupement, écartés et témoins. Non publié sur le site.",
-   "taille": 70598,
+   "taille": 69825,
    "date": null,
    "as_of": null,
    "count": null
@@ -241,8 +255,8 @@
     "google_news"
    ],
    "note": "Papiers et laboratoires, sources dans collector/listes/recherche-sources.json.",
-   "taille": 1151532,
-   "date": "2026-12-29T19:12:20.009Z",
+   "taille": 1152157,
+   "date": "2026-12-29T19:43:30.593Z",
    "as_of": null,
    "count": 1200
   },
@@ -257,8 +271,8 @@
     "google_news"
    ],
    "note": "Libellés et scénarios rédigés par l'IA ; ni prévision ni conseil.",
-   "taille": 1155176,
-   "date": "2026-12-29T19:12:20.009Z",
+   "taille": 1157886,
+   "date": "2026-12-29T19:43:30.593Z",
    "as_of": null,
    "count": 48
   },
@@ -271,8 +285,8 @@
     "google_news",
     "youtube"
    ],
-   "taille": 398797,
-   "date": "2026-12-29T19:12:20.009Z",
+   "taille": 398838,
+   "date": "2026-12-29T19:43:30.593Z",
    "as_of": null,
    "count": 100
   },
@@ -284,8 +298,8 @@
    "sources": [
     "google_news"
    ],
-   "taille": 26323,
-   "date": "2026-12-29T16:40:32.575Z",
+   "taille": 26908,
+   "date": "2026-12-29T19:40:30.582Z",
    "as_of": null,
    "count": 16
   },
@@ -310,8 +324,8 @@
    "sources": [
     "rss_presse"
    ],
-   "taille": 26280,
-   "date": "2026-12-29T19:12:20.009Z",
+   "taille": 27398,
+   "date": "2026-12-29T19:43:30.593Z",
    "as_of": null,
    "count": null
   },
@@ -363,8 +377,8 @@
     "rss_presse",
     "google_news"
    ],
-   "taille": 317213,
-   "date": "2026-12-29T19:12:20.009Z",
+   "taille": 317216,
+   "date": "2026-12-29T19:43:30.593Z",
    "as_of": null,
    "count": 343
   },
@@ -531,35 +545,36 @@
     "rss_presse",
     "editorial"
    ],
-   "taille": 181839,
-   "date": "2026-12-29T19:12:20.009Z",
+   "taille": 181400,
+   "date": "2026-12-29T19:43:30.593Z",
    "as_of": null,
    "count": 48
   },
   "chain.json": {
    "nature": "editorial",
    "producteur": "chainauto.mjs + rédaction",
-   "cadence": "mixte : contrôle trimestriel automatique pour capex, refroidissement, cuivre, optique, DRAM ; autres fiches manuelles",
+   "cadence": "mixte : capex, refroidissement, cuivre, optique, DRAM, HBM et revenus des vendeurs de puces IA ; projection des sources structurées lors de la publication",
    "max_age_h": null,
    "sources": [
     "editorial",
     "sec",
     "analystes"
    ],
-   "taille": 134497,
+   "taille": 135657,
    "date": null,
    "as_of": "18 nov. 2026",
    "count": null
   },
   "chain-espace.json": {
    "nature": "editorial",
-   "producteur": "à la main (sources vérifiées, voir chaque chiffre)",
-   "cadence": "manuelle",
+   "producteur": "rédaction + referentiel/chain-projections.mjs",
+   "cadence": "lancements : projection après collecte LL2 ; reste manuel",
    "max_age_h": null,
    "sources": [
-    "editorial"
+    "editorial",
+    "ll2"
    ],
-   "taille": 53708,
+   "taille": 54194,
    "date": null,
    "as_of": "2026-12-26",
    "count": null
@@ -575,7 +590,7 @@
     "editorial"
    ],
    "taille": 62802,
-   "date": "2026-12-29T19:12:20.009Z",
+   "date": "2026-12-29T19:43:30.593Z",
    "as_of": "2026-12-29",
    "count": null
   },
@@ -596,13 +611,15 @@
   "fabs.json": {
    "nature": "editorial",
    "producteur": "site-verified.mjs + rédaction",
-   "cadence": "hebdomadaire pour les fabs TSMC suivies ; reste manuel",
+   "cadence": "hebdomadaire pour les sites TSMC, UMC et GlobalFoundries suivis ; reste manuel",
    "max_age_h": null,
    "sources": [
     "editorial",
-    "tsmc"
+    "tsmc",
+    "umc",
+    "gf"
    ],
-   "taille": 22482,
+   "taille": 22853,
    "date": null,
    "as_of": "2026-11-19",
    "count": null
@@ -686,7 +703,7 @@
     "polymarket",
     "editorial"
    ],
-   "taille": 19640,
+   "taille": 19638,
    "date": null,
    "as_of": "17 nov. 2026",
    "count": 6
@@ -781,7 +798,7 @@
    "max_age_h": null,
    "sources": [],
    "note": "Traductions anglaises produites par l'IA.",
-   "taille": 419953,
+   "taille": 418980,
    "date": null,
    "as_of": null,
    "count": null
@@ -793,8 +810,8 @@
    "max_age_h": 8,
    "sources": [],
    "note": "Santé de la collecte et des sources.",
-   "taille": 42649,
-   "date": "2026-12-29T19:24:03.756Z",
+   "taille": 47292,
+   "date": "2026-12-29T19:52:43.753Z",
    "as_of": null,
    "count": null
   },
@@ -805,7 +822,7 @@
    "max_age_h": null,
    "sources": [],
    "interne": true,
-   "taille": 44870,
+   "taille": 45015,
    "date": null,
    "as_of": null,
    "count": null
@@ -824,7 +841,7 @@
     "rss_presse"
    ],
    "note": "Fiches structurées, couverture et pistes de veille. Les dates de vérification proviennent uniquement des collecteurs sources.",
-   "taille": 957450,
+   "taille": 956594,
    "date": null,
    "as_of": null,
    "count": null
