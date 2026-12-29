@@ -4,7 +4,7 @@ Site de veille sur l'IA : actualités classées par pays, état du marché, infr
 
 ## Fonctionnement
 - **Agent de collecte** (`collector/`, GitHub Actions toutes les 3 h) : lit ~44 flux RSS, Google News (11 éditions), GDELT, NewsData.io, Hacker News, Hugging Face, arXiv, SEC EDGAR et le Federal Register ; dédoublonne ; Gemini classe (pays, thème, importance, couche) et résume en français ; les données sont enregistrées dans `public/data/`.
-- **Site** (`worker.js` + `public/`, hébergé sur Cloudflare Workers, déployé à chaque push sur `main`) : sert le site et lit les dernières données directement sur GitHub (cache de 2 min). `server.js` n'est qu'un serveur local pour les tests. Ouvrir le site ou cliquer sur « Actualiser » ne lance aucune collecte : elle tourne uniquement sur GitHub Actions.
+- **Site** (`worker.js` + `public/`, hébergé sur Cloudflare Workers, déployé lors des changements de code sur `main` et une fois par jour pour la copie de secours) : sert le site et lit les dernières données directement sur GitHub (cache de 2 min). `server.js` n'est qu'un serveur local pour les tests. Ouvrir le site ou cliquer sur « Actualiser » ne lance aucune collecte : elle tourne uniquement sur GitHub Actions.
 - **Collecte rapide** : cron-job.org déclenche GitHub Actions toutes les 5 min (actualités, insiders presse). Pas de collecte X active.
 - `public/data/market.json`, `layers.json`, `indicators.json` : revue quotidienne des pages fixes ; seuls les changements suffisamment étayés sont publiés automatiquement, les autres sont proposés le lundi (voir `collector/review.mjs`).
 - `collector/manifest.mjs` : inventaire des données, producteurs, sources et fréquence. Le contrôle d'une source et la date de sa dernière publication sont distincts.
@@ -22,6 +22,9 @@ La cible est de vérifier automatiquement toutes les données, pas de modifier u
 | Capital-risque | Quotidienne, mise à jour trimestrielle | Flux RSS Crunchbase ajouté ; revue des chiffres avec contrôle de source, trimestre, ratio et unités |
 | Fabs, datacenters complémentaires, autres chiffres marché/chaîne Espace | Hebdomadaire ou quotidienne selon la source, publication événementielle/trimestrielle | Données manuelles restantes à migrer vers des adaptateurs vérifiés |
 Les définitions, descriptions, règles de classement et listes de suivi sont des configurations éditoriales ; elles ne sont pas des séries à écraser automatiquement.
+
+## Déploiements et fraîcheur
+Le filtre Cloudflare `public/data/*` exclut les commits de données des déclencheurs de builds. Le Worker continue de lire les JSON de GitHub (cache court) et conserve une copie de secours issue du dernier déploiement. Le workflow `cloudflare-snapshot.yml`, à 03 h 13 UTC, effectue un commit vide quotidien sur `main` pour rafraîchir cette copie. Il est également déclenchable manuellement ; un seul commit de secours est créé par jour UTC. Cette exception aux filtres de build est documentée par Cloudflare. Aucun secret supplémentaire.
 
 ## Configuration
 | Où | Nom | Rôle |
