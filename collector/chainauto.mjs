@@ -32,13 +32,21 @@ export function dueIdx(nowMs, lag = 50) {
   return best;
 }
 
+// Les revenus de Coherent et Lumentum sont ceux de la société entière, comme dans la fiche optique.
+// Ne jamais substituer des revenus entiers à un chiffre de segment (puces IA, réseau, DRAM...).
+const chartAuto = (key, f) => f.chart?.auto || (
+  key === "opt" && f.chart?.t === "Chiffre d'affaires trimestriel (société entière)" &&
+  f.chart.ser?.map(s => s.n).sort().join("|") === "Coherent|Lumentum"
+    ? { sec: { Coherent: 820318, Lumentum: 1633978 } } : null
+);
+
 /** Graphiques dont le dernier trimestre est antérieur au dernier trimestre attendu. */
 export function staleCharts(chain, nowMs) {
   const out = [];
   for (const [key, f] of Object.entries(chain.fm || {})) {
     const c = f.chart; if (!c) continue;
     const last = idxOf(c.x[c.x.length - 1]), due = dueIdx(nowMs, c.lag ?? 50);
-    if (last != null && due != null && last < due) out.push({ key, name: f.name, last: labelOf(last), due: labelOf(due), auto: !!c.auto });
+    if (last != null && due != null && last < due) out.push({ key, name: f.name, last: labelOf(last), due: labelOf(due), auto: !!chartAuto(key, f) });
   }
   return out;
 }
@@ -123,7 +131,18 @@ async function fromSec(key, f, a, ctx, nowMs) {
     }
     byName[s.n] = [...s.v, ...extra].slice(add);
   }
-  setWindow(f, labels, byName, frDate(filed), null);
+  // Les liens doivent suivre la mise à jour : conserver les sources historiques, ajouter les
+  // sources XBRL officielles des sociétés qui viennent d'être relues.
+  const srcs = Object.entries(a.sec).map(([name, cik]) => [
+    name + " (SEC XBRL, revenus société entière)",
+    "https://data.sec.gov/api/xbrl/companyfacts/CIK" + String(cik).padStart(10, "0") + ".json",
+  ]);
+  setWindow(f, labels, byName, frDate(filed), { t: "SEC (dépôts 10-Q et 10-K, chiffres XBRL)", u: srcs[0][1] });
+  c.srcs = [...srcs, ...(c.srcs || []).filter(([title, url]) => !srcs.some(s => s[1] === url))];
+  if (key === "opt") c.note = String(c.note || "").replace(
+    "Lumentum a presque triplé en huit trimestres (+ 199 %).",
+    "Entre le T3 2024 et le T2 2026, Lumentum a presque triplé son chiffre d'affaires (+ 199 %)."
+  );
   return { changed: labels.slice(-add).map(labelOf) };
 }
 
@@ -135,7 +154,7 @@ export async function updateChain({ chain, series = null, ua = null, fetchImpl =
   const out = JSON.parse(JSON.stringify(chain)), changes = [], skipped = [];
   const ctx = ua ? { ua, fetchImpl, sleep } : null;
   for (const [key, f] of Object.entries(out.fm || {})) {
-    const a = f.chart?.auto; if (!a) continue;
+    const a = chartAuto(key, f); if (!a) continue;
     try {
       let r;
       if (a.from) r = fromSeries(key, f, a.from, series);
