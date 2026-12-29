@@ -68,6 +68,12 @@ const reads = {};
 for (const f of Object.keys(on.lu_par)) {
   const txt = fs.readFileSync(path.join(pub, f), "utf8"); const found = new Set();
   for (const m of txt.matchAll(/data\/([a-z0-9-]+\.json)/g)) found.add(m[1]);
+  // app.js charge désormais les JSON via une table explicite de noms (chargement différé).
+  if(f==="app.js"){
+    const table=txt.match(/var DATA_FILES\s*=\s*\{([^}]+)\}/);
+    if(!table)ko("app.js : table DATA_FILES introuvable");
+    else for(const m of table[1].matchAll(/(?:^|,)\s*[\w]+:\s*"([a-z0-9-]+)"/g))found.add(m[1]+".json");
+  }
   reads[f] = found;
   for (const d of on.lu_par[f]) if (!found.has(d)) ko(`onglets.json dit que ${f} lit ${d}, le code ne le fait pas`);
   for (const d of found) if (!on.lu_par[f].includes(d)) ko(`${f} lit ${d}, absent de onglets.json (lu_par)`);

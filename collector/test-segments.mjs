@@ -51,13 +51,20 @@ const http = async (url, o = {}) => {
 const co = [{ name: "Nvidia", cik: "1045810", label: "Data Center" }];
 let r = await collectSegments({ http, ua: "test", now: NOW, companies: co, pause: 0 });
 assert.equal(r.changed, 1); assert.equal(r.doc.items.Nvidia.value, 107.6e9); assert.equal(r.doc.items.Nvidia.end, "2026-10-25"); assert.equal(r.doc.items.Nvidia.filed, "2026-11-17");
+assert.equal(r.doc.items.Nvidia.source_checked_at,new Date(NOW).toISOString());
+const prior=structuredClone(r.doc),priorRef=r.doc;
 const n1 = calls.length;
 r = await collectSegments({ http, ua: "test", now: NOW + 25 * 3600000, prev: r.doc, companies: co, pause: 0 });
 assert.equal(r.changed, 0); assert.equal(calls.length, n1 + 1, "seul le dépôt des communiqués est interrogé, pas le communiqué");
+assert.deepEqual(priorRef,prior,"la preuve de lecture doit être enregistrée sans muter la donnée précédente");
+assert.equal(r.doc.items.Nvidia.source_checked_at,new Date(NOW+25*3600000).toISOString());
 assert.equal(r.doc.items.Nvidia.value, 107.6e9);
 const bad = async () => { throw new Error("HTTP 503"); };
 r = await collectSegments({ http: bad, ua: "test", now: NOW + 50 * 3600000, prev: r.doc, companies: co, pause: 0 });
 assert.equal(r.failed, 1); assert.equal(r.doc.items.Nvidia.value, 107.6e9, "la valeur précédente est gardée");
+assert.equal(r.doc.items.Nvidia.source_checked_at,new Date(NOW+25*3600000).toISOString());
+assert.equal(r.doc.items.Nvidia.attempted_at,new Date(NOW+50*3600000).toISOString());
+assert.match(r.doc.items.Nvidia.check_error,/503/);
 r = await collectSegments({ http, ua: "", now: NOW, companies: co, pause: 0 });
 assert.match(r.reason, /SEC_USER_AGENT/);
 // passerelle : un communiqué plus récent mais illisible est signalé, la fiche garde le trimestre précédent
@@ -73,6 +80,7 @@ r = await collectSegments({ http: http2, ua: "test", now: NOW, companies: co, pa
 assert.equal(r.doc.items.Nvidia.value, 107.6e9, "le trimestre lisible est conservé");
 assert.equal(r.unread.length, 1); assert.equal(r.unread[0].acc, "0001045810-26-000099"); assert.equal(r.doc.items.Nvidia.unread.filed, "2026-11-25");
 assert.ok(logs.some((m) => /non lu/.test(m)), "l'échec est journalisé");
+assert.equal(r.doc.items.Nvidia.source_checked_at,null,"un communiqué plus récent illisible ne constitue pas une vérification");
 // fin de trimestre : une date de l'exercice précédent n'est pas retenue, la plus récente plausible l'emporte
 assert.ok(plausibleEnd("2026-11-01", "2026-12-09") && !plausibleEnd("2026-01-31", "2026-12-01") && !plausibleEnd("2026-12-01", "2026-12-01"));
 const MV = "Marvell reported results for the third quarter of fiscal 2027. Balance sheet as of January 31, 2026. Three Months Ended Nov 1, 2026 Aug 2, 2026 Guidance for the quarter ending January 30, 2027.";
