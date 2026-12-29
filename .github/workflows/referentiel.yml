@@ -7,7 +7,7 @@ on:
     branches: [main]
     paths: ["collector/referentiel/**", "collector/manifest.mjs", "collector/registry/**", ".github/workflows/referentiel.yml"]
   pull_request:
-    paths: ["collector/referentiel/**", "collector/test-referentiel.mjs", "collector/manifest.mjs", "collector/registry/**", ".github/workflows/referentiel.yml"]
+    paths: ["collector/referentiel/**", "collector/test-referentiel.mjs", "collector/test-qualite.mjs", "collector/manifest.mjs", "collector/registry/**", ".github/workflows/referentiel.yml"]
 permissions:
   contents: read
 concurrency:
@@ -23,6 +23,7 @@ jobs:
         with:
           node-version: 22
       - run: node collector/test-referentiel.mjs
+      - run: node collector/test-qualite.mjs
       - run: node collector/referentiel/index.mjs --check
   publish:
     needs: test
@@ -46,8 +47,8 @@ jobs:
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
-            node collector/referentiel/index.mjs
-            git add public/data/referentiel.json
+            node collector/referentiel/index.mjs --publish
+            git add public/data/referentiel.json public/data/chain.json public/data/acteurs.json public/data/status.json
             if git diff --cached --quiet; then exit 0; fi
             git commit -m "Référentiel central : actualisation"
             if git push origin HEAD:main; then exit 0; fi

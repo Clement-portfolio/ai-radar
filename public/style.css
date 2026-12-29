@@ -1656,3 +1656,6 @@ body.fin .row:hover .rtog,body.fin .vrow:hover .rtog,body.fin .lhead:hover .lgo,
 /* Domaines > filtre par étage replié (la chaîne de valeur a sa propre page) */
 details.dfilt{margin:14px 0}
 details.dfilt>summary{cursor:pointer;font-size:14px;color:var(--mute,#6b6b76);padding:6px 0}
+
+/* État des collectes, sans appel réseau supplémentaire. */
+#data-health{flex-basis:100%;line-height:1.6}#health-summary{cursor:pointer;width:fit-content}#health-detail{padding:6px 0;overflow-wrap:anywhere}#health-detail>div+div{margin-top:3px}
