@@ -147,6 +147,49 @@ export function parseList(html, base = "https://www.trendforce.com") {
 export const isFoundryTitle = (t) => /foundr/i.test(t) && /(revenue|ranking|market share)/i.test(t) && /\b[1-4]Q\d{2}\b/.test(t);
 const titleKey = (t) => { const m = t.match(/\b([1-4])Q(\d{2})\b/); return m ? keyOf(m[1], 2000 + +m[2]) : null; };
 
+// Synergy : ne retenir que la phrase explicite associant les trois fournisseurs aux parts mondiales.
+export const SYNERGY_LIST = "https://www.srgresearch.com/articles";
+const SYNERGY_SEED = "https://www.srgresearch.com/articles/cloud-market-growth-rate-surges-to-well-over-50-per-year-q3-revenues-reach-168-billion";
+const synergyTitle = t => /cloud (?:market|revenues?|infrastructure)/i.test(t) && /\bQ[1-4]\b/i.test(t);
+export function parseSynergy(html, now = Date.now()) {
+  const titles = [...String(html).matchAll(/<(h1|title)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(m=>strip(m[2])).filter(synergyTitle);
+  const q = [...new Set(titles.map(t=>t.match(/\bQ([1-4])\b/i)?.[1]).filter(Boolean))];
+  if (q.length !== 1) throw Error("Trimestre Synergy absent ou ambigu");
+  const paragraphs = [...String(html).matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>strip(m[1]));
+  // Date de publication (le millésime du trimestre dépend de la date, surtout pour Q4).
+  const text = strip(html).replace(/&ndash;|&#8211;/g,"-");
+  const dates = [...text.matchAll(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),?\s+(20\d{2})\b/gi)]
+    .map(m=>Date.parse(m[0])).filter(d=>Number.isFinite(d)&&d<=now);
+  const candidates = [...new Set(dates.map(d=>{
+    const y=new Date(d).getUTCFullYear(), month=new Date(d).getUTCMonth()+1;
+    const key=keyOf(q[0], +q[0]===4&&month<=3?y-1:y);
+    const lag=d-quarterEnd(key);
+    return lag>=0&&lag<=100*DAY?key:null;
+  }).filter(Boolean))].sort().reverse();
+  if (!candidates.length) throw Error("Date de publication Synergy incompatible");
+  const key=candidates[0];
+  if (quarterEnd(key)>now) throw Error("Trimestre futur");
+  const normalized=paragraphs.map(p=>p.replace(/&rsquo;|&#8217;|’/g,"'"));
+  const vals=[];
+  for(let i=0;i<normalized.length;i++){
+    const p=normalized.slice(Math.max(0,i-1),i+1).join(" ");
+    const m=p.match(/(?:Amazon|AWS)\b[^.]{0,250}\bMicrosoft\b[^.]{0,150}\bGoogle\b[\s\S]{0,250}?\bQ([1-4])(?:'s)?\s+worldwide market share for these companies was\s+(\d+(?:\.\d+)?)%\s*,\s*(\d+(?:\.\d+)?)%\s*,?\s*and\s+(\d+(?:\.\d+)?)%\s*,?\s*respectively/i);
+    if(m&&m[1]===q[0])vals.push(m.slice(2).map(Number));
+  }
+  const unique=[...new Set(vals.map(v=>JSON.stringify(v)))];
+  if(unique.length!==1)throw Error("Parts mondiales des trois fournisseurs absentes ou ambiguës");
+  const v=JSON.parse(unique[0]), sum=v.reduce((a,b)=>a+b,0);
+  if(v.some(p=>!Number.isFinite(p)||p<=0||p>=100)||sum<40||sum>=100)throw Error("Parts Synergy incohérentes");
+  return {key,values:{"Amazon (AWS)":v[0],"Microsoft (Azure)":v[1],"Google Cloud":v[2]}};
+}
+function synergyLinks(html){
+  const urls=[];
+  for(const m of String(html).matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)){
+    try{const u=new URL(m[1],SYNERGY_LIST);if(u.hostname==="www.srgresearch.com"&&u.pathname.startsWith("/articles/")&&synergyTitle(strip(m[2])))urls.push(u.href);}catch{}
+  }
+  return [...new Set([...urls,SYNERGY_SEED])].slice(0,4);
+}
+
 async function getText(url, fetchImpl, sleep) {
   let err;
   for (let a = 0; a < 2; a++) {
@@ -170,6 +213,7 @@ function apply(chart, parsed, labelMap, url, nowIso, restLabel) {
 const CHARTS = {
   hbm: { interval: 20 * HOUR, retry: 6 * HOUR },
   foundry: { interval: 20 * HOUR, retry: 6 * HOUR },
+  cloud: { interval: 7 * DAY, retry: 2 * DAY },
 };
 
 export async function collectShares({ prev, fetchImpl = fetch, now = Date.now(), sleep = (t) => new Promise((r) => setTimeout(r, t)), log = () => {}, maxPages = 15 } = {}) {
@@ -180,7 +224,7 @@ export async function collectShares({ prev, fetchImpl = fetch, now = Date.now(),
   const due = (c, cfg) => !c.attempted_at || now - Date.parse(c.attempted_at) >= (c.check_error ? cfg.retry : cfg.interval);
 
   const run = async (id, fn) => {
-    const c = by(id); if (!c || !c.auto) return;
+    const c = by(id); if (!c || (!c.auto && id !== "cloud")) return;
     if (!due(c, CHARTS[id]) && !(id==="foundry"&&c.check_error&&c.parser_version!==2)) { summary.charts[id] = "ignoré (lu récemment)"; return; }
     c.attempted_at = nowIso;
     if(id==="foundry")c.parser_version=2;
@@ -218,6 +262,23 @@ export async function collectShares({ prev, fetchImpl = fetch, now = Date.now(),
     const p = parseFoundry(await getText(found.url, fetchImpl, sleep));
     if (p.key !== titleKey(found.title)) throw new Error("trimestre du texte (" + p.key + ") différent de celui du titre");
     apply(c, p, (l) => l, found.url, nowIso, "Autres");
+  });
+
+  await run("cloud", async c => {
+    const oldKey=c.period_key || (c.period.match(/T([1-4])\s+(20\d{2})/)?.slice(1).reverse().join("Q"));
+    const urls=synergyLinks(await getText(SYNERGY_LIST,fetchImpl,sleep));
+    const valid=[]; let err;
+    for(const url of urls){
+      try{const parsed=parseSynergy(await getText(url,fetchImpl,sleep),now);if(!oldKey||parsed.key>=oldKey)valid.push({parsed,url});}
+      catch(e){err=e;}
+    }
+    valid.sort((a,b)=>b.parsed.key.localeCompare(a.parsed.key));
+    if(!valid.length)throw err||Error("Aucune publication Synergy récente vérifiable");
+    const {parsed,url}=valid[0];
+    if(valid.some(x=>x.parsed.key===parsed.key&&JSON.stringify(x.parsed.values)!==JSON.stringify(parsed.values)))throw Error("Publications Synergy contradictoires");
+    apply(c,parsed,l=>l,url,nowIso,"Autres");
+    c.source="Synergy Research Group"; c.auto=true;
+    c.caveat="Parts du chiffre d’affaires mondial des services d’infrastructure cloud (IaaS, PaaS et cloud privé hébergé), toutes utilisations. Autres = 100 moins les trois parts publiées. En cas d’échec de lecture, les chiffres précédents sont conservés.";
   });
 
   return { doc, summary };

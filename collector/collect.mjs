@@ -383,7 +383,7 @@ async function discoverModels(env, fetchImpl) {
   const ver = (n) => +(n.match(/gemini-(\d+(?:\.\d+)?)/) || [0, 0])[1];
   return (j.models || []).filter((m) => (m.supportedGenerationMethods || []).includes("generateContent") && /gemini-[\d.]+-flash/.test(m.name) && !/image|tts|live|audio|embed|robotics|computer|exp|thinking|8b/.test(m.name))
     .map((m) => m.name.replace(/^models\//, ""))
-    .sort((a, b) => (ver(b) - ver(a)) || (/preview/.test(a) - /preview/.test(b)) || (/lite/.test(a) - /lite/.test(b)));
+    .sort((a, b) => (/preview/.test(a) - /preview/.test(b)) || (/lite/.test(b) - /lite/.test(a)) || (ver(b) - ver(a)));
 }
 /* ---------- compteur d'usage Gemini ----------
    Tous les appels Gemini du dépôt passent par makeClassifier : on les compte ici, une seule fois. Un fichier par script
@@ -404,6 +404,7 @@ export function recordUsage(env, ev) {
     const day = (doc.days[pacificDayOf(now)] ||= emptyDay());
     const iso = new Date(now).toISOString();
     if (ev.dead) day.dead = [...new Set([...day.dead, ...ev.dead])].slice(0, 20);
+    if (ev.cooldown) (day.cooldowns ||= {})[ev.model] = ev.cooldown;
     if (ev.event === "exhausted") day.exhausted_at ||= iso;
     if (ev.kind) {
       const m = (day.models[ev.model || "?"] ||= { calls: 0, ok: 0, r429: 0, tokens: 0 });
@@ -417,6 +418,8 @@ export function recordUsage(env, ev) {
       const u = ev.usage || {};
       const n = (x) => (Number.isFinite(x) && x >= 0 ? Math.round(x) : 0);
       day.tokens_in += n(u.in); day.tokens_out += n(u.out); day.tokens += n(u.total); m.tokens += n(u.total);
+      const task = ((day.tasks ||= {})[ev.task || "classification"] ||= { calls: 0, ok: 0, tokens: 0 });
+      task.calls++; if (ev.kind === "ok") task.ok++; task.tokens += n(u.total);
     }
     doc.updated_at = iso;
     for (const k of Object.keys(doc.days).sort().slice(0, -USAGE_KEEP_DAYS)) delete doc.days[k];
@@ -425,37 +428,68 @@ export function recordUsage(env, ev) {
     writeFileSync(tmp, JSON.stringify(doc)); renameSync(tmp, file);
   } catch { /* jamais bloquant */ }
 }
-const quotaBody = (body) => /free_tier_requests|quota exceeded|PerDay|per day|limit:\s*0/i.test(body);
-
+const quotaBody = (body) => /PerDay|per[_ ]day|daily.{0,25}quota|limit:\s*0\b/i.test(body);
+const AGENT_BUDGETS = {collect: [150, 24], fast: [8, 2], "fast-voix": [8, 2], review: [6, 4]};
+const usageAgent = (env) => env.USAGE_AGENT || path.basename(process.argv[1] || "").replace(/\.mjs$/, "");
+const limit = (value, fallback) => value != null && value !== "" && Number.isSafeInteger(+value) && +value >= 0 ? +value : fallback;
+function usageToday(env, agent) {
+  try {
+    const dir = env.USAGE_DIR || path.join(HERE, "..", "public", "data", "usage");
+    return JSON.parse(readFileSync(path.join(dir, agent + ".json"), "utf8")).days?.[pacificDayOf(Date.now())] || {};
+  } catch { return {}; }
+}
 export async function makeClassifier(env, fetchImpl, log, deadInit = []) {
+  const agent = usageAgent(env), [defaultDaily, defaultRun] = AGENT_BUDGETS[agent] || AGENT_BUDGETS.collect;
+  const daily = limit(env.GEMINI_DAILY_CALLS, defaultDaily), perRun = limit(env.GEMINI_RUN_CALLS, defaultRun);
+  const initial = usageToday(env, agent);
   let models = (env.GEMINI_MODELS || "").split(",").map((s) => s.trim()).filter(Boolean);
   let discovered = null;
-  if (!models.length) {
+  if (!models.length && daily > (initial.calls || 0) && perRun > 0) {
     try { discovered = await discoverModels(env, fetchImpl); } catch (e) { discovered = []; log("Gemini · liste des modèles indisponible : " + e.message); }
-    models = discovered.slice(0, 8);
-    if (!models.length) models = ["gemini-3.5-flash"];
+    models = discovered.slice(0, 2);
   }
-  let last = 0, calls = 0; const minGap = +env.GEMINI_MIN_GAP_MS || 4500; const backoff = +env.GEMINI_BACKOFF_MS || 8000;
-  const dead = new Set(deadInit.filter((m) => models.includes(m))); // modèles sans quota ou retirés : écartés pour la journée
-  const state = { error: null, model: null, fatal: false, diag: [], dead, get calls() { return calls; } };
-  const note = (m) => { log("Gemini · " + m); if (state.diag.length < 40) state.diag.push(m); };
-  if (discovered) state.diag.push("modèles disponibles : " + (discovered.slice(0, 10).join(", ") || "aucun détecté"));
-  if (dead.size) state.diag.push("écartés aujourd'hui (quota ou retirés) : " + [...dead].join(", "));
-  const kill = (m) => { dead.add(m); recordUsage(env, { event: "dead", dead: [m] }); };
-  const exhausted = () => { recordUsage(env, { event: "exhausted", dead: [...dead] }); state.error = "quota Gemini épuisé sur tous les modèles (le quota gratuit se renouvelle vers 11 h, heure d'Arabie saoudite)"; state.fatal = true; return null; };
-  // Une saturation 5xx est passagère : on passe au modèle suivant, puis on refait un tour après une pause.
+  if (!models.length) models = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
+  models = [...new Set(models)];
+  let last = 0, calls = 0, countedDay = pacificDayOf(Date.now()), dayCalls = initial.calls || 0;
+  const minGap = +env.GEMINI_MIN_GAP_MS || 4500;
+  const peers = Object.hasOwn(AGENT_BUDGETS, agent) ? Object.keys(AGENT_BUDGETS) : [agent];
+  const dead = new Set(deadInit.filter(m => models.includes(m)));
+  const cooldowns = new Map();
+  function readPeers() {
+    for (const peer of peers) {
+      const d = usageToday(env, peer);
+      for (const m of d.dead || []) if (models.includes(m)) dead.add(m);
+      for (const [m, until] of Object.entries(d.cooldowns || {})) if (until > Date.now()) cooldowns.set(m, Math.max(until, cooldowns.get(m) || 0));
+    }
+  }
+  readPeers();
+  const state = { error: null, model: null, fatal: false, diag: [], dead, get calls() { return calls; }, get budget() { return { daily, perRun, dayCalls, runCalls: calls }; } };
+  const note = m => { log("Gemini · " + m); if (state.diag.length < 40) state.diag.push(m); };
+  const kill = m => { dead.add(m); recordUsage(env, { event: "dead", dead: [m] }); };
+  const cool = (m, duration) => { const until = Date.now() + duration; cooldowns.set(m, until); recordUsage(env, { event: "cooldown", model: m, cooldown: until }); };
+  const exhausted = () => { recordUsage(env, { event: "exhausted", dead: [...dead] }); state.error = "quota Gemini épuisé sur les modèles disponibles (minuit, heure du Pacifique)"; state.fatal = true; return null; };
+  const budgetOk = () => {
+    const day = pacificDayOf(Date.now());
+    if (day !== countedDay) { countedDay = day; dayCalls = usageToday(env, agent).calls || 0; dead.clear(); cooldowns.clear(); readPeers(); }
+    if (dayCalls >= daily || calls >= perRun) {
+      state.error = dayCalls >= daily ? "quota interne quotidien Gemini atteint" : "budget Gemini par collecte atteint";
+      state.fatal = true; return false;
+    }
+    return true;
+  };
+  // Deux essais physiques maximum par lot, jamais de répétition d'un modèle en échec.
+  // Une erreur de quota ou de disponibilité est mémorisée entre collectes via usage/.
   async function call(list, opts = {}) {
-    let k = 0, cycles = 0, tries = 0;
-    while (true) {
-      while (k < models.length && dead.has(models[k])) k++;
-      if (k >= models.length) {
-        if (models.every((m) => dead.has(m))) return exhausted();
-        if (cycles < 2) { cycles++; await sleep(backoff * cycles); k = 0; tries = 0; continue; }
-        state.error = "Gemini saturé (erreur 5xx) sur tous les modèles disponibles"; return null;
-      }
+    if (!budgetOk() || state.fatal) return null;
+    if (models.every(m => dead.has(m))) return exhausted();
+    const order = state.model ? [state.model, ...models.filter(m => m !== state.model)] : models;
+    const usable = order.filter(m => !dead.has(m) && (cooldowns.get(m) || 0) <= Date.now()).slice(0, 2);
+    if (!usable.length) { state.error = "Gemini temporairement indisponible (pause des modèles)"; return null; }
+    const task = opts.task || "classification";
+    for (const model of usable) {
       const wait = last + minGap - Date.now(); if (wait > 0) await sleep(wait);
-      last = Date.now(); calls++;
-      const model = models[k];
+      if (!budgetOk()) return null;
+      last = Date.now(); calls++; dayCalls++;
       let r, body;
       try {
         r = await fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
@@ -463,28 +497,27 @@ export async function makeClassifier(env, fetchImpl, log, deadInit = []) {
           body: JSON.stringify({ systemInstruction: { parts: [{ text: opts.system || SYSTEM }] }, contents: [{ role: "user", parts: [{ text: JSON.stringify(list) }] }], generationConfig: { temperature: 0.1, responseMimeType: "application/json", responseSchema: opts.schema || SCHEMA } }),
         });
         body = await r.text();
-      } catch (e) { recordUsage(env, { kind: "net", model }); note(`${model} : réseau (${e.message})`); k++; tries = 0; continue; }
+      } catch (e) { recordUsage(env, { kind: "net", model, task }); note(`${model} : réseau (${e.message})`); cool(model, 5 * 60000); continue; }
       if (r.ok) {
-        try { const um = JSON.parse(body).usageMetadata || {}; recordUsage(env, { kind: "ok", model, usage: { in: um.promptTokenCount, out: um.candidatesTokenCount, total: um.totalTokenCount } }); } catch { recordUsage(env, { kind: "ok", model }); }
+        let um = {}; try { um = JSON.parse(body).usageMetadata || {}; } catch {}
+        recordUsage(env, { kind: "ok", model, task, usage: { in: um.promptTokenCount, out: um.candidatesTokenCount, total: um.totalTokenCount } });
         try {
-          const j = JSON.parse(body); const txt = j.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
+          const j = JSON.parse(body); const txt = j.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "";
           const arr = JSON.parse(txt); if (!Array.isArray(arr)) throw new Error("pas un tableau");
           state.model = model; state.error = null; return arr;
-        } catch (e) { note(`${model} : réponse illisible (${e.message})`); k++; tries = 0; continue; }
+        } catch (e) { note(`${model} : réponse illisible (${e.message})`); continue; }
       }
-      recordUsage(env, { kind: r.status === 429 ? (quotaBody(body) ? "429day" : "429min") : (r.status >= 500 ? "5xx" : "other"), model });
-      const msg = body.slice(0, 600).replace(/\s+/g, " ");
-      note(`${model} : HTTP ${r.status} ${msg.slice(0, r.status === 429 ? 450 : 140)}`);
-      if (/API_KEY_INVALID|API key not valid/i.test(body)) { state.error = "clé Gemini invalide (API_KEY_INVALID)"; state.fatal = true; return null; }
-      if (r.status === 429) {
-        const m = body.match(/"retryDelay":\s*"(\d+)/); const delay = m ? +m[1] : 30;
-        if (quotaBody(body) || delay > 70 || tries >= 2) { kill(model); k++; tries = 0; continue; }
-        tries++; await sleep((delay + 2) * 1000); continue;
-      }
-      if (r.status === 403 && /API key|PERMISSION|leaked/i.test(body)) { state.error = "clé Gemini refusée : " + msg; state.fatal = true; return null; }
-      if (r.status === 404 || r.status === 400 || r.status === 403) { kill(model); k++; tries = 0; continue; }
-      k++; tries = 0; // 5xx
+      const daily429 = r.status === 429 && quotaBody(body);
+      recordUsage(env, { kind: r.status === 429 ? (daily429 ? "429day" : "429min") : (r.status >= 500 ? "5xx" : "other"), model, task });
+      note(`${model} : HTTP ${r.status}`);
+      if (/API_KEY_INVALID|API key not valid/i.test(body) || (r.status === 403 && /API key|PERMISSION|leaked/i.test(body))) { state.error = "clé Gemini invalide ou refusée"; state.fatal = true; return null; }
+      if (daily429 || r.status === 404) kill(model);
+      else if (r.status === 429) cool(model, Math.max(10 * 60000, 1000 * (+(body.match(/"retryDelay":\s*"(\d+)/)?.[1] || 0) + 2)));
+      else if (r.status >= 500 || r.status === 403) cool(model, 5 * 60000);
+      // Un 400 peut dépendre du lot ou du schéma : ne pas invalider le modèle pour toute la journée.
     }
+    if (models.every(m => dead.has(m))) return exhausted();
+    state.error = "Gemini : lot non traité après deux essais maximum"; return null;
   }
   return { call, state };
 }
@@ -607,7 +640,7 @@ export async function run(opts = {}) {
   // classement Gemini
   const added = []; let rejectedNow = 0; let classifier = null; let calls = 0; const handled = new Set(); const dropIds = new Set();
   if (queue.length && env.GEMINI_API_KEY) {
-    const pacificDay = new Date(nowMs - 8 * 3600e3).toISOString().slice(0, 10);
+    const pacificDay = pacificDayOf(nowMs);
     const gs = state.gemini && state.gemini.date === pacificDay ? state.gemini : { date: pacificDay, dead: [] };
     classifier = await makeClassifier(env, fetchImpl, log, gs.dead);
     const BATCH = +env.GEMINI_BATCH || 50; const maxCalls = +env.GEMINI_MAX_CALLS || 3;
@@ -682,15 +715,15 @@ export async function run(opts = {}) {
   }
 
   // Aujourd'hui : 5 puces « À retenir » (focus.json)
-  const pacificNow = new Date(nowMs - 8 * 3600e3).toISOString().slice(0, 10);
-  const mkGen = (system, schema) => env.GEMINI_API_KEY && !classifier?.state.fatal ? async (inputs) => {
+  const pacificNow = pacificDayOf(nowMs);
+  const mkGen = (system, schema, task) => env.GEMINI_API_KEY && !classifier?.state.fatal ? async (inputs) => {
     classifier ||= await makeClassifier(env, fetchImpl, log, state.gemini && state.gemini.date === pacificNow ? state.gemini.dead : []);
     if (classifier.state.fatal) return null;
-    return classifier.call(inputs, { system, schema });
+    return classifier.call(inputs, { system, schema, task });
   } : null;
   // titres restés dans une autre écriture + version anglaise des articles (par lots, les plus récents d'abord)
   let tr = { changed: 0, reason: "erreur" };
-  try { tr = await translateMissing({ items: keep, generate: mkGen(TRANSLATE_SYSTEM, TRANSLATE_SCHEMA), max: +env.TRANSLATE_BATCH || 60, rounds: +env.TRANSLATE_ROUNDS || 3 }); }
+  try { tr = await translateMissing({ items: keep, generate: mkGen(TRANSLATE_SYSTEM, TRANSLATE_SCHEMA, "translation"), max: +env.TRANSLATE_BATCH || 60, rounds: +env.TRANSLATE_ROUNDS || 3 }); }
   catch (e) { tr.reason = String(e.message || e).slice(0, 120); }
   log("Traductions : " + tr.reason + (tr.left ? ` (reste ${tr.left})` : ""));
   // liens Google News → adresse réelle du média (les liens Google affichent parfois une page « automated queries »)
@@ -711,11 +744,11 @@ export async function run(opts = {}) {
     for (const x of fastDoc.items || []) pool.set(x.id, x);
     for (const x of keep) pool.set(x.id, x);
     const built = buildStories({ items: [...pool.values()], prev: storiesPrev, now: nowMs });
-    const sum = await summarizeStories({ stories: built, byId: pool, generate: mkGen(STORY_SYSTEM, STORY_SCHEMA) });
+    const sum = await summarizeStories({ stories: built, byId: pool, generate: mkGen(STORY_SYSTEM, STORY_SCHEMA, "stories") });
     stories = { doc: { v: 1, generated_at: new Date(nowMs).toISOString(), stories: built }, reason: `${built.length} histoire(s) ; ${sum.reason}` };
   } catch (e) { stories.reason = String(e.message || e).slice(0, 120); }
   log("Actualités regroupées : " + stories.reason);
-  const generateFocus = mkGen(FOCUS_SYSTEM, FOCUS_SCHEMA);
+  const generateFocus = mkGen(FOCUS_SYSTEM, FOCUS_SCHEMA, "focus");
   const focusPrev = await readJson("focus.json", null);
   let focus = { doc: focusPrev, regenerated: false, reason: "erreur" };
   try { focus = await makeFocus({ items: keep, now: nowMs, prev: focusPrev, generate: generateFocus, modelName: () => classifier?.state.model || null }); }
@@ -732,23 +765,23 @@ export async function run(opts = {}) {
   // Lecture des derniers communiqués des sources primaires (faits de tension, citation vérifiée mot pour mot) : alimente la tension v2 ; ne bloque jamais la collecte
   const lectPrev = await readJson("faits-lus.json", null);
   let lect = { doc: lectPrev, read: 0, reason: "erreur" };
-  try { lect = await collectLectures({ list: JSON.parse(await fs.readFile(path.join(HERE, "listes", "communiques.json"), "utf8")), env: e2, http, now: nowMs, prev: lectPrev, generate: mkGen(LECT_SYSTEM, LECT_SCHEMA), log, max: +env.LECTURE_MAX || 4 }); }
+  try { lect = await collectLectures({ list: JSON.parse(await fs.readFile(path.join(HERE, "listes", "communiques.json"), "utf8")), env: e2, http, now: nowMs, prev: lectPrev, generate: mkGen(LECT_SYSTEM, LECT_SCHEMA, "lectures"), log, max: +env.LECTURE_MAX || 4 }); }
   catch (e) { lect.reason = String(e.message || e).slice(0, 120); }
   log("Lecture des communiqués : " + lect.reason);
   // Lecture de pages publiques gratuites (TrendForce, SK hynix) et des titres/résumés du fil : faits de tension pour la v2 ; ne bloque jamais la collecte
   const pagesPrev = await readJson("faits-pages.json", null);
   let pgs = { doc: pagesPrev, read: 0, reason: "erreur" };
-  try { pgs = await collectPages({ list: JSON.parse(await fs.readFile(path.join(HERE, "listes", "pages-lues.json"), "utf8")), http: (u, o = {}) => http(u, { ...o, retries: 0 }), feed: { items: keep }, now: nowMs, prev: pagesPrev, generate: mkGen(PAGES_SYSTEM, PAGES_SCHEMA), log }); }
+  try { pgs = await collectPages({ list: JSON.parse(await fs.readFile(path.join(HERE, "listes", "pages-lues.json"), "utf8")), http: (u, o = {}) => http(u, { ...o, retries: 0 }), feed: { items: keep }, now: nowMs, prev: pagesPrev, generate: mkGen(PAGES_SYSTEM, PAGES_SCHEMA, "pages"), log }); }
   catch (e) { pgs.reason = String(e.message || e).slice(0, 120); }
   log("Lecture des pages : " + pgs.reason);
   // Lecture des 10-Q / 10-K (engagements d'achat, capacité, délais) : une seule requête Gemini, au plus 3 sociétés par passage ; ne bloque jamais la collecte
   const depPrev = await readJson("faits-depots.json", null);
   let dep = { doc: depPrev, read: 0, reason: "erreur" };
-  try { dep = await collectDepots({ list: JSON.parse(await fs.readFile(path.join(HERE, "listes", "communiques.json"), "utf8")), env: e2, http, now: nowMs, prev: depPrev, generate: mkGen(PAGES_SYSTEM, PAGES_SCHEMA), log, max: +env.DEPOTS_MAX || 3 }); }
+  try { dep = await collectDepots({ list: JSON.parse(await fs.readFile(path.join(HERE, "listes", "communiques.json"), "utf8")), env: e2, http, now: nowMs, prev: depPrev, generate: mkGen(PAGES_SYSTEM, PAGES_SCHEMA, "pages"), log, max: +env.DEPOTS_MAX || 3 }); }
   catch (e) { dep.reason = String(e.message || e).slice(0, 120); }
   log("Lecture des dépôts 10-Q/10-K : " + dep.reason);
   let figs = { doc: figPrev, regenerated: false, reason: "erreur" };
-  try { figs = await makeFigures({ items: [...keep, ...((resSrc.doc && resSrc.doc.items) || [])], now: nowMs, prev: figPrev, generate: mkGen(FIG_SYSTEM, FIG_SCHEMA), modelName: () => classifier?.state.model || null }); }
+  try { figs = await makeFigures({ items: [...keep, ...((resSrc.doc && resSrc.doc.items) || [])], now: nowMs, prev: figPrev, generate: mkGen(FIG_SYSTEM, FIG_SCHEMA, "figures"), modelName: () => classifier?.state.model || null }); }
   catch (e) { figs.reason = String(e.message || e).slice(0, 120); }
   log("Chiffres clés : " + figs.reason);
 
@@ -838,7 +871,7 @@ export async function run(opts = {}) {
     // les titres déjà traduits restent traduits
     const known = new Map(((voixPrev && voixPrev.people) || []).flatMap((p) => p.items).filter((i) => i.title_fr).map((i) => [i.url, i]));
     for (const it of voix.doc.people.flatMap((p) => p.items)) { const k = known.get(it.url); if (k && k.title === it.title) it.title_fr = k.title_fr; } // seulement si le titre n'a pas changé (titres raccourcis : retraduits)
-    voix.summary.translate = (await translateVoix({ doc: voix.doc, generate: mkGen(VOIX_SYSTEM, VOIX_SCHEMA) })).reason;
+    voix.summary.translate = (await translateVoix({ doc: voix.doc, generate: mkGen(VOIX_SYSTEM, VOIX_SCHEMA, "voix") })).reason;
     await resolveGoogleLinks({ items: voix.doc.people.flatMap((p) => p.items), fetchImpl, max: +env.GNEWS_MAX || 0, log });
     annotateVoix(voix.doc);
     voix.doc.hot = hotVoix(voix.doc, nowMs); // les titres déjà traduits et les liens résolus sont repris tels quels
@@ -848,7 +881,7 @@ export async function run(opts = {}) {
   const resumePrev = await readJson("resume.json", null);
   let resume = { doc: resumePrev, regenerated: false, reason: "erreur" };
   try {
-    resume = await buildResume({ prev: resumePrev, stories: stories.doc || storiesPrev, voix: voix.doc, x: await readJson("x.json", { items: [] }), outlook: await readJson("outlook.json", {}), now: nowMs, generate: mkGen(RESUME_SYSTEM, RESUME_SCHEMA) });
+    resume = await buildResume({ prev: resumePrev, stories: stories.doc || storiesPrev, voix: voix.doc, x: await readJson("x.json", { items: [] }), outlook: await readJson("outlook.json", {}), now: nowMs, generate: mkGen(RESUME_SYSTEM, RESUME_SCHEMA, "resume") });
   } catch (e) { resume.reason = String(e.message || e).slice(0, 120); }
   log("Résumé du jour : " + resume.reason);
   // Finance : libellés haussier/neutre/baissier par article et scénarios par société cotée ; ne bloque jamais la collecte
@@ -861,7 +894,7 @@ export async function run(opts = {}) {
       ...(xd.items || []).map((it) => ({ id: it.id, ts: it.ts, who: xd.who?.[it.handle]?.name || "@" + it.handle, text: it.text_fr || it.text || it.title })),
       ...(vd.people || []).flatMap((p) => (p.items || []).map((n) => ({ id: n.url, ts: n.ts, who: p.n, text: n.title_fr || n.title }))),
     ];
-    fin = await buildFinance({ insiders, generateInsiders: mkGen(INSIDER_SYSTEM, INSIDER_SCHEMA), acteurs, feed: { items: keep }, outlook: await readJson("outlook.json", {}), prev: finPrev, now: nowMs, generateLabels: mkGen(LABEL_SYSTEM, LABEL_SCHEMA), generateGeneral: mkGen(GENERAL_SYSTEM, GENERAL_SCHEMA), stories: stories.doc || storiesPrev, generateCases: mkGen(CASES_SYSTEM, CASES_SCHEMA) });
+    fin = await buildFinance({ insiders, generateInsiders: mkGen(INSIDER_SYSTEM, INSIDER_SCHEMA, "finance-insiders"), acteurs, feed: { items: keep }, outlook: await readJson("outlook.json", {}), prev: finPrev, now: nowMs, generateLabels: mkGen(LABEL_SYSTEM, LABEL_SCHEMA, "finance-labels"), generateGeneral: mkGen(GENERAL_SYSTEM, GENERAL_SCHEMA, "finance-general"), stories: stories.doc || storiesPrev, generateCases: mkGen(CASES_SYSTEM, CASES_SCHEMA, "finance-cases") });
   } catch (e) { fin.reason = String(e.message || e).slice(0, 120); }
   log("Finance : " + fin.reason);
 
@@ -870,7 +903,7 @@ export async function run(opts = {}) {
   let rech = { doc: rechPrev, summary: { total: 0, added: 0, reason: "erreur" } };
   try {
     const rsrc = opts.rechercheSources || JSON.parse(await fs.readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "listes", "recherche-sources.json"), "utf8")).sources;
-    rech = await collectRecherche({ sources: rsrc, http: (u, o = {}) => http(u, { ...o, retries: 0 }), generate: mkGen(RECH_SYSTEM, RECH_SCHEMA), translate: mkGen(VOIX_SYSTEM, VOIX_SCHEMA), prev: rechPrev, now: nowMs, log, batch: +env.RECH_BATCH || 20, rounds: +env.RECH_ROUNDS || 2, ...(opts.sleep ? { sleep: opts.sleep } : {}) });
+    rech = await collectRecherche({ sources: rsrc, http: (u, o = {}) => http(u, { ...o, retries: 0 }), generate: mkGen(RECH_SYSTEM, RECH_SCHEMA, "recherche"), translate: mkGen(VOIX_SYSTEM, VOIX_SCHEMA, "voix"), prev: rechPrev, now: nowMs, log, batch: +env.RECH_BATCH || 20, rounds: +env.RECH_ROUNDS || 2, ...(opts.sleep ? { sleep: opts.sleep } : {}) });
     await resolveGoogleLinks({ items: rech.doc.items, fetchImpl, max: +env.GNEWS_MAX || 0, log });
   } catch (e) { rech.summary.reason = String(e.message || e).slice(0, 120); }
   log(`Recherche : ${rech.summary.total} entrée(s), ${rech.summary.added} nouvelle(s)${rech.summary.failed ? `, ${rech.summary.failed} flux en échec` : ""} — ${rech.summary.reason}`);
@@ -887,7 +920,7 @@ export async function run(opts = {}) {
       feeds:[{items:keep},await readJson("fast-feed.json",{items:[]}),watchRes.doc],
       previous:state.industrial||{},fetchImpl,parseFeed,
       resolveLinks:(items,max)=>resolveGoogleLinks({items,max,fetchImpl,log,...(opts.sleep?{sleep:opts.sleep}:{})}),
-      generate:mkGen(INDUSTRIAL_SYSTEM,INDUSTRIAL_SCHEMA),now:nowMs,log,enabled:env.INDUSTRIAL_WATCH!=="0"});
+      generate:mkGen(INDUSTRIAL_SYSTEM,INDUSTRIAL_SCHEMA,"industrial"),now:nowMs,log,enabled:env.INDUSTRIAL_WATCH!=="0"});
     sitesRes.fabs=industrialRes.fabs;sitesRes.extra=industrialRes.extra;
   } catch(e){industrialRes.summary.reason=String(e.message||e).slice(0,120);log("Veille industrielle : "+industrialRes.summary.reason);}
   let dcRes = { doc: null, summary: { reason: "erreur" } };
@@ -904,7 +937,7 @@ export async function run(opts = {}) {
   let enRes = { dict: enPrev, changed: false, added: 0, left: 0, reason: "erreur" };
   try {
     const docs = [await readJson("market.json", {}), await readJson("layers.json", {}), evoRes.doc || seriesPrev || {}, sharesRes.doc || sharesPrev || {}, await readJson("indicators.json", {}), await readJson("outlook.json", {}), chainRes.chain || {}, { roles: [...new Set(((await readJson("voix.json", {})).people || []).map((p) => p.role).filter(Boolean))] }, acteurs ? { actors: acteurs.actors.map((a) => ({ ...a, news: undefined, rivals: undefined })) } : {}, fin.doc ? { fin: fin.doc.companies.map((c) => ({ f: c.fund.map((f) => f.text), w: c.labels.map((l) => l.why), c: ["bear", "base", "bull"].flatMap((k) => (c.cases?.[k] || []).map((p) => p.t)) })), m: (fin.doc.macro || []).map((m) => m.text), g: (fin.doc.general || []).map((l) => l.why).filter(Boolean) } : {}];
-    enRes = await translateData({ docs, prev: enPrev, generate: mkGen(I18N_SYSTEM, I18N_SCHEMA), batch: +env.I18N_BATCH || 50, rounds: +env.I18N_ROUNDS || 3 });
+    enRes = await translateData({ docs, prev: enPrev, generate: mkGen(I18N_SYSTEM, I18N_SCHEMA, "i18n"), batch: +env.I18N_BATCH || 50, rounds: +env.I18N_ROUNDS || 3 });
   } catch (e) { enRes.reason = String(e.message || e).slice(0, 120); }
   log("Textes en anglais : " + enRes.reason + (enRes.left ? ` (reste ${enRes.left})` : ""));
 
@@ -932,7 +965,7 @@ export async function run(opts = {}) {
   if (!env.GEMINI_API_KEY) errors.push("GEMINI_API_KEY absente");
   const lastRun = {
     started_at: new Date(started).toISOString(), duration_s: Math.round((Date.now() - started) / 1000),
-    candidates: cands.length, new_unique: uniq.length, queued: queue.length, classified_calls: calls, model: classifier?.state.model || null,
+    candidates: cands.length, new_unique: uniq.length, queued: queue.length, classified_calls: calls, generation_attempts: classifier?.state.calls || 0, gemini_budget: classifier?.state.budget || null, model: classifier?.state.model || null,
     added: added.length, fallback, watch: watchRes.summary.counts ? { total: watchRes.summary.total, counts: watchRes.summary.counts } : watchRes.summary, rejected: rejectedNow, total_items: keep.length, errors, stories: stories.reason, translate: { changed: tr.changed, reason: tr.reason, left: tr.left || 0 }, gnews: { changed: gl.changed, failed: gl.failed, left: gl.left, reason: gl.reason }, i18n: { added: enRes.added, left: enRes.left, reason: enRes.reason }, focus: { regenerated: focus.regenerated, reason: focus.reason, ...(focus.diag && focus.diag.length ? { diag: focus.diag.slice(0, 8) } : {}) }, figures: { regenerated: figs.regenerated, reason: figs.reason, results: resSrc.reason }, ...(seg.unread && seg.unread.length ? { segments_unread: seg.unread } : {}), sec: secRes.summary, acteurs: { n: acteurs ? acteurs.actors.length : 0, sec: secAct.summary }, voix: voix.summary, datacenters: dcRes.summary, sites_verifies:sitesRes.summary, industrial:industrialRes.summary, dram:dramRes, chain_sources:{quarterly:quarterReports,fleets:fleetRes}, chain: { changes: chainRes.changes, skipped: chainRes.skipped, stale: chainRes.stale.map((s) => s.key) }, shares: sharesRes.summary, evolution: evoRes.summary, resume: { regenerated: resume.regenerated, reason: resume.reason, generated_at: resume.doc?.generated_at || null }, espace_live: espLive.summary, marche_live: mlive.summary, gemini: classifier?.state.diag || [], yield: Object.entries(yieldStats).map(([name, v]) => ({ name, k: v.k, r: v.r })).sort((a, b) => (b.k + b.r) - (a.k + a.r)).slice(0, 40), rejected_samples: rejSamples.slice(-30).reverse(), sources: health,
   };
   const out = { ...status, last_run: lastRun, last_attempt: new Date().toISOString(), mode: "live" };
@@ -940,7 +973,7 @@ export async function run(opts = {}) {
   if (!opts.dry) {
     await fs.mkdir(dataDir, { recursive: true });
     if (okCount > 0 && (added.length || tr.changed || gl.changed || gl.failed || keep.length !== feedDoc.items.length)) await fs.writeFile(path.join(dataDir, "feed.json"), JSON.stringify({ items: keep }, null, 1));
-    await fs.writeFile(path.join(dataDir, "state.json"), JSON.stringify({ industrial:industrialRes.state||state.industrial||{}, promptV: PROMPT_V, yield: yieldStats, rejSamples, newsdata: nd, rejected, gemini: classifier ? { date: new Date(nowMs - 8 * 3600e3).toISOString().slice(0, 10), dead: [...classifier.state.dead] } : state.gemini }));
+    await fs.writeFile(path.join(dataDir, "state.json"), JSON.stringify({ industrial:industrialRes.state||state.industrial||{}, promptV: PROMPT_V, yield: yieldStats, rejSamples, newsdata: nd, rejected, gemini: classifier ? { date: pacificDayOf(nowMs), dead: [...classifier.state.dead] } : state.gemini }));
     if (focus.doc) await fs.writeFile(path.join(dataDir, "focus.json"), JSON.stringify(focus.doc, null, 1));
     if (fin.doc && (fin.doc !== finPrev || finPurged)) await fs.writeFile(path.join(dataDir, "finance.json"), JSON.stringify(fin.doc, null, 1));
     if (resume.regenerated && resume.doc) await fs.writeFile(path.join(dataDir, "resume.json"), JSON.stringify(resume.doc, null, 1));
