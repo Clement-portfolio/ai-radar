@@ -2,38 +2,399 @@
  "v": 1,
  "note": "Registre des collectes : une entrée par script producteur. Les sources et les onglets de chaque collecte sont DÉDUITS (voir index.mjs) des fichiers produits (collector/manifest.mjs, onglets.json), jamais saisis ici. logique : 1 = automatise ce qui existe, 2 = repère et propose ce qu'il vaut la peine d'ajouter. mode : auto | semi | manuel. etat : actif | a_construire.",
  "collectes": {
-  "collect":     { "script": "collect.mjs",     "lance_par": "collect.yml", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["feed.json", "sec-acteurs.json", "espace-live.json", "marche-live.json", "indicators.json", "status.json", "state.json"], "note": "Lance aussi, dans le même run : sec, espace-live (lancements et CA SEC de l'Espace), marche-live (capex réel et dette, SEC), segments, chiffres, resultats, acteurs, chainauto, datacenters, evolution, shares, fx, finance, watch, stories, focus, resume, recherche, voix." },
-  "fast":        { "script": "fast.mjs",        "lance_par": "fast-collect.yml", "cadence": "toutes les 5 min", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["fast-feed.json", "fast-translation.json"] },
-  "fast-voix":   { "script": "fast-voix.mjs",   "lance_par": "fast-collect.yml", "cadence": "toutes les 5 min", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["voix-fast.json"] },
-  "domaines":    { "script": "domaines.mjs", "lance_par": "collect.yml", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["domaines.json"], "note": "Domaines d'application de l'IA (espace d'abord) : règles de classement (titres) et comptage par période. Les sources de domaine sont dans flux-rss.json (champ domain)." },
-  "garde-chiffres": { "script": "garde-chiffres.mjs", "lance_par": "collect.mjs", "cadence": "à chaque collecte (3 h et 5 min)", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["garde-chiffres.json"], "note": "Un article dont un montant dépasse 10 Md$ n'est publié que si un autre média rapporte le même ordre de grandeur ; sinon en attente 72 h, puis écarté. Réglages : listes/garde-chiffres.json." },
-  "recherche":   { "script": "recherche.mjs",   "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["recherche.json"] },
-  "voix":        { "script": "voix.mjs",        "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["voix.json"] },
-  "x":           { "script": "x.mjs",           "lance_par": null, "cadence": "arrêtée le 18 déc. 2026", "logique": 1, "mode": "auto", "etat": "arrete", "sorties": [], "note": "Collecte X arrêtée (crédits payants épuisés ; règle : aucune source payante). x.json reste servi tel quel, sans mise à jour." },
-  "finance":     { "script": "finance.mjs",     "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["finance.json"] },
-  "stories":     { "script": "stories.mjs",     "lance_par": "collect.mjs", "cadence": "toutes les 5 min", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["stories.json"] },
-  "resume":      { "script": "resume.mjs",      "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["resume.json"] },
-  "focus":       { "script": "focus.mjs",       "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["focus.json"] },
-  "watch":       { "script": "watch.mjs",       "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["watch.json"] },
-  "sec":         { "script": "sec.mjs",         "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["sec.json"] },
-  "segments":    { "script": "segments.mjs",    "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["segments.json"] },
-  "chiffres":    { "script": "chiffres.mjs",    "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["chiffres.json"] },
-  "resultats":   { "script": "resultats.mjs",   "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["chiffres-src.json"] },
-  "lecture":     { "script": "lecture.mjs",     "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["faits-lus.json"], "note": "Gemini lit le dernier communiqué de résultats de chaque source primaire ; chaque fait cite une phrase vérifiée mot pour mot ; alimente la tension v2. Au plus 4 lectures par passage." },
-  "lecture-pages": { "script": "lecture-pages.mjs", "lance_par": "collect.mjs", "cadence": "toutes les 3 h (fil : 1 fois par jour)", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["faits-pages.json"], "note": "Gemini lit les communiqués gratuits de TrendForce, la page de résultats SK hynix et les titres/résumés du fil ; chaque fait cite une phrase vérifiée mot pour mot ; alimente la tension v2 (puces IA en tête). Au plus 2 requêtes Gemini par passage, 1 par jour pour le fil." },
-  "lecture-depots": { "script": "lecture-depots.mjs", "lance_par": "collect.mjs", "cadence": "toutes les 3 h (un rapport lu une seule fois)", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["faits-depots.json"], "note": "Gemini lit les passages sur l'approvisionnement, la capacité et les engagements d'achat du dernier 10-Q/10-K de chaque société SEC de la liste ; citation vérifiée mot pour mot ; source primaire tenue jusqu'au prochain rapport. 1 requête Gemini par passage, 3 sociétés au plus." },
-  "acteurs":     { "script": "acteurs.mjs",     "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["acteurs.json"] },
-  "datacenters": { "script": "datacenters.mjs", "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["datacenters.json"] },
-  "evolution":   { "script": "evolution.mjs",   "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["series.json"] },
-  "shares":      { "script": "shares.mjs",      "lance_par": "collect.mjs", "cadence": "manuelle", "logique": 1, "mode": "manuel", "etat": "actif", "sorties": ["shares.json"] },
-  "fx":          { "script": "fx.mjs",          "lance_par": "collect.mjs", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["fx.json"] },
-  "calendar":    { "script": "calendar.mjs",    "lance_par": "collect.yml", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": ["outlook.json"] },
-  "tension":     { "script": "modele/tension.mjs", "lance_par": "collect.yml", "cadence": "toutes les 3 h", "logique": 1, "mode": "semi", "etat": "actif", "sorties": ["tension.json", "tension-facts.json", "tension-history.json"], "note": "Lit des faits écrits à la main (tension-facts.json) ; aucune collecte réseau." },
-  "tension-v2":  { "script": "modele/moteur.mjs", "lance_par": "collect.yml", "cadence": "toutes les 3 h", "logique": 1, "mode": "semi", "etat": "actif", "sorties": ["tension-v2.json", "tension-v2-history.json"], "note": "Moteur v2 (T1–T7, v0 provisoire) en parallèle de la v1, non affiché ; mêmes faits. Bascule après 1 à 2 semaines de comparaison." },
-  "couches":     { "script": "modele/couches.mjs", "lance_par": "collect.yml", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": [], "sorties_partielles": ["layers.json"], "note": "La tension de 4 couches (puces, mémoire, fonderie, énergie) reprend la note calculée de leur composant principal ; les autres couches restent saisies à la main." },
-  "review":      { "script": "review.mjs",      "lance_par": "daily-review.yml", "cadence": "quotidienne", "logique": 1, "mode": "semi", "etat": "actif", "sorties": ["revue.json", "market.json", "layers.json"], "note": "Applique seules les modifications sûres ; le reste va dans l'issue du lundi." },
-  "manifest":    { "script": "manifest.mjs",    "lance_par": "collect.yml", "cadence": "toutes les 3 h", "logique": 1, "mode": "auto", "etat": "actif", "sorties": [], "note": "Produit manifest.json, qui décrit les autres fichiers et n'est donc pas inventorié lui-même." },
-  "modele-collecte": { "script": null, "lance_par": null, "cadence": "à définir", "logique": 1, "mode": "auto", "etat": "a_construire", "sorties": [], "note": "Lira les sources « modele » du registre (twse_mops, edinet, eia, semi…) pour alimenter la tension. Aucune n'est collectée avant confirmation de licence." },
-  "decouverte-marche": { "script": null, "lance_par": null, "cadence": "à définir", "logique": 2, "mode": "semi", "etat": "a_construire", "sorties": [], "note": "Repère de nouvelles informations pertinentes pour Marché (calcul, etc.) et les propose ; validation le lundi avant automatisation." }
+  "collect": {
+   "script": "collect.mjs",
+   "lance_par": "collect.yml",
+   "cadence": "toutes les 3 h",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "actif",
+   "sorties": [
+    "feed.json",
+    "sec-acteurs.json",
+    "espace-live.json",
+    "marche-live.json",
+    "indicators.json",
+    "status.json",
+    "state.json"
+   ],
+   "note": "Lance aussi, dans le même run : sec, espace-live (lancements et CA SEC de l'Espace), marche-live (capex réel et dette, SEC), segments, chiffres, resultats, acteurs, chainauto, datacenters, evolution, shares, fx, finance, watch, stories, focus, resume, recherche, voix."
+  },
+  "fast": {
+   "script": "fast.mjs",
+   "lance_par": "fast-collect.yml",
+   "cadence": "toutes les 5 min",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "actif",
+   "sorties": [
+    "fast-feed.json",
+    "fast-translation.json"
+   ]
+  },
+  "fast-voix": {
+   "script": "fast-voix.mjs",
+   "lance_par": "fast-collect.yml",
+   "cadence": "toutes les 5 min",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "actif",
+   "sorties": [
+    "voix-fast.json"
+   ]
+  },
+  "domaines": {
+   "script": "domaines.mjs",
+   "lance_par": "collect.yml",
+   "cadence": "toutes les 3 h",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "actif",
+   "sorties": [
+    "domaines.json"
+   ],
+   "note": "Domaines d'application de l'IA (espace d'abord) : règles de classement (titres) et comptage par période. Les sources de domaine sont dans flux-rss.json (champ domain)."
+  },
+  "garde-chiffres": {
+   "script": "garde-chiffres.mjs",
+   "lance_par": "collect.mjs",
+   "cadence": "à chaque collecte (3 h et 5 min)",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "actif",
+   "sorties": [
+    "garde-chiffres.json"
+   ],
+   "note": "Un article dont un montant dépasse 10 Md$ n'est publié que si un autre média rapporte le même ordre de grandeur ; sinon en attente 72 h, puis écarté. Réglages : listes/garde-chiffres.json."
+  },
+  "recherche": {
+   "script": "recherche.mjs",
+   "lance_par": "collect.mjs",
+   "cadence": "toutes les 3 h",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "actif",
+   "sorties": [
+    "recherche.json"
+   ]
+  },
+  "voix": {
+   "script": "voix.mjs",
+   "lance_par": "collect.mjs",
+   "cadence": "toutes les 3 h",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "actif",
+   "sorties": [
+    "voix.json"
+   ]
+  },
+  "x": {
+   "script": "x.mjs",
+   "lance_par": null,
+   "cadence": "arrêtée le 18 déc. 2026",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "arrete",
+   "sorties": [],
+   "note": "Collecte X arrêtée (crédits payants épuisés ; règle : aucune source payante). x.json reste servi tel quel, sans mise à jour."
+  },
+  "finance": {
+   "script": "finance.mjs",
+   "lance_par": "collect.mjs",
+   "cadence": "toutes les 3 h",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "actif",
+   "sorties": [
+    "finance.json"
+   ]
+  },
+  "stories": {
+   "script": "stories.mjs",
+   "lance_par": "collect.mjs",
+   "cadence": "toutes les 5 min",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "actif",
+   "sorties": [
+    "stories.json"
+   ]
+  },
+  "resume": {
+   "script": "resume.mjs",
+   "lance_par": "collect.mjs",
+   "cadence": "toutes les 3 h",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "actif",
+   "sorties": [
+    "resume.json"
+   ]
+  },
+  "focus": {
+   "script": "focus.mjs",
+   "lance_par": "collect.mjs",
+   "cadence": "toutes les 3 h",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "actif",
+   "sorties": [
+    "focus.json"
+   ]
+  },
+  "watch": {
+   "script": "watch.mjs",
+   "lance_par": "collect.mjs",
+   "cadence": "toutes les 3 h",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "actif",
+   "sorties": [
+    "watch.json"
+   ]
+  },
+  "sec": {
+   "script": "sec.mjs",
+   "lance_par": "collect.mjs",
+   "cadence": "toutes les 3 h",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "actif",
+   "sorties": [
+    "sec.json"
+   ]
+  },
+  "segments": {
+   "script": "segments.mjs",
+   "lance_par": "collect.mjs",
+   "cadence": "toutes les 3 h",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "actif",
+   "sorties": [
+    "segments.json"
+   ]
+  },
+  "chiffres": {
+   "script": "chiffres.mjs",
+   "lance_par": "collect.mjs",
+   "cadence": "toutes les 3 h",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "actif",
+   "sorties": [
+    "chiffres.json"
+   ]
+  },
+  "resultats": {
+   "script": "resultats.mjs",
+   "lance_par": "collect.mjs",
+   "cadence": "toutes les 3 h",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "actif",
+   "sorties": [
+    "chiffres-src.json"
+   ]
+  },
+  "lecture": {
+   "script": "lecture.mjs",
+   "lance_par": "collect.mjs",
+   "cadence": "toutes les 3 h",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "actif",
+   "sorties": [
+    "faits-lus.json"
+   ],
+   "note": "Gemini lit le dernier communiqué de résultats de chaque source primaire ; chaque fait cite une phrase vérifiée mot pour mot ; alimente la tension v2. Au plus 4 lectures par passage."
+  },
+  "lecture-pages": {
+   "script": "lecture-pages.mjs",
+   "lance_par": "collect.mjs",
+   "cadence": "toutes les 3 h (fil : 1 fois par jour)",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "actif",
+   "sorties": [
+    "faits-pages.json"
+   ],
+   "note": "Gemini lit les communiqués gratuits de TrendForce, la page de résultats SK hynix et les titres/résumés du fil ; chaque fait cite une phrase vérifiée mot pour mot ; alimente la tension v2 (puces IA en tête). Au plus 2 requêtes Gemini par passage, 1 par jour pour le fil."
+  },
+  "lecture-depots": {
+   "script": "lecture-depots.mjs",
+   "lance_par": "collect.mjs",
+   "cadence": "toutes les 3 h (un rapport lu une seule fois)",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "actif",
+   "sorties": [
+    "faits-depots.json"
+   ],
+   "note": "Gemini lit les passages sur l'approvisionnement, la capacité et les engagements d'achat du dernier 10-Q/10-K de chaque société SEC de la liste ; citation vérifiée mot pour mot ; source primaire tenue jusqu'au prochain rapport. 1 requête Gemini par passage, 3 sociétés au plus."
+  },
+  "acteurs": {
+   "script": "acteurs.mjs",
+   "lance_par": "collect.mjs",
+   "cadence": "toutes les 3 h",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "actif",
+   "sorties": [
+    "acteurs.json"
+   ]
+  },
+  "datacenters": {
+   "script": "datacenters.mjs",
+   "lance_par": "collect.mjs",
+   "cadence": "toutes les 3 h",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "actif",
+   "sorties": [
+    "datacenters.json"
+   ]
+  },
+  "evolution": {
+   "script": "evolution.mjs",
+   "lance_par": "collect.mjs",
+   "cadence": "toutes les 3 h",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "actif",
+   "sorties": [
+    "series.json"
+   ]
+  },
+  "shares": {
+   "script": "shares.mjs",
+   "lance_par": "collect.mjs",
+   "cadence": "relecture quotidienne HBM et fonderies ; autres manuelles",
+   "logique": 1,
+   "mode": "semi",
+   "etat": "actif",
+   "sorties": [
+    "shares.json"
+   ]
+  },
+  "fx": {
+   "script": "fx.mjs",
+   "lance_par": "collect.mjs",
+   "cadence": "toutes les 3 h",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "actif",
+   "sorties": [
+    "fx.json"
+   ]
+  },
+  "calendar": {
+   "script": "calendar.mjs",
+   "lance_par": "collect.yml",
+   "cadence": "toutes les 3 h",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "actif",
+   "sorties": [
+    "outlook.json"
+   ]
+  },
+  "tension": {
+   "script": "modele/tension.mjs",
+   "lance_par": "collect.yml",
+   "cadence": "toutes les 3 h",
+   "logique": 1,
+   "mode": "semi",
+   "etat": "actif",
+   "sorties": [
+    "tension.json",
+    "tension-facts.json",
+    "tension-history.json"
+   ],
+   "note": "Lit des faits écrits à la main (tension-facts.json) ; aucune collecte réseau."
+  },
+  "tension-v2": {
+   "script": "modele/moteur.mjs",
+   "lance_par": "collect.yml",
+   "cadence": "toutes les 3 h",
+   "logique": 1,
+   "mode": "semi",
+   "etat": "actif",
+   "sorties": [
+    "tension-v2.json",
+    "tension-v2-history.json"
+   ],
+   "note": "Moteur v2 (T1–T7, v0 provisoire) en parallèle de la v1, non affiché ; mêmes faits. Bascule après 1 à 2 semaines de comparaison."
+  },
+  "couches": {
+   "script": "modele/couches.mjs",
+   "lance_par": "collect.yml",
+   "cadence": "toutes les 3 h",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "actif",
+   "sorties": [],
+   "sorties_partielles": [
+    "layers.json"
+   ],
+   "note": "La tension de 4 couches (puces, mémoire, fonderie, énergie) reprend la note calculée de leur composant principal ; les autres couches restent saisies à la main."
+  },
+  "review": {
+   "script": "review.mjs",
+   "lance_par": "daily-review.yml",
+   "cadence": "quotidienne",
+   "logique": 1,
+   "mode": "semi",
+   "etat": "actif",
+   "sorties": [
+    "revue.json",
+    "market.json",
+    "layers.json"
+   ],
+   "note": "Applique seules les modifications sûres ; le reste va dans l'issue du lundi."
+  },
+  "manifest": {
+   "script": "manifest.mjs",
+   "lance_par": "collect.yml",
+   "cadence": "toutes les 3 h",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "actif",
+   "sorties": [],
+   "note": "Produit manifest.json, qui décrit les autres fichiers et n'est donc pas inventorié lui-même."
+  },
+  "modele-collecte": {
+   "script": null,
+   "lance_par": null,
+   "cadence": "à définir",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "a_construire",
+   "sorties": [],
+   "note": "Lira les sources « modele » du registre (twse_mops, edinet, eia, semi…) pour alimenter la tension. Aucune n'est collectée avant confirmation de licence."
+  },
+  "decouverte-marche": {
+   "script": null,
+   "lance_par": null,
+   "cadence": "à définir",
+   "logique": 2,
+   "mode": "semi",
+   "etat": "a_construire",
+   "sorties": [],
+   "note": "Repère de nouvelles informations pertinentes pour Marché (calcul, etc.) et les propose ; validation le lundi avant automatisation."
+  },
+  "referentiel": {
+   "script": "referentiel/index.mjs",
+   "lance_par": "referentiel.yml",
+   "cadence": "horaire",
+   "logique": 1,
+   "mode": "auto",
+   "etat": "actif",
+   "sorties": [
+    "referentiel.json"
+   ],
+   "note": "Agrège les faits structurés des producteurs existants et détecte les pistes non validées. Ne modifie pas les données sources."
+  }
  }
 }

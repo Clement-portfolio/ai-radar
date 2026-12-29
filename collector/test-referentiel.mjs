@@ -1,0 +1,52 @@
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { build,write } from "./referentiel/index.mjs";
+import { INPUTS,normalize } from "./referentiel/adapters.mjs";
+import { discover } from "./referentiel/watch.mjs";
+import { syncHbm } from "./referentiel/projections.mjs";
+const data=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../public/data");
+const read=async n=>JSON.parse(await fs.readFile(path.join(data,n+".json"),"utf8"));
+const docs=Object.fromEntries(await Promise.all(INPUTS.map(async n=>[n,await read(n)])));
+const r=normalize(docs);
+assert.ok(r.length>100);
+assert.equal(new Set(r.map(x=>x.id)).size,r.length);
+for(const x of r){
+  const doc=docs[x.origin.file.replace(/\.json$/,"")];
+  const origin=x.origin.pointer.split("/").slice(1).reduce((o,k)=>o?.[k],doc);
+  assert.notEqual(origin,undefined,"Pointeur valide: "+x.id);
+  assert.ok(["auto","semi","manual"].includes(x.automation));
+  assert.ok(x.sources.every(s=>s.url===null||/^https?:\/\//.test(s.url)));
+}
+assert.equal(r.filter(x=>x.origin.file==="fabs.json").length,docs.fabs.fabs.length);
+assert.equal(r.filter(x=>x.origin.file==="dc-extra.json").length,docs["dc-extra"].sites.length);
+assert.ok(r.filter(x=>x.origin.file==="fabs.json").every(x=>x.automation==="manual"&&x.checked_at===null));
+assert.ok(r.some(x=>x.type==="orbital_launches"&&x.automation==="auto"));
+assert.ok(r.some(x=>x.id==="shares:hbm"&&x.automation==="auto"&&x.unit==="%"));
+const broken=structuredClone(docs);broken.fabs.fabs.push(broken.fabs.fabs[0]);assert.throws(()=>normalize(broken),/dupliqué/);
+const news={title:"Chip fab construction announced",url:"https://example.com/fab",ts:"2026-12-29T00:00:00Z",source:"test"};
+const candidates=discover([{items:[news,news,{...news,url:"https://example.com/pending",pending:true},{title:"A satellite picture",url:"https://example.com/photo",ts:news.ts}]}]);
+assert.equal(candidates.fabs.length,1);assert.equal(candidates.fabs[0].state,"candidate_only");assert.equal(candidates.space_chain.length,0);
+const chain={u:{hbmS:{t:"Parts de revenu HBM",su:"%",as_of:"T2 2026",items:[]}}};
+const x={id:"hbm",metric:"Part du chiffre d'affaires HBM",auto:true,source:"Counterpoint Research",url:"https://counterpointresearch.com/test",period:"T3 2026",period_key:"2026Q3",checked_at:"2026-11-01T00:00:00Z",segments:[{label:"SK hynix",pct:44},{label:"Samsung",pct:35},{label:"Micron",pct:21}]};
+const now=Date.parse("2026-12-29");
+assert.equal(syncHbm(chain,{charts:[x]},now).items[0].v,44);
+assert.equal(chain.u.hbmS.as_of,"T2 2026");
+assert.equal(syncHbm(chain,{charts:[{...x,metric:"Part de revenu DRAM"}]},now),null);
+assert.equal(syncHbm(chain,{charts:[{...x,segments:[{label:"SK hynix",pct:99},{label:"Samsung",pct:35},{label:"Micron",pct:21}]}]},now),null);
+assert.equal(syncHbm(chain,{charts:[x]},Date.parse("2026-09-01")),null);
+const tmp=await fs.mkdtemp(path.join(os.tmpdir(),"referentiel-test-"));
+try {
+  for(const [n,d] of Object.entries(docs)) await fs.writeFile(path.join(tmp,n+".json"),JSON.stringify(d));
+  for(const n of ["feed","fast-feed"]) await fs.writeFile(path.join(tmp,n+".json"),JSON.stringify({items:[news]}));
+  const first=await build(tmp);assert.ok(first.catalog["feed.json"]);assert.equal(first.catalog["x.json"].mode,"inactive");
+  assert.equal(first.records.length,r.length);
+  assert.equal(await write(tmp),true);assert.equal(await write(tmp),false);
+  const prev=await fs.readFile(path.join(tmp,"referentiel.json"),"utf8");
+  await fs.writeFile(path.join(tmp,"fabs.json"),"not json");
+  await assert.rejects(write(tmp));
+  assert.equal(await fs.readFile(path.join(tmp,"referentiel.json"),"utf8"),prev);
+} finally {await fs.rm(tmp,{recursive:true,force:true});}
+console.log("test-referentiel : OK ("+r.length+" fiches)");

@@ -32,3 +32,17 @@ Les définitions, descriptions, règles de classement et listes de suivi sont de
 
 ## Commandes
 `npm test` (hors ligne) · `npm run collect` · `npm start`
+
+## Référentiel central des données
+
+Le référentiel `public/data/referentiel.json` est une vue structurée commune, accessible via `/data/referentiel.json`. Le workflow `referentiel.yml` le régénère chaque heure sur la dernière version de main (ainsi qu'au changement du code et à la demande). Il ne déclenche aucune collecte réseau supplémentaire ni appel IA payant. Les collecteurs spécialisés existants gardent leurs cadences : SEC, Epoch, Launch Library 2, parts de marché, séries, etc.
+
+- `catalog` indexe les fichiers publics, leur producteur, cadence, sources et onglets. Les fils et calculs non encore normalisés restent accessibles via leurs fichiers existants ; record_count = 0 signifie indexé, pas absent du site.
+- `records` : identifiant, domaine, sujet, type, valeur (numérique ou libellé original), unité si explicitée, période, sources, provenance (fichier + pointeur JSON), état d'automatisation, dates de contrôle/tentative lorsqu'elles sont attestées. Une source citée n'est pas une nouvelle vérification. Les projections restent distinctes des mesures réalisées.
+- `coverage` détaille les fiches auto / semi / manuelles, sans prétendre mesurer le pourcentage de fraîcheur du site. Les modes décrivent la capacité du producteur. Les descriptions éditoriales ne sont pas converties arbitrairement en mesures.
+- `candidates` : veille spécialisée (fabs, datacenters, parts de marché, chaîne IA, chaîne Espace), titres et liens des fils existants. Les pistes ne modifient jamais les chiffres publiés. Les sources historiques restent inchangées jusqu'à une preuve compatible (périmètre, unité, période).
+- `input_digests` identifie les versions des fichiers normalisés. La génération est déterministe ; un fichier manquant, illisible ou un identifiant ambigu empêche la nouvelle publication.
+
+Phase de migration : les pages existantes continuent de lire les JSON historiques. Ce référentiel matérialise les données de ces collecteurs dans un format commun, avec une API de lecture ; il ne constitue pas encore l'unique source d'écriture des pages. Les prochains adaptateurs pourront écrire des observations vérifiées puis projeter les formats historiques. Les données manuelles (fabs, datacenters hors Epoch, marchés et chaînes partiellement couverts) ne sont pas déclarées automatisées tant qu'un adaptateur de mesure n'est pas validé.
+
+Tests : `node collector/test-referentiel.mjs` · `node collector/referentiel/index.mjs --check` (hors réseau).

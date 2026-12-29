@@ -767,7 +767,7 @@ export async function run(opts = {}) {
   // Fiches de l'infrastructure (chain.json) : nouveaux trimestres lus à la source (SEC, courbe capex) si tous les contrôles passent ; sinon alerte de fraîcheur
   const chainPrev = await readJson("chain.json", null);
   let chainRes = { chain: chainPrev, changes: [], skipped: [], stale: [] };
-  try { if (chainPrev) chainRes = await updateChain({ chain: chainPrev, series: evoRes.doc || seriesPrev, ua: env.SEC_USER_AGENT, fetchImpl, now: nowMs, sleep: opts.sleep, log }); }
+  try { if (chainPrev) chainRes = await updateChain({ chain: chainPrev, series: evoRes.doc || seriesPrev, shares: sharesRes.doc || sharesPrev, ua: env.SEC_USER_AGENT, fetchImpl, now: nowMs, sleep: opts.sleep, log }); }
   catch (e) { log("Fiches infrastructure : " + String(e.message || e)); }
   log(`Fiches infrastructure : ${chainRes.changes.length} mise(s) à jour, ${chainRes.stale.length} série(s) à actualiser`);
 
