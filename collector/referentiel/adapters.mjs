@@ -1,0 +1,108 @@
+// Adaptateurs spécialisés des données déjà produites par les collecteurs du radar.
+// Ne convertit jamais un libellé approximatif en nombre, ni une prévision en observation.
+export const INPUTS = ["fabs","dc-extra","datacenters","shares","series","chain","chain-espace","market","layers","indicators","sec","marche-live","espace-live"];
+const list = (x) => Array.isArray(x) ? x : [];
+const entries = (x) => Object.entries(x || {});
+const http = (x) => typeof x === "string" && /^https?:\/\//i.test(x) ? x : null;
+const iso = (x) => typeof x === "string" && /^\d{4}-\d{2}-\d{2}T/.test(x) && Number.isFinite(Date.parse(x)) ? x : null;
+const str = (x) => typeof x === "string" && x.trim() ? x : null;
+const pick = (x, names) => Object.fromEntries(names.filter(k => x[k] !== undefined).map(k => [k,x[k]]));
+const key = (x) => encodeURIComponent(String(x));
+const source = (x, fallback = {}) => {
+  const src = x.src && typeof x.src === "object" ? x.src : {};
+  const name = str(x.source) || str(x.src) || str(src.t) || str(x.t) || str(x.source?.name) || str(fallback.name);
+  const url = http(x.url) || http(x.u) || http(src.u) || http(x.source?.url) || http(fallback.url);
+  return {name, url};
+};
+const sources = (x, fallback) => {
+  const a = [source(x, fallback), ...list(x.sources).map(s => source(s)), ...list(x.links).map(s => source(s)), ...list(x.srcs).map(s => Array.isArray(s) ? {name:str(s[0]),url:http(s[1])} : source(s))];
+  return a.filter(s => s.name || s.url).filter((s,i,all) => all.findIndex(t => t.name===s.name && t.url===s.url)===i);
+};
+const chartMode = (id, f) => f.chart?.auto || (id === "opt" && f.chart?.t === "Chiffre d'affaires trimestriel (société entière)" && f.chart.ser?.map(s=>s.n).sort().join("|")==="Coherent|Lumentum") ? "auto" : "manual";
+const autoMode = x => x.auto === true ? "auto" : x.mode === "semi" ? "semi" : "manual";
+
+export function normalize(docs) {
+  const records = [];
+  function add(file, path, id, domain, type, subject, value, meta = {}, mode = "manual", unit = null, period = null, fallback = {}) {
+    if (value === undefined || value === null) return;
+    const src = sources(meta, fallback);
+    records.push({
+      id: file + ":" + id, domain, type, subject: String(subject), value, unit: str(unit),
+      period: str(period) || str(meta.period_key) || str(meta.period) || str(meta.as_of) || str(meta.end) || null,
+      sources: src, confidence: str(meta.confidence), caveat: str(meta.caveat) || str(meta.note),
+      automation: mode,
+      checked_at: iso(meta.checked_at) || iso(meta.fetched_at),
+      attempted_at: iso(meta.attempted_at),
+      origin: {file: file + ".json", pointer: path},
+      // La présence d'une URL n'est pas une validation de la valeur.
+      evidence: src.some(s=>s.url) ? "source_link" : "no_source_link"
+    });
+  }
+  // Cartographie : ne pas fusionner les sites Epoch et les compléments non exhaustifs.
+  for (const [file,field,mode] of [["fabs","fabs","manual"],["dc-extra","sites","manual"],["datacenters","sites","auto"]]) {
+    const d=docs[file]; if (!Array.isArray(d[field])) throw new Error(file + ": liste manquante");
+    d[field].forEach((x,i) => {
+      const fallback = d.source || {};
+      add(file,"/"+field+"/"+i,key(x.id),file === "fabs" ? "fabs" : "datacenters","site",x.name,
+        pick(x,["id","name","co","owner","owner_conf","users","project","country","cc","kind","status","mw","h100e","cost_bn","chips","lat","lon","prec","next","peak","fr","en"]),
+        x,mode,null,x.as_of || d.as_of,fallback);
+    });
+  }
+  // Parts : conserver l'unité et la métrique (dollars, trafic, compute, etc.).
+  for (const [file,field] of [["shares","charts"],["series","pies"]]) {
+    const d=docs[file]; if (!Array.isArray(d[field])) throw new Error(file + ": " + field + " manquant");
+    d[field].forEach((x,i)=>add(file,"/"+field+"/"+i,key(x.id),"market_shares","distribution",x.title,{metric:x.metric,segments:x.segments},x,autoMode(x),"%"));
+  }
+  // Séries : une observation par entité et période, projections conservées comme telles.
+  const sd=docs.series; if(!Array.isArray(sd.curves)) throw new Error("series: courbes manquantes");
+  sd.curves.forEach((c,i)=>list(c.series).forEach((s,j)=>list(s.points).forEach((p,k)=>{
+    add("series","/curves/"+i+"/series/"+j+"/points/"+k,[key(c.id),key(s.name),key(p.d),key(p.name||"")].join("/"),"market","series_point",s.name,
+      {...pick(p,["v","proj","forecast","name","lo","hi","low","high"]),metric:c.title,series_id:c.id,series_mode:c.mode||null,kind:c.kind||null,nature:c.id==="capex_proj"?(p.d<="2025-12-31"?"estimate":"projection"):c.id==="dc_power"?(p.d<="2025-12-31"?"estimate":"projection"):p.proj||p.forecast?"projection":"as_reported"}, {...c,...p,as_of:null},autoMode(c),c.unit,p.d,source(c));
+  })));
+  // Chaînes IA et Espace : chiffres sourcés, distributions et graphiques.
+  for (const file of ["chain","chain-espace"]) {
+    const d=docs[file], domain=file==="chain"?"ai_chain":"space_chain";
+    if (!Array.isArray(d.blocks) || !d.fm) throw new Error(file+": structure manquante");
+    d.blocks.forEach((b,i)=>list(b.subs).forEach((s,j)=>list(s.figs).forEach((f,k)=>{
+      add(file,"/blocks/"+i+"/subs/"+j+"/figs/"+k,[key(b.id),key(s.name),"figure",k].join("/"),domain,"figure",s.name,{label:f.l,value:f.v},f,"manual");
+    })));
+    for(const [id,x] of entries(d.u)) add(file,"/u/"+id,"market/"+key(id),domain,"distribution",x.t,{metric:x.t,items:x.items},x,x.auto===true&&x.derived_from==="shares.json#hbm"?"auto":"manual",x.su);
+    for(const [id,f] of entries(d.fm)){
+      for(const part of ["pie","rev","chart"]) {
+        const x=f[part]; if(!x) continue;
+        const mode=file==="chain" && part==="chart" ? chartMode(id,f) : file==="chain" && part==="pie" && chartMode(id,f)==="auto" ? "semi" : "manual";
+        // Le mode automatique concerne les chiffres des séries, pas les notes éditoriales.
+        add(file,"/fm/"+id+"/"+part,"card/"+key(id)+"/"+part,domain,part,f.name,
+          pick(x,["t","m","items","pts","x","ser","same","bars","conf","note","proj","oth","lag"]),x,mode,part==="rev"||part==="chart"?x.u:x.unit,x.as_of);
+      }
+    }
+    for(const [id,x] of entries(d.ia)) if(x && (x.u || x.url || x.src)) add(file,"/ia/"+id,"ia/"+key(id),domain,"figure",id,pick(x,["t","v","l"]),x);
+  }
+  for (const [file,fields] of [["market",["tiles","capex_us","capex_cn","revenue","actors"]],["indicators",["stats"]],["layers",["layers"]]]) {
+    const d=docs[file];
+    for(const field of fields) {
+      if(!Array.isArray(d[field])) throw new Error(file+": "+field+" manquant");
+      d[field].forEach((x,i)=>add(file,"/"+field+"/"+i,field+"/"+key(x.id||x.name||x.label),file==="layers"?"ai_chain":"market",field,x.title||x.name||x.label,
+        pick(x,["value","num","low","high","sub","key_stat","tension","tension_label","note","role","country"]),x,file==="indicators"&&x.id!=="vc_ai"?"manual":"semi",null,x.as_of||d.as_of));
+    }
+  }
+  for (const [file,d,ptr,domain] of [["sec",docs.sec,"","finance"],["espace-live",docs["espace-live"].sec,"/sec","space_chain"]]) {
+    if (!Array.isArray(d?.companies)) throw new Error(file+": sociétés SEC manquantes");
+    d.companies.forEach((c,i)=>{ for(const [metric,x] of entries(c)) if(x && typeof x==="object" && Number.isFinite(x.value)) add(file,ptr+"/companies/"+i+"/"+metric,"sec/"+key(c.cik||c.name)+"/"+metric,domain,"financial_fact",c.name,{metric,...pick(x,["value","basis","start","end","form","filed","accn","concept"])},x,"auto","USD",x.end); });
+  }
+  const m=docs["marche-live"];
+  for(const metric of ["capex_real","debt"]){
+    const x=m[metric]; if(!x) continue;
+    add("marche-live","/"+metric,metric,"finance","aggregate",metric,pick(x,["value","start","end","companies"]),x,"auto","USD",x.end,{name:"SEC EDGAR",url:"https://www.sec.gov"});
+  }
+  const ll=docs["espace-live"].launches;
+  for(const [year,x] of entries(ll?.years)) add("espace-live","/launches/years/"+year,"launches/"+year,"space_chain","orbital_launches",year,x,ll,"auto","launches",x.through);
+  records.sort((a,b)=>a.id.localeCompare(b.id,"en"));
+  const seen=new Set();
+  for(const r of records) {
+    if(seen.has(r.id)) throw new Error("Identifiant dupliqué : "+r.id);
+    seen.add(r.id);
+    if(!r.subject || !["auto","manual","semi"].includes(r.automation)) throw new Error("Fiche invalide : "+r.id);
+  }
+  return records;
+}

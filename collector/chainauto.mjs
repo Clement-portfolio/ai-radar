@@ -2,6 +2,7 @@
 // Règles : jamais d'estimation ; un nouveau trimestre n'est ajouté que si TOUTES les séries du graphique l'ont, et que les contrôles passent
 // (derniers trimestres déjà affichés = chiffres de la source à 3 % près, valeur positive, rapport au trimestre précédent plausible).
 // Sinon le graphique reste tel quel et la raison est renvoyée. Les séries hors périmètre (segments, sociétés étrangères) ne reçoivent que l'alerte de fraîcheur.
+import { syncHbm } from "./referentiel/projections.mjs";
 import { REVENUE, getConcept, quarterly } from "./sec.mjs";
 
 const DAY = 86400000;
@@ -150,8 +151,10 @@ async function fromSec(key, f, a, ctx, nowMs) {
  * Met à jour les fiches de chain.json qui déclarent `chart.auto`. Renvoie { chain, changes, skipped, stale }.
  * `chain` d'entrée n'est pas modifié.
  */
-export async function updateChain({ chain, series = null, ua = null, fetchImpl = fetch, now = Date.now(), sleep = (t) => new Promise((r) => setTimeout(r, t)), log = () => {} }) {
+export async function updateChain({ chain, series = null, shares = null, ua = null, fetchImpl = fetch, now = Date.now(), sleep = (t) => new Promise((r) => setTimeout(r, t)), log = () => {} }) {
   const out = JSON.parse(JSON.stringify(chain)), changes = [], skipped = [];
+  const hbm = syncHbm(out, shares, now);
+  if (hbm) { out.u.hbmS = hbm; changes.push({ key: "hbmS", added: [hbm.as_of] }); }
   const ctx = ua ? { ua, fetchImpl, sleep } : null;
   for (const [key, f] of Object.entries(out.fm || {})) {
     const a = chartAuto(key, f); if (!a) continue;

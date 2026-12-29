@@ -1,0 +1,57 @@
+name: Référentiel central des données
+on:
+  schedule:
+    - cron: "43 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["collector/referentiel/**", "collector/manifest.mjs", "collector/registry/**", ".github/workflows/referentiel.yml"]
+  pull_request:
+    paths: ["collector/referentiel/**", "collector/test-referentiel.mjs", "collector/manifest.mjs", "collector/registry/**", ".github/workflows/referentiel.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: referentiel-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node collector/test-referentiel.mjs
+      - run: node collector/referentiel/index.mjs --check
+  publish:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Régénérer sur la dernière version et publier sans écraser les autres collecteurs
+        run: |
+          git config user.name ai-radar-bot
+          git config user.email ai-radar-bot@users.noreply.github.com
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            node collector/referentiel/index.mjs
+            git add public/data/referentiel.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Référentiel central : actualisation"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          echo "::error::Publication du référentiel impossible après cinq tentatives"
+          exit 1

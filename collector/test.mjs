@@ -66,12 +66,12 @@ assert.ok(feed.some((x) => x.source.startsWith("SEC EDGAR") && x.confidence === 
 assert.ok(feed.some((x) => x.category === "recherche"), "recherche");
 assert.ok(s.last_run.model === "gemini-2.5-flash", "bascule de modèle après 404");
 // 2e passage : rien de nouveau, pas de doublon
-const s2 = await run({ dataDir: dir, sourcesFile: cfgFile, fetchImpl, now, env: { ...process.env, GEMINI_API_KEY: "k", NEWSDATA_API_KEY: "n", GEMINI_MIN_GAP_MS: "1" }, log: () => {} });
+const s2 = await run({ dataDir: dir, sourcesFile: cfgFile, fetchImpl, now, sleep: async () => {}, env: { ...process.env, GEMINI_API_KEY: "k", NEWSDATA_API_KEY: "n", GEMINI_MIN_GAP_MS: "1" }, log: () => {} });
 const feed2 = JSON.parse(await fs.readFile(path.join(dir, "feed.json"), "utf8")).items;
 assert.equal(feed2.length, feed.length, "idempotent");
 assert.equal(s2.last_run.added, 0);
 // hors ligne : le flux existant n'est pas écrasé et updated_at ne bouge pas
-const off = await run({ dataDir: dir, sourcesFile: cfgFile, fetchImpl: async () => { throw new Error("offline"); }, now, env: { GEMINI_API_KEY: "k", GEMINI_MIN_GAP_MS: "1" }, log: () => {} });
+const off = await run({ dataDir: dir, sourcesFile: cfgFile, fetchImpl: async () => { throw new Error("offline"); }, now, sleep: async () => {}, env: { GEMINI_API_KEY: "k", GEMINI_MIN_GAP_MS: "1" }, log: () => {} });
 assert.equal(off.updated_at, s2.updated_at); assert.ok(off.last_run.errors.includes("aucune source n'a répondu"));
 assert.equal(JSON.parse(await fs.readFile(path.join(dir, "feed.json"), "utf8")).items.length, feed.length);
 // Gemini saturé (503) sur le 1er modèle : le lot passe par le modèle suivant, sans abandonner la collecte
@@ -99,13 +99,13 @@ assert.equal(JSON.parse(await fs.readFile(path.join(dir, "feed.json"), "utf8")).
   await fs.rm(path.join(d4, "state.json"), { force: true });
   await fs.writeFile(path.join(d4, "feed.json"), JSON.stringify({ items: [] }));
   const fAll = async (url, init = {}) => String(url).includes("generativelanguage") ? { ok: false, status: 503, text: async () => "{}" } : fetchImpl(url, init);
-  const s4 = await run({ dataDir: d4, sourcesFile: cfgFile, fetchImpl: fAll, now, env: { ...process.env, GEMINI_API_KEY: "k", NEWSDATA_API_KEY: "n", GEMINI_MIN_GAP_MS: "1", GEMINI_BACKOFF_MS: "1", GEMINI_PAUSE_MS: "1" }, log: () => {} });
+  const s4 = await run({ dataDir: d4, sourcesFile: cfgFile, fetchImpl: fAll, now, sleep: async () => {}, env: { ...process.env, GEMINI_API_KEY: "k", NEWSDATA_API_KEY: "n", GEMINI_MIN_GAP_MS: "1", GEMINI_BACKOFF_MS: "1", GEMINI_PAUSE_MS: "1" }, log: () => {} });
   assert.ok(s4.last_run.errors.some((e) => /saturé/.test(e)), "saturation signalée");
   const feed4 = JSON.parse(await fs.readFile(path.join(d4, "feed.json"), "utf8")).items;
   assert.ok(s4.last_run.fallback > 0 && feed4.length === s4.last_run.added && feed4.every((x) => x.pending && x.importance === 1), "secours : articles publiés sans IA");
   assert.ok(feed4.some((x) => /Nvidia unveils/.test(x.title)), "titre d'origine conservé");
   // Gemini revient : les articles en attente sont reclassés (plus de drapeau)
-  const s5 = await run({ dataDir: d4, sourcesFile: cfgFile, fetchImpl, now, env: { ...process.env, GEMINI_API_KEY: "k", NEWSDATA_API_KEY: "n", GEMINI_MIN_GAP_MS: "1", GEMINI_BACKOFF_MS: "1", GEMINI_PAUSE_MS: "1" }, log: () => {} });
+  const s5 = await run({ dataDir: d4, sourcesFile: cfgFile, fetchImpl, now, sleep: async () => {}, env: { ...process.env, GEMINI_API_KEY: "k", NEWSDATA_API_KEY: "n", GEMINI_MIN_GAP_MS: "1", GEMINI_BACKOFF_MS: "1", GEMINI_PAUSE_MS: "1" }, log: () => {} });
   const feed5 = JSON.parse(await fs.readFile(path.join(d4, "feed.json"), "utf8")).items;
   assert.ok(feed5.every((x) => !x.pending) && feed5.some((x) => /^FR /.test(x.title)), "reclassement des articles en attente");
 }

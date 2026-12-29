@@ -81,6 +81,7 @@ export const FILES = {
   "en.json": { nature: "calcul", producteur: "translate.mjs / i18n.mjs", cadence: "toutes les 3 h", max_age_h: null, sources: [], note: "Traductions anglaises produites par l'IA." },
   "status.json": { nature: "calcul", producteur: "collect.mjs", cadence: "toutes les 3 h", max_age_h: 8, sources: [], note: "Santé de la collecte et des sources." },
   "state.json": { nature: "calcul", producteur: "collect.mjs", cadence: "toutes les 3 h", max_age_h: null, sources: [], interne: true },
+  "referentiel.json": { nature: "calcul", producteur: "referentiel/index.mjs", cadence: "horaire (agrégation des collecteurs spécialisés)", max_age_h: null, sources: ["editorial", "sec", "epoch", "ll2", "analystes", "rss_presse"], note: "Fiches structurées, couverture et pistes de veille. Les dates de vérification proviennent uniquement des collecteurs sources." },
   "revue.json": { nature: "calcul", producteur: "review.mjs", cadence: "quotidienne", max_age_h: null, sources: [], note: "Journal des chiffres modifiés par la revue automatique." },
 };
 
