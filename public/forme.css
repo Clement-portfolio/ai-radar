@@ -216,3 +216,24 @@ html.fin .pg-carte .row .arw{background:#2C2C2E}
 .mchart .sf{margin-top:6px;font-size:12px}
 .mtab{width:100%;border-collapse:collapse;font-size:14px}.mtab th,.mtab td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--hair)}
 .mtab .num{text-align:right;font-variant-numeric:tabular-nums}.mtab tr.grp th{background:var(--pill);font-weight:600;border-bottom:0}
+
+/* 5. Survol d'un encadré cliquable en mode sombre : fond blanc, texte noir (mêmes variables que le mode clair, redéfinies localement) */
+html[data-theme="dark"] :is(.acard,.scard,.tcard:has(a[href]),.fmk:has(a[href]),.share:has(a[href]),.tnum:has(a[href])):not(.rvcard):hover{
+  --ink:#1D1D1F;--ink2:#424245;--mute:#636366;--hair:rgba(0,0,0,.1);--accent-ink:#0066CC;--accent:#0071E3;--pos:#1A7F37;--neg:#D70015;--warn:#C25E00;--c2:#636366;--c3:#8E8E93;
+  background:#fff!important;color:var(--ink)}
+
+/* 5b. Cartes des tuiles noires (citations) : elles restent sombres au survol, en clair comme en sombre */
+html[data-theme] body .wrap .tile.dark .tcard:hover{--ink:#F5F5F7;--ink2:#C7C7CC;--mute:#A1A1A6;--hair:rgba(255,255,255,.12);--accent-ink:#6CB4FF;--accent:#6CB4FF;background:#2C2C2E!important;color:#F5F5F7}
+/* 6. Harmonisation (audit du 30 déc.) : mêmes marges d'un encadré à l'autre */
+/* bouton bleu en bas d'une tuile : même marge basse que le reste de la tuile (40 px) */
+.tile .tcta{margin-bottom:0}
+/* boîtes de filtres : mêmes coins que les cartes */
+.fpanel{border-radius:var(--r-l)}
+/* étapes du marché Espace : même écart vertical entre tuiles que partout (24 px) */
+.mstages{gap:var(--sp)}
+/* tuiles côte à côte : même titre-contenu que les pleines tuiles */
+.tile.half .thead{margin:0}
+.mstages>.tile{margin-bottom:0}
+.tile.half.hpm .thead{margin-bottom:0}
+.tile.half.hpm{gap:var(--gap-t)!important}
+.hpmeter{margin-top:0}

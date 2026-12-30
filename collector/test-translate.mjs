@@ -12,10 +12,12 @@ const mk = (id, ts, title, o = {}) => ({ id, ts, title, orig: o.orig || title, s
 const items = [
   mk("a", "2026-11-17T02:00:00Z", "川普訪華前，美國推進新規封堵晶片出口漏洞", { summary: "Les États-Unis durcissent les règles avant la visite.", orig: "川普訪華前，美國推進新規封堵晶片出口漏洞" }),
   mk("b", "2026-11-17T01:00:00Z", "Nvidia ships its chip", { summary: "Livraison de 3 lots.", why: "Les clients cloud reçoivent la puce.", orig: "Nvidia ships its chip" }),
-  mk("c", "2026-11-16T01:00:00Z", "Déjà traduit", { title_en: "Already translated" }),
+  mk("c", "2026-11-16T01:00:00Z", "Déjà traduit", { title_en: "Already translated", summary_en: "Summary." }),
   mk("d", "2026-11-17T03:00:00Z", "Non classé", { pending: true }),
 ];
 assert.deepEqual(items.map(needsTranslation), [true, true, false, false], "titre non latin, version anglaise manquante, déjà faite, non classé");
+assert.equal(needsTranslation(mk("e", "2026-11-16T01:00:00Z", "Titre fait", { title_en: "Title done", why: "Pourquoi." })), true, "résumé ou « pourquoi » sans version anglaise : à traduire");
+assert.equal(needsTranslation(mk("f", "2026-11-16T01:00:00Z", "Titre fait", { title_en: "Title done", why: "Pourquoi.", tr_try: 3 })), false, "trois essais sans succès : on arrête");
 
 let seen = null;
 const gen = (inp) => { seen = inp; return inp.map((x) => x.i === 0
