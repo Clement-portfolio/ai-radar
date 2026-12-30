@@ -10,6 +10,14 @@ function waiting(period,now,lag=60) {
   return !!m && now < Date.UTC(+m[1],(+m[2]+1)*3,0)+lag*24*HOUR;
 }
 export function recordFreshness(record, now=Date.now()) {
+  if(record.automation==="auto"){
+    const id=record.id,checked=time(record.checked_at);
+    if(id==="indicators:stats/anthropic_ipo"||id==="market:revenue/Anthropic")return {state:record.check_error?"failed":checked!==null&&checked<=now?"checked_without_target":"unknown",max_age_h:null};
+    if(id.startsWith("chain-espace:sol/Stations%20sol%20en%20service/figure/"))return {state:record.check_error?"failed":elapsed(record.checked_at,now,8*24),max_age_h:8*24};
+    if(id==="chain:market/gasD"||id==="chain:energie/Turbines%20%C3%A0%20gaz/figure/0")return {state:record.check_error?"failed":checked===null||checked>now?"unknown":waiting(record.period,now,55)?"waiting_publication":"late",max_age_h:null};
+    if(id==="chain:market/chipD")return {state:record.check_error?"failed":checked===null||checked>now?"unknown":/^20\d\d$/.test(record.period||"")&&now<Date.UTC(+record.period+1,3,1)?"waiting_publication":"late",max_age_h:null};
+    if(id==="indicators:stats/debt_2026"){const q=/^(\d{4})-(03|06|09)-\d{2}$/.exec(record.period||"");return {state:checked===null||checked>now?"unknown":elapsed(record.checked_at,now,36)!=="ok"?"late":q&&(q[2]==="09"?now<Date.UTC(+q[1]+1,4,15):waiting(q[1]+"Q"+(+q[2]/3),now,60))?"waiting_publication":"late",max_age_h:36};}
+  }
   // Les dates de lecture ne rajeunissent jamais une annonce industrielle historique.
   if(record.type==="annual_fab_profile"){const max=450*24;if(record.check_error)return {state:"failed",max_age_h:max};return {state:elapsed(record.period,now,max),max_age_h:max};}
   if(record.type?.startsWith("industrial_")){

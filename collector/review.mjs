@@ -13,7 +13,7 @@ export const KINDS = {
   tiles: { file: "market", path: "tiles", fields: ["value", "sub"], numeric: [], src: ["src", "u"], title: "Marché › Chiffres clés", name: (x) => x.label },
   capex_us: { file: "market", path: "capex_us", fields: ["low", "high", "note"], numeric: ["low", "high"], src: ["source", "url"], asOf: "as_of", title: "Marché › Capex États-Unis", name: (x) => x.name, allow: x=>!(x.auto===true&&x.auto_source==="official_capex_guidance"&&x.projection_verified===true) },
   capex_cn: { file: "market", path: "capex_cn", fields: ["value", "note"], numeric: [], src: ["source", "url"], asOf: "as_of", title: "Marché › Capex Chine", name: (x) => x.name },
-  revenue: { file: "market", path: "revenue", fields: ["value", "num", "note"], numeric: ["num"], src: ["source", "url"], asOf: "as_of", title: "Marché › Revenus", name: (x) => x.name },
+  revenue: { file: "market", path: "revenue", fields: ["value", "num", "note"], numeric: ["num"], src: ["source", "url"], asOf: "as_of", title: "Marché › Revenus", name: (x) => x.name, allow:x=>!(x.name==="Anthropic"&&x.auto_source==="official_runrate_projection"&&x.projection_verified===true) },
   actors: { file: "market", path: "actors", fields: ["note"], numeric: [], src: ["src", "u"], title: "Marché › Acteurs", name: (x) => x.name },
   indicators: { file: "indicators", path: "stats", fields: ["value", "sub"], numeric: [], src: ["source", "url"], asOf: "as_of", title: "Marché › Indicateurs", name: (x) => x.title, allow: (x) => x.id === "vc_ai" && !(x.auto===true&&x.auto_source==="crunchbase_global_vc"&&x.projection_verified===true) },
   layers: { file: "layers", path: "layers", fields: ["key_stat", "note"], numeric: [], sources: true, title: "Infrastructure", name: (x) => x.name },
@@ -50,7 +50,7 @@ export const POINT_SCHEMA = {
 
 /** Séries des courbes semi-automatiques : clé « point:id:indice de série ». */
 // Une série devenue automatique n'est plus alimentée par la revue éditoriale.
-const hasAutomaticLast = s => {const p=[...(s?.points||[])].sort((a,b)=>a.d.localeCompare(b.d)).at(-1);return p?.projection_verified===true&&typeof p.auto_source==="string"&&(/^sec_(?:market_report_|segment_yoy$|coreweave_yoy$)/.test(p.auto_source)||p.auto_source==="similarweb_officechai_monthly"||p.auto_source==="official_users");};
+const hasAutomaticLast = s => {const p=[...(s?.points||[])].sort((a,b)=>a.d.localeCompare(b.d)).at(-1);return p?.projection_verified===true&&typeof p.auto_source==="string"&&(/^sec_(?:market_report_|segment_yoy$|coreweave_yoy$)/.test(p.auto_source)||p.auto_source==="similarweb_officechai_monthly"||p.auto_source==="official_users"||p.auto_source==="official_runrate");};
 export function flattenPoints(series) {
   const out = [];
   for (const c of series?.curves || []) {

@@ -10,6 +10,7 @@ import { INPUTS, normalize } from "./adapters.mjs";
 import { discover } from "./watch.mjs";
 import { syncHbm, projectHbmActor, verifiedHbm } from "./projections.mjs";
 import {projectMenloChain} from "../public-shares.mjs";
+import {projectNarrative} from "../narrative-sources.mjs";
 import { recordFreshness, buildQuality, jobSummary } from "./quality.mjs";
 import { projectChipRevenue, projectHbmFigure, projectLaunches, projectSpaceXRevenue, projectDramShare, projectFoundryRevenue } from "./chain-projections.mjs";
 
@@ -77,6 +78,9 @@ export async function publish(dataDir=path.join(ROOT,"public/data"),now=Date.now
   const menloChanged=projectMenloChain(docs.chain,docs.shares,now);
   if(hbm||chipsChanged||hbmFigureChanged||spacexChanged||dramShareChanged||foundryChanged||menloChanged) await writeDoc(path.join(dataDir,"chain.json"),JSON.stringify(docs.chain,null,1));
   if(projectLaunches(docs["chain-espace"],docs["espace-live"],now)) await writeDoc(path.join(dataDir,"chain-espace.json"),JSON.stringify(docs["chain-espace"],null,1));
+  const narrative=projectNarrative({indicators:docs.indicators,market:docs.market,series:docs.series,marcheLive:docs["marche-live"]},now);
+  if(narrative.indicators)await writeDoc(path.join(dataDir,"indicators.json"),JSON.stringify(docs.indicators,null,1));
+  if(narrative.market)await writeDoc(path.join(dataDir,"market.json"),JSON.stringify(docs.market,null,1));
   const chart=docs.chain.u.hbmS;
   // On ne propage jamais un chiffre antérieur ou non vérifié ; si la projection ne correspond pas,
   // le rapport de cohérence le signale au lieu d'inventer une correction.
