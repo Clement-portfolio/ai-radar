@@ -284,8 +284,8 @@
        "u": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm",
        "auto": true,
        "derived_from": "segments.json#SpaceX",
-       "checked_at": "2026-12-29T19:12:20.009Z",
-       "attempted_at": "2026-12-29T19:12:20.009Z",
+       "checked_at": "2026-12-30T18:01:09.963Z",
+       "attempted_at": "2026-12-30T18:01:09.963Z",
        "period_key": "2026Q3"
       },
       {
@@ -2144,8 +2144,8 @@
     ],
     "auto": true,
     "derived_from": "segments.json#ai-chip-revenue",
-    "checked_at": "2026-12-29T19:12:20.009Z",
-    "attempted_at": "2026-12-29T19:12:20.009Z",
+    "checked_at": "2026-12-30T18:01:09.963Z",
+    "attempted_at": "2026-12-30T18:01:09.963Z",
     "period_key": "2026Q3"
    },
    "chart": {
@@ -2311,8 +2311,8 @@
     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm",
     "auto": true,
     "derived_from": "segments.json#ai-chip-revenue",
-    "checked_at": "2026-12-29T19:12:20.009Z",
-    "attempted_at": "2026-12-29T19:12:20.009Z",
+    "checked_at": "2026-12-30T18:01:09.963Z",
+    "attempted_at": "2026-12-30T18:01:09.963Z",
     "period_key": "2026Q3"
    },
    "gap": {
@@ -2341,30 +2341,33 @@
    "name": "Mémoire DRAM et HBM",
    "pie": {
     "t": "Chiffre d'affaires DRAM par fabricant",
-    "m": "T2 2026 · 154,7 Md$ pour tout le marché de la DRAM",
+    "m": "T3 2026 · ≈ 192,6 Md$ pour le marché DRAM",
     "items": [
      {
       "n": "Samsung",
-      "v": 60.98
+      "v": 72.8
      },
      {
       "n": "SK Hynix",
-      "v": 38.59
+      "v": 55.34
      },
      {
       "n": "Micron",
-      "v": 36
+      "v": 39.75
      },
      {
-      "n": "Autres",
-      "v": 19.16
+      "n": "Autres (approx.)",
+      "v": 24.71
      }
     ],
-    "as_of": "7 sept. 2026",
-    "src": "TrendForce (classement de la DRAM, T2 2026)",
-    "u": "https://www.trendforce.com/presscenter/news/20260907-13219.html",
-    "note": "« Autres » : calculé (154,73 Md$ moins les trois premiers : Nanya, Winbond, CXMT…). La HBM n'est pas détaillée ici : TrendForce classe la DRAM entière, HBM comprise. Pour la HBM seule, Counterpoint donne SK Hynix 50 %, Samsung 33 %, Micron 18 % au T2 2026.",
-    "check_error": "Titre ou trimestre DRAM incompatible"
+    "as_of": "1 déc. 2026",
+    "src": "TrendForce (classement DRAM, T3 2026)",
+    "u": "https://www.trendforce.com/presscenter/news/20261201-13333.html",
+    "note": "DRAM entière, HBM comprise. Total publié arrondi : les autres sont calculés par différence et approximatifs. Les parts HBM seules sont distinctes.",
+    "check_error": "Titre ou trimestre DRAM incompatible",
+    "auto_source": "trendforce_dram",
+    "checked_at": "2026-12-30T18:01:09.963Z",
+    "attempted_at": "2026-12-30T18:01:09.963Z"
    },
    "gap": {
     "lo": 34,
@@ -2391,61 +2394,67 @@
     "t": "Chiffre d'affaires DRAM trimestriel",
     "u": "Md$ par trimestre (DRAM, HBM comprise)",
     "x": [
-     "T3 24",
      "T4 24",
      "T1 25",
      "T2 25",
      "T3 25",
      "T4 25",
      "T1 26",
-     "T2 26"
+     "T2 26",
+     "T3 26"
     ],
     "ser": [
      {
       "n": "Samsung",
       "v": [
-       10.7,
        11.25,
        9.1,
        10.35,
        13.5,
        19.3,
        37.32,
-       60.98
-      ]
+       60.98,
+       72.8
+      ],
+      "hol": []
      },
      {
       "n": "SK Hynix",
       "v": [
-       8.95,
        10.46,
        9.72,
        12.229,
        13.75,
        17.22,
        27.98,
-       38.59
-      ]
+       38.59,
+       55.34
+      ],
+      "hol": []
      },
      {
       "n": "Micron",
       "v": [
-       5.78,
        6.4,
        6.58,
        6.95,
        10.65,
        11.98,
        21.75,
-       36
+       36,
+       39.75
       ],
       "hol": [
-       3
+       2
       ]
      }
     ],
-    "as_of": "7 sept. 2026",
+    "as_of": "1 déc. 2026",
     "srcs": [
+     [
+      "TrendForce T3 2026",
+      "https://www.trendforce.com/presscenter/news/20261201-13333.html"
+     ],
      [
       "TrendForce T2 2026",
       "https://www.trendforce.com/presscenter/news/20260907-13219.html"
@@ -2455,16 +2464,9 @@
       "https://www.trendforce.com/presscenter/news/20260226-12937.html"
      ]
     ],
-    "note": "Classement trimestriel de la DRAM par TrendForce. Point creux : Micron T2 2025 calculé à partir de la hausse de 53,2 % annoncée au T3 2025. Le marché total de la DRAM est passé de 97 à 155 Md$ entre le T1 et le T2 2026.",
+    "note": "Revenus trimestriels DRAM (HBM comprise) publiés par TrendForce. Les points creux sont calculés à partir des variations publiées ou arrondis. Les parts HBM seules proviennent de Counterpoint.",
     "proj": [],
     "oth": [
-     {
-      "v": "50 / 33 / 18 %",
-      "l": "HBM seule : SK Hynix, Samsung, Micron",
-      "as_of": "T2 2026",
-      "src": "Counterpoint Research",
-      "u": "https://counterpointresearch.com/en/insights/global-dram-and-hbm-market-share"
-     },
      {
       "v": "≈ 35 Md$",
       "l": "marché de la HBM en 2025 (estimation de Micron ; 16 Md$ en 2024)",
@@ -2474,8 +2476,23 @@
      }
     ],
     "lag": 75,
-    "attempted_at": "2026-12-29T16:26:36.482Z",
-    "check_error": "Titre ou trimestre DRAM incompatible"
+    "attempted_at": "2026-12-30T18:01:09.963Z",
+    "auto_source": "trendforce_dram",
+    "checked_at": "2026-12-30T18:01:09.963Z",
+    "dram_observation": {
+     "source": "TrendForce",
+     "period_key": "2026Q3",
+     "period": "T3 2026",
+     "url": "https://www.trendforce.com/presscenter/news/20261201-13333.html",
+     "checked_at": "2026-12-30T18:01:09.963Z",
+     "attempted_at": "2026-12-30T18:01:09.963Z",
+     "shares": {
+      "Samsung": 37.8,
+      "SK Hynix": 28.7,
+      "Micron": 20.6
+     },
+     "total_approx": 192.6
+    }
    }
   },
   "ip": {
@@ -2770,8 +2787,8 @@
     "projection_verified": true,
     "derived_from": "chain-chart#dc",
     "period_key": "2026Q3",
-    "checked_at": "2026-12-29T20:10:46.306Z",
-    "attempted_at": "2026-12-29T20:10:46.306Z",
+    "checked_at": "2026-12-30T18:01:09.963Z",
+    "attempted_at": "2026-12-30T18:01:09.963Z",
     "srcs": [
      [
       "SEC (dépôts 10-K et 10-Q)",
