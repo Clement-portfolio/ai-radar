@@ -37,7 +37,10 @@ export const englishTitle = (s) => { s = String(s || ""); return !FR_STOP.test(s
 const same = (a, b) => String(a).toLowerCase().replace(/\W+/g, " ").trim() === String(b).toLowerCase().replace(/\W+/g, " ").trim();
 
 /** Un article demande un passage si son titre est dans une autre écriture, ou s'il n'a pas encore de version anglaise. */
-export const needsTranslation = (it) => !it.pending && (foreignScript(it.title) || !it.title_en || englishTitle(it.title));
+const MAX_TRY = 3;
+/** Résumé ou « pourquoi » encore sans version anglaise (3 essais au plus, pour qu'un texte refusé ne bloque pas la file). */
+export const missingEnglishBody = (it) => !!(((it.summary && !it.summary_en) || (it.why && !it.why_en)) && (it.tr_try || 0) < MAX_TRY);
+export const needsTranslation = (it) => !it.pending && (foreignScript(it.title) || !it.title_en || englishTitle(it.title) || missingEnglishBody(it));
 
 /** Applique la réponse du modèle ; chaque champ n'est gardé que si ses chiffres viennent des textes d'origine. */
 export function applyTranslations(arr, inputs, byIdx) {
@@ -92,6 +95,7 @@ export async function translateMissing({ items, generate, max = 40, rounds = 1 }
     try { res = await generate(inputs); } catch { res = null; }
     if (!res) return { changed, reason: "Gemini indisponible" };
     const n = applyTranslations(res, inputs, byIdx);
+    for (const it of batch) if (missingEnglishBody(it) && it.title_en) it.tr_try = (it.tr_try || 0) + 1;
     changed += n;
     if (!n) break;
   }

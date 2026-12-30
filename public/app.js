@@ -150,7 +150,7 @@ function dataHealth(){
 }
 function freshness(extra){
   var h=dataHealth(),en=isEn(),u=S.status&&S.status.updated_at,q=h.q;
-  setStatus(h.degraded?"stale":"ok",h.text,h.errs.join(" · "));
+  setStatus(h.degraded?"stale":"ok",h.text,h.errs.map(function(e){return en&&window.I18N?I18N.tr(e):e}).join(" · "));
   var summary=$("health-summary"), content=$("health-detail");
   if(!summary||!content)return h;
   summary.textContent=h.text;
@@ -483,7 +483,7 @@ function rMarket(){
 
 
 function dcol(i,label){return/^(autres?|other)/i.test(label||"")?"var(--cg)":"var(--c"+(Math.min(i,5)+1)+")"}
-function fmtPct(v){return String(v).replace(".",",")+" %"}
+function fmtPct(v){return isEn()?String(v)+"%":String(v).replace(".",",")+" %"}
 function donut(segs,mid){
   /* même anneau que la répartition haussier / baissier : fond gris, arcs arrondis séparés ; palette inchangée */
   var tot=segs.reduce(function(a,x){return a+x.pct},0),C=2*Math.PI*44,CAP=9,GAP=3,a=0,out='<circle class="rt" cx="50" cy="50" r="44"/>';
@@ -526,7 +526,7 @@ function hubCards(){
       if(h.id==="btos"){o={title:en?'US businesses using AI':'Entreprises américaines qui utilisent l’IA',value:nb(l.v)+' %',sub:en?'of all US businesses used AI in the last two weeks · '+nb(f.v)+' % on '+fmtD(f.d)+' ('+(l.v>=f.v?'+':'')+nb(l.v-f.v)+' points)':'de toutes les entreprises américaines ont utilisé l’IA ces deux dernières semaines · '+nb(f.v)+' % le '+fmtD(f.d)+' ('+(l.v>=f.v?'+':'−')+nb(Math.abs(l.v-f.v))+' points)',source:'Census Bureau (BTOS)',url:c.url,confidence:'haute',as_of:fmtD(l.d),caveat:c.caveat}}
       else if(h.id==="users"){o={title:en?'ChatGPT weekly users':'ChatGPT, utilisateurs actifs par semaine',value:big(l.v),sub:en?'weekly active users · '+big(f.v)+' on '+fmtD(f.d):'utilisateurs actifs par semaine · '+big(f.v)+' le '+fmtD(f.d)+(f.v>0&&l.v/f.v>=1.5?' (×'+nb(l.v/f.v)+')':''),source:l.src,url:l.url,confidence:'moyenne',as_of:fmtD(l.d),caveat:c.caveat}}
       else if(h.id==="dc_power"){var past=p.filter(function(x){return x.d<=today}),pa=past[past.length-1],fu=p.filter(function(x){return x.d>today}).pop();if(!pa)return;
-        o={title:en?'Data centers’ electricity use':'Électricité consommée par les datacenters',value:nb(pa.v,0)+' TWh',sub:(en?'per year worldwide in ':'par an dans le monde en ')+pa.d.slice(0,4)+(fu?(en?' · '+nb(fu.v,0)+' TWh projected for '+fu.d.slice(0,4)+' (base scenario)':' · '+nb(fu.v,0)+' TWh projetés en '+fu.d.slice(0,4)+' (scénario de base)'):''),source:'IEA, relayé par la presse',url:pa.url,confidence:'moyenne',as_of:'estimation de l’IEA, avril 2026',caveat:c.caveat}}
+        o={title:en?'Data centers’ electricity use':'Électricité consommée par les datacenters',value:nb(pa.v,0)+' TWh',sub:(en?'per year worldwide in ':'par an dans le monde en ')+pa.d.slice(0,4)+(fu?(en?' · '+nb(fu.v,0)+' TWh projected for '+fu.d.slice(0,4)+' (base scenario)':' · '+nb(fu.v,0)+' TWh projetés en '+fu.d.slice(0,4)+' (scénario de base)'):''),source:en?'IEA, relayed by the press':'IEA, relayé par la presse',url:pa.url,confidence:'moyenne',as_of:en?'IEA estimate, April 2026':'estimation de l’IEA, avril 2026',caveat:c.caveat}}
     }
     /* chiffres lus à la SEC (data/marche-live.json) : remplacent le texte saisi à la main, qui reste la valeur de repli */
     var lv=S.live;
@@ -657,7 +657,7 @@ function riskCard(r){
   if(r.id==="nvidia"){var n=nvidiaShare();if(!n)return"";v="≈ "+fmtPct(Math.round(n.pct))+" du compute vendu"}
   return'<div class="share stat1"><h4>'+esc(r.title)+'</h4><div class="bigv">'+esc(v)+'</div><div class="sm2">'+esc(r.sub)+'</div><div class="sf"><a href="'+esc(link(r.url))+'" target="_blank" rel="noopener">'+esc(r.source)+' ↗</a></div><div class="fr"><span class="small">'+esc(r.as_of)+'</span></div></div>';
 }
-function pctTxt(p){return p<1?"< 1 %":Math.round(p).toLocaleString(loc())+" %"}
+function pctTxt(p){return isEn()?(p<1?"< 1%":Math.round(p).toLocaleString(loc())+"%"):(p<1?"< 1 %":Math.round(p).toLocaleString(loc())+" %")}
 function timeline(cat,today){
   var t0=ms(today),t1=t0+183*86400000,span=t1-t0,rows=[],lanes=[],i;
   cat=cat.filter(function(c){return ms(c.date)<=t1}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
@@ -692,8 +692,8 @@ function etageData(n){
 }
 function mkHeads(n){
   var d=etageData(n),out=[],en=isEn();
-  if(n===5&&S.outlook)(S.outlook.risks||[]).forEach(function(r){var v=String(r.value||""),rest="";if(r.id==="nvidia"){var q=nvidiaShare();if(!q)return;v="≈ "+fmtPct(Math.round(q.pct))}var m=v.match(/^[≈><~\s]*\d[\d\s.,]*\s?(?:%|Md\$|T\$|M\$|\$)?/);if(m&&m[0].length<v.length){rest=v.slice(m[0].length).trim();v=m[0].trim()}out.push({v:v,l:r.title,s:(rest?rest+" · ":"")+(r.as_of||"")})});
-  d.pies.slice(0,3).forEach(function(c){var t=(c.segments||[]).filter(function(x){return!/^(autres?|other)/i.test(x.label||"")}).sort(function(a,b){return b.pct-a.pct})[0];if(t)out.push({v:pctTxt(t.pct),l:c.title,s:t.label+(en?' leads':' en tête')})});
+  if(n===5&&S.outlook)(S.outlook.risks||[]).forEach(function(r){var v=String(r.value||""),rest="";if(r.id==="nvidia"){var q=nvidiaShare();if(!q)return;v="≈ "+fmtPct(Math.round(q.pct))}if(isEn()&&window.I18N&&r.id!=="nvidia")v=I18N.tr(v);var m=v.match(/^[≈><~\s]*\$?\d[\d\s.,]*\s?(?:%|Md\$|bn\$|tn\$|T\$|M\$|\$)?/);if(m&&m[0].length<v.length){rest=v.slice(m[0].length).trim();v=m[0].trim()}out.push({v:v,l:r.title,s:(rest?rest+" · ":"")+(r.as_of||"")})});
+  d.pies.slice(0,3).forEach(function(c){var t=(c.segments||[]).filter(function(x){return!/^(autres?|other)/i.test(x.label||"")}).sort(function(a,b){return b.pct-a.pct})[0];if(t)out.push({v:pctTxt(t.pct),l:c.title,s:(en&&window.I18N?I18N.tr(t.label):t.label)+(en?' leads':' en tête')})});
   d.st.forEach(function(c){out.push({v:c.value,l:c.title,s:c.as_of||""})});
   d.cur.forEach(function(c){var x=(c.series||[])[0];if(!x||!x.points||!x.points.length)return;var p=x.points.slice().sort(function(a,b){return ms(a.d)-ms(b.d)}).pop();out.push({v:fmtVal(c,p.v),l:c.title,s:x.name+" · "+fmtD(p.d)})});
   return out.slice(0,3);
@@ -943,7 +943,7 @@ function rMethod(){
 /* ---------- Acteurs : liste et fiche ---------- */
 function aMd(v){var b=v/1e9;return b>=1?(Math.round(b*10)/10).toString().replace(".",",")+" Md$":Math.round(v/1e6).toLocaleString(loc())+" M$"}
 function aMc(v,cur){var b=v/1e9;return(b>=1?(Math.round(b*10)/10).toLocaleString(loc()):Math.round(v/1e6).toLocaleString(loc()))+(b>=1?" Md ":" M ")+cur}
-function aSigned(x){if(x==null)return"";var v=Math.abs(x)>=10?Math.round(x):Math.round(x*10)/10;return(v>0?"+":v<0?"−":"")+String(Math.abs(v)).replace(".",",")+" %"}
+function aSigned(x){if(x==null)return"";var v=Math.abs(x)>=10?Math.round(x):Math.round(x*10)/10;return(v>0?"+":v<0?"−":"")+(isEn()?String(Math.abs(v))+"%":String(Math.abs(v)).replace(".",",")+" %")}
 function aLink(u,t){return'<a href="'+esc(link(u))+'" target="_blank" rel="noopener">'+esc(t)+' ↗</a>'}
 var AXC=false;
 function aById(id){return(((AXC?S.aes:S.acteurs)&&(AXC?S.aes:S.acteurs).actors)||[]).filter(function(a){return a.id===id})[0]}
@@ -1011,7 +1011,7 @@ function aMarketCard(m){
   var leg=segs.map(function(x,i){return'<li><i style="background:'+dcol(i,x.label)+'"></i><span>'+esc(x.label)+'</span><b>'+fmtPct(x.pct)+'</b></li>'}).join("");
   var rnd=!m.calc&&sum!==100&&Math.abs(sum-100)<=3?(isEn()?'Published shares add up to '+fmtPct(sum)+': rounding in the source.':'Les parts publiées totalisent '+fmtPct(sum)+' : arrondis de la source.'):'';
   return'<div class="share"><h4>'+esc(m.t)+'</h4><div class="sm">'+esc(m.as_of)+(m.calc?' · part calculée entre les acteurs listés':'')+'</div>'+
-   (segs.length>1?'<div class="sbody">'+donut(segs,(its.filter(function(x){return x.self})[0]||{}).v)+'<ul class="leg">'+leg+'</ul></div>':'<div class="bigv" style="margin:14px 0 4px">'+fmtPct(segs[0].pct)+'</div><div class="sm2">'+esc(segs[0].label)+' (seule part publiée, pas de répartition complète)</div>')+
+   (segs.length>1?'<div class="sbody">'+donut(segs,(its.filter(function(x){return x.self})[0]||{}).v)+'<ul class="leg">'+leg+'</ul></div>':'<div class="bigv" style="margin:14px 0 4px">'+fmtPct(segs[0].pct)+'</div><div class="sm2">'+esc(segs[0].label)+(isEn()?' (only published share, no full breakdown)':' (seule part publiée, pas de répartition complète)')+'</div>')+
    '<div class="sf">'+aLink(m.u,m.src)+'</div>'+(m.note||rnd?'<div class="fr"><span class="small">'+esc((m.note?m.note+' ':'')+rnd)+'</span></div>':'')+'</div>';
 }
 function aFinCards(a){
@@ -1126,35 +1126,36 @@ function fCoOnly(c){
 function top3(a){var t=a&&a.rank&&a.rank.text;return!!t&&/^(n°\s*[123]\b|[123](er|e|ème)\b|seul)/i.test(String(t).trim())}
 /* Chiffre d'affaires dans le secteur de l'acteur (infrastructure IA, pas ses autres métiers) : dernier trimestre, annualisé, croissance sur un an */
 function aRevenue(a,en){
-  var sg=a.fin&&a.fin.segment,esp=a.sector==="espace",sub=esp?"Son chiffre d'affaires":"Ses revenus dans l'infrastructure IA";
-  var h='<section class="tile">'+tHead("Chiffre d'affaires",sg?(sg.whole||esp?"Les revenus de "+a.n+(sg.whole?" : chiffre d'affaires total":""):"Les revenus de "+a.n+" dans l'infrastructure IA"):sub);
-  if(!sg)return h+'<p class="empty">Non disponible : aucune source de revenus trouvée pour cette société.</p></section>';
+  var sg=a.fin&&a.fin.segment,esp=a.sector==="espace",sub=esp?(en?"Its revenue":"Son chiffre d'affaires"):(en?"Its revenue in AI infrastructure":"Ses revenus dans l'infrastructure IA");
+  var h='<section class="tile">'+tHead(en?"Revenue":"Chiffre d'affaires",sg?(sg.whole||esp?(en?a.n+"'s revenue"+(sg.whole?": total revenue":""):"Les revenus de "+a.n+(sg.whole?" : chiffre d'affaires total":"")):(en?a.n+"'s revenue in AI infrastructure":"Les revenus de "+a.n+" dans l'infrastructure IA")):sub);
+  var NP=en?'Not published':'Non publié',NPC=en?'Figure not published by the company.':'Chiffre non publié par la société.',ANN=en?'Annualized':'Annualisé',YOY=en?'Year-over-year growth':'Croissance sur un an';
+  if(!sg)return h+'<p class="empty">'+(en?'Not available: no revenue source found for this company.':'Non disponible : aucune source de revenus trouvée pour cette société.')+'</p></section>';
   /* tout en dollars : les montants en devise locale sont convertis au taux du jour de clôture (collector/fx.mjs) */
   var fm=function(v,k){if(sg.fx&&k>0)return"≈ "+aMd(k);var t=(!sg.cur||sg.cur==="USD")?aMd(v):aMc(v,sg.cur);return(sg.approx?"≈ ":"")+t};
   var rt=function(r){return r.toLocaleString(loc(),{maximumFractionDigits:r>=100?0:r>=10?2:3})};
-  var fxl=sg.fx?'Converti en $ au taux du '+fmtD(sg.fx.date)+' : 1 $ = '+rt(sg.fx.rate)+' '+sg.fx.cur:'';
-  var when=sg.end?'Période close le '+fmtD(sg.end):(sg.filed?'Publié le '+fmtD(sg.filed):''),
+  var fxl=sg.fx?(en?'Converted to $ at the '+fmtD(sg.fx.date)+' rate: $1 = '+rt(sg.fx.rate)+' '+sg.fx.cur:'Converti en $ au taux du '+fmtD(sg.fx.date)+' : 1 $ = '+rt(sg.fx.rate)+' '+sg.fx.cur):'';
+  var when=sg.end?(en?'Period ended ':'Période close le ')+fmtD(sg.end):(sg.filed?(en?'Published ':'Publié le ')+fmtD(sg.filed):''),
     mk=function(fx){return(sg.url?'<div class="sf">'+aLink(sg.url,sg.src||"Source")+'</div>':'')+((when||fx)?'<div class="fr"><span class="small">'+esc([when,fx].filter(Boolean).join(' · '))+'</span></div>':'')},
     src=mk(fxl),src0=mk("");
   var note='';
-  if(sg.na)return h+'<div class="cards3"><div class="share stat1"><h4>Sans objet</h4><div class="bigv mutev">—</div><div class="sm2">'+esc(sg.na)+'</div>'+src+'</div></div></section>';
-  if(!(sg.value>0)&&!sg.ann)return h+'<div class="cards3"><div class="share stat1"><h4>Revenus de l\'activité IA</h4><div class="bigv mutev">Non publié</div><div class="sm2">'+esc(sg.nodata||"Chiffre non publié par la société.")+'</div>'+src+'</div>'+note+'</div></section>';
-  var per=sg.per==="semestre"?"semestre":"trimestre",mult=sg.mult||4,perT=sg.perLabel||('Dernier '+per);
-  var nd=function(t,why){return'<div class="share stat1"><h4>'+t+'</h4><div class="bigv mutev">Non publié</div><div class="sm2">'+esc(why)+'</div></div>'};
-  var sm=sg.whole?"Chiffre d'affaires total":sg.label;
-  var c1=sg.value>0?'<div class="share stat1"><h4>'+esc(perT)+'</h4><div class="bigv">'+esc(fm(sg.value,sg.usd))+'</div><div class="sm2">'+esc(sm)+'</div>'+src+'</div>':nd("Dernier trimestre",sg.nodata||"Chiffre non publié par la société.");
+  if(sg.na)return h+'<div class="cards3"><div class="share stat1"><h4>'+(en?'Not applicable':'Sans objet')+'</h4><div class="bigv mutev">—</div><div class="sm2">'+esc(sg.na)+'</div>'+src+'</div></div></section>';
+  if(!(sg.value>0)&&!sg.ann)return h+'<div class="cards3"><div class="share stat1"><h4>'+(en?'AI business revenue':'Revenus de l\'activité IA')+'</h4><div class="bigv mutev">'+NP+'</div><div class="sm2">'+esc(sg.nodata||NPC)+'</div>'+src+'</div>'+note+'</div></section>';
+  var per=sg.per==="semestre"?(en?"half-year":"semestre"):(en?"quarter":"trimestre"),mult=sg.mult||4,perT=sg.perLabel||((en?'Latest ':'Dernier ')+per);
+  var nd=function(t,why){return'<div class="share stat1"><h4>'+t+'</h4><div class="bigv mutev">'+NP+'</div><div class="sm2">'+esc(why)+'</div></div>'};
+  var sm=sg.whole?(en?"Total revenue":"Chiffre d'affaires total"):sg.label;
+  var c1=sg.value>0?'<div class="share stat1"><h4>'+esc(perT)+'</h4><div class="bigv">'+esc(fm(sg.value,sg.usd))+'</div><div class="sm2">'+esc(sm)+'</div>'+src+'</div>':nd(en?"Latest quarter":"Dernier trimestre",sg.nodata||NPC);
   var t=sg.t12,
-    c2=t&&t.value>0?'<div class="share stat1"><h4>Annualisé</h4><div class="bigv">'+esc(fm(t.value,sg.fx?sg.t12Usd:0))+'</div><div class="sm2">'+esc(t.label||"Somme des quatre derniers trimestres")+(t.end?' (jusqu\'au '+esc(fmtD(t.end))+')':'')+'</div>'+(t.url?'<div class="sf">'+aLink(t.url,t.src||"Source")+'</div>':'')+(fxl?'<div class="fr"><span class="small">'+esc(fxl)+'</span></div>':'')+'</div>':
-    sg.ann?'<div class="share stat1"><h4>Annualisé</h4><div class="bigv">'+esc(fm(sg.ann.value,sg.annUsd))+'</div><div class="sm2">'+esc(sg.ann.label)+'</div>'+src+'</div>':
-    nd("Annualisé",sg.value>0?"Somme des quatre derniers trimestres non publiée pour cette activité.":(sg.nodata||"Chiffre non publié par la société."));
-  var c3=sg.yoy!=null?'<div class="share stat1"><h4>Croissance sur un an</h4><div class="bigv '+(sg.yoy>=0?'posv':'negv')+'">'+esc(aSigned(sg.yoy))+'</div><div class="sm2">Par rapport à la même période de l\'an dernier'+(sg.qoq!=null?' · '+esc(aSigned(sg.qoq))+' sur le '+per+' précédent':'')+'</div>'+src0+'</div>':
-    nd("Croissance sur un an",sg.value>0?(sg.qoq!=null?"Variation sur un an non publiée ; "+aSigned(sg.qoq)+" sur le "+per+" précédent.":"Variation non publiée."):(sg.nodata||"Variation non publiée."));
+    c2=t&&t.value>0?'<div class="share stat1"><h4>'+ANN+'</h4><div class="bigv">'+esc(fm(t.value,sg.fx?sg.t12Usd:0))+'</div><div class="sm2">'+esc(t.label?(en&&window.I18N?I18N.tr(t.label):t.label):(en?"Sum of the last four quarters":"Somme des quatre derniers trimestres"))+(t.end?(en?' (to ':' (jusqu\'au ')+esc(fmtD(t.end))+')':'')+'</div>'+(t.url?'<div class="sf">'+aLink(t.url,t.src||"Source")+'</div>':'')+(fxl?'<div class="fr"><span class="small">'+esc(fxl)+'</span></div>':'')+'</div>':
+    sg.ann?'<div class="share stat1"><h4>'+ANN+'</h4><div class="bigv">'+esc(fm(sg.ann.value,sg.annUsd))+'</div><div class="sm2">'+esc(sg.ann.label)+'</div>'+src+'</div>':
+    nd(ANN,sg.value>0?(en?"Sum of the last four quarters not published for this business.":"Somme des quatre derniers trimestres non publiée pour cette activité."):(sg.nodata||NPC));
+  var c3=sg.yoy!=null?'<div class="share stat1"><h4>'+YOY+'</h4><div class="bigv '+(sg.yoy>=0?'posv':'negv')+'">'+esc(aSigned(sg.yoy))+'</div><div class="sm2">'+(en?'Compared with the same period last year':'Par rapport à la même période de l\'an dernier')+(sg.qoq!=null?' · '+esc(aSigned(sg.qoq))+(en?' vs the previous '+per:' sur le '+per+' précédent'):'')+'</div>'+src0+'</div>':
+    nd(YOY,sg.value>0?(sg.qoq!=null?(en?"Year-over-year change not published; "+aSigned(sg.qoq)+" vs the previous "+per+".":"Variation sur un an non publiée ; "+aSigned(sg.qoq)+" sur le "+per+" précédent."):(en?"Change not published.":"Variation non publiée.")):(sg.nodata||(en?"Change not published.":"Variation non publiée.")));
   return h+'<div class="cards3">'+c1+c2+c3+note+'</div></section>';
 }
 function aBacklogTile(a,en){
   var b=a.fin&&a.fin.backlog,h='<section class="tile">'+tHead(en?'Backlog':'Carnet de commandes',en?'Orders still to be delivered':'Commandes restant à livrer');
-  if(!b)return h+aBox('<div class="bigv mutev">Non disponible</div><div class="sm2">'+(a.sector==="espace"?'Aucun carnet publié dans une source collectée.':'Aucun carnet publié dans une source collectée.')+'</div>')+'</section>';
-  if(b.kind==="rpo")return h+aBox('<div class="bigv">'+esc(aMd(b.value))+'</div><div class="sm2">Contrats signés restant à facturer (RPO), déclarés à la SEC. Les commandes non contractualisées n\'y figurent pas.</div><div class="sf">'+aLink(b.url,"SEC ("+b.form+")")+'</div><div class="fr"><span class="small">Au '+esc(fmtD(b.end))+'</span></div>')+'</section>';
+  if(!b)return h+aBox('<div class="bigv mutev">'+(en?'Not available':'Non disponible')+'</div><div class="sm2">'+(en?'No backlog published in a collected source.':'Aucun carnet publié dans une source collectée.')+'</div>')+'</section>';
+  if(b.kind==="rpo")return h+aBox('<div class="bigv">'+esc(aMd(b.value))+'</div><div class="sm2">'+(en?'Signed contracts still to be billed (RPO), reported to the SEC. Orders not yet contracted are not included.':'Contrats signés restant à facturer (RPO), déclarés à la SEC. Les commandes non contractualisées n\'y figurent pas.')+'</div><div class="sf">'+aLink(b.url,"SEC ("+b.form+")")+'</div><div class="fr"><span class="small">'+(en?'As of ':'Au ')+esc(fmtD(b.end))+'</span></div>')+'</section>';
   return h+aBox('<div class="bigv">'+esc(b.text||b.v)+'</div><div class="sm2">'+esc(b.label||"")+'</div><div class="sf">'+aLink(b.url||b.u,b.src)+'</div><div class="fr"><span class="small">'+esc(b.as_of||"")+'</span></div>')+'</section>';
 }
 function aEspNews(a){
