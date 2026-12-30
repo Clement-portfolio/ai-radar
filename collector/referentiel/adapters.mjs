@@ -1,6 +1,7 @@
 import { MAPPING } from "../market-reports.mjs";
 // Adaptateurs spécialisés des données déjà produites par les collecteurs du radar.
 import {isIndustrialObservation} from "../industrial.mjs";
+import {validAnnualFabProfile} from "../site-verified.mjs";
 // Ne convertit jamais un libellé approximatif en nombre, ni une prévision en observation.
 export const INPUTS = ["fabs","dc-extra","datacenters","shares","series","chain","chain-espace","market","layers","indicators","sec","marche-live","espace-live"];
 const list = (x) => Array.isArray(x) ? x : [];
@@ -54,6 +55,7 @@ export function normalize(docs) {
       // statut ou de capacité ne valide pas les coordonnées, les textes ou la capacité historique.
       if(file!=="datacenters")for(const [metric,v] of Object.entries(x.industrial_observations||{}))if(isIndustrialObservation(v,metric))add(file,"/"+field+"/"+i+"/industrial_observations/"+metric,key(x.id)+"/industrial/"+metric,file==="fabs"?"fabs":"datacenters","industrial_"+metric,x.name,v.value,v,"auto",metric==="announced_power_mw"?"MW":metric==="wafer_capacity_wpm"?"wafers/month":null,v.period);
       if(file==="dc-extra"&&Number.isFinite(x.capacity_check?.value))add(file,"/"+field+"/"+i+"/capacity_check",key(x.id)+"/capacity","datacenters","site_power_capacity",x.name,x.capacity_check.value,x.capacity_check,"auto","MW",null);
+      if(file==="fabs"&&validAnnualFabProfile(x.annual_fab_profile,x.id))add(file,"/"+field+"/"+i+"/annual_fab_profile",key(x.id)+"/annual-profile","fabs","annual_fab_profile",x.name,x.annual_fab_profile.value,x.annual_fab_profile,"auto",null,x.annual_fab_profile.period);
       if(file==="fabs"&&x.operation_check?.value===true)add(file,"/"+field+"/"+i+"/operation_check",key(x.id)+"/operation","fabs","listed_operating_fab",x.name,true,x.operation_check,"auto",null,null);
     });
   }

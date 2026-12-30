@@ -11,8 +11,9 @@ function waiting(period,now,lag=60) {
 }
 export function recordFreshness(record, now=Date.now()) {
   // Les dates de lecture ne rajeunissent jamais une annonce industrielle historique.
+  if(record.type==="annual_fab_profile"){const max=450*24;if(record.check_error)return {state:"failed",max_age_h:max};return {state:elapsed(record.period,now,max),max_age_h:max};}
   if(record.type?.startsWith("industrial_")){
-    const max=record.type.startsWith("industrial_directory_")?14*24:120*24,proof=time(record.period),checked=time(record.checked_at);
+    const max=record.type.startsWith("industrial_directory_")||record.type==="industrial_construction_start_year"?14*24:120*24,proof=time(record.period),checked=time(record.checked_at);
     if(record.check_error)return {state:"failed",max_age_h:max};
     if(proof===null||checked===null||proof>now||checked>now||checked<proof)return {state:"unknown",max_age_h:max};
     return {state:elapsed(record.period,now,max),max_age_h:max};
