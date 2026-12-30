@@ -19,6 +19,7 @@
    "pattern": "(?:\\b(spacex|starship|starlink|starbase|blue origin|rocket lab|arianespace|roscosmos|jaxa|isro|nasa|esa|spacecraft|space (station|agency|force|flight|exploration|industry|economy|tech(nology)?|telescope|based|probe|mission|data ?cent(er|re)s?)|spaceflight|outer space|deep space|in space|satellites?|cubesats?|megaconstellations?|earth observation|low earth orbit|geostationary|in orbit|orbital (data ?cent(er|re)s?|compute|computing|launch(es)?|debris|infrastructure|assembly)|launch vehicles?|rocket (launch(es)?|engines?|boosters?|lab|reuse|startups?)|astronauts?|exoplanets?|lunar (lander|mission|base|surface|orbit)|cislunar|mars (mission|rover|sample|landing|colon\\w+)|on mars)\\b)|\\b(?:SpaceX|Starship|Falcon\\s+9|Falcon\\s+Heavy|Blue\\s+Origin|New\\s+Glenn|United\\s+Launch\\s+Alliance|Vulcan\\s+Centaur|ArianeGroup|Ariane\\s+6|CASC|China\\s+Aerospace\\s+Science\\s+and\\s+Technology\\s+Corporation|Long\\s+March|Rocket\\s+Lab|Firefly\\s+Aerospace|LandSpace|Zhuque|Galactic\\s+Energy|Space\\s+Pioneer|Tianlong-3|Starlink|Amazon\\s+Leo|Project\\s+Kuiper|Amazon\\s+Kuiper|AST\\s+SpaceMobile|Eutelsat\\s+Group|Eutelsat|OneWeb|Viasat|Telesat|Telesat\\s+Lightspeed|Globalstar|China\\s+SatNet|Guowang|China\\s+Satellite\\s+Network\\s+Group|Shanghai\\s+Spacecom|Spacesail|Qianfan|Thousand\\s+Sails|Planet\\s+Labs|Vantor|Maxar\\s+Intelligence|Maxar|Tensorglobe|BlackSky\\s+Technology|BlackSky|Satellogic|ICEYE|Capella\\s+Space|HawkEye\\s+360|Unseenlabs|Spire\\s+Global|Airbus\\s+Defence\\s+and\\s+Space|Airbus\\s+Defense\\s+and\\s+Space|Thales\\s+Alenia\\s+Space|OHB\\s+System|MDA\\s+Space|Redwire|Loft\\s+Orbital|Intuitive\\s+Machines|Axiom\\s+Space|The\\s+Exploration\\s+Company|Impulse\\s+Space|Astroscale|ClearSpace|D-Orbit|Orbit\\s+Fab|Starfish\\s+Space)\\b",
    "ids": [
     "1e05857ab8b1",
+    "23e4517d78c9",
     "7b538bd2abd6",
     "c117c5aa2868",
     "68ee951d38d4",
@@ -40,7 +41,6 @@
     "00818ed9a748",
     "df833aba3044",
     "68b8c03cc874",
-    "15f03048f4d5",
     "87267099e590",
     "f55adfb2ee47",
     "ef248c8c5c32",
@@ -411,16 +411,16 @@
      "label": "Europe",
      "label_en": "Europe",
      "pattern": "\\b(?:europe\\w*|esa|arianespace|arianegroup|ariane|vega-c|eu space act|eutelsat|oneweb|airbus|thales alenia|ohb|isar aerospace|rfa|pld space|orbex|skyrora|maiaspace|exploration company|cnes|dlr|uk space agency|germany|german|france|french|italy|italian|spain|spanish|britain|british|uk|iris2|galileo|copernicus|sentinel|luxembourg|poland|sweden|norway|esrange|kourou|d-orbit|iceye|denmark|danish|czech|estonia|finland|belgium|belgian|netherlands|dutch|swiss|switzerland|portugal|telespazio|terma)\\b",
-     "d7": 3,
-     "total": 3
+     "d7": 2,
+     "total": 2
     },
     {
      "id": "cn",
      "label": "Chine",
      "label_en": "China",
      "pattern": "\\b(?:china|chinese|casc|casic|cnsa|long march|tiangong|shenzhou|chang'e|tianwen|beidou|guowang|qianfan|spacesail|china satnet|landspace|galactic energy|space pioneer|wenchang|jiuquan|kuaizhou|hong kong|taikonauts?)\\b",
-     "d7": 12,
-     "total": 12
+     "d7": 11,
+     "total": 11
     },
     {
      "id": "in",
@@ -435,16 +435,16 @@
      "label": "Japon, Corée, Golfe, autres",
      "label_en": "Japan, Korea, Gulf, others",
      "pattern": "\\b(?:japan\\w*|jaxa|ispace|axelspace|interstellar technologies|korea\\w*|kari|nuri|innospace|hanwha aerospace|uae|emirates|emirati|mbrsc|saudi|gulf|qatar|australia\\w*|canad\\w+|brazil\\w*|africa\\w*|russia\\w*|roscosmos|israel\\w*|türkiye|turkey|turkish|taiwan\\w*|pakistan\\w*|indonesia\\w*|new zealand|kazakhstan|baikonur)\\b",
-     "d7": 8,
-     "total": 8
+     "d7": 7,
+     "total": 7
     },
     {
      "id": "us",
      "label": "États-Unis",
      "label_en": "United States",
      "pattern": "\\b(?:nasa|space force|faa|pentagon|golden dome|u\\.s\\b|united states|american|spacex|starship|starlink|blue origin|ula|united launch alliance|rocket lab|firefly|axiom|intuitive machines|ast spacemobile|amazon leo|kuiper|artemis|vandenberg|cape canaveral|congress)\\b",
-     "d7": 18,
-     "total": 18
+     "d7": 17,
+     "total": 17
     }
    ],
    "chain": {
@@ -464,7 +464,6 @@
           "n": "SpaceX",
           "co": "SpaceX",
           "ids": [
-           "1e05857ab8b1",
            "7b538bd2abd6",
            "a99446999aae",
            "ad403b07c103",
@@ -481,8 +480,8 @@
            "13a8741c4f58",
            "067306bdc716"
           ],
-          "d7": 16,
-          "total": 16
+          "d7": 15,
+          "total": 15
          },
          {
           "n": "Blue Origin",
@@ -564,7 +563,6 @@
        }
       ],
       "ids": [
-       "1e05857ab8b1",
        "7b538bd2abd6",
        "a99446999aae",
        "ad403b07c103",
@@ -581,8 +579,8 @@
        "13a8741c4f58",
        "067306bdc716"
       ],
-      "d7": 16,
-      "total": 16
+      "d7": 15,
+      "total": 15
      },
      {
       "id": "connect",
@@ -771,10 +769,11 @@
           "n": "MDA Space",
           "co": "MDA Space",
           "ids": [
+           "35985080fe39",
            "c8f599fc87ff"
           ],
-          "d7": 1,
-          "total": 1
+          "d7": 2,
+          "total": 2
          }
         ]
        },
@@ -809,10 +808,11 @@
       "ids": [
        "c265ad2a8c87",
        "752eae3a6531",
+       "35985080fe39",
        "c8f599fc87ff"
       ],
-      "d7": 3,
-      "total": 3
+      "d7": 4,
+      "total": 4
      },
      {
       "id": "primes",
@@ -882,10 +882,11 @@
           "n": "MDA Space",
           "co": "MDA Space",
           "ids": [
+           "35985080fe39",
            "c8f599fc87ff"
           ],
-          "d7": 1,
-          "total": 1
+          "d7": 2,
+          "total": 2
          },
          {
           "n": "Rocket Lab (Space Systems)",
@@ -912,10 +913,11 @@
        }
       ],
       "ids": [
+       "35985080fe39",
        "c8f599fc87ff"
       ],
-      "d7": 1,
-      "total": 1
+      "d7": 2,
+      "total": 2
      },
      {
       "id": "orbital",
@@ -1094,12 +1096,12 @@
     ]
    },
    "counts": {
-    "d7": 55,
-    "d30": 55,
-    "total": 55
+    "d7": 52,
+    "d30": 52,
+    "total": 52
    },
-   "last_ts": "2026-12-30T01:18:00.000Z"
+   "last_ts": "2026-12-30T00:21:49.000Z"
   }
  ],
- "generated_at": "2026-12-30T03:07:04.380Z"
+ "generated_at": "2026-12-30T09:10:56.899Z"
 }
