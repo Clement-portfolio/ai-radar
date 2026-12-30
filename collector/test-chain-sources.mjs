@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
-import {parseFleet,collectFleets,FLEETS,parseAsml,parseTsmc,collectQuarterReports} from "./chain-sources.mjs";
-import {parseDramShare,parseFoundry} from "./shares.mjs";
+import {parseFleet,collectFleets,FLEETS,parseAsml,parseTsmc,parseTsmcRelease,parseActiveSatellites,collectActiveSatellites,collectQuarterReports} from "./chain-sources.mjs";
+import {parseDramShare,parseFoundry,parseFoundryRevenue} from "./shares.mjs";
 import {parseDramRelease} from "./dram.mjs";
-import {projectSpaceXRevenue,projectDramShare} from "./referentiel/chain-projections.mjs";
+import {projectSpaceXRevenue,projectDramShare,projectFoundryRevenue} from "./referentiel/chain-projections.mjs";
 const now=Date.parse("2026-12-29T20:00:00Z"),day=86400000;
 // Fixtures indépendantes des prochaines collectes en production.
 const fixtures={
@@ -54,3 +54,26 @@ assert.equal(parseDramRelease(tf,"2026Q3").total,192.6);
 const foundry='<h1>Press Center</h1><h2>Global Top Ten Foundry Revenue Rises in 3Q26</h2><p>TSMC led with a market share of 74%.</p><p>Samsung increased revenue, with a market share of 5.4%.</p><p>SMIC ranked third with a market share of 5.1%.</p><p>UMC recorded a market share of 3.7%.</p>';
 assert.equal(parseFoundry(foundry).values.TSMC,74);
 console.log("test-chain-sources : OK");
+
+const tsmcSec="<p>TSMC today announced consolidated revenue and earnings for the third quarter ended September 30, 2026.</p><p>In US dollars, third quarter revenue was $46.72 billion.</p><p>In the third quarter, shipments of 2-nanometer accounted for 8% of total wafer revenue; 3-nanometer accounted for 33%; 5-nanometer accounted for 28%; and 7-nanometer accounted for 10%. Advanced technologies, defined as 7-nanometer and more advanced technologies, accounted for 79% of total wafer revenue.</p>";
+assert.equal(parseTsmcRelease(tsmcSec,2026*4+2).nodes["2 nm"],8);
+assert.throws(()=>parseTsmcRelease(tsmcSec,2026*4+3),/Clôture/);
+const fallback=read("chain");
+fallback.fm.tsmc.pie.t="Chiffre d'affaires de TSMC par procédé";
+let count=0;
+q=await collectQuarterReports({chain:fallback,ua:"AI Radar contact test@example.com",fetchImpl:async url=>{count++;return url.includes("sec.gov")?{ok:true,text:async()=>url.includes("1046179")?tsmcSec:asml("Q3 2026","11,662")}:{ok:false,status:403};},now});
+assert.deepEqual(q.errors,[]);assert.equal(count,4);assert.equal(fallback.fm.tsmc.pie.items.find(x=>x.n==="2 nm").v,8);
+const active="<p>Data as of 2026 Dec 23</p><p>Active Starlinks, orbit: 11146</p><p>Other active maneuverable payloads, orbit: 4049</p><p>Active non-maneuverable payloads, orbit: 2277</p><p>Total all active payloads, orbit: 17472</p>";
+assert.equal(parseActiveSatellites(active,now).total,17472);
+assert.throws(()=>parseActiveSatellites(active.replace("17472","17000"),now),/incohérent/);
+fallback.fm.olnc={pie:{t:"Satellites en orbite aujourd'hui et satellites de calcul demandés",items:[{n:"Starlink",v:11177},{n:"Autres satellites actifs",v:6139},{n:"Calcul orbital demandé, pas lancé",v:1139600}]}};
+assert.equal((await collectActiveSatellites({chain:fallback,fetchImpl:async()=>({ok:true,text:async()=>active}),now})).changed,true);
+assert.equal(fallback.fm.olnc.pie.items[1].v,6326);assert.equal(fallback.fm.olnc.pie.items[2].v,1139600);
+assert.equal((await collectActiveSatellites({chain:fallback,fetchImpl:async()=>{throw Error("unexpected")},now})).requests,0);
+const foundryRevenue='<h2>Global Top Ten Foundry Revenue Rises in 3Q26</h2><p>The combined revenue of the world’s top ten foundries reached a new record of US$60.94 billion.</p><p>TSMC benefited from shipments. Both shipments and ASP increased, driving revenue up 16.2% to over $46.7 billion.</p><p>Samsung Foundry benefited from demand. Quarterly revenue increased by 5.2% QoQ to $3.43 billion.</p><p>SMIC quarterly revenue reached $3.19 billion.</p><p>Fourth-ranked UMC benefited from shipments, lifting third-quarter revenue by 6.7% QoQ to $2.32 billion.</p><p>GlobalFoundries ranked fifth. Growth drove revenue up 6.3% QoQ to nearly $1.9 billion.</p>';
+const revenue=parseFoundryRevenue(foundryRevenue,"2026Q3");assert.equal(revenue.values.Samsung,3.43);
+assert.throws(()=>parseFoundryRevenue(foundryRevenue,"2026Q4"),/Trimestre/);
+fallback.fm.fnd={chart:{t:"Chiffre d'affaires trimestriel des autres fonderies",x:["T2 26","T3 26"],ser:[{n:"Samsung (fonderie)",v:[3.26,null]},{n:"SMIC",v:[3.01,3.19]},{n:"UMC",v:[2.18,2.32]},{n:"GlobalFoundries",v:[1.79,1.9]}]},pie:{t:"Chiffre d'affaires des fonderies hors TSMC"}};
+const sr={foundry_observation:{...revenue,period_key:"2026Q3",source:"TrendForce",url:"https://www.trendforce.com/presscenter/news/20261210-13349.html",checked_at:new Date(now).toISOString()}};
+assert.ok(projectFoundryRevenue(fallback,sr,now));assert.equal(fallback.fm.fnd.chart.ser[0].v.at(-1),3.43);assert.ok(!projectFoundryRevenue(fallback,sr,now));
+console.log("test-chain-sources : nouvelles projections OK");

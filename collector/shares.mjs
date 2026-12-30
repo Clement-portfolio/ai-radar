@@ -72,12 +72,12 @@ export function parseHbm(html) {
 
 // Le premier H1 peut être « Press Center ». N'accepter que les titres de l'article.
 export function releaseTitle(html,predicate){
-  const headings=[...String(html).matchAll(/<(h[1-3]|title)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(m=>strip(m[2]));
-  const metas=[...String(html).matchAll(/<meta\b[^>]*>/gi)].flatMap(m=>/property\s*=\s*["']og:title["']/i.test(m[0])?[strip(m[0].match(/\bcontent\s*=\s*["']([^"']+)["']/i)?.[1]||"")]:[]);
+  const headings=[...String(html).matchAll(/<(h[1-6]|title)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(m=>strip(m[2]));
+  const metas=[...String(html).matchAll(/<meta\b[^>]*>/gi)].flatMap(m=>/(?:property|name)\s*=\s*["']og:title["']/i.test(m[0])?[strip(m[0].match(/\bcontent\s*=\s*(["'])(.*?)\1/i)?.[2]||"")]:[]);
   const all=[...new Set([...headings,...metas].filter(predicate))];
   const keys=[...new Set(all.map(t=>titleKey(t)).filter(Boolean))];
   if(keys.length!==1)throw Error("Titre ou trimestre du communiqué incompatible");
-  return all[0];
+  return all.find(t=>titleKey(t)===keys[0]);
 }
 // Counterpoint : le tableau DRAM total contient CXMT et Nanya, à l'inverse du HBM.
 export function parseDramShare(html){
@@ -145,7 +145,7 @@ export function parseList(html, base = "https://www.trendforce.com") {
     .map((m) => ({ url: m[1].startsWith("http") ? m[1] : base + m[1], title: strip(m[2]) })).filter((x) => x.title);
 }
 export const isFoundryTitle = (t) => /foundr/i.test(t) && /(revenue|ranking|market share)/i.test(t) && /\b[1-4]Q\d{2}\b/.test(t);
-const titleKey = (t) => { const m = t.match(/\b([1-4])Q(\d{2})\b/); return m ? keyOf(m[1], 2000 + +m[2]) : null; };
+const titleKey = (t) => { const m = t.match(/\b([1-4])Q(\d{2})\b/i); if(m)return keyOf(m[1],2000+ +m[2]); const r=t.match(/\bQ([1-4])\s+(20\d{2})\b/i);return r?keyOf(r[1],+r[2]):null; };
 
 // Synergy : ne retenir que la phrase explicite associant les trois fournisseurs aux parts mondiales.
 export const SYNERGY_LIST = "https://www.srgresearch.com/articles";
@@ -251,6 +251,11 @@ export async function collectShares({ prev, fetchImpl = fetch, now = Date.now(),
 
   await run("foundry", async (c) => {
     const wanted = nextKey(c.period_key || "2000Q1");
+    const prior=doc.foundry_observation;
+    const observe=(html,url,key)=>{try{const r=parseFoundryRevenue(html,key);doc.foundry_observation={...r,period_key:key,url,source:"TrendForce",checked_at:nowIso,attempted_at:nowIso};}catch(e){doc.foundry_observation={...prior,attempted_at:nowIso,check_error:String(e.message||e).slice(0,160)};summary.foundry_revenue=doc.foundry_observation.check_error;}};
+    if(c.period_key&&prior?.period_key!==c.period_key&&/^https:\/\/www\.trendforce\.com\/presscenter\/news\/\d{8}-\d+\.html$/.test(c.url)&&!(Date.parse(prior?.attempted_at)>now-7*DAY)){
+      try{observe(await getText(c.url,fetchImpl,sleep),c.url,c.period_key);}catch(e){doc.foundry_observation={...prior,attempted_at:nowIso,check_error:String(e.message||e).slice(0,160)};}
+    }
     if (c.period_key && now < quarterEnd(wanted) + 60 * DAY) return "attente"; // le classement du trimestre suivant sort environ 70 jours après sa clôture
     let found = null;
     for (let page = 1; page <= maxPages && !found; page++) {
@@ -259,9 +264,11 @@ export async function collectShares({ prev, fetchImpl = fetch, now = Date.now(),
       if (!found) await sleep(500);
     }
     if (!found) return "attente";
-    const p = parseFoundry(await getText(found.url, fetchImpl, sleep));
+    const html=await getText(found.url,fetchImpl,sleep);
+    const p = parseFoundry(html);
     if (p.key !== titleKey(found.title)) throw new Error("trimestre du texte (" + p.key + ") différent de celui du titre");
     apply(c, p, (l) => l, found.url, nowIso, "Autres");
+    observe(html,found.url,p.key);
   });
 
   await run("cloud", async c => {
@@ -282,4 +289,32 @@ export async function collectShares({ prev, fetchImpl = fetch, now = Date.now(),
   });
 
   return { doc, summary };
+}
+
+// Revenus publiés du même classement, indépendamment des parts de marché mondiales.
+export function parseFoundryRevenue(html,key){
+  const t=releaseTitle(html,isFoundryTitle);
+  if(titleKey(t)!==key)throw Error("Trimestre fonderies incompatible");
+  const paragraphs=[...String(html).matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>strip(m[1]));
+  const names=[...COMPANIES,["GlobalFoundries",/\bGlobalFoundries\b/i]];
+  const money=/(?:US)?\$\s*(\d+(?:\.\d+)?)\s*billion\b/gi;
+  const distinct=a=>[...new Set(a)];
+  const totals=distinct(paragraphs.filter(p=>/combined revenue of the world['’]s top ten foundries/i.test(p)).flatMap(p=>[...p.matchAll(money)].map(m=>+m[1])));
+  if(totals.length!==1||!(totals[0]>0))throw Error("Total top 10 non identifié");
+  const values={};
+  for(const p of paragraphs){
+    let ctx=null;
+    for(const s of p.split(/(?<=[a-z0-9%)])\.\s+(?=[A-Z])/)){
+      const found=names.filter(([,r])=>r.test(s));
+      if(found.length||OTHER_FOUNDRY.test(s))ctx=found.length===1?found[0][0]:null;
+      if(!ctx||!/\brevenue\b/i.test(s))continue;
+      const v=distinct([...s.matchAll(money)].map(m=>+m[1]));
+      if(v.length>1||(v.length&&values[ctx]!=null&&values[ctx]!==v[0]))throw Error("Revenu ambigu : "+ctx);
+      if(v.length)values[ctx]=v[0];
+    }
+  }
+  if(!names.every(([n])=>values[n]>0)||values.TSMC!==Math.max(...Object.values(values)))throw Error("Revenus fonderies incomplets");
+  const sum=Object.values(values).reduce((a,v)=>a+v,0);
+  if(sum>=totals[0]||sum<totals[0]*0.8)throw Error("Total fonderies incohérent");
+  return {key,total:totals[0],values};
 }

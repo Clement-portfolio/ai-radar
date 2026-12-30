@@ -16,9 +16,9 @@ const money=/(?:US)?\$\s*(\d+(?:\.\d+)?)\s*billion\b/gi;
 const share=/(?:(?:its|the company's)\s+)?market share[^.%]{0,45}?\b(?:to|of|at)\s*(\d+(?:\.\d+)?)\s*%/gi;
 const unique=a=>[...new Set(a)];
 export function parseDramRelease(html,expected) {
-  const title=releaseTitle(html,t=>/^Global DRAM Industry Revenue\b/i.test(t)&&/\b[1-4]Q\d{2}\b/i.test(t));
-  const m=title.match(/\b([1-4])Q(\d{2})\b/i);
-  if(!m||!/^Global DRAM Industry Revenue\b/i.test(title)||keyOf(2000+ +m[2],+m[1])!==expected)throw Error("Titre ou trimestre DRAM incompatible");
+  const title=releaseTitle(html,t=>/\bGlobal DRAM Industry Revenue\b/i.test(t)&&/\b(?:[1-4]Q\d{2}|Q[1-4]\s+20\d{2})\b/i.test(t));
+  const m=title.match(/\b([1-4])Q(\d{2})\b/i),alt=title.match(/\bQ([1-4])\s+(20\d{2})\b/i);
+  if((m?keyOf(2000+ +m[2],+m[1]):alt?keyOf(+alt[2],+alt[1]):null)!==expected)throw Error("Titre ou trimestre DRAM incompatible");
   const paragraphs=[...String(html).matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>strip(m[1]));
   const totals=unique(paragraphs.filter(p=>/\bglobal DRAM industry revenue\b/i.test(p)).flatMap(p=>[...p.matchAll(money)].map(m=>+m[1])));
   if(totals.length!==1||totals[0]<=0)throw Error("Total DRAM ambigu");

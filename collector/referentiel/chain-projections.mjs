@@ -137,3 +137,27 @@ export function projectDramShare(chain,shares,now){
   const next=clearError(stamp({...f,v:names.map(n=>String(d.values[n]).replace(".",",")+" %").join(" / "),src:d.source,u:d.url,as_of:"T"+p[5]+" "+p.slice(0,4)},d.checked_at,d.attempted_at,p,origin));
   const changed=JSON.stringify(next)!==JSON.stringify(f);Object.assign(f,next);delete f.check_error;return changed;
 }
+
+// Même publication que le graphique de parts de marché ; jamais de CA extrapolé à partir d'un pourcentage mondial.
+export function projectFoundryRevenue(chain,shares,now){
+  const f=chain?.fm?.fnd,c=f?.chart,p=f?.pie,o=shares?.foundry_observation,origin="shares.json#foundry-revenue";
+  if(!c||!p||!o||c.t!=="Chiffre d'affaires trimestriel des autres fonderies"||p.t!=="Chiffre d'affaires des fonderies hors TSMC")return false;
+  const before=JSON.stringify(f);
+  if(o.check_error){for(const x of [c,p])if(x.derived_from===origin){x.check_error=o.check_error;x.attempted_at=o.attempted_at;}return before!==JSON.stringify(f);}
+  const names=["Samsung (fonderie)","SMIC","UMC","GlobalFoundries"],pieNames=["Samsung","SMIC","UMC","GlobalFoundries"];
+  const k=o.period_key,last=idxOf(c.x?.at(-1)),i=+k?.slice(0,4)*4+ +k?.[5]-1;
+  if(o.source!=="TrendForce"||!/^https:\/\/www\.trendforce\.com\/presscenter\/news\/\d{8}-\d+\.html$/.test(o.url)||!/^\d{4}Q[1-4]$/.test(k)||!(time(o.checked_at)<=now)||!sameNames(c.ser?.map(s=>s.n),names)||i<last||i>last+1||time(c.checked_at)>time(o.checked_at)||Date.UTC(+k.slice(0,4),+k[5]*3,0)>now||!["TSMC",...pieNames].every(n=>o.values?.[n]>0&&Number.isFinite(o.values[n])))return false;
+  const total=o.total-o.values.TSMC,sum=pieNames.reduce((a,n)=>a+o.values[n],0);
+  if(!(total>sum&&sum>total*0.6))return false;
+  const series=c.ser.map(s=>{
+    const v=o.values[s.n==="Samsung (fonderie)"?"Samsung":s.n],prev=s.v.at(i===last?-2:-1)||s.v.at(-1);
+    if(!(v/prev>=0.4&&v/prev<=3))return null;
+    return {...s,v:i===last?[...s.v.slice(0,-1),v]:[...s.v.slice(1),v],hol:(s.hol||[]).map(j=>i===last?j:j-1).filter(j=>j>=0&&j<c.x.length-1)};
+  });
+  if(series.some(x=>!x))return false;
+  const label="T"+k[5]+" "+k.slice(0,4),meta={as_of:label,src:"TrendForce (classement mondial des fonderies)",url:o.url,srcs:[["TrendForce "+label,o.url]]};
+  const mk=x=>clearError(stamp(x,o.checked_at,o.attempted_at,k,origin));
+  f.chart=mk({...c,...meta,x:i===last?c.x:[...c.x.slice(1),labelOf(i)],ser:series,srcs:[...meta.srcs,...(c.srcs||[]).filter(x=>x[1]!==o.url)],note:"Revenus trimestriels des fonderies en milliards de dollars. Dernier trimestre : montants publiés par TrendForce, parfois arrondis ; Samsung = activité de fonderie seule. Les points creux historiques restent des estimations."});
+  f.pie=mk({...p,...meta,u:o.url,m:label+" · ≈ "+round(total)+" Md$ hors TSMC (neuf autres du top 10)",items:[...pieNames.map(n=>({n,v:o.values[n]})),{n:"Autres du top 10",v:round(total-sum)}],note:"Montants TrendForce du top 10, parfois arrondis. Autres = total des dix moins TSMC et les quatre fonderies nommées ; le solde est approximatif."});
+  return JSON.stringify(f)!==before;
+}
