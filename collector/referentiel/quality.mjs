@@ -17,6 +17,17 @@ export function recordFreshness(record, now=Date.now()) {
     if(proof===null||checked===null||proof>now||checked>now||checked<proof)return {state:"unknown",max_age_h:max};
     return {state:elapsed(record.period,now,max),max_age_h:max};
   }
+  // Les observations mensuelles historiques vérifiées sont immuables ; la fraîcheur
+  // de la série courante est surveillée sur le camembert canonique.
+  if(record.automation==="auto"&&record.id.startsWith("series:traffic/")&&time(record.checked_at)!==null&&time(record.checked_at)<=now)return {state:"checked_without_target",max_age_h:null};
+  if(record.automation==="auto"&&["shares:traffic_share","indicators:stats/vc_ai"].includes(record.id)){
+    const max=8*24;
+    if(record.check_error)return {state:"failed",max_age_h:max};
+    if(elapsed(record.checked_at,now,max)!=="ok")return {state:elapsed(record.checked_at,now,max),max_age_h:max};
+    const m=/^(\d{4})-(\d{2})$/.exec(record.period||"");
+    const recent=m?now<Date.UTC(+m[1],+m[2]+1,20):waiting(record.period,now,20);
+    return {state:recent?"waiting_publication":"late",max_age_h:max};
+  }
   const site=["site_power_capacity","listed_operating_fab"].includes(record.type);
   const chip=/^chain:card\/dies\/(chart|pie)$/.test(record.id);
   const launchProjection=record.origin.file==="chain-espace.json" && record.automation==="auto";
@@ -73,7 +84,7 @@ export function inspectFiles(docs, now=Date.now()) {
 export function buildQuality(docs, records, now=Date.now()) {
   const files=inspectFiles(docs,now), consistency=checkHbm(docs,now), freshness=countFreshness(records,now);
   const sourceFailures=(docs.status?.last_run?.sources||[]).filter(s=>s.ok===false).length;
-  const shares=(docs.shares?.charts||[]).filter(s=>s.auto).map(s=>({id:s.id,period:s.period,checked_at:s.checked_at||null,attempted_at:s.attempted_at||null,state:s.check_error?"failed":s.id==="foundry"&&time(s.checked_at)!==null&&waiting(s.period_key,now)?"waiting_publication":elapsed(s.checked_at,now,48),max_age_h:48}));
+  const shares=(docs.shares?.charts||[]).filter(s=>s.auto).map(s=>({id:s.id,period:s.period,checked_at:s.checked_at||null,attempted_at:s.attempted_at||null,state:s.id==="traffic_share"?recordFreshness({automation:"auto",id:"shares:traffic_share",period:s.period_key,checked_at:s.checked_at,check_error:s.check_error},now).state:s.check_error?"failed":s.id==="foundry"&&time(s.checked_at)!==null&&waiting(s.period_key,now)?"waiting_publication":elapsed(s.checked_at,now,48),max_age_h:s.id==="traffic_share"?8*24:48}));
   return {v:1,audited_at:new Date(now).toISOString(),files:Object.fromEntries(Object.entries(files).filter(([,x])=>!x.internal).map(([n,{internal,...x}])=>[n,x])),
     freshness,consistency,shares,source_failures:sourceFailures,
     file_warnings:Object.values(files).filter(x=>["missing","late","unknown"].includes(x.state)).length,

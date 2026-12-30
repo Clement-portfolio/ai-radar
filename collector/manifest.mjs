@@ -8,6 +8,8 @@ const DATA = path.join(HERE, "..", "public", "data");
 
 // statut : domaine_public | libre | attribution | a_verifier. exposition : brut (republication possible) | lien_titre (lien et titre seulement).
 export const SOURCES = {
+  similarweb_officechai: { nom: "Similarweb (OfficeChai)", url: "https://officechai.com/category/ai/", statut: "a_verifier", exposition: "lien_titre", note: "Trois parts de trafic web mensuelles publiées et attribuées ; aucun tableau ni texte republié." },
+  crunchbase_news: { nom: "Crunchbase News", url: "https://news.crunchbase.com/sections/quarterly-and-annual-reports/", statut: "a_verifier", exposition: "lien_titre", note: "Trois chiffres trimestriels mondiaux issus des publications publiques ; aucun accès payant." },
   gcat: { nom: "Jonathan McDowell (GCAT, statistiques de constellations)", url: "https://planet4589.org/space/con/", statut: "attribution", exposition: "brut", note: "Données CC BY ; mention Jonathan McDowell et lien source. Totaux en orbite, actifs ou non." },
   corporate_results: { nom: "TSMC et ASML (publications de résultats)", statut: "a_verifier", exposition: "lien_titre", note: "Uniquement les chiffres publiés ; aucun tableau reproduit." },
   sec: { nom: "SEC EDGAR", url: "https://www.sec.gov", statut: "domaine_public", exposition: "brut", note: "Œuvre du gouvernement fédéral américain. Un User-Agent identifié est exigé (SEC_USER_AGENT)." },
@@ -75,9 +77,9 @@ export const FILES = {
   "fabs.json": { nature: "editorial", producteur: "site-verified.mjs + rédaction", cadence: "hebdomadaire pour les sites TSMC, UMC et GlobalFoundries suivis ; reste manuel", max_age_h: null, sources: ["editorial","tsmc","umc","gf"] },
   "market.json": { nature: "editorial", producteur: "à la main, relu chaque jour (review.mjs)", cadence: "quotidienne (revue)", max_age_h: null, sources: ["editorial"] },
   "layers.json": { nature: "editorial", producteur: "à la main, relu chaque jour (review.mjs) ; tension de 4 couches : couches.mjs", cadence: "quotidienne (revue)", max_age_h: null, sources: ["editorial"] },
-  "series.json": { nature: "collecte", producteur: "evolution.mjs + referentiel/financial-series.mjs", cadence: "toutes les 3 h", max_age_h: 30, sources: ["epoch", "sec", "census", "editorial"], note: "Croissance AWS, Google Cloud et CoreWeave : projection locale des communiqués SEC et des revenus XBRL déjà collectés. Les points sans preuve conservent leur statut." },
-  "shares.json": { nature: "editorial", producteur: "shares.mjs", cadence: "mixte : relecture quotidienne HBM/fonderies ; autres parts manuelles", max_age_h: null, sources: ["analystes", "editorial"] },
-  "indicators.json": { nature: "editorial", producteur: "review.mjs + rédaction", cadence: "revue quotidienne du capital-risque ; données SEC via marche-live.json ; autres événements manuels", max_age_h: null, sources: ["editorial"] },
+  "series.json": { nature: "collecte", producteur: "evolution.mjs + referentiel/financial-series.mjs + public-market.mjs", cadence: "toutes les 3 h", max_age_h: 30, sources: ["epoch", "sec", "census", "editorial", "similarweb_officechai"], note: "Croissance AWS, Google Cloud et CoreWeave : projection locale des communiqués SEC et des revenus XBRL déjà collectés. Les points sans preuve conservent leur statut." },
+  "shares.json": { nature: "editorial", producteur: "shares.mjs + public-market.mjs", cadence: "mixte : HBM/fonderies/cloud ; trafic mensuel vérifié quotidiennement en fenêtre de publication", max_age_h: null, sources: ["analystes", "editorial", "similarweb_officechai"] },
+  "indicators.json": { nature: "editorial", producteur: "public-market.mjs + review.mjs + rédaction", cadence: "VC trimestriel vérifié quotidiennement en fenêtre de publication ; SEC via marche-live.json ; autres événements manuels", max_age_h: null, sources: ["editorial", "crunchbase_news"] },
   "outlook.json": { nature: "calcul", producteur: "calendar.mjs", cadence: "toutes les 3 h", max_age_h: null, sources: ["polymarket", "editorial"] },
   "tension.json": { nature: "calcul", producteur: "tension.mjs", cadence: "toutes les 3 h", max_age_h: null, sources: ["editorial"] },
   "tension-facts.json": { nature: "calcul", producteur: "tension.mjs", cadence: "toutes les 3 h", max_age_h: null, sources: ["editorial"], interne: true },

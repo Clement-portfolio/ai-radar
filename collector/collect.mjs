@@ -28,6 +28,7 @@ import { guardFlux, idsConnus, purgeIds, readState, noteTemoins, writeState } fr
 import { buildFinance, LABEL_SYSTEM, LABEL_SCHEMA, GENERAL_SYSTEM, GENERAL_SCHEMA, INSIDER_SYSTEM, INSIDER_SCHEMA, CASES_SYSTEM, CASES_SCHEMA } from "./finance.mjs";
 import { collectVoix, translateVoix, hotVoix, annotateVoix, VOIX_SYSTEM, VOIX_SCHEMA } from "./voix.mjs";
 import { collectShares } from "./shares.mjs";
+import { collectPublicMarket, fmtIndicators } from "./public-market.mjs";
 import { collectDatacenters } from "./datacenters.mjs";
 import { collectVerifiedSites } from "./site-verified.mjs";
 import { collectIndustrial, INDUSTRIAL_SYSTEM, INDUSTRIAL_SCHEMA } from "./industrial.mjs";
@@ -803,6 +804,16 @@ export async function run(opts = {}) {
   try { evoRes = await collectEvolution({ prev: seriesPrev, ua: env.SEC_USER_AGENT, fetchImpl, now: nowMs, sleep: opts.sleep, log }); }
   catch (e) { evoRes.summary.reason = String(e.message || e); log("Évolution : " + evoRes.summary.reason); }
 
+  // Trafic web mensuel et VC trimestriel : sources publiques, cadence bornée, sans Gemini.
+  const indicatorsPrev=await readJson("indicators.json",null);
+  let indicatorsDoc=indicatorsPrev;
+  try {
+    const pm=await collectPublicMarket({series:evoRes.doc||seriesPrev,shares:sharesRes.doc||sharesPrev,indicators:indicatorsPrev,http,now:nowMs,log});
+    evoRes.doc=pm.series;sharesRes.doc=pm.shares;indicatorsDoc=pm.indicators;
+    evoRes.summary.public_market=pm.summary;
+    (sharesRes.summary.charts??={}).traffic_share=pm.summary.traffic.state;
+  } catch(e){log("Marché public : "+String(e.message||e).slice(0,160));}
+
   // Fiches de l'infrastructure (chain.json) : nouveaux trimestres lus à la source (SEC, courbe capex) si tous les contrôles passent ; sinon alerte de fraîcheur
   const chainPrev = await readJson("chain.json", null);
   let chainRes = { chain: chainPrev, changes: [], skipped: [], stale: [] };
@@ -943,7 +954,7 @@ export async function run(opts = {}) {
   const enPrev = await readJson("en.json", {});
   let enRes = { dict: enPrev, changed: false, added: 0, left: 0, reason: "erreur" };
   try {
-    const docs = [await readJson("market.json", {}), await readJson("layers.json", {}), evoRes.doc || seriesPrev || {}, sharesRes.doc || sharesPrev || {}, await readJson("indicators.json", {}), await readJson("outlook.json", {}), chainRes.chain || {}, { roles: [...new Set(((await readJson("voix.json", {})).people || []).map((p) => p.role).filter(Boolean))] }, acteurs ? { actors: acteurs.actors.map((a) => ({ ...a, news: undefined, rivals: undefined })) } : {}, fin.doc ? { fin: fin.doc.companies.map((c) => ({ f: c.fund.map((f) => f.text), w: c.labels.map((l) => l.why), c: ["bear", "base", "bull"].flatMap((k) => (c.cases?.[k] || []).map((p) => p.t)) })), m: (fin.doc.macro || []).map((m) => m.text), g: (fin.doc.general || []).map((l) => l.why).filter(Boolean) } : {}];
+    const docs = [await readJson("market.json", {}), await readJson("layers.json", {}), evoRes.doc || seriesPrev || {}, sharesRes.doc || sharesPrev || {}, indicatorsDoc || {}, await readJson("outlook.json", {}), chainRes.chain || {}, { roles: [...new Set(((await readJson("voix.json", {})).people || []).map((p) => p.role).filter(Boolean))] }, acteurs ? { actors: acteurs.actors.map((a) => ({ ...a, news: undefined, rivals: undefined })) } : {}, fin.doc ? { fin: fin.doc.companies.map((c) => ({ f: c.fund.map((f) => f.text), w: c.labels.map((l) => l.why), c: ["bear", "base", "bull"].flatMap((k) => (c.cases?.[k] || []).map((p) => p.t)) })), m: (fin.doc.macro || []).map((m) => m.text), g: (fin.doc.general || []).map((l) => l.why).filter(Boolean) } : {}];
     enRes = await translateData({ docs, prev: enPrev, generate: mkGen(I18N_SYSTEM, I18N_SCHEMA, "i18n"), batch: +env.I18N_BATCH || 50, rounds: +env.I18N_ROUNDS || 3 });
   } catch (e) { enRes.reason = String(e.message || e).slice(0, 120); }
   log("Textes en anglais : " + enRes.reason + (enRes.left ? ` (reste ${enRes.left})` : ""));
@@ -959,7 +970,7 @@ export async function run(opts = {}) {
   { const ft = mlive.doc?.debt?.fetched_at; if (!ft || nowMs - Date.parse(ft) > 36 * 3600e3) errors.push("Marché : dette SEC non vérifiée depuis plus de 36 h"); }
   { const ft = resume.doc?.generated_at; if (!ft || nowMs - Date.parse(ft) > 8 * 3600e3) errors.push("Résumé du jour : non régénéré depuis plus de 8 h (" + resume.reason + ")"); }
   try {
-    const sm = staleMarche({ market: await readJson("market.json", null), ind: await readJson("indicators.json", null), shares: await readJson("shares.json", null), outlook: await readJson("outlook.json", null), series: await readJson("series.json", null) }, nowMs);
+    const sm = staleMarche({ market: await readJson("market.json", null), ind: indicatorsDoc, shares: sharesRes.doc||sharesPrev, outlook: await readJson("outlook.json", null), series: evoRes.doc||seriesPrev }, nowMs);
     if (sm.length) errors.push(`Page Marché : ${sm.length} chiffre(s) à revoir — ` + sm.slice(0, 5).map((x) => `« ${x.label} » (${x.as_of})`).join(" ; ") + (sm.length > 5 ? " …" : ""));
   } catch { /* fichiers absents en test */ }
   try {
@@ -1007,6 +1018,7 @@ export async function run(opts = {}) {
     if (sitesRes.extra && JSON.stringify(sitesRes.extra)!==JSON.stringify(extraPrev)) await fs.writeFile(path.join(dataDir,"dc-extra.json"),JSON.stringify(sitesRes.extra,null,1));
     if (sitesRes.fabs && JSON.stringify(sitesRes.fabs)!==JSON.stringify(fabsPrev)) await fs.writeFile(path.join(dataDir,"fabs.json"),JSON.stringify(sitesRes.fabs,null,1));
     if (acteurs && JSON.stringify({ ...acteurs, generated_at: 0 }) !== JSON.stringify({ ...(actPrev || {}), generated_at: 0 })) await fs.writeFile(path.join(dataDir, "acteurs.json"), JSON.stringify(acteurs));
+    if (indicatorsDoc && JSON.stringify(indicatorsDoc)!==JSON.stringify(indicatorsPrev)) await fs.writeFile(path.join(dataDir,"indicators.json"),fmtIndicators(indicatorsDoc));
     if (sharesRes.doc && JSON.stringify(sharesRes.doc) !== JSON.stringify(sharesPrev)) await fs.writeFile(path.join(dataDir, "shares.json"), fmtShares(sharesRes.doc));
     if (evoRes.doc && JSON.stringify(evoRes.doc) !== JSON.stringify(seriesPrev)) await fs.writeFile(path.join(dataDir, "series.json"), fmtSeries(evoRes.doc));
     await fs.writeFile(path.join(dataDir, "status.json"), JSON.stringify(out, null, 1));

@@ -1,0 +1,55 @@
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import {parseTrafficReport,parseVentureReport,collectPublicMarket,fmtIndicators} from "./public-market.mjs";
+import {recordFreshness} from "./referentiel/quality.mjs";
+import {flattenPoints,applyProposals} from "./review.mjs";
+const now=Date.parse("2026-12-30T12:00:00Z");
+const dat=async name=>JSON.parse(await fs.readFile(new URL("../public/data/"+name+".json",import.meta.url),"utf8"));
+const html=(date,body)=>'<meta property="article:published_time" content="'+date+'"><article>'+body+'</article>';
+// Synthetic HTML based on separately checked numeric facts; not a copy of the source articles.
+const oct=html("2026-11-10T12:00:00Z",'<p>SimilarWeb monitors worldwide generative AI website traffic: Claude climbed to 11.5% in October 2026. Claude led the gains; ChatGPT slipped to 55.7% from 56.4%, Gemini fell to 24.2% from 25%.</p><p>In November 2025 the market looked different.</p>');
+const nov=html("2026-12-10T12:00:00Z",'<p>Similarweb: worldwide generative AI website traffic for November 2026.</p><table><tr><th>Platform</th><th>Dec 2025</th><th>Oct 2026</th><th>Nov 2026</th></tr><tr><td>ChatGPT</td><td>66.0%</td><td>56.1%</td><td>55.6%</td></tr><tr><td>Gemini</td><td>20.5%</td><td>24.4%</td><td>23.6%</td></tr><tr><td>Claude</td><td>2.0%</td><td>11.6%</td><td>13.2%</td></tr></table>');
+const vc=html("2026-10-05T12:00:00Z",'<p>Global venture funding reached $159 billion in Q3 2026.</p><p>AI companies attracted $102 billion, representing 64% of global venture funding.</p><p>Funding rose, totaling $679 billion in venture funding globally in Q1 through Q3 2026.</p>');
+assert.deepEqual(parseTrafficReport(nov,now).values,{ChatGPT:55.6,Gemini:23.6,Claude:13.2});
+assert.deepEqual(parseTrafficReport(oct,now).values,{ChatGPT:55.7,Gemini:24.2,Claude:11.5});
+assert.equal(parseVentureReport(vc,now).key,"2026Q3");
+assert.equal(parseVentureReport(vc,now).ytd,679);
+assert.throws(()=>parseTrafficReport(nov.replace("worldwide","UK"),now));
+assert.throws(()=>parseTrafficReport(nov.replace("2026-12-10","2027-01-10"),now));
+assert.throws(()=>parseTrafficReport(nov.replace("55.6%","97%"),now));
+assert.throws(()=>parseVentureReport(vc.replace("64%","90%"),now));
+assert.throws(()=>parseVentureReport(vc.replace("Global venture","European venture"),now));
+assert.throws(()=>parseVentureReport(vc.replace("Q3 2026","Q4 2026"),now));
+const series=await dat("series"),shares=await dat("shares"),indicators=await dat("indicators");
+const c=series.curves.find(x=>x.id==="traffic"),p=shares.charts.find(x=>x.id==="traffic_share"),i=indicators.stats.find(x=>x.id==="vc_ai");
+// Reset canonical bootstrap fixture in case tests run after later site updates.
+const oldUrl="https://officechai.com/ai/claude-takes-website-traffic-share-from-chatgpt-gemini-in-october/";
+const newUrl="https://officechai.com/ai/claude-takes-share-from-both-chatgpt-and-gemini-in-generative-ai-traffic-in-november-2026-similarweb-data/";
+const vcUrl="https://news.crunchbase.com/venture/q3-2026-global-startup-funding-ai-billion-dollar-rounds-exits-data/";
+const vals={ChatGPT:55.7,Gemini:24.2,Claude:11.5};
+for(const s of c.series){s.points=[{d:"2026-10-31",v:vals[s.name],url:oldUrl},{d:"2025-01-31",v:10,url:oldUrl}].sort((a,b)=>a.d.localeCompare(b.d));}
+Object.assign(p,{period:"octobre 2026",period_key:"2026-10",url:oldUrl,attempted_at:null,auto:false,segments:[...Object.entries(vals).map(([label,pct])=>({label,pct})),{label:"Autres",pct:8.6}]});
+Object.assign(i,{value:"≈ 64 % du total mondial",sub:"Environ 102 Md$ sur 159 Md$ levés dans le monde au T3 2026.",period_key:"2026Q3",url:vcUrl,attempted_at:null,auto:false});
+let calls=0;
+const http=async url=>{calls++;if(url===oldUrl)return oct;if(url===newUrl)return nov;if(url===vcUrl)return vc;
+  if(url.includes("officechai.com/?s="))return '<a href="'+newUrl+'">Traffic share</a>';
+  if(url.includes("quarterly-and-annual-reports"))return '<a href="'+vcUrl+'">Q3 2026 Global</a>';
+  throw Error("unexpected URL "+url);};
+const r=await collectPublicMarket({series,shares,indicators,http,now});
+const chart=r.shares.charts.find(x=>x.id==="traffic_share"),curve=r.series.curves.find(x=>x.id==="traffic"),stat=r.indicators.stats.find(x=>x.id==="vc_ai");
+assert.equal(chart.period_key,"2026-11");assert.equal(chart.segments.find(x=>x.label==="Autres").pct,7.6);assert.equal(chart.auto,true);
+for(const s of curve.series){assert.equal(s.points.length,3);assert.equal(s.points[0].projection_verified,undefined);assert.equal(s.points[1].v,vals[s.name]);assert.equal(s.points[1].projection_verified,true);assert.equal(s.points[2].v,chart.segments.find(x=>x.label===s.name).pct);assert.equal(s.points[2].projection_verified,true);}
+assert.equal(stat.auto,true);assert.match(stat.sub,/679/);
+assert.equal(JSON.parse(fmtIndicators(r.indicators)).stats[0].id,r.indicators.stats[0].id);
+assert(calls<=7);
+const beforeCalls=calls;
+const rr=await collectPublicMarket({...r,http,now:now+3600000});assert.equal(calls,beforeCalls);
+assert.deepEqual(rr.series,r.series);assert.deepEqual(rr.indicators,r.indicators);
+assert.equal(recordFreshness({automation:"auto",id:"shares:traffic_share",period:"2026-11",checked_at:chart.checked_at},now).state,"waiting_publication");
+assert(!flattenPoints(r.series).some(x=>x.k.startsWith("point:traffic:")));
+const failure=await collectPublicMarket({...r,http:async()=>{throw Error("HTTP 503");},now:now+8*86400000});
+assert.equal(failure.shares.charts.find(x=>x.id==="traffic_share").segments[0].pct,55.6);
+assert(failure.shares.charts.find(x=>x.id==="traffic_share").check_error);
+assert.equal(failure.indicators.stats.find(x=>x.id==="vc_ai").value,stat.value);
+assert(failure.indicators.stats.find(x=>x.id==="vc_ai").check_error);
+console.log("OK — trafic et capital-risque : parseurs, conservation historique, synchronisation, quotas, échecs.");
