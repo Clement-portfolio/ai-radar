@@ -2,6 +2,7 @@
  "v": 1,
  "note": "Registre des sources : une entrée par source, une seule fois. famille : fil (alimente les onglets), donnees (chiffres), modele (calcul de tension seulement). usage : fil | partagee | modele. etat : actif | a_ajouter. Une source « a_ajouter » n'est collectée par aucune collecte tant que sa verification n'est pas « confirmee » et que Clément ne l'a pas activée. statut = licence (domaine_public | libre | attribution | a_verifier) ; pour les sources déjà actives il doit rester identique à SOURCES de collector/manifest.mjs (vérifié par test-registry.mjs). Les clés d'API sont saisies par Clément, jamais par Claude.",
  "sources": {
+  "company_announcements": {"nom":"Annonces des sociétés et résultats officiels","famille":"donnees","classe":"officielle","statut":"a_verifier","usage":"partagee","etat":"actif"},
   "openrouter_rankings": {"nom":"OpenRouter (classements publics)","famille":"donnees","classe":"recherche","statut":"a_verifier","usage":"partagee","etat":"actif"},
   "menlo_enterprise": {"nom":"Menlo Ventures (State of Enterprise AI)","famille":"donnees","classe":"recherche","statut":"a_verifier","usage":"partagee","etat":"actif"},
   "similarweb_officechai": {"nom":"Similarweb (OfficeChai)","famille":"donnees","classe":"recherche","statut":"a_verifier","usage":"partagee","etat":"actif"},

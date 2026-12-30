@@ -30,6 +30,8 @@ import { collectVoix, translateVoix, hotVoix, annotateVoix, VOIX_SYSTEM, VOIX_SC
 import { collectShares } from "./shares.mjs";
 import { collectPublicMarket, fmtIndicators } from "./public-market.mjs";
 import {collectExtraShares,projectBacklog,projectMenloChain} from "./public-shares.mjs";
+import {collectOfficial,projectCapexChain} from "./official-announcements.mjs";
+import {fmt as fmtMarket} from "./review.mjs";
 import { collectDatacenters } from "./datacenters.mjs";
 import { collectVerifiedSites } from "./site-verified.mjs";
 import { collectIndustrial, INDUSTRIAL_SYSTEM, INDUSTRIAL_SCHEMA } from "./industrial.mjs";
@@ -820,6 +822,13 @@ export async function run(opts = {}) {
     sharesRes.doc=extra.doc;sharesRes.summary.extra=extra.summary;
   } catch(e){log("Parts publiques : "+String(e.message||e).slice(0,120));}
 
+  const marketPrev=await readJson("market.json",null);
+  let marketDoc=marketPrev,officialState=state.official_announcements||{};
+  try {
+    const official=await collectOfficial({series:evoRes.doc||seriesPrev,market:marketPrev,items:[...keep,...cands,...((await readJson("fast-feed.json",{items:[]})).items||[])],http,previous:officialState,now:nowMs});
+    evoRes.doc=official.series;marketDoc=official.market;officialState=official.state;evoRes.summary.official_announcements=official.summary;
+  }catch(e){log("Annonces officielles : "+String(e.message||e).slice(0,140));}
+
   // Fiches de l'infrastructure (chain.json) : nouveaux trimestres lus à la source (SEC, courbe capex) si tous les contrôles passent ; sinon alerte de fraîcheur
   const chainPrev = await readJson("chain.json", null);
   let chainRes = { chain: chainPrev, changes: [], skipped: [], stale: [] };
@@ -875,6 +884,7 @@ export async function run(opts = {}) {
     evoRes.doc=projected.doc; evoRes.summary.financial_projection=projected.report;
     projectBacklog(sharesRes.doc,evoRes.doc,nowMs);
     if(projectMenloChain(chainRes.chain,sharesRes.doc,nowMs))chainRes.changes.push({key:"models",added:[]});
+    if(projectCapexChain(chainRes.chain,marketDoc,nowMs))chainRes.changes.push({key:"capexD",added:[]});
     log("Courbes financières (SEC): "+JSON.stringify(projected.report));
   } catch(e){log("Projection des courbes financières : "+String(e.message||e).slice(0,160));}
   // Taux de change du jour de clôture des revenus en devise locale ; ne bloque jamais la collecte
@@ -962,7 +972,7 @@ export async function run(opts = {}) {
   const enPrev = await readJson("en.json", {});
   let enRes = { dict: enPrev, changed: false, added: 0, left: 0, reason: "erreur" };
   try {
-    const docs = [await readJson("market.json", {}), await readJson("layers.json", {}), evoRes.doc || seriesPrev || {}, sharesRes.doc || sharesPrev || {}, indicatorsDoc || {}, await readJson("outlook.json", {}), chainRes.chain || {}, { roles: [...new Set(((await readJson("voix.json", {})).people || []).map((p) => p.role).filter(Boolean))] }, acteurs ? { actors: acteurs.actors.map((a) => ({ ...a, news: undefined, rivals: undefined })) } : {}, fin.doc ? { fin: fin.doc.companies.map((c) => ({ f: c.fund.map((f) => f.text), w: c.labels.map((l) => l.why), c: ["bear", "base", "bull"].flatMap((k) => (c.cases?.[k] || []).map((p) => p.t)) })), m: (fin.doc.macro || []).map((m) => m.text), g: (fin.doc.general || []).map((l) => l.why).filter(Boolean) } : {}];
+    const docs = [marketDoc || {}, await readJson("layers.json", {}), evoRes.doc || seriesPrev || {}, sharesRes.doc || sharesPrev || {}, indicatorsDoc || {}, await readJson("outlook.json", {}), chainRes.chain || {}, { roles: [...new Set(((await readJson("voix.json", {})).people || []).map((p) => p.role).filter(Boolean))] }, acteurs ? { actors: acteurs.actors.map((a) => ({ ...a, news: undefined, rivals: undefined })) } : {}, fin.doc ? { fin: fin.doc.companies.map((c) => ({ f: c.fund.map((f) => f.text), w: c.labels.map((l) => l.why), c: ["bear", "base", "bull"].flatMap((k) => (c.cases?.[k] || []).map((p) => p.t)) })), m: (fin.doc.macro || []).map((m) => m.text), g: (fin.doc.general || []).map((l) => l.why).filter(Boolean) } : {}];
     enRes = await translateData({ docs, prev: enPrev, generate: mkGen(I18N_SYSTEM, I18N_SCHEMA, "i18n"), batch: +env.I18N_BATCH || 50, rounds: +env.I18N_ROUNDS || 3 });
   } catch (e) { enRes.reason = String(e.message || e).slice(0, 120); }
   log("Textes en anglais : " + enRes.reason + (enRes.left ? ` (reste ${enRes.left})` : ""));
@@ -978,7 +988,7 @@ export async function run(opts = {}) {
   { const ft = mlive.doc?.debt?.fetched_at; if (!ft || nowMs - Date.parse(ft) > 36 * 3600e3) errors.push("Marché : dette SEC non vérifiée depuis plus de 36 h"); }
   { const ft = resume.doc?.generated_at; if (!ft || nowMs - Date.parse(ft) > 8 * 3600e3) errors.push("Résumé du jour : non régénéré depuis plus de 8 h (" + resume.reason + ")"); }
   try {
-    const sm = staleMarche({ market: await readJson("market.json", null), ind: indicatorsDoc, shares: sharesRes.doc||sharesPrev, outlook: await readJson("outlook.json", null), series: evoRes.doc||seriesPrev }, nowMs);
+    const sm = staleMarche({ market: marketDoc, ind: indicatorsDoc, shares: sharesRes.doc||sharesPrev, outlook: await readJson("outlook.json", null), series: evoRes.doc||seriesPrev }, nowMs);
     if (sm.length) errors.push(`Page Marché : ${sm.length} chiffre(s) à revoir — ` + sm.slice(0, 5).map((x) => `« ${x.label} » (${x.as_of})`).join(" ; ") + (sm.length > 5 ? " …" : ""));
   } catch { /* fichiers absents en test */ }
   try {
@@ -999,7 +1009,7 @@ export async function run(opts = {}) {
   if (!opts.dry) {
     await fs.mkdir(dataDir, { recursive: true });
     if (okCount > 0 && (added.length || tr.changed || gl.changed || gl.failed || keep.length !== feedDoc.items.length)) await fs.writeFile(path.join(dataDir, "feed.json"), JSON.stringify({ items: keep }, null, 1));
-    await fs.writeFile(path.join(dataDir, "state.json"), JSON.stringify({ industrial:industrialRes.state||state.industrial||{}, promptV: PROMPT_V, yield: yieldStats, rejSamples, newsdata: nd, rejected, gemini: classifier ? { date: pacificDayOf(nowMs), dead: [...classifier.state.dead] } : state.gemini }));
+    await fs.writeFile(path.join(dataDir, "state.json"), JSON.stringify({ official_announcements:officialState, industrial:industrialRes.state||state.industrial||{}, promptV: PROMPT_V, yield: yieldStats, rejSamples, newsdata: nd, rejected, gemini: classifier ? { date: pacificDayOf(nowMs), dead: [...classifier.state.dead] } : state.gemini }));
     if (focus.doc) await fs.writeFile(path.join(dataDir, "focus.json"), JSON.stringify(focus.doc, null, 1));
     if (fin.doc && (fin.doc !== finPrev || finPurged)) await fs.writeFile(path.join(dataDir, "finance.json"), JSON.stringify(fin.doc, null, 1));
     if (resume.regenerated && resume.doc) await fs.writeFile(path.join(dataDir, "resume.json"), JSON.stringify(resume.doc, null, 1));
@@ -1026,6 +1036,7 @@ export async function run(opts = {}) {
     if (sitesRes.extra && JSON.stringify(sitesRes.extra)!==JSON.stringify(extraPrev)) await fs.writeFile(path.join(dataDir,"dc-extra.json"),JSON.stringify(sitesRes.extra,null,1));
     if (sitesRes.fabs && JSON.stringify(sitesRes.fabs)!==JSON.stringify(fabsPrev)) await fs.writeFile(path.join(dataDir,"fabs.json"),JSON.stringify(sitesRes.fabs,null,1));
     if (acteurs && JSON.stringify({ ...acteurs, generated_at: 0 }) !== JSON.stringify({ ...(actPrev || {}), generated_at: 0 })) await fs.writeFile(path.join(dataDir, "acteurs.json"), JSON.stringify(acteurs));
+    if (marketDoc && JSON.stringify(marketDoc)!==JSON.stringify(marketPrev)) await fs.writeFile(path.join(dataDir,"market.json"),fmtMarket(marketDoc));
     if (indicatorsDoc && JSON.stringify(indicatorsDoc)!==JSON.stringify(indicatorsPrev)) await fs.writeFile(path.join(dataDir,"indicators.json"),fmtIndicators(indicatorsDoc));
     if (sharesRes.doc && JSON.stringify(sharesRes.doc) !== JSON.stringify(sharesPrev)) await fs.writeFile(path.join(dataDir, "shares.json"), fmtShares(sharesRes.doc));
     if (evoRes.doc && JSON.stringify(evoRes.doc) !== JSON.stringify(seriesPrev)) await fs.writeFile(path.join(dataDir, "series.json"), fmtSeries(evoRes.doc));

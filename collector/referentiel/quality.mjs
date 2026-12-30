@@ -36,6 +36,12 @@ export function recordFreshness(record, now=Date.now()) {
     const valid=weekly?elapsed(record.period,now,15*24)==="ok":backlog?elapsed(record.period,now,140*24)==="ok":/^20\d\d$/.test(record.period||"")&&now<Date.UTC(+record.period+1,11,1);
     return {state:valid?"ok":"late",max_age_h:max};
   }
+  // Les annonces officielles et prévisions millésimées sont des observations
+  // événementielles : ne pas les considérer périmées 30 heures après publication.
+  if(record.automation==="auto"&&(/^(series:(users|runrate)\/|market:capex_us\/|chain:market\/capexD$)/.test(record.id))){
+    if(record.check_error)return {state:"failed",max_age_h:null};
+    return {state:time(record.checked_at)!==null&&time(record.checked_at)<=now?"checked_without_target":"unknown",max_age_h:null};
+  }
   const site=["site_power_capacity","listed_operating_fab"].includes(record.type);
   const chip=/^chain:card\/dies\/(chart|pie)$/.test(record.id);
   const launchProjection=record.origin.file==="chain-espace.json" && record.automation==="auto";
