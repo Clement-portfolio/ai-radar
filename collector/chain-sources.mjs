@@ -14,8 +14,8 @@ const close=(a,b)=>a>0&&b>0&&Math.abs(a/b-1)<=0.03;
 const projectMeta=(x,reading,origin,checked)=>({...x,auto:true,derived_from:origin,period_key:reading.period,as_of:reading.period,src:reading.source,u:reading.url,checked_at:checked,attempted_at:checked});
 function clear(x){delete x.check_error;return x;}
 function tables(html){return parseTables(html).map(t=>[t.header,...t.rows]);}
-async function get(url,fetchImpl){
-  const r=await fetchImpl(url,{headers:{"user-agent":"AI Radar contact: https://whatsgoingonwithai.com",accept:"text/html"},signal:AbortSignal.timeout(12000),redirect:"manual"});
+async function get(url,fetchImpl,ua="AI Radar contact: https://whatsgoingonwithai.com",json=false){
+  const r=await fetchImpl(url,{headers:{"user-agent":ua,accept:json?"application/json":"text/html"},signal:AbortSignal.timeout(12000),redirect:"manual"});
   if(!r.ok)throw Error("HTTP "+r.status);
   if(Number(r.headers?.get("content-length"))>2e6)throw Error("Page volumineuse");
   if(!r.body?.getReader){const s=await r.text();if(s.length>2e6)throw Error("Page volumineuse");return s;}
@@ -104,12 +104,56 @@ export function parseAsml(html,i){
   const vals=unique(results);if(vals.length!==1||!(vals[0]>0))throw Error("Ventes ASML réalisées en EUR non trouvées");
   return vals[0];
 }
-const ASML_SEED="https://www.investor.asml.com/news-releases/news-release-details/asml-reports-eu11.7-billion-total-net-sales-and-eu5.0-billion-net-income-q3-2026";
+const ASML_SEED="https://investor.asml.com/news-releases/news-release-details/asml-reports-eu11.7-billion-total-net-sales-and-eu5.0-billion-net-income-q3-2026";
+// Les communiqués 6-K sont une seconde voie officielle, pas un substitut aux résultats réalisés.
+const SEC_REPORTS={
+  tsmc:{cik:"1046179",seed:"https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26e_withguidancexfinal.htm"},
+  euv:{cik:"937966",seed:"https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/pressreleasefinancialresul.htm"}
+};
+const QUARTERS=["first","second","third","fourth"];
+export function parseTsmcRelease(html,i){
+  const plain=htmlText(html).replace(/\s+/g," "),q=QUARTERS[i%4],y=Math.floor(i/4);
+  const end=new Date(qend(i)).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"});
+  if(!new RegExp("for the "+q+" quarter ended "+end,"i").test(plain))throw Error("Clôture TSMC non corroborée");
+  const v=unique([...plain.matchAll(new RegExp("In US dollars, "+q+" quarter revenue was \\$([\\d,.]+) billion","gi"))].map(m=>num(m[1])));
+  if(v.length!==1||!(v[0]>0))throw Error("Revenu TSMC réalisé en USD non trouvé");
+  let nodes=null;
+  // Lire toute la phrase des livraisons et vérifier le total des procédés 7 nm et moins.
+  const b=plain.match(new RegExp("In the "+q+" quarter, shipments of ([^.]+)\\. Advanced technologies, defined as 7-nanometer and more advanced technologies, accounted for (\\d+(?:\\.\\d+)?)% of total wafer revenue","i"));
+  if(b){
+    const rows=[...b[1].matchAll(/(\d+)-nanometer accounted for (\d+(?:\.\d+)?)%/gi)];
+    const vals=Object.fromEntries(rows.map(m=>[m[1]+" nm",+m[2]]));
+    if(rows.length===Object.keys(vals).length&&rows.length>=3&&rows.every(m=>+m[1]<=7&&+m[2]>0)&&Math.abs(Object.values(vals).reduce((a,v)=>a+v,0)-Number(b[2]))<=0.5&&Number(b[2])<=100)nodes={...vals,"Procédés plus anciens (calculé)":100-Number(b[2])};
+  }
+  return {value:v[0],nodes};
+}
+const SEC_SOURCE={tsmc:"TSMC (communiqué SEC 6-K)",euv:"ASML (communiqué SEC 6-K)"};
+async function secQuarter(id,i,fetchImpl,ua,request){
+  const cfg=SEC_REPORTS[id];
+  if(!ua)throw Error("SEC_USER_AGENT absent");
+  let requests=0;
+  const read=async(u,json=false)=>{if(++requests>6)throw Error("Budget SEC trimestriel atteint");request();const s=await get(u,fetchImpl,ua,json);return json?JSON.parse(s):s;};
+  const parse=h=>id==="tsmc"?parseTsmcRelease(h,i):{value:parseAsml(h,i)};
+  if(qkey(i)==="2026Q3")return {...parse(await read(cfg.seed)),url:cfg.seed,source:SEC_SOURCE[id]};
+  const recent=(await read("https://data.sec.gov/submissions/CIK"+cfg.cik.padStart(10,"0")+".json",true)).filings?.recent;
+  if(!recent)throw Error("Index SEC absent");
+  const candidates=(recent.form||[]).map((form,j)=>({form,acc:recent.accessionNumber[j],filed:Date.parse(recent.filingDate[j]),desc:recent.primaryDocDescription?.[j]||""}))
+    .filter(x=>x.form==="6-K"&&/^\d{10}-\d{2}-\d{6}$/.test(x.acc)&&x.filed>=qend(i)+10*DAY&&x.filed<=qend(i)+45*DAY)
+    .sort((a,b)=>Number(/result|quarter|earnings/i.test(b.desc))-Number(/result|quarter|earnings/i.test(a.desc))||Math.abs(a.filed-qend(i)-20*DAY)-Math.abs(b.filed-qend(i)-20*DAY)).slice(0,3);
+  for(const x of candidates){
+    const base="https://www.sec.gov/Archives/edgar/data/"+cfg.cik+"/"+x.acc.replace(/-/g,"")+"/";
+    const index=await read(base+"index.json",true);
+    const pattern=id==="tsmc"?/(?:[aq]\d?q\d{2}|[aq][1-4]q\d{2}|guidance|pressrelease|earnings)/i:/pressreleasefinancial|pressrelease|earningsrelease/i;
+    const docs=(index.directory?.item||[]).map(x=>x.name).filter(n=>/^[a-z0-9_.-]+\.html?$/i.test(n)&&pattern.test(n)).slice(0,2);
+    for(const file of docs)try{return {...parse(await read(base+file)),url:base+file,source:SEC_SOURCE[id]};}catch{}
+  }
+  throw Error("Communiqué trimestriel SEC non identifié");
+}
 const REPORTS={
   tsmc:{name:"TSMC",title:"Chiffre d'affaires trimestriel de TSMC",unit:"Md$",source:"TSMC (résultats trimestriels, colonne Actual)",url:i=>"https://investor.tsmc.com/english/quarterly-results/"+Math.floor(i/4)+"/q"+(i%4+1),parse:parseTsmc},
   euv:{name:"ASML",title:"Chiffre d'affaires trimestriel d'ASML",unit:"Md€ par trimestre",source:"ASML (résultats trimestriels)",url:i=>qkey(i)==="2026Q3"?ASML_SEED:"https://www.asml.com/en/news/press-releases/"+(Math.floor(i/4)+(i%4===3?1:0))+"/q"+(i%4+1)+"-"+Math.floor(i/4)+"-financial-results",parse:parseAsml}
 };
-export async function collectQuarterReports({chain,fetchImpl=fetch,now=Date.now()}){
+export async function collectQuarterReports({chain,fetchImpl=fetch,ua,now=Date.now()}){
   const summary={changed:[],errors:[],requests:0};
   for(const [id,cfg] of Object.entries(REPORTS)){
     const c=chain?.fm?.[id]?.chart;
@@ -117,25 +161,71 @@ export async function collectQuarterReports({chain,fetchImpl=fetch,now=Date.now(
     const last=idxOf(c.x?.at(-1));if(last==null||Date.parse(c.attempted_at)>now-DAY)continue;
     // D'abord corroborer le dernier point ; ensuite, ne vérifier le trimestre suivant que dans sa fenêtre de publication.
     const ready=c.derived_from==="quarter-report#"+id, next=last+1;
-    if(ready&&now<qend(next)+12*DAY)continue;
-    const i=ready?next:last,url=cfg.url(i),at=stamp(now);c.attempted_at=at;
+    const backfill=id==="tsmc"&&ready&&chain.fm.tsmc.pie?.t==="Chiffre d'affaires de TSMC par procédé"&&!chain.fm.tsmc.pie.auto&&!(Date.parse(chain.fm.tsmc.pie.attempted_at)>now-7*DAY)&&ua;
+    if(ready&&now<qend(next)+12*DAY&&!backfill)continue;
+    const i=ready&&!backfill?next:last,at=stamp(now);let url=cfg.url(i),source=cfg.source,nodes=null,html,v;c.attempted_at=at;
     try{
-      summary.requests++;
-      const v=cfg.parse(await get(url,fetchImpl),i),prev=c.ser[0].v.at(-1);
+      try{
+        summary.requests++;
+        html=await get(url,fetchImpl);v=cfg.parse(html,i);
+        if(id==="tsmc"){try{nodes=parseTsmcRelease(html,i).nodes;}catch{}if(!nodes&&ua&&chain.fm.tsmc.pie?.t==="Chiffre d'affaires de TSMC par procédé"){try{const r=await secQuarter(id,i,fetchImpl,ua,()=>summary.requests++);if(close(r.value,v)){nodes=r.nodes;if(nodes){url=r.url;source=r.source;}}}catch{}}}
+      }catch(err){
+        if(!ua)throw err;
+        const r=await secQuarter(id,i,fetchImpl,ua,()=>summary.requests++);
+        ({value:v,url,source,nodes}=r);
+      }
+      const prev=c.ser[0].v.at(-1);
       if(i===last?!close(v,prev):!(v/prev>=0.4&&v/prev<=3))throw Error("Valeur trimestrielle hors contrôle");
       if(i!==last){c.x=[...c.x.slice(1),labelOf(i)];c.ser[0].v=[...c.ser[0].v.slice(1),v];c.ser[0].hol=(c.ser[0].hol||[]).map(x=>x-1).filter(x=>x>=0);}
       else c.ser[0].v[c.ser[0].v.length-1]=v;
       c.auto=true;c.derived_from="quarter-report#"+id;c.checked_at=at;c.period_key=qkey(i);c.as_of="T"+(i%4+1)+" "+Math.floor(i/4);
-      c.srcs=[[cfg.source,url],...(c.srcs||[]).filter(x=>x[1]!==url)];c.url=url;c.src=cfg.source;delete c.check_error;
+      c.srcs=[[source,url],...(c.srcs||[]).filter(x=>x[1]!==url)];c.url=url;c.src=source;delete c.check_error;
       c.note=id==="tsmc"?"Revenus consolidés réalisés publiés en dollars par TSMC. Les parts par procédé figurent séparément, avec leur propre date.":"Ventes nettes totales publiées par ASML, en milliards d'euros. Les ventes par activité restent datées séparément.";
       // Les anciennes prévisions restent identifiables comme prévisions datées, jamais comme données réelles.
       summary.changed.push(id);
       if(id==="tsmc"){
+        const pie=chain.fm.tsmc.pie;
+        if(pie?.t==="Chiffre d'affaires de TSMC par procédé"){pie.attempted_at=at;if(!nodes&&pie.auto)pie.check_error="Répartition par procédé non publiée ou non lisible";}
+        if(nodes&&pie?.t==="Chiffre d'affaires de TSMC par procédé"&&qkey(i)>=(pie.period_key||"2026Q3")){
+          const items=Object.entries(nodes).map(([n,v])=>({n,v}));
+          chain.fm.tsmc.pie=clear(projectMeta({...pie,items,m:"T"+(i%4+1)+" "+Math.floor(i/4)+" · parts du chiffre d’affaires des wafers",note:"Parts de revenu des wafers par procédé publiées par TSMC ; procédés plus anciens = complément à 100 %. Les revenus consolidés en dollars sont présentés séparément."},{period:qkey(i),source,url},"quarter-report#tsmc-nodes",at));
+        }
         const f=chain.blocks?.find(b=>b.id==="fabrication")?.subs?.find(s=>s.name==="Fonderie avancée")?.figs?.[0];
-        if(f){Object.assign(f,projectMeta({...f,v:fmt(v)+" Md$",l:"revenu consolidé de TSMC en dollars (trimestre réalisé)"},{period:qkey(i),source:cfg.source,url},"quarter-report#tsmc",at),{as_of:"T"+(i%4+1)+" "+Math.floor(i/4)});delete f.check_error;}
+        if(f){Object.assign(f,projectMeta({...f,v:fmt(v)+" Md$",l:"revenu consolidé de TSMC en dollars (trimestre réalisé)"},{period:qkey(i),source,url},"quarter-report#tsmc",at),{as_of:"T"+(i%4+1)+" "+Math.floor(i/4)});delete f.check_error;}
       }
-    }catch(e){c.check_error=String(e.message||e).slice(0,160);summary.changed.push(id);summary.errors.push(id+": "+c.check_error);
+    }catch(e){c.check_error=String(e.message||e).slice(0,160);if(id==="tsmc"&&chain.fm.tsmc.pie?.auto){chain.fm.tsmc.pie.check_error=c.check_error;chain.fm.tsmc.pie.attempted_at=at;}summary.changed.push(id);summary.errors.push(id+": "+c.check_error);
       const f=id==="tsmc"&&chain.blocks?.find(b=>b.id==="fabrication")?.subs?.find(s=>s.name==="Fonderie avancée")?.figs?.[0];if(f?.derived_from==="quarter-report#tsmc"){f.check_error=c.check_error;f.attempted_at=at;}}
   }
   return summary;
+}
+
+// Une seule page GCAT pour les satellites actifs mondiaux et Starlink (même définition).
+const ACTIVE_URL="https://planet4589.org/space/stats/active.html";
+export function parseActiveSatellites(html,now){
+  const plain=htmlText(html).replace(/\s+/g," ");
+  const dates=unique([...plain.matchAll(/Data as of (\d{4}) ([A-Za-z]{3}) (\d{1,2})/gi)].map(m=>Date.parse(m[2]+" "+m[3]+", "+m[1]+" UTC")));
+  if(dates.length!==1||!Number.isFinite(dates[0])||dates[0]>now||now-dates[0]>14*DAY)throw Error("Date GCAT active invalide");
+  const read=label=>{const a=unique([...plain.matchAll(new RegExp(label+":\\s*([\\d,]+)\\b","gi"))].map(m=>num(m[1])));if(a.length!==1||!Number.isSafeInteger(a[0])||a[0]<=0)throw Error("Total GCAT actif absent : "+label);return a[0];};
+  const star=read("Active Starlinks, orbit"),other=read("Other active maneuverable payloads, orbit"),non=read("Active non-maneuverable payloads, orbit"),total=read("Total all active payloads, orbit");
+  if(star+other+non!==total||total>100000)throw Error("Total GCAT actif incohérent");
+  return {star,total,period:isoDay(dates[0]),url:ACTIVE_URL,source:FLEET_SOURCE};
+}
+export async function collectActiveSatellites({chain,fetchImpl=fetch,now=Date.now()}){
+  const p=chain?.fm?.olnc?.pie;
+  if(!p||p.t!=="Satellites en orbite aujourd'hui et satellites de calcul demandés"||Date.parse(p.active_observation?.attempted_at)>now-DAY)return {changed:false,requests:0};
+  const old=p.active_observation,at=stamp(now);
+  try{
+    const r=parseActiveSatellites(await get(ACTIVE_URL,fetchImpl),now);
+    if(r.period<(old?.period||"2026-11-26"))throw Error("Instantané antérieur");
+    const a=p.items.find(x=>x.n==="Starlink"),b=p.items.find(x=>x.n==="Autres satellites actifs"),c=p.items.find(x=>x.n==="Calcul orbital demandé, pas lancé");
+    if(!a||!b||!c||!(c.v>0)||r.star>a.v*1.5||r.star<a.v*0.5)throw Error("Graphique GCAT incompatible");
+    a.v=r.star;b.v=r.total-r.star;
+    p.active_observation={...r,checked_at:at,attempted_at:at};
+    p.m="Nombre de satellites · actifs GCAT ; demandes FCC historiques";
+    p.as_of=r.period+" (actifs) ; 26 nov. 2026 (demandes FCC)";
+    p.note="Satellites actifs en orbite selon GCAT (statut parfois estimé). Le solde exclut Starlink. Les projets FCC historiques du 26 nov. 2026 sont distincts : SpaceX (Starmind, 1 000 000, autorisation partielle), Starcloud (88 000) et Blue Origin (51 600), soit 1 139 600 demandés. Leur statut n’est pas actualisé par GCAT ; ce ne sont pas des satellites lancés.";
+    p.src="GCAT (satellites actifs) ; sources FCC historiques";p.u=ACTIVE_URL;
+    p.srcs=[["GCAT (satellites actifs)",ACTIVE_URL],["Sources historiques des demandes FCC","https://satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation"]];
+    return {changed:true,requests:1};
+  }catch(e){p.active_observation={...old,attempted_at:at,check_error:String(e.message||e).slice(0,160)};return {changed:true,requests:1,failed:true};}
 }
