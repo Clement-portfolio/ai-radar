@@ -47,23 +47,32 @@ assert.ok(c2.pie.m.startsWith("T4 2026"), "libellé du camembert : " + c2.pie.m)
 assert.equal(c2.chart.as_of, "12 févr. 2027"); assert.equal(chain.fm.cool.chart.x[7], "T3 26", "entrée non modifiée");
 // pas de nouveau trimestre publié : rien ne change
 r = await updateChain({ ...base, fetchImpl: stub(false) });
-assert.equal(r.changes.length, 0); assert.ok(r.skipped.some((s) => s.key === "cool"));
-// trimestre suivant trop récent : on ne cherche même pas
-r = await updateChain({ ...base, now: Date.parse("2027-01-05T00:00:00Z"), fetchImpl: async () => { throw new Error("pas d'appel réseau attendu"); } });
+// Aucun trimestre ajouté : seule la preuve du camembert (valeurs confirmées par la SEC) est inscrite.
+assert.deepEqual(r.changes, [{ key: "cool", added: [] }]);
+assert.equal(r.chain.fm.cool.pie.projection_verified, true, "camembert confirmé par la SEC");
+assert.equal(r.chain.fm.cool.chart.x.join(), chain.fm.cool.chart.x.join(), "aucun trimestre ajouté");
+// trimestre suivant trop récent et camembert déjà confirmé : on ne cherche même pas
+const verified = JSON.parse(JSON.stringify(chain)); verified.fm.cool.pie.projection_verified = true;
+r = await updateChain({ ...base, chain: verified, now: Date.parse("2027-01-05T00:00:00Z"), fetchImpl: async () => { throw new Error("pas d'appel réseau attendu"); } });
 assert.ok(r.skipped.some((s) => s.key === "cool" && /trop récent/.test(s.reason)));
 // contrôle : un trimestre déjà affiché qui ne correspond plus à la SEC bloque la mise à jour
 r = await updateChain({ ...base, fetchImpl: stub(true, (n, rows) => { if (n === "Vertiv") rows[6].val *= 1.2; }) });
-assert.equal(r.changes.length, 0); assert.ok(r.skipped.some((s) => s.key === "cool" && /≠ SEC/.test(s.reason)), JSON.stringify(r.skipped));
+// (seule la date de tentative est inscrite : ni trimestre ajouté, ni camembert confirmé)
+assert.ok(r.changes.every((c) => c.added.length === 0), JSON.stringify(r.changes)); assert.notEqual(r.chain.fm.cool.pie.projection_verified, true);
+assert.ok(r.skipped.some((s) => s.key === "cool" && /≠ SEC/.test(s.reason)), JSON.stringify(r.skipped));
 // contrôle : une valeur aberrante (× 5) est refusée
 r = await updateChain({ ...base, fetchImpl: stub(true, (n, rows) => { if (n === "Modine") rows[7].val *= 5; }) });
-assert.equal(r.changes.length, 0); assert.ok(r.skipped.some((s) => /plage plausible/.test(s.reason)));
+assert.ok(r.changes.every((c) => c.added.length === 0), JSON.stringify(r.changes)); assert.notEqual(r.chain.fm.cool.pie.projection_verified, true);
+assert.ok(r.skipped.some((s) => /plage plausible/.test(s.reason)));
 // sans identifiant SEC : jamais d'appel, jamais de changement
 r = await updateChain({ ...base, ua: null, fetchImpl: async () => { throw new Error("non"); } });
 assert.equal(r.changes.length, 0);
 
 // fiche alimentée par la courbe capex : identique aujourd'hui, puis nouveau trimestre dans la courbe
+// (la fiche ne suit la courbe que si celle-ci est vérifiée par la SEC : auto, unité, date de contrôle, aucune erreur)
+Object.assign(series.curves.find((c) => c.id === "capex"), { auto: true, unit: "milliards de dollars", checked_at: "2026-11-17T00:00:00Z" });
 r = await updateChain({ chain, series, now: Date.parse("2026-11-18T00:00:00Z") });
-assert.ok(!r.changes.some((c) => c.key === "dc"), "capex déjà synchronisé");
+assert.ok(!r.changes.some((c) => c.key === "dc" && c.added.length), "capex déjà synchronisé (aucun trimestre ajouté)");
 const s2 = JSON.parse(JSON.stringify(series)), cx = s2.curves.find((c) => c.id === "capex");
 for (const n of ["Amazon", "Alphabet", "Microsoft", "Meta"]) cx.series.find((s) => s.name === n).points.push({ d: "2026-12-31", v: 80 });
 r = await updateChain({ chain, series: s2, now: Date.parse("2027-02-20T00:00:00Z") });
@@ -76,6 +85,10 @@ assert.match(dc.chart.note, /Md\$ au T1 2025, 320 Md\$ au T4 2026/);
 cx.series.find((s) => s.name === "Meta").points.pop();
 r = await updateChain({ chain, series: s2, now: Date.parse("2027-02-20T00:00:00Z") });
 assert.equal(r.changes.length, 0);
+// courbe non vérifiée (pas de contrôle SEC) : la fiche ne bouge pas, même avec un nouveau trimestre
+cx.series.find((s) => s.name === "Meta").points.push({ d: "2026-12-31", v: 80 }); delete cx.checked_at;
+r = await updateChain({ chain, series: s2, now: Date.parse("2027-02-20T00:00:00Z") });
+assert.ok(!r.changes.some((c) => c.key === "dc") && r.skipped.some((x) => x.key === "dc" && /non vérifiée/.test(x.reason)), JSON.stringify(r));
 console.log("test-chainauto : OK");
 
  
