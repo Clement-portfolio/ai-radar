@@ -21,6 +21,7 @@ import { collectDepots } from "./lecture-depots.mjs";
 import { collectSec, SEC_ACTORS } from "./sec.mjs";
 import { buildActeurs } from "./acteurs.mjs";
 import { collectSegments } from "./segments.mjs";
+import { collectMarketReports } from "./market-reports.mjs";
 import { projectFinancialSeries } from "./referentiel/financial-series.mjs";
 import { collectFx } from "./fx.mjs";
 import { guardFlux, idsConnus, purgeIds, readState, noteTemoins, writeState } from "./garde-chiffres.mjs";
@@ -805,7 +806,7 @@ export async function run(opts = {}) {
   // Fiches de l'infrastructure (chain.json) : nouveaux trimestres lus à la source (SEC, courbe capex) si tous les contrôles passent ; sinon alerte de fraîcheur
   const chainPrev = await readJson("chain.json", null);
   let chainRes = { chain: chainPrev, changes: [], skipped: [], stale: [] };
-  try { if (chainPrev) chainRes = await updateChain({ chain: chainPrev, series: evoRes.doc || seriesPrev, shares: sharesRes.doc || sharesPrev, ua: env.SEC_USER_AGENT, fetchImpl, now: nowMs, sleep: opts.sleep, log }); }
+  try { if (chainPrev) chainRes = await updateChain({ chain: chainPrev, secCache: await readJson("sec-acteurs.json", null), series: evoRes.doc || seriesPrev, shares: sharesRes.doc || sharesPrev, ua: env.SEC_USER_AGENT, fetchImpl, now: nowMs, sleep: opts.sleep, log }); }
   catch (e) { log("Fiches infrastructure : " + String(e.message || e)); }
   // DRAM : communiqué trimestriel, vérifié par parseur dédié, sans appel IA.
   let dramRes={changed:false,reason:"pas de collecte"};
@@ -845,7 +846,13 @@ export async function run(opts = {}) {
   try { seg = await collectSegments({ http, ua: env.SEC_USER_AGENT, now: nowMs, prev: segPrev, log, ...(opts.sleep ? { pause: 0 } : {}) }); }
   catch (e) { seg.reason = String(e.message || e).slice(0, 120); }
   log("Revenus par activité : " + seg.reason);
-  // Réutilisation locale des données SEC déjà collectées, aucun nouvel appel.
+  // Compléments stricts de rapports SEC : cache par accession, plafonné et vérifié quotidiennement, sans Gemini.
+  try {
+    const marketReports=await collectMarketReports({http,ua:env.SEC_USER_AGENT,prev:segPrev?.market_reports,segments:seg.doc,now:nowMs,log,...(opts.sleep?{sleep:opts.sleep}: {})});
+    if(seg.doc&&marketReports.doc)seg.doc={...seg.doc,market_reports:marketReports.doc};
+    evoRes.summary.market_reports=marketReports.summary;
+  } catch(e){log("Rapports marché : "+String(e.message||e).slice(0,120));}
+  // Projection locale des chiffres SEC déjà collectés, aucun nouvel appel.
   try {
     const projected=projectFinancialSeries({series:evoRes.doc||seriesPrev,segments:seg.doc,sec:secAct.doc,now:nowMs});
     evoRes.doc=projected.doc; evoRes.summary.financial_projection=projected.report;

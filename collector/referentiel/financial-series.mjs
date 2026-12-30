@@ -1,3 +1,4 @@
+import { MAPPING, validObservation } from "../market-reports.mjs";
 // Projections déterministes de chiffres déjà lus par segments.mjs et sec.mjs.
 // Aucun appel réseau ; ne jamais confondre les périmètres Azure, Microsoft Cloud,
 // Google Cloud, AWS et les chiffres consolidés des groupes.
@@ -75,6 +76,32 @@ export function projectFinancialSeries({series,segments,sec,now=Date.now()}){
       const point={d:x.end,v,src:"SEC XBRL (chiffre d'affaires CoreWeave)",url:"https://data.sec.gov/api/xbrl/companyconcept/CIK0001769628/us-gaap/"+encodeURIComponent(r.concept)+".json",auto_source:SOURCE_CORE,projection_verified:true,checked_at:checked,attempted_at:checked,source_filed:x.filed,
         caveat:"Croissance calculée sur les revenus trimestriels en USD de la société entière, comparés au même trimestre de l'année précédente."};
       put(target,point,report);
+    }
+  }
+  // Les séries de marché partielles reçoivent uniquement les métriques explicitement attestées.
+  for(const [metric,[curveId,seriesName,caveat]] of Object.entries(MAPPING)){
+    const c=doc.curves?.find(x=>x.id===curveId);
+    if(!c || (curveId==="backlog"&&c.unit!=="milliards de dollars de revenus futurs contractés") ||
+      (curveId==="cloud_growth"&&c.unit!=="% de croissance sur un an du chiffre d'affaires du trimestre"))continue;
+    const target=c.series?.find(s=>s.name===seriesName); if(!target)continue;
+    const rows=[];
+    for(const row of Object.values(segments?.market_reports?.issuers||{})){
+      const valid=Object.values(row.filings||{}).map(x=>({...x,metric,v:x.values?.[metric]})).filter(x=>validObservation(x,metric,now));
+      if(!valid.length)continue;
+      const latest=valid.sort((a,b)=>b.end.localeCompare(a.end))[0];
+      const latestOk=valid.some(x=>x.acc===row.latest)&&!row.check_error;
+      const check=latestOk?stamp(row.checked_at,now):null;
+      for(const o of valid)rows.push({...o,checked_at:check||o.checked_at,attempted_at:stamp(row.attempted_at,now)||o.attempted_at,
+        ...(o.acc===latest.acc&&!latestOk?{check_error:row.check_error||"Dernier dépôt : métrique non vérifiée"}:{})});
+    }
+    const seen=new Set();
+    for(const o of rows){
+      if(seen.has(o.end)||rows.filter(x=>x.end===o.end).length!==1)continue;seen.add(o.end);
+      if(metric==="coreweave_yoy"&&target.points.some(x=>x.d===o.end&&x.auto_source===SOURCE_CORE&&x.projection_verified===true&&!x.check_error))continue;
+      const pt={d:o.end,v:o.v,src:"Dépôt de résultats SEC",url:o.url,auto_source:"sec_market_report_"+metric,projection_verified:true,
+        checked_at:o.checked_at,attempted_at:o.attempted_at,source_filed:o.filed,caveat};
+      if(o.check_error)pt.check_error=o.check_error;
+      put(target,pt,report);
     }
   }
   const changed=report.added+report.updated+report.conflicts+report.failed>0;

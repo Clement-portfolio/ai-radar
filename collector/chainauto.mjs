@@ -53,6 +53,19 @@ export function staleCharts(chain, nowMs) {
 }
 
 const within = (a, b, tol) => b > 0 && Math.abs(a - b) / b <= tol;
+const PIE_KEYS=new Set(["cool","cu","dc","opt"]);
+const isoStamp=(v,now)=>typeof v==="string"&&Number.isFinite(Date.parse(v))&&Date.parse(v)<=now?v:null;
+// Le camembert n'est automatique que si son périmètre et toutes ses valeurs correspondent au graphique vérifié.
+function provePie(key,f,checked,period,srcs){
+  const p=f.pie,c=f.chart;if(!PIE_KEYS.has(key)||!p||!checked||!period||!Array.isArray(p.items)||!Array.isArray(c.ser)||p.items.length!==c.ser.length)return false;
+  if(new Set(p.items.map(x=>x.n)).size!==p.items.length||p.items.some(x=>!Number.isFinite(x.v)||x.v<=0||!c.ser.some(y=>y.n===x.n&&Number.isFinite(y.v?.at(-1))&&Math.abs(y.v.at(-1)-x.v)<1e-8)))return false;
+  const prev=JSON.stringify(p);
+  p.auto=true;p.projection_verified=true;p.derived_from="chain-chart#"+key;p.period_key=period;p.checked_at=checked;p.attempted_at=(p.attempted_at&&p.attempted_at>checked)?p.attempted_at:checked;
+  if(srcs?.length){p.src=key==="dc"?"SEC (capex trimestriel)":"SEC XBRL (revenus société entière)";p.u=srcs[0][1];p.srcs=srcs;}
+  delete p.check_error;
+  return JSON.stringify(p)!==prev;
+}
+const periodOf=i=>Math.floor(i/4)+"Q"+(i%4+1);
 
 function setWindow(f, labelsIdx, byName, asOf, src) {
   const c = f.chart, n = c.x.length, oldFirst = idxOf(c.x[0]), shift = labelsIdx[0] - oldFirst;
@@ -73,9 +86,13 @@ function setWindow(f, labelsIdx, byName, asOf, src) {
 }
 
 /** Fiche alimentée par une courbe de series.json (ex. capex trimestriel des quatre géants). */
-function fromSeries(key, f, a, series) {
+function fromSeries(key, f, a, series, nowMs) {
   const curve = series?.curves?.find((x) => x.id === a.curve);
   if (!curve) return { skip: "courbe " + a.curve + " absente" };
+  if(key==="dc"&&(curve.id!=="capex"||curve.unit!=="milliards de dollars"||curve.auto!==true||curve.check_error||!isoStamp(curve.checked_at,nowMs))){
+    if(f.pie?.projection_verified&&curve.check_error){f.pie.check_error=String(curve.check_error).slice(0,160);f.pie.attempted_at=curve.attempted_at||f.pie.attempted_at;}
+    return {skip:"Courbe capex SEC non vérifiée"};
+  }
   const n = f.chart.x.length, byName = {}; let dates = null;
   for (const [name, from] of Object.entries(a.map)) {
     const pts = (curve.series.find((s) => s.name === from)?.points || []).slice(-n);
@@ -88,33 +105,48 @@ function fromSeries(key, f, a, series) {
   if (idx.some((i) => i == null) || idx.some((i, k) => k && i !== idx[k - 1] + 1)) return { skip: "trimestres non consécutifs" };
   for (const v of Object.values(byName)) if (v.some((x) => !(x > 0))) return { skip: "valeur nulle ou négative" };
   const same = f.chart.x.join() === idx.map(labelOf).join() && f.chart.ser.every((s) => !byName[s.n] || s.v.join() === byName[s.n].join());
-  if (same) return { same: true };
+  if (same) {const proof=provePie(key,f,curve.checked_at,periodOf(idx.at(-1)),[[curve.source||"SEC",curve.url||"https://www.sec.gov/edgar/search/"]]);return proof?{changed:[]}:{same:true};}
   const last = dates[n - 1];
   setWindow(f, idx, byName, frDate(last), { t: "SEC (dépôts 10-Q et 10-K), via la courbe « Capex trimestriel »", u: curve.url && /^https:/.test(curve.url) ? curve.url : "https://www.sec.gov/edgar/search/" });
   if (f.pie) f.pie.m = f.pie.m.replace(/≈ \d+ Md\$/, "≈ " + Math.round(f.pie.items.reduce((s, i) => s + i.v, 0)) + " Md$");
   const tot = (k) => Math.round(f.chart.ser.reduce((s, x) => s + x.v[k], 0));
   f.chart.note = String(f.chart.note || "").replace(/(\d+) Md\$ au T\d \d{4}, (\d+) Md\$ au T\d \d{4}/, `${tot(0)} Md$ au ${longLabel(idx[0])}, ${tot(n - 1)} Md$ au ${longLabel(idx[n - 1])}`);
+  provePie(key,f,curve.checked_at,periodOf(idx.at(-1)),[[curve.source||"SEC",curve.url||"https://www.sec.gov/edgar/search/"]]);
   return { changed: [labelOf(idx[n - 1])] };
 }
 
 /** Fiche alimentée par les revenus trimestriels XBRL de la SEC (sociétés entières, en dollars). */
-async function fromSec(key, f, a, ctx, nowMs) {
+async function fromSec(key, f, a, ctx, nowMs, secCache) {
   const c = f.chart, n = c.x.length, lastIdx = idxOf(c.x[n - 1]), next = lastIdx + 1;
   const nextEnd = lastDay(Math.floor(next / 4), (next % 4) + 1);
-  if (nextEnd + 20 * DAY > nowMs) return { skip: "trimestre suivant trop récent pour être publié" };
-  const q = {};
+  if (nextEnd + 20 * DAY > nowMs && f.pie?.projection_verified===true) return { skip: "trimestre suivant trop récent pour être publié" };
+  if(PIE_KEYS.has(key)&&f.pie?.attempted_at&&nowMs-Date.parse(f.pie.attempted_at)<20*3600000)return {skip:"sources SEC déjà lues récemment"};
+  if(PIE_KEYS.has(key)&&f.pie)f.pie.attempted_at=new Date(nowMs).toISOString();
+  const q = {}, sourceTimes=[];
   for (const [name, cik] of Object.entries(a.sec)) {
     let best = null;
-    for (const concept of REVENUE) {
+    const cached=secCache?.companies?.find(co=>String(co.cik)===String(cik))?.revenue;
+    const at=isoStamp(cached?.fetched_at,nowMs);
+    if(at&&nowMs-Date.parse(at)<30*3600000&&!cached.cur&&REVENUE.includes(cached.concept)&&Array.isArray(cached.quarters)&&cached.quarters.some(e=>qOfEnd(e.end)===lastIdx)){best=cached.quarters;sourceTimes.push(at);}
+    if(!best)for (const concept of REVENUE) {
       const arr = quarterly(await getConcept({ cik }, concept, ctx)); await ctx.sleep(150);
       if (arr.length && (!best || arr[arr.length - 1].end > best[best.length - 1].end)) best = arr;
     }
     if (!best) return { skip: `${name} : aucune donnée XBRL` };
-    q[name] = new Map(best.map((e) => [qOfEnd(e.end), e]));
+    const rows=best.filter(e=>e.value>0&&Number.isFinite(Date.parse(e.filed))&&Date.parse(e.filed)<=nowMs&&qOfEnd(e.end)!=null);
+    if(!rows.length||new Set(rows.map(e=>qOfEnd(e.end))).size!==rows.length)return {skip:`${name} : trimestres ambigus`};
+    q[name] = new Map(rows.map((e) => [qOfEnd(e.end), e]));
+    if(!at||best!==cached?.quarters)sourceTimes.push(new Date(nowMs).toISOString());
   }
   let add = 0;
   for (let i = next; i < next + 4; i++) { if (Object.keys(a.sec).every((nm) => q[nm].has(i))) add++; else break; }
-  if (!add) return { skip: "trimestre suivant pas encore publié pour toutes les sociétés" };
+  const srcs = Object.entries(a.sec).map(([name,cik])=>[name+" (SEC XBRL, revenus société entière)","https://data.sec.gov/api/xbrl/companyfacts/CIK"+String(cik).padStart(10,"0")+".json"]);
+  const checked=sourceTimes.sort()[0];
+  if (!add) {
+    const exact=c.ser.every(s=>q[s.n]?.has(lastIdx)&&Math.abs(round(q[s.n].get(lastIdx).value/1e9)-s.v.at(-1))<=0.00011);
+    if(exact&&provePie(key,f,checked,periodOf(lastIdx),srcs))return {changed:[]};
+    return { skip: exact?"trimestre suivant pas encore publié pour toutes les sociétés":"valeur du dernier trimestre non confirmée par la SEC" };
+  }
   const labels = [...Array(n + add)].map((_, k) => lastIdx - (n - 1) + k).slice(add), byName = {}; let filed = "";
   for (const s of c.ser) {
     if (!(s.n in a.sec)) return { skip: `série « ${s.n} » sans source automatique` };
@@ -134,16 +166,14 @@ async function fromSec(key, f, a, ctx, nowMs) {
   }
   // Les liens doivent suivre la mise à jour : conserver les sources historiques, ajouter les
   // sources XBRL officielles des sociétés qui viennent d'être relues.
-  const srcs = Object.entries(a.sec).map(([name, cik]) => [
-    name + " (SEC XBRL, revenus société entière)",
-    "https://data.sec.gov/api/xbrl/companyfacts/CIK" + String(cik).padStart(10, "0") + ".json",
-  ]);
+
   setWindow(f, labels, byName, frDate(filed), { t: "SEC (dépôts 10-Q et 10-K, chiffres XBRL)", u: srcs[0][1] });
   c.srcs = [...srcs, ...(c.srcs || []).filter(([title, url]) => !srcs.some(s => s[1] === url))];
   if (key === "opt") c.note = String(c.note || "").replace(
     "Lumentum a presque triplé en huit trimestres (+ 199 %).",
     "Entre le T3 2024 et le T2 2026, Lumentum a presque triplé son chiffre d'affaires (+ 199 %)."
   );
+  provePie(key,f,checked,periodOf(labels.at(-1)),srcs);
   return { changed: labels.slice(-add).map(labelOf) };
 }
 
@@ -151,21 +181,26 @@ async function fromSec(key, f, a, ctx, nowMs) {
  * Met à jour les fiches de chain.json qui déclarent `chart.auto`. Renvoie { chain, changes, skipped, stale }.
  * `chain` d'entrée n'est pas modifié.
  */
-export async function updateChain({ chain, series = null, shares = null, ua = null, fetchImpl = fetch, now = Date.now(), sleep = (t) => new Promise((r) => setTimeout(r, t)), log = () => {} }) {
+export async function updateChain({ chain, series = null, shares = null, secCache = null, ua = null, fetchImpl = fetch, now = Date.now(), sleep = (t) => new Promise((r) => setTimeout(r, t)), log = () => {} }) {
   const out = JSON.parse(JSON.stringify(chain)), changes = [], skipped = [];
   const hbm = syncHbm(out, shares, now);
   if (hbm) { out.u.hbmS = hbm; changes.push({ key: "hbmS", added: [hbm.as_of] }); }
   const ctx = ua ? { ua, fetchImpl, sleep } : null;
   for (const [key, f] of Object.entries(out.fm || {})) {
     const a = chartAuto(key, f); if (!a) continue;
+    const before=JSON.stringify(f.pie);
     try {
       let r;
-      if (a.from) r = fromSeries(key, f, a.from, series);
-      else if (a.sec) r = ctx ? await fromSec(key, f, a, ctx, now) : { skip: "SEC_USER_AGENT absente" };
+      if (a.from) r = fromSeries(key, f, a.from, series, now);
+      else if (a.sec) r = ctx ? await fromSec(key, f, a, ctx, now, secCache) : { skip: "SEC_USER_AGENT absente" };
       else r = { skip: "type de mise à jour inconnu" };
       if (r.changed) { changes.push({ key, added: r.changed }); log(`Fiche « ${key} » : ${r.changed.join(", ")} ajouté`); }
-      else if (r.skip) skipped.push({ key, reason: r.skip });
-    } catch (e) { skipped.push({ key, reason: String(e.message || e).slice(0, 120) }); }
+      else if (r.skip) {
+        skipped.push({ key, reason: r.skip });
+        if(PIE_KEYS.has(key)&&f.pie&&before!==JSON.stringify(f.pie)&&!/trimestre suivant|récemment/.test(r.skip))f.pie.check_error=r.skip;
+      }
+    } catch (e) { skipped.push({ key, reason: String(e.message || e).slice(0, 120) });if(PIE_KEYS.has(key)&&f.pie&&before!==JSON.stringify(f.pie))f.pie.check_error=String(e.message||e).slice(0,160); }
+    if(before!==JSON.stringify(f.pie)&&!changes.some(x=>x.key===key))changes.push({key,added:[]});
   }
   return { chain: changes.length ? out : chain, changes, skipped, stale: staleCharts(changes.length ? out : chain, now) };
 }

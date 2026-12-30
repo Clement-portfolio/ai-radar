@@ -1,3 +1,4 @@
+import { MAPPING } from "../market-reports.mjs";
 // Adaptateurs spécialisés des données déjà produites par les collecteurs du radar.
 import {isIndustrialObservation} from "../industrial.mjs";
 // Ne convertit jamais un libellé approximatif en nombre, ni une prévision en observation.
@@ -65,7 +66,7 @@ export function normalize(docs) {
   const sd=docs.series; if(!Array.isArray(sd.curves)) throw new Error("series: courbes manquantes");
   sd.curves.forEach((c,i)=>list(c.series).forEach((s,j)=>list(s.points).forEach((p,k)=>{
     add("series","/curves/"+i+"/series/"+j+"/points/"+k,[key(c.id),key(s.name),key(p.d),key(p.name||"")].join("/"),"market","series_point",s.name,
-      {...pick(p,["v","proj","forecast","name","lo","hi","low","high"]),metric:c.title,series_id:c.id,series_mode:c.mode||null,kind:c.kind||null,nature:c.id==="capex_proj"?(p.d<="2025-12-31"?"estimate":"projection"):c.id==="dc_power"?(p.d<="2025-12-31"?"estimate":"projection"):p.proj||p.forecast?"projection":"as_reported"}, {...c,...p,source:p.auto_source?p.src||p.source||c.source:c.source,as_of:null},c.id==="cloud_growth"&&["sec_segment_yoy","sec_coreweave_yoy"].includes(p.auto_source)?"auto":autoMode(c),c.unit,p.d,source(c));
+      {...pick(p,["v","proj","forecast","name","lo","hi","low","high"]),metric:c.title,series_id:c.id,series_mode:c.mode||null,kind:c.kind||null,nature:c.id==="capex_proj"?(p.d<="2025-12-31"?"estimate":"projection"):c.id==="dc_power"?(p.d<="2025-12-31"?"estimate":"projection"):p.proj||p.forecast?"projection":"as_reported"}, {...c,...p,source:p.auto_source?p.src||p.source||c.source:c.source,as_of:null},p.projection_verified===true&&((c.id==="cloud_growth"&&["sec_segment_yoy","sec_coreweave_yoy"].includes(p.auto_source))||Object.entries(MAPPING).some(([metric,[curve,name]])=>p.auto_source==="sec_market_report_"+metric&&c.id===curve&&s.name===name))?"auto":autoMode(c),c.unit,p.d,source(c));
   })));
   // Chaînes IA et Espace : chiffres sourcés, distributions et graphiques.
   for (const file of ["chain","chain-espace"]) {
@@ -78,7 +79,7 @@ export function normalize(docs) {
     for(const [id,f] of entries(d.fm)){
       for(const part of ["pie","rev","chart"]) {
         const x=f[part]; if(!x) continue;
-        const projected=x.auto===true&&((file==="chain"&&part==="chart"&&["tsmc","euv"].includes(id)&&x.derived_from==="quarter-report#"+id)||(file==="chain-espace"&&id==="constel"&&part==="rev"&&x.derived_from==="gcat#constellations")||(file==="chain"&&id==="dies"&&["chart","pie"].includes(part)&&x.derived_from==="segments.json#ai-chip-revenue")||(file==="chain-espace"&&id==="launch"&&part==="pie"&&x.derived_from==="espace-live.json#launches"));
+        const projected=x.auto===true&&((file==="chain"&&part==="pie"&&["cool","cu","dc","opt"].includes(id)&&x.derived_from==="chain-chart#"+id&&x.projection_verified===true)||(file==="chain"&&part==="chart"&&["tsmc","euv"].includes(id)&&x.derived_from==="quarter-report#"+id)||(file==="chain-espace"&&id==="constel"&&part==="rev"&&x.derived_from==="gcat#constellations")||(file==="chain"&&id==="dies"&&["chart","pie"].includes(part)&&x.derived_from==="segments.json#ai-chip-revenue")||(file==="chain-espace"&&id==="launch"&&part==="pie"&&x.derived_from==="espace-live.json#launches"));
         const mode=projected||x.auto_source==="trendforce_dram"?"auto":file==="chain" && part==="chart" ? chartMode(id,f) : file==="chain" && part==="pie" && !f.chart?.derived_from?.startsWith("quarter-report#") && chartMode(id,f)==="auto" ? "semi" : "manual";
         // Le mode automatique concerne les chiffres des séries, pas les notes éditoriales.
         add(file,"/fm/"+id+"/"+part,"card/"+key(id)+"/"+part,domain,part,f.name,

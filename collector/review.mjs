@@ -49,13 +49,15 @@ export const POINT_SCHEMA = {
 };
 
 /** Séries des courbes semi-automatiques : clé « point:id:indice de série ». */
+// Une série devenue automatique n'est plus alimentée par la revue éditoriale.
+const hasAutomaticLast = s => {const p=[...(s?.points||[])].sort((a,b)=>a.d.localeCompare(b.d)).at(-1);return p?.projection_verified===true&&typeof p.auto_source==="string"&&/^sec_(?:market_report_|segment_yoy$|coreweave_yoy$)/.test(p.auto_source);};
 export function flattenPoints(series) {
   const out = [];
   for (const c of series?.curves || []) {
     if (c.auto !== false) continue;
     (c.series || []).forEach((s, si) => {
       const last = [...(s.points || [])].sort((a, b) => a.d.localeCompare(b.d)).pop();
-      if (last) out.push({ k: `point:${c.id}:${si}`, kind: "point", name: `${c.title} › ${s.name}`, unit: c.unit, last });
+      if (last && !hasAutomaticLast(s)) out.push({ k: `point:${c.id}:${si}`, kind: "point", name: `${c.title} › ${s.name}`, unit: c.unit, last });
     });
   }
   return out;
@@ -148,6 +150,7 @@ export function applyProposals(files, proposals, pick, today = new Date()) {
     if (p.point) {
       const [, id, si] = p.k.split(":"), ser = files.series?.curves?.find((c) => c.id === id)?.series?.[+si];
       if (!ser) return skipped.push({ n, why: "courbe introuvable" });
+      if (hasAutomaticLast(ser)) return skipped.push({ n, why: "série désormais alimentée par une source SEC automatique" });
       if (ser.points.some((q) => q.d >= p.point.d)) return skipped.push({ n, why: "un point plus récent existe déjà" });
       const e = p.evidence[0]; ser.points.push({ d: p.point.d, v: p.point.v, src: e.source, url: e.url });
       touched.add("series"); applied.push(n); return;
