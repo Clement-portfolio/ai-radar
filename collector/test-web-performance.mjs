@@ -51,7 +51,7 @@ assert.match(h.nodes.get("v-une").innerHTML,/Les trois histoires du jour/);
 assert(!h.nodes.has("chain-frame")&&!h.nodes.has("carte-frame"),"hidden frames have been created");
 assert.deepEqual(h.errors,[]);
 const initialCalls=h.calls.length;await h.api.show("une");assert.equal(h.calls.length,initialCalls,"fresh in-memory data should be reused");
-for(const route of ["actualites","recherche","marche/calendrier","finance","finance/entreprises","infrastructure","plateformes","applications","domaines/space","espace","marche-espace","chaine-espace","acteurs","acteurs/voix","carte","methode"]){
+for(const route of ["actualites","recherche","marche/calendrier","finance","finance/entreprises","infrastructure","plateformes","applications","domaines/space","espace","marche-espace","chaine-espace","acteurs-espace","acteurs","acteurs/voix","carte","methode"]){
   h.api.S.fm=false;await h.api.show(route);
   assert.equal(h.api.S.tab,route.split("/")[0]);
   assert(h.nodes.get("v-"+h.api.S.tab).innerHTML.length>50,route+" did not render");
