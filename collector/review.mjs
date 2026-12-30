@@ -15,7 +15,7 @@ export const KINDS = {
   capex_cn: { file: "market", path: "capex_cn", fields: ["value", "note"], numeric: [], src: ["source", "url"], asOf: "as_of", title: "Marché › Capex Chine", name: (x) => x.name },
   revenue: { file: "market", path: "revenue", fields: ["value", "num", "note"], numeric: ["num"], src: ["source", "url"], asOf: "as_of", title: "Marché › Revenus", name: (x) => x.name },
   actors: { file: "market", path: "actors", fields: ["note"], numeric: [], src: ["src", "u"], title: "Marché › Acteurs", name: (x) => x.name },
-  indicators: { file: "indicators", path: "stats", fields: ["value", "sub"], numeric: [], src: ["source", "url"], asOf: "as_of", title: "Marché › Indicateurs", name: (x) => x.title, allow: (x) => x.id === "vc_ai" },
+  indicators: { file: "indicators", path: "stats", fields: ["value", "sub"], numeric: [], src: ["source", "url"], asOf: "as_of", title: "Marché › Indicateurs", name: (x) => x.title, allow: (x) => x.id === "vc_ai" && !(x.auto===true&&x.auto_source==="crunchbase_global_vc"&&x.projection_verified===true) },
   layers: { file: "layers", path: "layers", fields: ["key_stat", "note"], numeric: [], sources: true, title: "Infrastructure", name: (x) => x.name },
 };
 const GROUPS = { market: ["tiles", "capex_us", "capex_cn", "revenue", "actors"], layers: ["layers"], indicators: ["indicators"] };
@@ -50,7 +50,7 @@ export const POINT_SCHEMA = {
 
 /** Séries des courbes semi-automatiques : clé « point:id:indice de série ». */
 // Une série devenue automatique n'est plus alimentée par la revue éditoriale.
-const hasAutomaticLast = s => {const p=[...(s?.points||[])].sort((a,b)=>a.d.localeCompare(b.d)).at(-1);return p?.projection_verified===true&&typeof p.auto_source==="string"&&/^sec_(?:market_report_|segment_yoy$|coreweave_yoy$)/.test(p.auto_source);};
+const hasAutomaticLast = s => {const p=[...(s?.points||[])].sort((a,b)=>a.d.localeCompare(b.d)).at(-1);return p?.projection_verified===true&&typeof p.auto_source==="string"&&(/^sec_(?:market_report_|segment_yoy$|coreweave_yoy$)/.test(p.auto_source)||p.auto_source==="similarweb_officechai_monthly");};
 export function flattenPoints(series) {
   const out = [];
   for (const c of series?.curves || []) {
@@ -150,7 +150,7 @@ export function applyProposals(files, proposals, pick, today = new Date()) {
     if (p.point) {
       const [, id, si] = p.k.split(":"), ser = files.series?.curves?.find((c) => c.id === id)?.series?.[+si];
       if (!ser) return skipped.push({ n, why: "courbe introuvable" });
-      if (hasAutomaticLast(ser)) return skipped.push({ n, why: "série désormais alimentée par une source SEC automatique" });
+      if (hasAutomaticLast(ser)) return skipped.push({ n, why: "série désormais alimentée par une source déterministe automatique" });
       if (ser.points.some((q) => q.d >= p.point.d)) return skipped.push({ n, why: "un point plus récent existe déjà" });
       const e = p.evidence[0]; ser.points.push({ d: p.point.d, v: p.point.v, src: e.source, url: e.url });
       touched.add("series"); applied.push(n); return;
@@ -249,7 +249,7 @@ const quarterOf = (s) => {
 const decNum = (s) => Number(String(s).replace(",", "."));
 function autoVc(p, files) {
   const i = Number(String(p.k).split(":")[1]), item = files.indicators?.stats?.[i];
-  if (item?.id !== "vc_ai" || p.item_id !== item.id) return false;
+  if (item?.id !== "vc_ai" || p.item_id !== item.id || !KINDS.indicators.allow(item)) return false;
   const primary = p.evidence?.[0];
   if (hostOf(primary?.url) !== "news.crunchbase.com" || !Number.isFinite(Date.parse(primary.ts))) return false;
   const fields = Object.fromEntries(p.changes.map(c => [c.field, c.new]));
