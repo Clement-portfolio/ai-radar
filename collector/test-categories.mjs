@@ -29,7 +29,7 @@ for (const c of CATS) {
 assert.equal(CATS[0].layers, null, "la vue macro ne filtre rien");
 // la vue macro donne accès à tous les onglets du menu ; chaque bouton du menu est dans au moins une catégorie
 // exception : « chaine-espace » (Chaîne de valeur de l'Espace) n'existe que dans Applications, pour ne pas doubler le bouton « Chaîne de valeur » de la vue macro
-const SEULEMENT_APPLICATIONS = ["chaine-espace", "domaines", "applications", "marche-espace", "infrastructure", "carte", "plateformes"];
+const SEULEMENT_APPLICATIONS = ["chaine-espace", "acteurs-espace", "domaines", "applications", "marche-espace", "infrastructure", "carte", "plateformes"];
 for (const t of navTabs) if (!SEULEMENT_APPLICATIONS.includes(t)) assert.ok(CATS[0].tabs.includes(t), `onglet du menu ${t} absent de la vue macro`);
 // « espace » (Général d'un domaine) est atteint par le bouton Général quand un domaine est choisi : il n'a pas de bouton propre
 const SANS_BOUTON = ["espace"];

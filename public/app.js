@@ -27,7 +27,7 @@ function stripAttribution(t){
 var COUNTRIES=[["ALL","Tous"],["US","États-Unis"],["CN","Chine"],["EU","Europe"],["GULF","Golfe"],["JP","Japon"],["KR","Corée du Sud"],["TW","Taïwan"],["IN","Inde"],["OTHER","Autres"]];
 var CLABEL={US:"États-Unis",CN:"Chine",EU:"Europe",GULF:"Golfe",JP:"Japon",KR:"Corée du Sud",TW:"Taïwan",IN:"Inde",OTHER:"Autres",UK:"Royaume-Uni"};
 var CATS={modeles:"LLMs",puces:"Puces",energie:"Énergie",capex:"Finance",politique:"Politique",regul:"Régulation",adoption:"Adoption",recherche:"Recherche"};
-var TABS=["une","actualites","recherche","marche","finance","infrastructure","plateformes","applications","espace","marche-espace","domaines","chaine-espace","acteurs","carte","methode"];
+var TABS=["une","actualites","recherche","marche","finance","infrastructure","plateformes","applications","espace","marche-espace","domaines","chaine-espace","acteurs-espace","acteurs","carte","methode"];
 var S={catg:"ia",xfo:false,xq:"",nq:"",lang:"fr",feed:[],brief:null,sec:null,market:null,layers:null,status:null,country:"ALL",cat:"ALL",top:false,tab:"une",layerSort:"tension",open:{},limit:120,run:null,fo:null,focus:null,figs:null,acteurs:null,voix:null,vc:"ALL",vv:"flux",vfo:null,vq:"",ve:false,vlimit:80,actor:null,aq:"",ab:"ALL",afo:false,arv:false,rech:null,rd:"ALL",rk:"ALL",rtop:false,rfo:null,rlimit:100,vsrc:"decl",xk:"ALL",xnr:false,xlimit:100};
 
 function frameFin(fr){try{var d=fr&&fr.contentDocument;if(d&&d.documentElement)d.documentElement.classList.toggle("fin",!!S.fm)}catch(e){}}
@@ -72,7 +72,7 @@ var PAGE_FILES={
   infrastructure:["acteurs","layers"],plateformes:["feed","fast","fin","stories"],
   applications:["dom","feed","fast"],espace:["dom","feed","fast","fin","esl"],
   "marche-espace":["chsp","esl"],domaines:["dom","feed","fast","fin","stories"],
-  "chaine-espace":["acteurs","chsp"],acteurs:["acteurs","feed","fast","fin","stories","voix","fastVoix"],
+  "chaine-espace":["acteurs","chsp"],"acteurs-espace":["dom","esl"],acteurs:["acteurs","feed","fast","fin","stories","voix","fastVoix"],
   carte:[],methode:["feed","fast","layers"]
 };
 var SEARCH_FILES=["acteurs","feed","fast","layers","rech","voix","fastVoix"];
@@ -373,10 +373,10 @@ var PN_DATA=[
  {fr:"Recherche",en:"Research",t:{ia:"recherche",plateformes:"recherche",applications:"recherche"}},
  {fr:"Insiders",en:"Insiders",t:{ia:"acteurs/voix",plateformes:"acteurs/voix"}},
  {fr:"Marché",en:"Market",dom:1,t:{ia:"marche",infra:"marche",applications:"marche-espace"}},
- {fr:"Acteurs",en:"Players",t:{ia:"acteurs",plateformes:"acteurs"}},
+ {fr:"Acteurs",en:"Players",t:{ia:"acteurs",plateformes:"acteurs",applications:"acteurs-espace"}},
  {fr:"Carte",en:"Map",t:{infra:"carte"}}];
 function pnCur(){return(location.hash||"#une").slice(1)||"une"}
-function pnOn(t,cur){if(t==="acteurs/voix")return cur.indexOf("acteurs/voix")===0;if(t==="acteurs")return cur.indexOf("acteurs")===0&&cur.indexOf("acteurs/voix")!==0;return cur===t||cur.indexOf(t+"/")===0}
+function pnOn(t,cur){if(t==="acteurs/voix")return cur.indexOf("acteurs/voix")===0;if(t==="acteurs")return(cur==="acteurs"||cur.indexOf("acteurs/")===0)&&cur.indexOf("acteurs/voix")!==0;return cur===t||cur.indexOf(t+"/")===0}
 function rCats(){
   var sec=$("pn-sec"),dat=$("pn-dat");if(!sec||!dat)return;
   var en=isEn(),cat=curCat(),cur=pnCur(),dom=(S.dom&&S.dom.domains)||[{id:"space",label:"Espace",label_en:"Space"}],appCat=CATEGORIES.filter(function(k){return k.id==="applications"})[0]||{},atApp=cat.id==="applications"&&cur==="applications";
@@ -1660,6 +1660,26 @@ function rMarcheEspace(){
   h+='<div style="margin-top:28px">'+cta("chaine-espace",en?'See the value chain':'Voir la chaîne de valeur')+'</div>';
   el.innerHTML=h;
 }
+var AX_PAYS={US:["États-Unis","United States"],FR:["France","France"],CN:["Chine","China"],EU:["Europe","Europe"],LU:["Luxembourg","Luxembourg"],CA:["Canada","Canada"],FI:["Finlande","Finland"],JP:["Japon","Japan"],DE:["Allemagne","Germany"],AR:["Argentine","Argentina"]};
+/* Rang parmi les lanceurs suivis, sur la dernière année assez avancée (au moins 100 lancements) : 1 à 3, sinon rien. Vérifié sur Launch Library 2 le 30/12/2026 : les trois suivants (Russie 18, CAS Space 9) sont loin derrière. */
+function axRanks(){
+  var y=S.esl&&S.esl.launches&&S.esl.launches.years,out={};if(!y)return out;
+  var yr=Object.keys(y).sort().reverse().filter(function(k){return y[k].total>=100})[0];if(!yr)return out;
+  var map={"SpaceX":"SpaceX","CASC (Chine)":"CASC","Rocket Lab":"Rocket Lab"},r=Object.keys(map).sort(function(a,b){return y[yr][b]-y[yr][a]});
+  r.forEach(function(k,i){out[map[k]]={rank:i+1,year:yr}});return out}
+function rActeursEspace(){
+  var el=$("v-acteurs-espace");if(!el)return;
+  var ds=(S.dom&&S.dom.domains)||[];if(!ds.length){el.innerHTML="";return}
+  var d=ds.filter(function(x){return x.id===S.dm})[0]||ds[0],en=isEn(),rk=axRanks();
+  var h='<h2 class="sec">'+(en?'Players':'Acteurs')+'</h2><p class="lede">'+(en?'The companies to watch in space, by stage of the value chain.':'Les sociétés à suivre dans l\'espace, par étage de la chaîne de valeur.')+'</p>';
+  (d.groups||[]).filter(function(g){return g.cos&&g.cos.length}).forEach(function(g){
+    h+='<h3 class="sub2 axh">'+esc(String(tx(g,"name")).replace(/^(Espace|Space) · /,""))+'</h3><div class="axg">';
+    g.cos.forEach(function(c){
+      var p=AX_PAYS[c.c],r=rk[c.n],desc=en&&c.d_en?c.d_en:c.d;
+      h+='<div class="axc"><b class="axn">'+esc(c.n)+'</b><span class="axp">'+esc(p?p[en?1:0]:c.c)+'</span>'+(desc?'<p class="axd">'+esc(desc)+'</p>':'')+(r?'<span class="axr">'+(en?'No. '+r.rank+' in launches in '+r.year:'N°'+r.rank+' des lancements '+r.year)+'</span>':'')+'</div>'})
+    h+='</div>'});
+  el.innerHTML=h;
+}
 function rEspace(){
   var el=$("v-espace");if(!el)return;
   var ds=(S.dom&&S.dom.domains)||[];if(!ds.length){el.innerHTML="";return}
@@ -1727,7 +1747,7 @@ function renderAll(){
   var t=S.tab;
   fApply();rCats();
   // Les fonctions historiques de ces pages requièrent un fichier structurant valide.
-  if((t==="marche"&&!S.market)||((t==="infrastructure"||t==="methode")&&!S.layers)||(t==="acteurs"&&!S.acteurs)||(["domaines","applications","espace"].indexOf(t)>=0&&!S.dom)||(["marche-espace","chaine-espace"].indexOf(t)>=0&&!S.chsp)){
+  if((t==="marche"&&!S.market)||((t==="infrastructure"||t==="methode")&&!S.layers)||(t==="acteurs"&&!S.acteurs)||(["domaines","applications","espace","acteurs-espace"].indexOf(t)>=0&&!S.dom)||(["marche-espace","chaine-espace"].indexOf(t)>=0&&!S.chsp)){
     if(!viewRendered[t])emptyView(t,true);return;
   }
   switch(t){
@@ -1743,6 +1763,7 @@ function renderAll(){
     case "espace":rEspace();break;
     case "marche-espace":rMarcheEspace();break;
     case "chaine-espace":rChaineEspace(S.route&&S.route.parts[1]);break;
+    case "acteurs-espace":rActeursEspace();break;
     case "carte":rCarte();break;
     case "acteurs":rActeurs();break;
     case "methode":rMethod();break;

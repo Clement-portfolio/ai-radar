@@ -16,7 +16,7 @@ const esc = (x) => String(x).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** Groupes de la watchlist rattachés à un domaine : entreprises suivies, noms utilisables dans une regex (hors alias sensibles à la casse et entreprises « larges »), contexte. */
 export function watchGroups(domain, wl) {
   return (wl?.groups || []).filter((g) => g.domain === domain).map((g) => ({
-    id: g.id, name: g.name, scope: g.scope || "", cos: (g.cos || []).map((c) => ({ n: c.n, c: c.c, k: c.k, ...(c.w ? { w: 1 } : {}) })),
+    id: g.id, name: g.name, ...(g.name_en ? { name_en: g.name_en } : {}), scope: g.scope || "", cos: (g.cos || []).map((c) => ({ n: c.n, c: c.c, k: c.k, ...(c.d ? { d: c.d, d_en: c.d_en } : {}), ...(c.w ? { w: 1 } : {}) })),
     names: (g.cos || []).filter((c) => !c.w).flatMap((c) => [...(c.x ? [] : [c.n]), ...(c.a || [])]).filter((n) => n && !n.startsWith("=")),
   }));
 }

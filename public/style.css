@@ -1659,3 +1659,12 @@ details.dfilt>summary{cursor:pointer;font-size:14px;color:var(--mute,#6b6b76);pa
 
 /* État des collectes, sans appel réseau supplémentaire. */
 #data-health{flex-basis:100%;line-height:1.6}#health-summary{cursor:pointer;width:fit-content}#health-detail{padding:6px 0;overflow-wrap:anywhere}#health-detail>div+div{margin-top:3px}
+
+/* Espace > Acteurs : cartes sobres, mention de rang en bleu simple (sans encadré) */
+.axg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:16px 0 8px}
+.axc{display:flex;flex-direction:column;gap:2px;padding:16px 18px;border-radius:var(--r-lg,16px);background:var(--card)}
+.axn{font-size:17px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.axp{font-size:13px;color:var(--mute)}
+.axd{margin:8px 0 0;font-size:14px;line-height:1.4;color:var(--ink2)}
+.axr{margin-top:10px;font:500 13px Inter,var(--ui);color:var(--accent-ink)}
+.axh{margin:44px 0 0;font-size:24px}
