@@ -26,9 +26,9 @@ const wg = watchGroups("space", wl);
 assert.ok(wg.length >= 6 && wg.filter((g) => g.id !== "space-secteur").every((g) => g.cos.length >= 3));
 const names = wg.flatMap((g) => g.names);
 for (const n of ["SpaceX", "Rocket Lab", "Planet Labs", "Eutelsat", "Haven-1"].filter((x) => x !== "Haven-1")) assert.ok(names.includes(n), n);
-for (const n of ["Boeing", "Microsoft", "AWS", "=SES", "SES", "=Vast", "Vast"]) assert.ok(!names.includes(n), "exclu : " + n);
+for (const n of ["Lockheed Martin", "Microsoft", "AWS", "=SES", "SES", "=Vast", "Vast"]) assert.ok(!names.includes(n), "exclu : " + n);
 const doc2 = buildDomaines({ now, watchlist: wl, watch: { items: [{ id: "w1", g: ["space-primes"] }, { id: "w2", g: ["smr"] }] },
-  items: [it({ id: "w1", ts: iso(1), orig: "Boeing Starliner crew capsule returns" }), it({ id: "w2", ts: iso(1), orig: "Oklo fuel deal" }), it({ id: "p", ts: iso(1), orig: "Planet Labs wins imagery contract" }), it({ id: "b", ts: iso(1), orig: "Boeing 737 deliveries rise" }), it({ id: "m", ts: iso(1), orig: "Microsoft leads the AI space" })] });
+  items: [it({ id: "w1", ts: iso(1), orig: "Lockheed Martin Orion capsule returns" }), it({ id: "w2", ts: iso(1), orig: "Oklo fuel deal" }), it({ id: "p", ts: iso(1), orig: "Planet Labs wins imagery contract" }), it({ id: "b", ts: iso(1), orig: "Lockheed Martin F-35 deliveries rise" }), it({ id: "m", ts: iso(1), orig: "Microsoft leads the AI space" })] });
 assert.deepEqual(doc2.domains[0].ids, ["w1"]);
 assert.equal(doc2.domains[0].counts.total, 2, "w1 (par la watchlist) et Planet Labs (par son nom)");
 assert.ok(doc2.domains[0].groups.length >= 6 && !("names" in doc2.domains[0].groups[0]));
@@ -40,11 +40,11 @@ assert.equal(ch.stages.length, 6);
 const wnames = new Set(wg.flatMap((g) => g.cos.map((c) => c.n)));
 for (const st of ch.stages) { assert.ok(st.label && st.label_en && st.subs.length >= 2, st.id); for (const sb of st.subs) { assert.ok(sb.label && sb.label_en && sb.cos.length, `${st.id} : sous-segment vide`); for (const c of sb.cos) assert.ok(wnames.has(c.co), `${c.n} : société « ${c.co} » absente de la watchlist space-*`); } }
 const listed = new Set(ch.stages.flatMap((st) => st.subs.flatMap((sb) => sb.cos.map((c) => c.co))));
-for (const n of ["SpaceX", "Rocket Lab", "Planet Labs", "Vantor", "ClearSpace", "Orbit Fab", "Starfish Space", "AWS", "Palantir Technologies"]) assert.ok(listed.has(n), `${n} absent de la chaîne`);
-const doc3 = buildDomaines({ now, watchlist: wl, watch: null, items: [it({ id: "s1", ts: iso(1), orig: "SpaceX Starship flight ends in catch" }), it({ id: "s2", ts: iso(2), orig: "Starfish Space completes first docking in orbit" }), it({ id: "s3", ts: iso(40), orig: "Vantor wins imagery contract" }), it({ id: "s4", ts: iso(1), orig: "AWS outage hits retailers" })] });
+for (const n of ["SpaceX", "Rocket Lab", "Planet Labs", "Vantor", "Astroscale", "Impulse Space", "AWS", "Palantir Technologies"]) assert.ok(listed.has(n), `${n} absent de la chaîne`);
+const doc3 = buildDomaines({ now, watchlist: wl, watch: null, items: [it({ id: "s1", ts: iso(1), orig: "SpaceX Starship flight ends in catch" }), it({ id: "s2", ts: iso(2), orig: "Astroscale completes first docking in orbit" }), it({ id: "s3", ts: iso(40), orig: "Vantor wins imagery contract" }), it({ id: "s4", ts: iso(1), orig: "AWS outage hits retailers" })] });
 const c3 = doc3.domains[0].chain, byName = (n) => c3.stages.flatMap((st) => st.subs.flatMap((sb) => sb.cos)).filter((c) => c.co === n)[0];
 assert.deepEqual(byName("SpaceX").ids, ["s1"]);
-assert.deepEqual(byName("Starfish Space").ids, ["s2"]);
+assert.deepEqual(byName("Astroscale").ids, ["s2"]);
 assert.equal(byName("AWS").total, 0, "AWS sans contexte spatial ne compte pas");
 assert.equal(c3.stages[0].d7, 1);
 

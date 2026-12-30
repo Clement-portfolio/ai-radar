@@ -30,8 +30,8 @@ for (const [g, n] of [["smr", "Oklo"], ["smr", "X-Energy"], ["cooling", "Vertiv"
 const tag = (t) => tagText(t, W, t);
 // groupes de l'espace : entreprises nommées, entreprises « larges » seulement avec le contexte spatial, homonymes écartés
 assert.ok(tag("SpaceX Starship completes ninth flight").g.includes("space-acces"));
-assert.ok(tag("Boeing Starliner crew capsule returns").g.includes("space-primes"));
-assert.deepEqual(tag("Boeing 737 MAX deliveries rise in November").g, [], "Boeing sans contexte spatial");
+assert.ok(tag("Lockheed Martin satellite contract awarded").g.includes("space-primes"));
+assert.deepEqual(tag("Lockheed Martin F-35 deliveries rise in November").g, [], "Lockheed Martin sans contexte spatial");
 assert.ok(tag("Vast Haven-1 space station passes review").g.includes("space-orbital"));
 assert.deepEqual(tag("A vast amount of data in the cloud").g, [], "« vast » n'est pas Vast");
 // secteur spatial mondial : le sujet suffit, sans nom d'entreprise ; les homonymes et l'armement sont écartés
@@ -44,8 +44,8 @@ assert.deepEqual(tag("Microsoft leads the AI space with new Copilot").g, [], "«
 assert.ok(tag("Amazon Leo begins service in five countries").g.includes("space-connect"));
 assert.ok(tag("Planet Labs wins satellite imagery contract").g.includes("space-eo"));
 assert.ok(tag("Vantor wins new geospatial intelligence deal").cos.includes("Vantor") && tag("Maxar Intelligence rebrands imagery arm").cos.includes("Vantor"), "Vantor reprend les alias Maxar");
-assert.ok(tag("Starfish Space completes first docking").g.includes("space-orbital") && tag("ClearSpace signs debris removal contract").g.includes("space-orbital"));
-assert.ok(tag("Orbit Fab demonstrates in-orbit refuelling").cos.includes("Orbit Fab"));
+assert.ok(tag("Astroscale completes first docking").g.includes("space-orbital") && tag("Impulse Space signs orbital transfer contract").g.includes("space-orbital"));
+assert.ok(tag("Iridium launches new satellite service").cos.includes("Iridium") && tag("Starlink adds direct-to-cell satellites").cos.includes("SpaceX"));
 assert.deepEqual(tag("SES reports record cloud revenue").g, [], "SES sans contexte satellite");
 assert.deepEqual(tag("Oklo signs fuel deal with Centrus").g, ["smr"]);
 assert.ok(tag("Vertiv unveils 800 VDC power architecture").g.includes("cooling"));

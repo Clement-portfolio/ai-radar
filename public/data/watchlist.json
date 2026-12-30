@@ -3225,7 +3225,7 @@
    "scope": "Lanceurs lourds, moyens, petits et réutilisables",
    "q": [
     "SpaceX OR \"Blue Origin\" OR \"United Launch Alliance\" OR ArianeGroup OR \"Long March\" launch",
-    "\"Rocket Lab\" OR \"Firefly Aerospace\" OR LandSpace OR \"Galactic Energy\" OR \"Space Pioneer\" rocket",
+    "\"Rocket Lab\" OR \"Firefly Aerospace\" OR LandSpace OR \"Galactic Energy\" OR iSpace rocket",
     "reusable rocket orbital launch AI"
    ],
    "kw": "reusable rockets?|launch vehicles?|orbital launch|heavy[- ]lift rocket",
@@ -3238,7 +3238,8 @@
      "a": [
       "Starship",
       "Falcon 9",
-      "Falcon Heavy"
+      "Falcon Heavy",
+      "Starlink"
      ]
     },
     {
@@ -3308,14 +3309,6 @@
      ],
      "w": 1,
      "x": 1
-    },
-    {
-     "n": "Space Pioneer",
-     "c": "CN",
-     "k": "e",
-     "a": [
-      "Tianlong-3"
-     ]
     }
    ]
   },
@@ -3327,17 +3320,12 @@
    "scope": "Internet haut débit en orbite basse ou moyenne, accès direct au téléphone",
    "q": [
     "Starlink OR \"Amazon Leo\" OR \"Project Kuiper\" OR \"AST SpaceMobile\" constellation",
-    "Eutelsat OR OneWeb OR Viasat OR Telesat OR Globalstar OR \"SES satellite\"",
-    "\"China SatNet\" OR Guowang OR \"Shanghai Spacecom\" OR Qianfan satellite constellation"
+    "Eutelsat OR OneWeb OR Viasat OR Globalstar OR Iridium OR \"SES satellite\"",
+    "\"China SatNet\" OR Guowang OR Qianfan satellite constellation"
    ],
    "kw": "satellite constellations?|direct[- ]to[- ](?:cell|device|phone)|low[- ]Earth[- ]orbit (?:broadband|internet|constellation)|satellite (?:broadband|internet)",
    "cx": "satellite|spacecraft|\\bspace(?:flight| station| force| systems?| segment| launch| agency| industry)\\b|\\borbit(?:al)?\\b|rocket|launch vehicle|Starliner|\\bSLS\\b|lunar|Golden Dome|Earth observation|ground station",
    "cos": [
-    {
-     "n": "Starlink",
-     "c": "US",
-     "k": "k"
-    },
     {
      "n": "Amazon Leo",
      "c": "US",
@@ -3377,17 +3365,15 @@
      "k": "k"
     },
     {
-     "n": "Telesat",
-     "c": "CA",
-     "k": "k",
-     "a": [
-      "Telesat Lightspeed"
-     ]
-    },
-    {
      "n": "Globalstar",
      "c": "US",
      "k": "k"
+    },
+    {
+     "n": "Iridium",
+     "c": "US",
+     "k": "k",
+     "w": 1
     },
     {
      "n": "China SatNet",
@@ -3397,16 +3383,6 @@
       "China SatNet",
       "Guowang",
       "China Satellite Network Group"
-     ]
-    },
-    {
-     "n": "Shanghai Spacecom",
-     "c": "CN",
-     "k": "e",
-     "a": [
-      "Spacesail",
-      "Qianfan",
-      "Thousand Sails"
      ]
     }
    ]
@@ -3419,7 +3395,7 @@
    "scope": "Imagerie optique, radar, radiofréquences et analyse géospatiale par IA",
    "q": [
     "\"Planet Labs\" OR Vantor OR \"Maxar Intelligence\" OR ICEYE OR \"BlackSky\" OR \"Spire Global\" satellite",
-    "\"HawkEye 360\" OR \"Capella Space\" OR Unseenlabs OR Satellogic",
+    "\"HawkEye 360\" OR \"Capella Space\"",
     "Earth observation AI satellite imagery analytics"
    ],
    "kw": "Earth observation|satellite imagery|geospatial (?:intelligence|analytics)|synthetic aperture radar|\\bSAR satellites?|RF geolocation",
@@ -3449,11 +3425,6 @@
      ]
     },
     {
-     "n": "Satellogic",
-     "c": "AR",
-     "k": "e"
-    },
-    {
      "n": "ICEYE",
      "c": "FI",
      "k": "k"
@@ -3466,11 +3437,6 @@
     {
      "n": "HawkEye 360",
      "c": "US",
-     "k": "e"
-    },
-    {
-     "n": "Unseenlabs",
-     "c": "FR",
      "k": "e"
     },
     {
@@ -3487,9 +3453,9 @@
    "domain": "space",
    "scope": "Maîtres d'œuvre de satellites, défense spatiale, plateformes et sous-systèmes",
    "q": [
-    "\"Airbus Defence and Space\" OR \"Thales Alenia Space\" OR OHB OR \"MDA Space\" satellite",
-    "\"Lockheed Martin\" OR \"Northrop Grumman\" OR L3Harris space satellite AI",
-    "Boeing Starliner OR \"Boeing satellite\" OR \"Golden Dome\" OR Redwire OR \"Loft Orbital\""
+    "\"Airbus Defence and Space\" OR \"Thales Alenia Space\" OR \"MDA Space\" satellite",
+    "\"Lockheed Martin\" OR \"Northrop Grumman\" space satellite AI",
+    "\"Golden Dome\" OR Redwire satellite"
    ],
    "kw": "Golden Dome|space defen[cs]e|Space Force|Space Development Agency",
    "cx": "satellite|spacecraft|\\bspace(?:flight| station| force| systems?| segment| launch| agency| industry)\\b|\\borbit(?:al)?\\b|rocket|launch vehicle|Starliner|\\bSLS\\b|lunar|Golden Dome|Earth observation|ground station",
@@ -3507,21 +3473,6 @@
      "w": 1
     },
     {
-     "n": "Boeing",
-     "c": "US",
-     "k": "k",
-     "w": 1
-    },
-    {
-     "n": "L3Harris Technologies",
-     "c": "US",
-     "k": "k",
-     "a": [
-      "L3Harris"
-     ],
-     "w": 1
-    },
-    {
      "n": "Airbus Defence and Space",
      "c": "EU",
      "k": "k",
@@ -3535,16 +3486,6 @@
      "k": "k"
     },
     {
-     "n": "OHB",
-     "c": "DE",
-     "k": "k",
-     "a": [
-      "=OHB",
-      "OHB System"
-     ],
-     "x": 1
-    },
-    {
      "n": "MDA Space",
      "c": "CA",
      "k": "k"
@@ -3552,11 +3493,6 @@
     {
      "n": "Redwire",
      "c": "US",
-     "k": "e"
-    },
-    {
-     "n": "Loft Orbital",
-     "c": "FR",
      "k": "e"
     }
    ]
@@ -3568,8 +3504,8 @@
    "domain": "space",
    "scope": "Entretien, ravitaillement, retrait de débris, atterrisseurs lunaires et stations privées",
    "q": [
-    "Astroscale OR ClearSpace OR D-Orbit OR \"Orbit Fab\" OR \"Starfish Space\" OR \"Impulse Space\"",
-    "\"Intuitive Machines\" OR \"Axiom Space\" OR \"The Exploration Company\" OR \"Blue Moon\" lunar lander",
+    "Astroscale OR \"Impulse Space\" on-orbit servicing",
+    "\"Intuitive Machines\" OR \"Axiom Space\" OR \"Blue Moon\" lunar lander",
     "\"Vast\" \"Haven-1\" OR \"commercial space station\" OR \"on-orbit servicing\""
    ],
    "kw": "commercial space stations?|lunar (?:lander|landing|mission)|on-orbit servicing|space debris|active debris removal",
@@ -3597,11 +3533,6 @@
      "x": 1
     },
     {
-     "n": "The Exploration Company",
-     "c": "EU",
-     "k": "e"
-    },
-    {
      "n": "Impulse Space",
      "c": "US",
      "k": "e"
@@ -3609,26 +3540,6 @@
     {
      "n": "Astroscale",
      "c": "JP",
-     "k": "e"
-    },
-    {
-     "n": "ClearSpace",
-     "c": "CH",
-     "k": "e"
-    },
-    {
-     "n": "D-Orbit",
-     "c": "IT",
-     "k": "e"
-    },
-    {
-     "n": "Orbit Fab",
-     "c": "US",
-     "k": "e"
-    },
-    {
-     "n": "Starfish Space",
-     "c": "US",
      "k": "e"
     }
    ]
