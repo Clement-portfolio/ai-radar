@@ -3,6 +3,7 @@
    Source : currency-api (jeu de données ouvert, taux du jour), qui couvre aussi le dollar taïwanais. */
 export const FX_SRC = "currency-api (taux du jour de clôture)";
 const ALIAS = { "NT$": "TWD", "€": "EUR", "RMB": "CNY", "¥": "CNY" };
+const CODES = ["eur", "cny", "krw", "twd", "jpy", "hkd", "gbp", "cad"];
 export const fxCode = (c) => { const u = ALIAS[c] || String(c || "").toUpperCase(); return u || null; };
 
 /* dates : liste de AAAA-MM-JJ ; prev : document précédent ; renvoie { doc, reason } */
@@ -10,14 +11,14 @@ export async function collectFx({ http, dates, prev = null, log = () => {} }) {
   const rates = { ...((prev && prev.rates) || {}) };
   let fetched = 0, failed = 0;
   for (const d of [...new Set(dates.filter(Boolean))]) {
-    if (rates[d]) continue;
+    if (rates[d] && CODES.every((c) => rates[d][c.toUpperCase()] > 0)) continue; // une date déjà lue est relue si une devise a été ajoutée depuis
     let j = null;
     for (const url of [`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@${d}/v1/currencies/usd.json`, `https://${d}.currency-api.pages.dev/v1/currencies/usd.json`]) {
       try { j = await http(url, { json: true, retries: 0 }); if (j && j.usd) break; j = null; } catch { j = null; }
     }
     if (!j) { failed++; log("Taux de change " + d + " : indisponible"); continue; }
     const o = {};
-    for (const c of ["eur", "cny", "krw", "twd", "jpy", "hkd", "gbp"]) { const r = Number(j.usd[c]); if (r > 0) o[c.toUpperCase()] = Math.round(r * 1e4) / 1e4; }
+    for (const c of CODES) { const r = Number(j.usd[c]); if (r > 0) o[c.toUpperCase()] = Math.round(r * 1e4) / 1e4; }
     rates[d] = o; fetched++;
   }
   return { doc: { v: 1, src: FX_SRC, rates }, reason: `${fetched} date(s) lue(s), ${failed} échec(s)` };

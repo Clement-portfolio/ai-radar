@@ -1,0 +1,188 @@
+{
+ "_note": "Fiches éditoriales des Acteurs de l'Espace : chaque donnée porte sa source (src, u). Un champ absent reste « Non disponible » sur le site. Le CA des sociétés cotées aux États-Unis vient de la SEC (sec-acteurs.json), jamais d'ici ; ici : SpaceX (CA non lu par le flux XBRL), sociétés cotées hors États-Unis, clients et carnets publiés en toutes lettres. Relu le 30 déc. 2026.",
+ "actors": {
+  "spacex": {
+   "segment": {
+    "label": "Chiffre d'affaires total : Super Intelligence (IA) 7,56 Md$, Connectivité (Starlink) 5,25 Md$, Espace 1,77 Md$",
+    "value": 14575000000,
+    "yoy": 161,
+    "qoq": 86.5,
+    "end": "2026-09-30",
+    "filed": "2026-10-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm",
+    "src": "Communiqué de résultats de SpaceX (SEC, 8-K)",
+    "note": "Variation sur le trimestre précédent calculée : 14 575 M$ contre 7 814 M$ au T2 2026, tous deux publiés par SpaceX."
+   },
+   "clients": [
+    {
+     "n": "Abonnés Starlink grand public",
+     "v": "13,6 millions",
+     "note": "Fin du T3 2026 ; revenu mensuel moyen par abonné ≈ 69 $",
+     "src": "SpaceX, conférence résultats T3 2026 (MarketBeat)",
+     "u": "https://marketbeat.com/instant-alerts/transcript-what-spacex-spcx-said-on-its-q3-earnings-call-2026-10-20"
+    }
+   ],
+   "clients_ranked": false,
+   "clients_note": "SpaceX ne publie pas de liste de clients ; l'ordre n'est pas un classement."
+  },
+  "rocket-lab": {
+   "clients": [
+    {
+     "n": "Cinq premiers clients (non nommés)",
+     "v": "≈ 49 % du chiffre d'affaires 2025",
+     "note": "Les cinq premiers clients du carnet de commandes pèsent ≈ 77 % du carnet au 31 déc. 2025",
+     "src": "Rocket Lab, rapport annuel 10-K 2025 (SEC)",
+     "u": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000013/rklb-20251231.htm"
+    }
+   ],
+   "clients_ranked": false,
+   "clients_note": "Rocket Lab ne nomme pas ses clients ; seule la concentration est publiée."
+  },
+  "firefly-aerospace": {
+   "clients": [
+    {
+     "n": "Premier client (non nommé)",
+     "v": "59,1 % du chiffre d'affaires 2025",
+     "src": "Firefly, rapport annuel 10-K 2025 (SEC)",
+     "u": "https://www.sec.gov/Archives/edgar/data/1860160/000119312526116309/fly-20251231.htm"
+    },
+    {
+     "n": "Cinq premiers clients",
+     "v": "> 86 % du chiffre d'affaires 2025",
+     "note": "≈ 81 % du carnet (≈ 1,4 Md$) est lié aux cinq premiers clients du carnet",
+     "src": "Firefly, rapport annuel 10-K 2025 (SEC)",
+     "u": "https://www.sec.gov/Archives/edgar/data/1860160/000119312526116309/fly-20251231.htm"
+    }
+   ],
+   "clients_ranked": true,
+   "clients_note": "Firefly cite parmi ses clients la NASA, l'US Space Force, le NRO, Lockheed Martin et Northrop Grumman, sans dire lequel pèse combien."
+  },
+  "planet-labs": {
+   "clients": [
+    {
+     "n": "Défense et renseignement",
+     "v": "59 % du chiffre d'affaires de l'exercice 2026",
+     "src": "Planet, résultats de l'exercice 2026 (via Yahoo Finance)",
+     "u": "https://finance.yahoo.com/markets/stocks/articles/planet-labs-satellite-stock-keeps-110900142.html"
+    },
+    {
+     "n": "Gouvernements civils",
+     "v": "23 % du chiffre d'affaires de l'exercice 2026",
+     "src": "Planet, résultats de l'exercice 2026 (via Yahoo Finance)",
+     "u": "https://finance.yahoo.com/markets/stocks/articles/planet-labs-satellite-stock-keeps-110900142.html"
+    },
+    {
+     "n": "Clients commerciaux",
+     "v": "18 % du chiffre d'affaires de l'exercice 2026",
+     "src": "Planet, résultats de l'exercice 2026 (via Yahoo Finance)",
+     "u": "https://finance.yahoo.com/markets/stocks/articles/planet-labs-satellite-stock-keeps-110900142.html"
+    }
+   ],
+   "clients_ranked": true,
+   "clients_note": "Exercice clos le 31 janvier 2026."
+  },
+  "intuitive-machines": {
+   "clients": [
+    {
+     "n": "Civil (dont NASA)",
+     "v": "38,3 % du chiffre d'affaires du T3 2026",
+     "src": "10-Q T3 2026 (SEC), lu par sec-api.io",
+     "u": "https://sec-api.io/insights/intuitive-machines-lunr-q3-2026-earnings-revenue-269-3m-backlog-1-87bn-free-cash-flow-33-5m-sec-filing-analysis"
+    },
+    {
+     "n": "Commercial",
+     "v": "35,9 % du chiffre d'affaires du T3 2026",
+     "src": "10-Q T3 2026 (SEC), lu par sec-api.io",
+     "u": "https://sec-api.io/insights/intuitive-machines-lunr-q3-2026-earnings-revenue-269-3m-backlog-1-87bn-free-cash-flow-33-5m-sec-filing-analysis"
+    },
+    {
+     "n": "Sécurité nationale",
+     "v": "25,8 % du chiffre d'affaires du T3 2026",
+     "src": "10-Q T3 2026 (SEC), lu par sec-api.io",
+     "u": "https://sec-api.io/insights/intuitive-machines-lunr-q3-2026-earnings-revenue-269-3m-backlog-1-87bn-free-cash-flow-33-5m-sec-filing-analysis"
+    }
+   ],
+   "clients_ranked": true
+  },
+  "eutelsat-group": {
+   "segment": {
+    "label": "Chiffre d'affaires du 1er trimestre de l'exercice 2026-27 (exercice clos au 30 juin)",
+    "cur": "EUR",
+    "value": 286000000,
+    "yoy": -2.4,
+    "end": "2026-09-30",
+    "filed": "2026-10-29",
+    "url": "https://www.londonstockexchange.com/en/news/article/ETL/eutelsat-communications-first-quarter-2026-27-revenues/c4e9-a0-5c-2e-dc-4c9c85",
+    "src": "Eutelsat, chiffre d'affaires T1 2026-27",
+    "note": "Variation publiée : −2,4 % (−0,9 % à change et périmètre constants).",
+    "t12": {
+     "value": 1236000000,
+     "end": "2026-06-30",
+     "label": "Exercice 2025-26 (clos le 30 juin 2026), chiffre d'affaires total",
+     "url": "https://www.eutelsat.com/media-press/media-centre/news/full-year-2025-26-results",
+     "src": "Eutelsat, résultats annuels 2025-26"
+    }
+   },
+   "backlog": {
+    "text": "12,1 Md€",
+    "label": "Carnet de commandes au 30 sept. 2026, dont 8,9 Md€ du programme européen IRIS²",
+    "as_of": "30 sept. 2026",
+    "src": "Eutelsat (via Idéal Investisseur)",
+    "u": "https://www.ideal-investisseur.fr/en/stock-news/eutelsat-quarterly-revenue-down-0-9-low-earth-orbit-up-30/28274.html"
+   }
+  },
+  "ses": {
+   "segment": {
+    "label": "Chiffre d'affaires du 3e trimestre 2026 (Intelsat consolidé depuis juillet 2025)",
+    "cur": "EUR",
+    "value": 870000000,
+    "yoy": 12.9,
+    "end": "2026-09-30",
+    "filed": "2026-11-05",
+    "url": "https://www.financialcontent.com/article/bizwire-2026-11-5-ses-delivers-solid-9-months-and-q3-2026-results-and-reiterates-full-year-outlook",
+    "src": "SES, résultats des 9 mois et du T3 2026",
+    "note": "Variation publiée : +12,9 % ; +4,2 % à périmètre et change constants."
+   },
+   "backlog": {
+    "text": "10,0 Md€",
+    "label": "Carnet de commandes au 30 sept. 2026, dont 3,4 Md€ du programme européen IRIS²",
+    "as_of": "30 sept. 2026",
+    "src": "SES, résultats T3 2026",
+    "u": "https://www.financialcontent.com/article/bizwire-2026-11-5-ses-delivers-solid-9-months-and-q3-2026-results-and-reiterates-full-year-outlook"
+   }
+  },
+  "mda-space": {
+   "segment": {
+    "label": "Chiffre d'affaires du 3e trimestre 2026",
+    "cur": "CAD",
+    "value": 498100000,
+    "yoy": 21.5,
+    "end": "2026-09-30",
+    "filed": "2026-11-05",
+    "url": "https://www.morningstar.com/news/pr-newswire/20261105to89711/mda-space-reports-third-quarter-2026-results",
+    "src": "MDA Space, résultats du T3 2026"
+   },
+   "backlog": {
+    "text": "3,9 Md CA$",
+    "label": "Carnet de commandes au 30 sept. 2026 (4,4 Md CA$ un an plus tôt)",
+    "as_of": "30 sept. 2026",
+    "src": "MDA Space, résultats du T3 2026",
+    "u": "https://www.morningstar.com/news/pr-newswire/20261105to89711/mda-space-reports-third-quarter-2026-results"
+   }
+  },
+  "airbus-defence-and-space": {
+   "segment": {
+    "label": "Division entière (espace, avions militaires, connectivité) : pas seulement l'espace",
+    "cur": "EUR",
+    "perLabel": "Neuf premiers mois 2026",
+    "value": 9300000000,
+    "yoy": 5,
+    "end": "2026-09-30",
+    "filed": "2026-10-28",
+    "url": "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-reports-nine-month-9m-2026-results",
+    "src": "Airbus, résultats des 9 mois 2026",
+    "note": "Prises de commandes de la division : 11,5 Md€ sur neuf mois (6,8 Md€ un an plus tôt)."
+   }
+  }
+ }
+}

@@ -16,7 +16,7 @@
     "Spaceflight Now",
     "NASASpaceflight"
    ],
-   "pattern": "(?:\\b(spacex|starship|starlink|starbase|blue origin|rocket lab|arianespace|roscosmos|jaxa|isro|nasa|esa|spacecraft|space (station|agency|force|flight|exploration|industry|economy|tech(nology)?|telescope|based|probe|mission|data ?cent(er|re)s?)|spaceflight|outer space|deep space|in space|satellites?|cubesats?|megaconstellations?|earth observation|low earth orbit|geostationary|in orbit|orbital (data ?cent(er|re)s?|compute|computing|launch(es)?|debris|infrastructure|assembly)|launch vehicles?|rocket (launch(es)?|engines?|boosters?|lab|reuse|startups?)|astronauts?|exoplanets?|lunar (lander|mission|base|surface|orbit)|cislunar|mars (mission|rover|sample|landing|colon\\w+)|on mars)\\b)|\\b(?:SpaceX|Starship|Falcon\\s+9|Falcon\\s+Heavy|Starlink|Blue\\s+Origin|New\\s+Glenn|United\\s+Launch\\s+Alliance|Vulcan\\s+Centaur|ArianeGroup|Ariane\\s+6|CASC|China\\s+Aerospace\\s+Science\\s+and\\s+Technology\\s+Corporation|Long\\s+March|Rocket\\s+Lab|Firefly\\s+Aerospace|LandSpace|Zhuque|Galactic\\s+Energy|Amazon\\s+Leo|Project\\s+Kuiper|Amazon\\s+Kuiper|AST\\s+SpaceMobile|Eutelsat\\s+Group|Eutelsat|OneWeb|Viasat|Globalstar|China\\s+SatNet|Guowang|China\\s+Satellite\\s+Network\\s+Group|Planet\\s+Labs|Vantor|Maxar\\s+Intelligence|Maxar|Tensorglobe|BlackSky\\s+Technology|BlackSky|ICEYE|Capella\\s+Space|HawkEye\\s+360|Spire\\s+Global|Airbus\\s+Defence\\s+and\\s+Space|Airbus\\s+Defense\\s+and\\s+Space|Thales\\s+Alenia\\s+Space|MDA\\s+Space|Redwire|Intuitive\\s+Machines|Axiom\\s+Space|Impulse\\s+Space|Astroscale)\\b",
+   "pattern": "(?:\\b(spacex|starship|starlink|starbase|blue origin|rocket lab|arianespace|roscosmos|jaxa|isro|nasa|esa|spacecraft|space (station|agency|force|flight|exploration|industry|economy|tech(nology)?|telescope|based|probe|mission|data ?cent(er|re)s?)|spaceflight|outer space|deep space|in space|satellites?|cubesats?|megaconstellations?|earth observation|low earth orbit|geostationary|in orbit|orbital (data ?cent(er|re)s?|compute|computing|launch(es)?|debris|infrastructure|assembly)|launch vehicles?|rocket (launch(es)?|engines?|boosters?|lab|reuse|startups?)|astronauts?|exoplanets?|lunar (lander|mission|base|surface|orbit)|cislunar|mars (mission|rover|sample|landing|colon\\w+)|on mars)\\b)|\\b(?:SpaceX|Starship|Falcon\\s+9|Falcon\\s+Heavy|Starlink|Blue\\s+Origin|New\\s+Glenn|United\\s+Launch\\s+Alliance|Vulcan\\s+Centaur|ArianeGroup|Ariane\\s+6|CASC|China\\s+Aerospace\\s+Science\\s+and\\s+Technology\\s+Corporation|Long\\s+March|Rocket\\s+Lab|Firefly\\s+Aerospace|LandSpace|Zhuque|Galactic\\s+Energy|Amazon\\s+Leo|Project\\s+Kuiper|Amazon\\s+Kuiper|AST\\s+SpaceMobile|Eutelsat\\s+Group|Eutelsat|OneWeb|Viasat|Globalstar|China\\s+SatNet|Guowang|China\\s+Satellite\\s+Network\\s+Group|Planet\\s+Labs|Vantor|Maxar\\s+Intelligence|Maxar|Tensorglobe|BlackSky\\s+Technology|BlackSky|ICEYE|Capella\\s+Space|HawkEye\\s+360|Spire\\s+Global|Airbus\\s+Defence\\s+and\\s+Space|Airbus\\s+Defense\\s+and\\s+Space|Thales\\s+Alenia\\s+Space|MDA\\s+Space|Redwire|Intuitive\\s+Machines|Axiom\\s+Space|Impulse\\s+Space|Astroscale|Voyager\\s+Technologies|Starlab)\\b",
    "ids": [
     "dca9084041b9",
     "1e05857ab8b1",
@@ -83,14 +83,18 @@
        "c": "US",
        "k": "k",
        "d": "Lanceurs réutilisables Falcon et Starship, constellation Starlink",
-       "d_en": "Reusable Falcon and Starship launchers, Starlink constellation"
+       "d_en": "Reusable Falcon and Starship launchers, Starlink constellation",
+       "ac": 1,
+       "id": "spacex"
       },
       {
        "n": "Blue Origin",
        "c": "US",
        "k": "k",
        "d": "Lanceur New Glenn, atterrisseur lunaire Blue Moon",
-       "d_en": "New Glenn launcher, Blue Moon lunar lander"
+       "d_en": "New Glenn launcher, Blue Moon lunar lander",
+       "ac": 1,
+       "id": "blue-origin"
       },
       {
        "n": "United Launch Alliance",
@@ -111,21 +115,27 @@
        "c": "CN",
        "k": "k",
        "d": "Groupe public chinois, fusées Longue Marche",
-       "d_en": "Chinese state group, Long March rockets"
+       "d_en": "Chinese state group, Long March rockets",
+       "ac": 1,
+       "id": "casc"
       },
       {
        "n": "Rocket Lab",
        "c": "US",
        "k": "k",
        "d": "Lanceurs Electron et Neutron, fabricant de satellites et de composants",
-       "d_en": "Electron and Neutron launchers, satellite and component maker"
+       "d_en": "Electron and Neutron launchers, satellite and component maker",
+       "ac": 1,
+       "id": "rocket-lab"
       },
       {
        "n": "Firefly Aerospace",
        "c": "US",
        "k": "e",
        "d": "Lanceur Alpha, atterrisseur lunaire Blue Ghost",
-       "d_en": "Alpha launcher, Blue Ghost lunar lander"
+       "d_en": "Alpha launcher, Blue Ghost lunar lander",
+       "ac": 1,
+       "id": "firefly-aerospace"
       },
       {
        "n": "LandSpace",
@@ -169,14 +179,18 @@
        "c": "US",
        "k": "k",
        "d": "Satellites reliant directement les téléphones mobiles",
-       "d_en": "Satellites connecting directly to mobile phones"
+       "d_en": "Satellites connecting directly to mobile phones",
+       "ac": 1,
+       "id": "ast-spacemobile"
       },
       {
        "n": "Eutelsat Group",
        "c": "FR",
        "k": "k",
        "d": "Opérateur européen de satellites, intègre OneWeb",
-       "d_en": "European satellite operator, includes OneWeb"
+       "d_en": "European satellite operator, includes OneWeb",
+       "ac": 1,
+       "id": "eutelsat-group"
       },
       {
        "n": "SES",
@@ -184,14 +198,18 @@
        "k": "k",
        "d": "Opérateur luxembourgeois de satellites géostationnaires et en orbite moyenne",
        "d_en": "Luxembourg operator of geostationary and medium-orbit satellites",
-       "w": 1
+       "w": 1,
+       "ac": 1,
+       "id": "ses"
       },
       {
        "n": "Viasat",
        "c": "US",
        "k": "k",
        "d": "Opérateur et fabricant de communications par satellite",
-       "d_en": "Satellite communications operator and manufacturer"
+       "d_en": "Satellite communications operator and manufacturer",
+       "ac": 1,
+       "id": "viasat"
       },
       {
        "n": "Globalstar",
@@ -206,7 +224,9 @@
        "k": "k",
        "d": "Opérateur de satellites en orbite basse pour la téléphonie et les données",
        "d_en": "Low-orbit satellite operator for voice and data",
-       "w": 1
+       "w": 1,
+       "ac": 1,
+       "id": "iridium"
       },
       {
        "n": "China SatNet",
@@ -228,7 +248,9 @@
        "c": "US",
        "k": "k",
        "d": "Imagerie optique quotidienne de la Terre",
-       "d_en": "Daily optical imagery of the Earth"
+       "d_en": "Daily optical imagery of the Earth",
+       "ac": 1,
+       "id": "planet-labs"
       },
       {
        "n": "Vantor",
@@ -242,7 +264,9 @@
        "c": "US",
        "k": "k",
        "d": "Imagerie et analyses de renseignement géospatial en temps quasi réel",
-       "d_en": "Near-real-time imagery and geospatial intelligence analytics"
+       "d_en": "Near-real-time imagery and geospatial intelligence analytics",
+       "ac": 1,
+       "id": "blacksky-technology"
       },
       {
        "n": "ICEYE",
@@ -256,14 +280,18 @@
        "c": "US",
        "k": "e",
        "d": "Satellites radar (SAR) d'imagerie par tous temps",
-       "d_en": "Radar (SAR) imaging satellites that see through weather"
+       "d_en": "Radar (SAR) imaging satellites that see through weather",
+       "ac": 1,
+       "id": "capella-space"
       },
       {
        "n": "HawkEye 360",
        "c": "US",
        "k": "e",
        "d": "Localisation de signaux radio depuis l'orbite",
-       "d_en": "Radio-signal geolocation from orbit"
+       "d_en": "Radio-signal geolocation from orbit",
+       "ac": 1,
+       "id": "hawkeye-360"
       },
       {
        "n": "Spire Global",
@@ -301,7 +329,9 @@
        "c": "EU",
        "k": "k",
        "d": "Satellites, avions militaires et systèmes de défense d'Airbus",
-       "d_en": "Airbus satellites, military aircraft and defense systems"
+       "d_en": "Airbus satellites, military aircraft and defense systems",
+       "ac": 1,
+       "id": "airbus-defence-and-space"
       },
       {
        "n": "Thales Alenia Space",
@@ -315,14 +345,18 @@
        "c": "CA",
        "k": "k",
        "d": "Satellites, robotique spatiale (Canadarm) et antennes",
-       "d_en": "Satellites, space robotics (Canadarm) and antennas"
+       "d_en": "Satellites, space robotics (Canadarm) and antennas",
+       "ac": 1,
+       "id": "mda-space"
       },
       {
        "n": "Redwire",
        "c": "US",
        "k": "e",
        "d": "Panneaux solaires, composants et systèmes spatiaux",
-       "d_en": "Solar arrays, components and space systems"
+       "d_en": "Solar arrays, components and space systems",
+       "ac": 1,
+       "id": "redwire"
       }
      ]
     },
@@ -337,7 +371,9 @@
        "c": "US",
        "k": "k",
        "d": "Atterrisseurs lunaires commerciaux",
-       "d_en": "Commercial lunar landers"
+       "d_en": "Commercial lunar landers",
+       "ac": 1,
+       "id": "intuitive-machines"
       },
       {
        "n": "Axiom Space",
@@ -367,6 +403,15 @@
        "k": "e",
        "d": "Maintenance de satellites et retrait de débris en orbite",
        "d_en": "Satellite servicing and orbital debris removal"
+      },
+      {
+       "n": "Voyager Technologies",
+       "c": "US",
+       "k": "k",
+       "d": "Systèmes spatiaux de défense et station commerciale Starlab",
+       "d_en": "Defence space systems and the commercial Starlab station",
+       "ac": 1,
+       "id": "voyager-technologies"
       }
      ]
     },
@@ -1048,5 +1093,5 @@
    "last_ts": "2026-12-30T00:21:49.000Z"
   }
  ],
- "generated_at": "2026-12-30T18:12:57.032Z"
+ "generated_at": "2026-12-30T19:32:14.887Z"
 }

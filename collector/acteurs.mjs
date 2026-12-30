@@ -89,6 +89,30 @@ export function parseRelease(text) {
 
 const fmtPct = (x) => (Math.round(x * 10) / 10).toString().replace(".", ",");
 
+/** Chiffres SEC d'une société (dernier trimestre et variations calculées, cumul 12 mois, capex, participations, carnet RPO) ou, pour un émetteur étranger, exercice annuel en devise d'origine. */
+export function secFin(c) {
+    const fin = {};
+    const cur = c && (c.revenue?.cur || c.capex?.cur);
+    const one = (m) => (m && m.value > 0 ? { value: m.value, basis: m.basis, end: m.end, form: m.form, url: m.url } : null);
+    if (cur) {
+      // émetteur étranger (20-F) : exercice annuel, devise locale, aucune conversion
+      fin.foreign = { cur, revenue: one(c.revenue), capex: one(c.capex) };
+    } else if (c) {
+      const q = c.revenue?.quarters || [];
+      const last = q[q.length - 1];
+      if (last) {
+        const near = (days) => q.find((x) => Math.abs(Date.parse(x.end) - (Date.parse(last.end) - days * 864e5)) <= 12 * 864e5);
+        const prev = near(91), yago = near(365);
+        fin.quarter = { end: last.end, value: last.value, qoq: prev ? Math.round((last.value / prev.value - 1) * 1000) / 10 : null, yoy: yago ? Math.round((last.value / yago.value - 1) * 1000) / 10 : null, prev: prev ? prev.value : null, form: last.form, filed: last.filed, url: c.revenue.url, src: "SEC (" + last.form + ")", calc: true };
+      }
+      if (c.revenue?.value > 0) fin.ttm = { value: c.revenue.value, end: c.revenue.end, basis: c.revenue.basis };
+      if (c.capex?.value > 0) fin.capex = { value: c.capex.value, basis: c.capex.basis, start: c.capex.start || null, end: c.capex.end, form: c.capex.form, url: c.capex.url };
+      if (Array.isArray(c.stakes) && c.stakes.length) fin.stakes = c.stakes.map((x) => ({ label: x.label, value: x.value, basis: x.basis, end: x.end, form: x.form }));
+      if (c.backlog?.value > 0) fin.backlog = { value: c.backlog.value, end: c.backlog.end, form: c.backlog.form, url: c.backlog.url, kind: "rpo" };
+    }
+  return fin;
+}
+
 export function buildActeurs({ chain, feed, sec, releases = [], fiches = {}, segments = null, revenus = null, fx = null, now = Date.now() }) {
   const by = new Map();
   const get = (a) => {
@@ -156,25 +180,7 @@ export function buildActeurs({ chain, feed, sec, releases = [], fiches = {}, seg
   const sy = new Map(((sec && sec.companies) || []).map((c) => [slug(c.name), c]));
   for (const o of by.values()) {
     const c = sy.get(o.id);
-    const fin = {};
-    const cur = c && (c.revenue?.cur || c.capex?.cur);
-    const one = (m) => (m && m.value > 0 ? { value: m.value, basis: m.basis, end: m.end, form: m.form, url: m.url } : null);
-    if (cur) {
-      // émetteur étranger (20-F) : exercice annuel, devise locale, aucune conversion
-      fin.foreign = { cur, revenue: one(c.revenue), capex: one(c.capex) };
-    } else if (c) {
-      const q = c.revenue?.quarters || [];
-      const last = q[q.length - 1];
-      if (last) {
-        const near = (days) => q.find((x) => Math.abs(Date.parse(x.end) - (Date.parse(last.end) - days * 864e5)) <= 12 * 864e5);
-        const prev = near(91), yago = near(365);
-        fin.quarter = { end: last.end, value: last.value, qoq: prev ? Math.round((last.value / prev.value - 1) * 1000) / 10 : null, yoy: yago ? Math.round((last.value / yago.value - 1) * 1000) / 10 : null, prev: prev ? prev.value : null, form: last.form, filed: last.filed, url: c.revenue.url, src: "SEC (" + last.form + ")", calc: true };
-      }
-      if (c.revenue?.value > 0) fin.ttm = { value: c.revenue.value, end: c.revenue.end, basis: c.revenue.basis };
-      if (c.capex?.value > 0) fin.capex = { value: c.capex.value, basis: c.capex.basis, start: c.capex.start || null, end: c.capex.end, form: c.capex.form, url: c.capex.url };
-      if (Array.isArray(c.stakes) && c.stakes.length) fin.stakes = c.stakes.map((x) => ({ label: x.label, value: x.value, basis: x.basis, end: x.end, form: x.form }));
-      if (c.backlog?.value > 0) fin.backlog = { value: c.backlog.value, end: c.backlog.end, form: c.backlog.form, url: c.backlog.url, kind: "rpo" };
-    }
+    const fin = secFin(c);
     // Communiqué de résultats plus récent que le dernier dépôt SEC : chiffres lus dans le communiqué quand ils s'y trouvent en toutes lettres, sinon simple mention.
     const rel = releases.find((r) => nameRe([o.n]).test(r.source || ""));
     if (rel && (!fin.quarter || Date.parse(rel.ts) > Date.parse(fin.quarter.filed) + 864e5)) {

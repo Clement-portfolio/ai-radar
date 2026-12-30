@@ -44,6 +44,7 @@ import { updateChain, staleCharts } from "./chainauto.mjs";
 import { staleFigures as staleEspace } from "./espace.mjs";
 import { collectEspaceLive } from "./espace-live.mjs";
 import { collectInsidersEspace } from "./insiders-espace.mjs";
+import { buildActeursEspace } from "./acteurs-espace.mjs";
 import { collectMarcheLive, staleMarche } from "./marche-live.mjs";
 import { compileWatchlist, watchJobs, watchCandidateOk, buildWatch } from "./watch.mjs";
 
@@ -922,12 +923,20 @@ export async function run(opts = {}) {
   const fxPrev = await readJson("fx.json", null);
   let fxRes = { doc: fxPrev, reason: "erreur" };
   try {
-    const ends = [...Object.values((seg.doc && seg.doc.items) || {}), ...Object.values(revEd.items || {})].filter((x) => x && x.cur && x.cur !== "USD").map((x) => x.end || x.filed);
+    const espFiches = JSON.parse(await fs.readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "listes", "acteurs-espace-fiches.json"), "utf8")).actors || {};
+    const ends = [...Object.values((seg.doc && seg.doc.items) || {}), ...Object.values(revEd.items || {}), ...Object.values(espFiches).map((f) => f.segment)].filter((x) => x && x.cur && x.cur !== "USD").map((x) => x.end || x.filed);
     fxRes = await collectFx({ http, dates: ends, prev: fxPrev, log });
   } catch (e) { fxRes.reason = String(e.message || e).slice(0, 120); }
   log("Taux de change : " + fxRes.reason);
   try { if (chainRes.chain) acteurs = buildActeurs({ chain: chainRes.chain, feed: { items: keep }, sec: secAct.doc, segments: seg.doc, releases: (resSrc.doc && resSrc.doc.items) || [], fiches: JSON.parse(await fs.readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "listes", "acteurs-fiches.json"), "utf8")).actors, revenus: revEd, fx: fxRes.doc, now: nowMs }); }
   catch (e) { log("Fiches acteurs : " + String(e.message || e).slice(0, 120)); }
+  // Fiches « Acteurs » de l'Espace : même assemblage sans IA, liste réduite (sociétés « ac » de la watchlist)
+  const actEspPrev = await readJson("acteurs-espace.json", null);
+  let actEsp = actEspPrev;
+  try {
+    const here = path.dirname(fileURLToPath(import.meta.url));
+    actEsp = buildActeursEspace({ watchlist: JSON.parse(await fs.readFile(path.join(dataDir, "watchlist.json"), "utf8")), chain: chainSpace || (await readJson("chain-espace.json", null)), sec: secAct.doc, live: espLive.doc, fiches: JSON.parse(await fs.readFile(path.join(here, "listes", "acteurs-espace-fiches.json"), "utf8")).actors, fx: fxRes.doc, now: nowMs });
+  } catch (e) { log("Acteurs Espace : " + String(e.message || e).slice(0, 120)); }
   log(`Fiches acteurs : ${acteurs ? acteurs.actors.length : 0} fiche(s)`);
   // Voix : ce que disent les dirigeants (presse et vidéos), titres traduits ; ne bloque jamais la collecte
   const voixPrev = await readJson("voix.json", null);
@@ -1080,6 +1089,7 @@ export async function run(opts = {}) {
     if (sitesRes.extra && JSON.stringify(sitesRes.extra)!==JSON.stringify(extraPrev)) await fs.writeFile(path.join(dataDir,"dc-extra.json"),JSON.stringify(sitesRes.extra,null,1));
     if (sitesRes.fabs && JSON.stringify(sitesRes.fabs)!==JSON.stringify(fabsPrev)) await fs.writeFile(path.join(dataDir,"fabs.json"),JSON.stringify(sitesRes.fabs,null,1));
     if (acteurs && JSON.stringify({ ...acteurs, generated_at: 0 }) !== JSON.stringify({ ...(actPrev || {}), generated_at: 0 })) await fs.writeFile(path.join(dataDir, "acteurs.json"), JSON.stringify(acteurs));
+    if (actEsp && JSON.stringify({ ...actEsp, generated_at: 0 }) !== JSON.stringify({ ...(actEspPrev || {}), generated_at: 0 })) await fs.writeFile(path.join(dataDir, "acteurs-espace.json"), JSON.stringify(actEsp));
     if (marketDoc && JSON.stringify(marketDoc)!==JSON.stringify(marketPrev)) await fs.writeFile(path.join(dataDir,"market.json"),fmtMarket(marketDoc));
     if (indicatorsDoc && JSON.stringify(indicatorsDoc)!==JSON.stringify(indicatorsPrev)) await fs.writeFile(path.join(dataDir,"indicators.json"),fmtIndicators(indicatorsDoc));
     if (sharesRes.doc && JSON.stringify(sharesRes.doc) !== JSON.stringify(sharesPrev)) await fs.writeFile(path.join(dataDir, "shares.json"), fmtShares(sharesRes.doc));
