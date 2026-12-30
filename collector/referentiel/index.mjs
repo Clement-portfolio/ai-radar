@@ -9,6 +9,7 @@ import { onglets } from "../registry/index.mjs";
 import { INPUTS, normalize } from "./adapters.mjs";
 import { discover } from "./watch.mjs";
 import { syncHbm, projectHbmActor, verifiedHbm } from "./projections.mjs";
+import {projectMenloChain} from "../public-shares.mjs";
 import { recordFreshness, buildQuality, jobSummary } from "./quality.mjs";
 import { projectChipRevenue, projectHbmFigure, projectLaunches, projectSpaceXRevenue, projectDramShare } from "./chain-projections.mjs";
 
@@ -72,7 +73,8 @@ export async function publish(dataDir=path.join(ROOT,"public/data"),now=Date.now
   if(hbm) docs.chain.u.hbmS=hbm;
   const chipsChanged=projectChipRevenue(docs.chain,docs.segments,now),hbmFigureChanged=projectHbmFigure(docs.chain,docs.shares,now);
   const spacexChanged=projectSpaceXRevenue(docs.chain,docs.segments,now),dramShareChanged=projectDramShare(docs.chain,docs.shares,now);
-  if(hbm||chipsChanged||hbmFigureChanged||spacexChanged||dramShareChanged) await writeDoc(path.join(dataDir,"chain.json"),JSON.stringify(docs.chain,null,1));
+  const menloChanged=projectMenloChain(docs.chain,docs.shares,now);
+  if(hbm||chipsChanged||hbmFigureChanged||spacexChanged||dramShareChanged||menloChanged) await writeDoc(path.join(dataDir,"chain.json"),JSON.stringify(docs.chain,null,1));
   if(projectLaunches(docs["chain-espace"],docs["espace-live"],now)) await writeDoc(path.join(dataDir,"chain-espace.json"),JSON.stringify(docs["chain-espace"],null,1));
   const chart=docs.chain.u.hbmS;
   // On ne propage jamais un chiffre antérieur ou non vérifié ; si la projection ne correspond pas,

@@ -29,6 +29,7 @@ import { buildFinance, LABEL_SYSTEM, LABEL_SCHEMA, GENERAL_SYSTEM, GENERAL_SCHEM
 import { collectVoix, translateVoix, hotVoix, annotateVoix, VOIX_SYSTEM, VOIX_SCHEMA } from "./voix.mjs";
 import { collectShares } from "./shares.mjs";
 import { collectPublicMarket, fmtIndicators } from "./public-market.mjs";
+import {collectExtraShares,projectBacklog,projectMenloChain} from "./public-shares.mjs";
 import { collectDatacenters } from "./datacenters.mjs";
 import { collectVerifiedSites } from "./site-verified.mjs";
 import { collectIndustrial, INDUSTRIAL_SYSTEM, INDUSTRIAL_SCHEMA } from "./industrial.mjs";
@@ -814,6 +815,11 @@ export async function run(opts = {}) {
     (sharesRes.summary.charts??={}).traffic_share=pm.summary.traffic.state;
   } catch(e){log("Marché public : "+String(e.message||e).slice(0,160));}
 
+  try {
+    const extra=await collectExtraShares({shares:sharesRes.doc||sharesPrev,http,now:nowMs});
+    sharesRes.doc=extra.doc;sharesRes.summary.extra=extra.summary;
+  } catch(e){log("Parts publiques : "+String(e.message||e).slice(0,120));}
+
   // Fiches de l'infrastructure (chain.json) : nouveaux trimestres lus à la source (SEC, courbe capex) si tous les contrôles passent ; sinon alerte de fraîcheur
   const chainPrev = await readJson("chain.json", null);
   let chainRes = { chain: chainPrev, changes: [], skipped: [], stale: [] };
@@ -867,6 +873,8 @@ export async function run(opts = {}) {
   try {
     const projected=projectFinancialSeries({series:evoRes.doc||seriesPrev,segments:seg.doc,sec:secAct.doc,now:nowMs});
     evoRes.doc=projected.doc; evoRes.summary.financial_projection=projected.report;
+    projectBacklog(sharesRes.doc,evoRes.doc,nowMs);
+    if(projectMenloChain(chainRes.chain,sharesRes.doc,nowMs))chainRes.changes.push({key:"models",added:[]});
     log("Courbes financières (SEC): "+JSON.stringify(projected.report));
   } catch(e){log("Projection des courbes financières : "+String(e.message||e).slice(0,160));}
   // Taux de change du jour de clôture des revenus en devise locale ; ne bloque jamais la collecte
