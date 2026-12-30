@@ -20,6 +20,21 @@
    "operation_check": {
     "attempted_at": "2026-12-29T16:26:36.482Z",
     "check_error": "HTTP 403"
+   },
+   "annual_fab_profile": {
+    "value": {
+     "fab": 20,
+     "commercial_production_year": 2025,
+     "wafer_inches": 12,
+     "advanced_node_nm": 2,
+     "technology_as_of": "2025-12-31"
+    },
+    "source": "TSMC (rapport annuel SEC 20-F)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+    "period": "2026-02-28",
+    "checked_at": "2026-12-30T14:46:16.059Z",
+    "attempted_at": "2026-12-30T14:46:16.059Z",
+    "caveat": "Usine en exploitation à la date de constat du rapport ; technologie publiée à la clôture annuelle, pas cadence ni capacité en temps réel."
    }
   },
   {
@@ -40,6 +55,21 @@
    "operation_check": {
     "attempted_at": "2026-12-29T16:26:36.482Z",
     "check_error": "HTTP 403"
+   },
+   "annual_fab_profile": {
+    "value": {
+     "fab": 22,
+     "commercial_production_year": 2025,
+     "wafer_inches": 12,
+     "advanced_node_nm": 2,
+     "technology_as_of": "2025-12-31"
+    },
+    "source": "TSMC (rapport annuel SEC 20-F)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+    "period": "2026-02-28",
+    "checked_at": "2026-12-30T14:46:16.059Z",
+    "attempted_at": "2026-12-30T14:46:16.059Z",
+    "caveat": "Usine en exploitation à la date de constat du rapport ; technologie publiée à la clôture annuelle, pas cadence ni capacité en temps réel."
    }
   },
   {
@@ -88,7 +118,22 @@
     "u": "https://www.tomshardware.com/tech-industry/semiconductors/analyzing-tsmcs-fab-expansion-roadmap-multi-fab-n2-ramp-cowos-soic-and-uncorking-bottlenecks"
    },
    "lat": 33.7759,
-   "lon": -112.1606
+   "lon": -112.1606,
+   "annual_fab_profile": {
+    "value": {
+     "fab": 21,
+     "commercial_production_year": 2024,
+     "wafer_inches": 12,
+     "advanced_node_nm": 5,
+     "technology_as_of": "2025-12-31"
+    },
+    "source": "TSMC (rapport annuel SEC 20-F)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+    "period": "2026-02-28",
+    "checked_at": "2026-12-30T14:46:16.059Z",
+    "attempted_at": "2026-12-30T14:46:16.059Z",
+    "caveat": "Usine en exploitation à la date de constat du rapport ; technologie publiée à la clôture annuelle, pas cadence ni capacité en temps réel."
+   }
   },
   {
    "id": "tsmc-jasm",
@@ -104,7 +149,22 @@
     "u": "https://focustaiwan.tw/business/202605160005"
    },
    "lat": 32.8626,
-   "lon": 130.8284
+   "lon": 130.8284,
+   "annual_fab_profile": {
+    "value": {
+     "fab": 23,
+     "commercial_production_year": 2024,
+     "wafer_inches": 12,
+     "advanced_node_nm": 28,
+     "technology_as_of": "2025-12-31"
+    },
+    "source": "TSMC (rapport annuel SEC 20-F)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+    "period": "2026-02-28",
+    "checked_at": "2026-12-30T14:46:16.059Z",
+    "attempted_at": "2026-12-30T14:46:16.059Z",
+    "caveat": "Usine en exploitation à la date de constat du rapport ; technologie publiée à la clôture annuelle, pas cadence ni capacité en temps réel."
+   }
   },
   {
    "id": "tsmc-esmc",
@@ -484,6 +544,10 @@
    "src": {
     "t": "Calcalist",
     "u": "https://www.calcalistech.com/ctechnews/article/hzf5eamfc"
+   },
+   "operation_check": {
+    "attempted_at": "2026-12-30T14:46:16.059Z",
+    "check_error": "Mesure ou site introuvable/ambigu à la source"
    }
   },
   {
@@ -580,6 +644,14 @@
    "src": {
     "t": "Kioxia",
     "u": "https://www.kioxia.com/en-jp/about/news/2026/20260703-2.html"
+   },
+   "operation_check": {
+    "attempted_at": "2026-12-30T14:46:16.059Z",
+    "value": true,
+    "checked_at": "2026-12-30T14:46:16.059Z",
+    "metric": "listed_operating_fab",
+    "source": "Kioxia",
+    "url": "https://www.kioxia.com/en-jp/about/kitakami.html"
    }
   },
   {
@@ -596,7 +668,21 @@
    "src": {
     "t": "Kioxia",
     "u": "https://www.kioxia.com/en-jp/about/news/2026/20260130-1.html"
+   },
+   "operation_check": {
+    "attempted_at": "2026-12-30T14:46:16.059Z",
+    "value": true,
+    "checked_at": "2026-12-30T14:46:16.059Z",
+    "metric": "listed_operating_fab",
+    "source": "Kioxia",
+    "url": "https://www.kioxia.com/en-jp/about/yokkaichi.html"
    }
   }
- ]
+ ],
+ "tsmc_annual_check": {
+  "attempted_at": "2026-12-30T14:46:16.059Z",
+  "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+  "period": "2026-02-28",
+  "checked_at": "2026-12-30T14:46:16.059Z"
+ }
 }

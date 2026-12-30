@@ -2,6 +2,40 @@
  "v": 1,
  "note": "Inventaire généré par collector/manifest.mjs. date : dernière mise à jour lisible par machine ; as_of : date rédactionnelle. max_age_h : retard toléré avant alerte. statut « a_verifier » : licence non confirmée, ne pas republier en brut.",
  "sources": {
+  "company_announcements": {
+   "nom": "Annonces des sociétés et résultats officiels (OpenAI, Alphabet, Meta, Anthropic, Amazon, Microsoft)",
+   "statut": "a_verifier",
+   "exposition": "lien_titre",
+   "note": "Quelques faits numériques explicitement publiés, distinguant annonces, seuils et prévisions."
+  },
+  "openrouter_rankings": {
+   "nom": "OpenRouter (classements publics)",
+   "url": "https://openrouter.ai/rankings",
+   "statut": "a_verifier",
+   "exposition": "lien_titre",
+   "note": "Parts hebdomadaires agrégées publiées, sans API ni accès utilisateur."
+  },
+  "menlo_enterprise": {
+   "nom": "Menlo Ventures (State of Enterprise AI)",
+   "url": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/",
+   "statut": "a_verifier",
+   "exposition": "lien_titre",
+   "note": "Quelques chiffres attribués de l'enquête annuelle ; pas de reproduction du rapport."
+  },
+  "similarweb_officechai": {
+   "nom": "Similarweb (OfficeChai)",
+   "url": "https://officechai.com/category/ai/",
+   "statut": "a_verifier",
+   "exposition": "lien_titre",
+   "note": "Trois parts de trafic web mensuelles publiées et attribuées ; aucun tableau ni texte republié."
+  },
+  "crunchbase_news": {
+   "nom": "Crunchbase News",
+   "url": "https://news.crunchbase.com/sections/quarterly-and-annual-reports/",
+   "statut": "a_verifier",
+   "exposition": "lien_titre",
+   "note": "Trois chiffres trimestriels mondiaux issus des publications publiques ; aucun accès payant."
+  },
   "gcat": {
    "nom": "Jonathan McDowell (GCAT, statistiques de constellations)",
    "url": "https://planet4589.org/space/con/",
@@ -115,6 +149,34 @@
    "exposition": "lien_titre",
    "note": "Seuls le fait et une courte citation sont conservés, jamais le texte lu. Usage interne (tension v2)."
   },
+  "google_dc": {
+   "nom": "Google Data Centers (annuaire officiel)",
+   "url": "https://www.datacenters.google/locations/",
+   "statut": "a_verifier",
+   "exposition": "lien_titre",
+   "note": "Présence et état de développement déclaré, sans puissance."
+  },
+  "meta_dc": {
+   "nom": "Meta Data Centers (annuaire officiel)",
+   "url": "https://datacenters.atmeta.com/us-locations/",
+   "statut": "a_verifier",
+   "exposition": "lien_titre",
+   "note": "Présence et année déclarée du début des travaux."
+  },
+  "kioxia_fabs": {
+   "nom": "Kioxia (usines japonaises)",
+   "url": "https://www.kioxia.com/en-jp/about/kitakami.html",
+   "statut": "a_verifier",
+   "exposition": "lien_titre",
+   "note": "Exploitation déclarée, sans extrapolation de capacité."
+  },
+  "tower_fabs": {
+   "nom": "Tower Semiconductor / TPSCo",
+   "url": "https://towersemi.com/tpsco-manufacturing-facilities/",
+   "statut": "a_verifier",
+   "exposition": "lien_titre",
+   "note": "Exploitation déclarée, sans extrapolation de capacité."
+  },
   "baxtel_public": {
    "nom": "Baxtel (annuaire public)",
    "url": "https://baxtel.com/data-centers/coreweave",
@@ -206,8 +268,8 @@
     "federal_register"
    ],
    "note": "Actualités classées par l'IA (Gemini).",
-   "taille": 1742682,
-   "date": "2026-12-30T12:00:00.000Z",
+   "taille": 1734078,
+   "date": "2026-12-30T14:34:00.000Z",
    "as_of": null,
    "count": 1500
   },
@@ -220,8 +282,8 @@
     "rss_presse"
    ],
    "note": "Domaines d'application de l'IA (espace) : règles de classement et comptage par période.",
-   "taille": 25845,
-   "date": "2026-12-30T12:12:02.120Z",
+   "taille": 25835,
+   "date": "2026-12-30T14:54:17.833Z",
    "as_of": null,
    "count": null
   },
@@ -234,7 +296,7 @@
     "rss_presse"
    ],
    "note": "État de la garde sur les gros chiffres : articles en attente de recoupement, écartés et témoins. Non publié sur le site.",
-   "taille": 82313,
+   "taille": 80613,
    "date": null,
    "as_of": null,
    "count": null
@@ -247,10 +309,10 @@
    "sources": [
     "rss_presse"
    ],
-   "taille": 227238,
-   "date": "2026-12-30T12:00:57.077Z",
+   "taille": 229625,
+   "date": "2026-12-30T14:30:48.344Z",
    "as_of": null,
-   "count": 183
+   "count": 187
   },
   "fast-translation.json": {
    "nature": "calcul",
@@ -275,8 +337,8 @@
     "google_news"
    ],
    "note": "Papiers et laboratoires, sources dans collector/listes/recherche-sources.json.",
-   "taille": 1152201,
-   "date": "2026-12-30T12:01:13.406Z",
+   "taille": 1152218,
+   "date": "2026-12-30T14:46:16.059Z",
    "as_of": null,
    "count": 1200
   },
@@ -291,8 +353,8 @@
     "google_news"
    ],
    "note": "Libellés et scénarios rédigés par l'IA ; ni prévision ni conseil.",
-   "taille": 1130450,
-   "date": "2026-12-30T12:01:13.406Z",
+   "taille": 1124409,
+   "date": "2026-12-30T14:46:16.059Z",
    "as_of": null,
    "count": 48
   },
@@ -305,8 +367,8 @@
     "google_news",
     "youtube"
    ],
-   "taille": 400705,
-   "date": "2026-12-30T12:01:13.406Z",
+   "taille": 400520,
+   "date": "2026-12-30T14:46:16.059Z",
    "as_of": null,
    "count": 100
   },
@@ -318,8 +380,8 @@
    "sources": [
     "google_news"
    ],
-   "taille": 27945,
-   "date": "2026-12-30T09:20:32.725Z",
+   "taille": 26743,
+   "date": "2026-12-30T14:00:49.542Z",
    "as_of": null,
    "count": 16
   },
@@ -344,8 +406,8 @@
    "sources": [
     "rss_presse"
    ],
-   "taille": 28225,
-   "date": "2026-12-30T12:01:13.406Z",
+   "taille": 28594,
+   "date": "2026-12-30T14:46:16.059Z",
    "as_of": null,
    "count": null
   },
@@ -397,10 +459,10 @@
     "rss_presse",
     "google_news"
    ],
-   "taille": 314794,
-   "date": "2026-12-30T12:01:13.406Z",
+   "taille": 315424,
+   "date": "2026-12-30T14:46:16.059Z",
    "as_of": null,
-   "count": 343
+   "count": 345
   },
   "watchlist.json": {
    "nature": "editorial",
@@ -480,8 +542,8 @@
     "sec"
    ],
    "interne": true,
-   "taille": 20226,
-   "date": "2026-12-29T19:12:20.009Z",
+   "taille": 24362,
+   "date": "2026-12-30T14:46:16.059Z",
    "as_of": null,
    "count": null
   },
@@ -565,8 +627,8 @@
     "rss_presse",
     "editorial"
    ],
-   "taille": 179804,
-   "date": "2026-12-30T12:01:13.406Z",
+   "taille": 177292,
+   "date": "2026-12-30T14:46:16.059Z",
    "as_of": null,
    "count": 48
   },
@@ -579,9 +641,11 @@
     "editorial",
     "sec",
     "analystes",
-    "corporate_results"
+    "corporate_results",
+    "menlo_enterprise",
+    "company_announcements"
    ],
-   "taille": 136276,
+   "taille": 139912,
    "date": null,
    "as_of": "18 nov. 2026",
    "count": null
@@ -596,7 +660,7 @@
     "ll2",
     "gcat"
    ],
-   "taille": 56405,
+   "taille": 56887,
    "date": null,
    "as_of": "2026-12-26",
    "count": null
@@ -612,23 +676,25 @@
     "editorial"
    ],
    "taille": 63598,
-   "date": "2026-12-30T12:01:13.406Z",
+   "date": "2026-12-30T14:46:16.059Z",
    "as_of": "2026-12-30",
    "count": null
   },
   "dc-extra.json": {
    "nature": "editorial",
    "producteur": "site-verified.mjs + rédaction + industrial.mjs",
-   "cadence": "hebdomadaire pour les campus IREN ; reste manuel ; veille quotidienne, recherche ciblée en rotation",
+   "cadence": "hebdomadaire pour IREN, Google et Meta ; autres sources en rotation ; veille quotidienne, recherche ciblée en rotation",
    "max_age_h": null,
    "sources": [
     "editorial",
     "iren",
+    "google_dc",
+    "meta_dc",
     "rss_presse",
     "google_news",
     "baxtel_public"
    ],
-   "taille": 58370,
+   "taille": 66578,
    "date": null,
    "as_of": "2026-11-20",
    "count": null
@@ -636,30 +702,34 @@
   "fabs.json": {
    "nature": "editorial",
    "producteur": "site-verified.mjs + rédaction + industrial.mjs",
-   "cadence": "hebdomadaire pour les sites TSMC, UMC et GlobalFoundries suivis ; reste manuel ; veille quotidienne, recherche ciblée en rotation",
+   "cadence": "hebdomadaire pour les sites officiels suivis ; rapport SEC TSMC annuel, index mensuel ; veille quotidienne, recherche ciblée en rotation",
    "max_age_h": null,
    "sources": [
     "editorial",
     "tsmc",
     "umc",
     "gf",
+    "kioxia_fabs",
+    "tower_fabs",
+    "sec",
     "rss_presse",
     "google_news"
    ],
-   "taille": 22853,
+   "taille": 26298,
    "date": null,
    "as_of": "2026-11-19",
    "count": null
   },
   "market.json": {
    "nature": "editorial",
-   "producteur": "à la main, relu chaque jour (review.mjs)",
-   "cadence": "quotidienne (revue)",
+   "producteur": "review.mjs + official-announcements.mjs",
+   "cadence": "quotidienne (revue et annonces officielles)",
    "max_age_h": null,
    "sources": [
-    "editorial"
+    "editorial",
+    "company_announcements"
    ],
-   "taille": 8548,
+   "taille": 8677,
    "date": null,
    "as_of": "9 nov. 2026",
    "count": 13
@@ -679,46 +749,53 @@
   },
   "series.json": {
    "nature": "collecte",
-   "producteur": "evolution.mjs + referentiel/financial-series.mjs",
+   "producteur": "evolution.mjs + referentiel/financial-series.mjs + public-market.mjs + official-announcements.mjs",
    "cadence": "toutes les 3 h",
    "max_age_h": 30,
    "sources": [
     "epoch",
     "sec",
     "census",
-    "editorial"
+    "editorial",
+    "similarweb_officechai",
+    "company_announcements"
    ],
    "note": "Croissance AWS, Google Cloud et CoreWeave : projection locale des communiqués SEC et des revenus XBRL déjà collectés. Les points sans preuve conservent leur statut.",
-   "taille": 50731,
-   "date": "2026-12-29T20:10:46.306Z",
+   "taille": 54545,
+   "date": "2026-12-30T14:46:16.059Z",
    "as_of": "16 nov. 2026",
    "count": null
   },
   "shares.json": {
    "nature": "editorial",
-   "producteur": "shares.mjs",
-   "cadence": "mixte : relecture quotidienne HBM/fonderies ; autres parts manuelles",
+   "producteur": "shares.mjs + public-market.mjs + public-shares.mjs",
+   "cadence": "mixte : HBM/fonderies/cloud ; trafic mensuel ; OpenRouter hebdomadaire (contrôle quotidien), Menlo annuel, carnets SEC par projection",
    "max_age_h": null,
    "sources": [
     "analystes",
-    "editorial"
+    "editorial",
+    "similarweb_officechai",
+    "openrouter_rankings",
+    "menlo_enterprise",
+    "sec"
    ],
-   "taille": 10215,
+   "taille": 10075,
    "date": null,
    "as_of": "16 nov. 2026",
    "count": null
   },
   "indicators.json": {
    "nature": "editorial",
-   "producteur": "review.mjs + rédaction",
-   "cadence": "revue quotidienne du capital-risque ; données SEC via marche-live.json ; autres événements manuels",
+   "producteur": "public-market.mjs + review.mjs + rédaction",
+   "cadence": "VC trimestriel vérifié quotidiennement en fenêtre de publication ; SEC via marche-live.json ; autres événements manuels",
    "max_age_h": null,
    "sources": [
-    "editorial"
+    "editorial",
+    "crunchbase_news"
    ],
-   "taille": 4005,
+   "taille": 3442,
    "date": null,
-   "as_of": "17 nov. 2026",
+   "as_of": "30 déc. 2026",
    "count": null
   },
   "outlook.json": {
@@ -730,7 +807,7 @@
     "polymarket",
     "editorial"
    ],
-   "taille": 19636,
+   "taille": 19634,
    "date": null,
    "as_of": "17 nov. 2026",
    "count": 6
@@ -825,7 +902,7 @@
    "max_age_h": null,
    "sources": [],
    "note": "Traductions anglaises produites par l'IA.",
-   "taille": 416373,
+   "taille": 406689,
    "date": null,
    "as_of": null,
    "count": null
@@ -837,8 +914,8 @@
    "max_age_h": 8,
    "sources": [],
    "note": "Santé de la collecte et des sources.",
-   "taille": 47175,
-   "date": "2026-12-30T12:12:00.726Z",
+   "taille": 47273,
+   "date": "2026-12-30T14:54:16.266Z",
    "as_of": null,
    "count": null
   },
@@ -849,7 +926,7 @@
    "max_age_h": null,
    "sources": [],
    "interne": true,
-   "taille": 46496,
+   "taille": 48010,
    "date": null,
    "as_of": null,
    "count": null
@@ -868,7 +945,7 @@
     "rss_presse"
    ],
    "note": "Fiches structurées, couverture et pistes de veille. Les dates de vérification proviennent uniquement des collecteurs sources.",
-   "taille": 974313,
+   "taille": 973421,
    "date": null,
    "as_of": null,
    "count": null

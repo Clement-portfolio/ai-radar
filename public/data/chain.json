@@ -33,11 +33,24 @@
      ],
      "figs": [
       {
-       "v": "116 GW",
-       "l": "carnet GE Vernova (53 GW fermes + 63 GW de réservations), livraisons jusqu'en 2031",
-       "as_of": "T2 2026",
-       "src": "EUCI ; OilPrice",
-       "u": "https://oilprice.com/Energy/Energy-General/The-Gas-Turbine-Shortage-Just-Became-AIs-Biggest-Constraint.html"
+       "v": "122 GW",
+       "l": "Carnet GE Vernova (64 GW fermes + 58 GW de réservations)",
+       "as_of": "T3 2026",
+       "src": "GE Vernova — résultats trimestriels déposés à la SEC",
+       "u": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000162/gevpressrelease3q26.htm",
+       "source": "GE Vernova — résultats trimestriels déposés à la SEC",
+       "url": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000162/gevpressrelease3q26.htm",
+       "period_key": "2026Q3",
+       "checked_at": "2026-12-30T14:46:16.059Z",
+       "attempted_at": "2026-12-30T14:46:16.059Z",
+       "auto": true,
+       "projection_verified": true,
+       "derived_from": "sec#ge-gas",
+       "observation": {
+        "firm": 64,
+        "reservations": 58,
+        "total": 122
+       }
       },
       {
        "v": "69 GW",
@@ -1654,18 +1667,29 @@
    "u": "Md$",
    "pts": [
     {
+     "x": "exercice 2024",
+     "v": 47.525
+    },
+    {
      "x": "exercice 2025",
-     "v": 115.2
+     "v": 115.186
     },
     {
      "x": "exercice 2026",
-     "v": 193.7
+     "v": 193.737
     }
    ],
-   "as_of": "25 fév. 2026",
-   "src": "Nvidia, via InvestmentNews",
-   "url": "https://www.investmentnews.com/equities/nvidias-blowout-year-extends-ai-rally-deepening-mega-cap-concentration-risk/265443",
-   "note": "Indicateur indirect de la demande en puces IA. Exercices clos fin janvier ; 115,2 Md$ : Nvidia, via StartupHub."
+   "as_of": "Exercice 2026",
+   "src": "Nvidia — rapport annuel 10-K",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+   "note": "Revenus Data Center de Nvidia en milliards de dollars, exercices clos fin janvier. Compute et Networking inclus ; ne mesure pas exclusivement la demande en puces IA.",
+   "source": "Nvidia — rapport annuel 10-K",
+   "period_key": "2026",
+   "checked_at": "2026-12-30T14:46:16.059Z",
+   "attempted_at": "2026-12-30T14:46:16.059Z",
+   "auto": true,
+   "projection_verified": true,
+   "derived_from": "sec#nvidia-datacenter"
   },
   "edaS": {
    "t": "Poids des trois premiers éditeurs de conception (EDA)",
@@ -1874,11 +1898,28 @@
     {
      "x": "T2 2026",
      "v": 116
+    },
+    {
+     "x": "T3 2026",
+     "v": 122
     }
    ],
-   "as_of": "T2 2026",
-   "src": "GE Vernova (résultats), via Motley Fool et Allmind",
-   "url": "https://allmind.ai/earnings/event/2906948"
+   "as_of": "T3 2026",
+   "src": "GE Vernova — résultats trimestriels déposés à la SEC",
+   "url": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000162/gevpressrelease3q26.htm",
+   "source": "GE Vernova — résultats trimestriels déposés à la SEC",
+   "period_key": "2026Q3",
+   "checked_at": "2026-12-30T14:46:16.059Z",
+   "attempted_at": "2026-12-30T14:46:16.059Z",
+   "auto": true,
+   "projection_verified": true,
+   "derived_from": "sec#ge-gas",
+   "note": "Carnet ferme et réservations de créneaux, pas uniquement des commandes fermes.",
+   "observation": {
+    "firm": 64,
+    "reservations": 58,
+    "total": 122
+   }
   },
   "trfD": {
    "t": "Demande américaine de transformateurs élévateurs (2019 = 100)",
@@ -2722,9 +2763,21 @@
      }
     ],
     "as_of": "2026",
-    "src": "Walnut Invest (dépôts SEC 10-Q et 10-K)",
-    "u": "https://walnutinvest.com/stats/ai-capex-statistics",
-    "note": "Dépenses d'investissement (capex) en trésorerie, tous usages confondus : une grande part va aux datacenters mais ce n'est pas le détail IA. Microsoft : T1 de son exercice 2027 (juillet–septembre 2026), hors contrats de location-financement."
+    "src": "SEC (capex trimestriel)",
+    "u": "https://www.sec.gov/edgar/search/",
+    "note": "Dépenses d'investissement (capex) en trésorerie, tous usages confondus : une grande part va aux datacenters mais ce n'est pas le détail IA. Microsoft : T1 de son exercice 2027 (juillet–septembre 2026), hors contrats de location-financement.",
+    "auto": true,
+    "projection_verified": true,
+    "derived_from": "chain-chart#dc",
+    "period_key": "2026Q3",
+    "checked_at": "2026-12-29T20:10:46.306Z",
+    "attempted_at": "2026-12-29T20:10:46.306Z",
+    "srcs": [
+     [
+      "SEC (dépôts 10-K et 10-Q)",
+      "https://www.sec.gov/edgar/search/"
+     ]
+    ]
    },
    "chart": {
     "t": "Dépenses d'investissement trimestrielles",
@@ -2832,9 +2885,25 @@
      }
     ],
     "as_of": "4 nov. 2026",
-    "src": "SEC (dépôts 10-Q et 10-K, chiffres XBRL)",
+    "src": "SEC XBRL (revenus société entière)",
     "u": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000820318.json",
-    "note": "Camembert faible : seuls deux fabricants publient un chiffre trimestriel comparable. Les chiffres sont ceux de toute la société (Coherent inclut des activités industrielles : la part de l'IA y est plus faible). Innolight et Eoptolink (Chine) publient en yuans, Fabrinet et Broadcom ne séparent pas l'optique. Parts de marché sourcées d'autres périmètres : modules (Counterpoint) Innolight 27 %, Coherent 17 %, fabricants chinois 60 % ; lasers EML (TrendForce) : Lumentum, Broadcom et Mitsubishi Electric 72 % à eux trois."
+    "note": "Camembert faible : seuls deux fabricants publient un chiffre trimestriel comparable. Les chiffres sont ceux de toute la société (Coherent inclut des activités industrielles : la part de l'IA y est plus faible). Innolight et Eoptolink (Chine) publient en yuans, Fabrinet et Broadcom ne séparent pas l'optique. Parts de marché sourcées d'autres périmètres : modules (Counterpoint) Innolight 27 %, Coherent 17 %, fabricants chinois 60 % ; lasers EML (TrendForce) : Lumentum, Broadcom et Mitsubishi Electric 72 % à eux trois.",
+    "attempted_at": "2026-12-30T14:46:16.059Z",
+    "auto": true,
+    "projection_verified": true,
+    "derived_from": "chain-chart#opt",
+    "period_key": "2026Q3",
+    "checked_at": "2026-12-29T15:01:15.171Z",
+    "srcs": [
+     [
+      "Coherent (SEC XBRL, revenus société entière)",
+      "https://data.sec.gov/api/xbrl/companyfacts/CIK0000820318.json"
+     ],
+     [
+      "Lumentum (SEC XBRL, revenus société entière)",
+      "https://data.sec.gov/api/xbrl/companyfacts/CIK0001633978.json"
+     ]
+    ]
    },
    "chart": {
     "t": "Chiffre d'affaires trimestriel (société entière)",
@@ -3168,9 +3237,29 @@
      }
     ],
     "as_of": "28 oct. – 4 nov. 2026",
-    "src": "SEC (10-Q de Vertiv, nVent et Modine)",
-    "u": "https://www.sec.gov/Archives/edgar/data/0001674101/000162828026067893/vrt-20260930.htm",
-    "note": "Camembert partiel : chiffre d'affaires total de chaque société, pas celui du refroidissement seul. Vertiv (alimentation et refroidissement de datacenters) en est le plus proche ; nVent (électrique, enceintes, refroidissement liquide) et Modine (climatisation, datacenters, véhicules) n'ont qu'une part de leur activité dans les datacenters. Schneider Electric, Trane, Carrier, CoolIT et LiquidStack ne figurent pas ici faute de chiffre comparable."
+    "src": "SEC XBRL (revenus société entière)",
+    "u": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001674101.json",
+    "note": "Camembert partiel : chiffre d'affaires total de chaque société, pas celui du refroidissement seul. Vertiv (alimentation et refroidissement de datacenters) en est le plus proche ; nVent (électrique, enceintes, refroidissement liquide) et Modine (climatisation, datacenters, véhicules) n'ont qu'une part de leur activité dans les datacenters. Schneider Electric, Trane, Carrier, CoolIT et LiquidStack ne figurent pas ici faute de chiffre comparable.",
+    "attempted_at": "2026-12-30T14:46:16.059Z",
+    "auto": true,
+    "projection_verified": true,
+    "derived_from": "chain-chart#cool",
+    "period_key": "2026Q3",
+    "checked_at": "2026-12-29T15:01:15.171Z",
+    "srcs": [
+     [
+      "Vertiv (SEC XBRL, revenus société entière)",
+      "https://data.sec.gov/api/xbrl/companyfacts/CIK0001674101.json"
+     ],
+     [
+      "nVent (SEC XBRL, revenus société entière)",
+      "https://data.sec.gov/api/xbrl/companyfacts/CIK0001720635.json"
+     ],
+     [
+      "Modine (SEC XBRL, revenus société entière)",
+      "https://data.sec.gov/api/xbrl/companyfacts/CIK0000067347.json"
+     ]
+    ]
    },
    "chart": {
     "t": "Chiffre d'affaires trimestriel",
@@ -3284,9 +3373,25 @@
      }
     ],
     "as_of": "2 déc. 2026",
-    "src": "SEC (10-Q de Credo et d'Astera Labs)",
-    "u": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1807794&type=10-Q&dateb=&owner=include&count=10",
-    "note": "Camembert faible : deux vendeurs seulement. Credo vend surtout des câbles cuivre actifs ; Astera Labs des puces de connexion (retimers, câbles, commutateurs Scorpio), pas seulement du cuivre. Les deux publient leur total, non le cuivre seul. Marvell, Broadcom, Amphenol, TE et Molex ne sont pas inclus."
+    "src": "SEC XBRL (revenus société entière)",
+    "u": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001807794.json",
+    "note": "Camembert faible : deux vendeurs seulement. Credo vend surtout des câbles cuivre actifs ; Astera Labs des puces de connexion (retimers, câbles, commutateurs Scorpio), pas seulement du cuivre. Les deux publient leur total, non le cuivre seul. Marvell, Broadcom, Amphenol, TE et Molex ne sont pas inclus.",
+    "attempted_at": "2026-12-30T14:46:16.059Z",
+    "auto": true,
+    "projection_verified": true,
+    "derived_from": "chain-chart#cu",
+    "period_key": "2026Q3",
+    "checked_at": "2026-12-29T15:01:15.171Z",
+    "srcs": [
+     [
+      "Credo (SEC XBRL, revenus société entière)",
+      "https://data.sec.gov/api/xbrl/companyfacts/CIK0001807794.json"
+     ],
+     [
+      "Astera Labs (SEC XBRL, revenus société entière)",
+      "https://data.sec.gov/api/xbrl/companyfacts/CIK0001736297.json"
+     ]
+    ]
    },
    "chart": {
     "t": "Chiffre d'affaires trimestriel",
@@ -4077,26 +4182,45 @@
    "name": "Lancement : le frein de coût du calcul en orbite",
    "pie": {
     "t": "Satellites en orbite aujourd'hui et satellites de calcul demandés",
-    "m": "Nombre de satellites · actifs au 26 nov. 2026, contre demandes déposées à la FCC",
+    "m": "Nombre de satellites · actifs GCAT ; demandes FCC historiques",
     "items": [
      {
       "n": "Starlink",
-      "v": 11177
+      "v": 11146
      },
      {
       "n": "Autres satellites actifs",
-      "v": 6139
+      "v": 6326
      },
      {
       "n": "Calcul orbital demandé, pas lancé",
       "v": 1139600
      }
     ],
-    "as_of": "26 nov. 2026",
-    "src": "McDowell (via AeroCorner) ; Satellite Today ; SiliconAngle",
-    "u": "https://aerocorner.com/blog/how-many-starlink-satellites-are-there/",
-    "note": "Aujourd'hui : 17 316 satellites actifs au 26 nov. 2026 (catalogue de Jonathan McDowell), dont 11 177 Starlink ; les 6 139 autres sont les satellites actifs hors Starlink. Demandé : projets de calcul orbital déposés à la FCC, soit 1 000 000 pour SpaceX (Starmind, autorisé), 88 000 pour Starcloud et 51 600 pour Blue Origin, au total 1 139 600. Ce sont des demandes : aucun de ces satellites n'est lancé. Le plus gros groupe de calcul en orbite reste celui de Kepler (environ 40 puces NVIDIA Orin sur 10 satellites, TechCrunch, 13 avr. 2026). Lancer ce qui est demandé multiplierait par plus de 60 le nombre de satellites actifs aujourd'hui.",
-    "indep": true
+    "as_of": "2026-12-23 (actifs) ; 26 nov. 2026 (demandes FCC)",
+    "src": "GCAT (satellites actifs) ; sources FCC historiques",
+    "u": "https://planet4589.org/space/stats/active.html",
+    "note": "Satellites actifs en orbite selon GCAT (statut parfois estimé). Le solde exclut Starlink. Les projets FCC historiques du 26 nov. 2026 sont distincts : SpaceX (Starmind, 1 000 000, autorisation partielle), Starcloud (88 000) et Blue Origin (51 600), soit 1 139 600 demandés. Leur statut n’est pas actualisé par GCAT ; ce ne sont pas des satellites lancés.",
+    "indep": true,
+    "active_observation": {
+     "star": 11146,
+     "total": 17472,
+     "period": "2026-12-23",
+     "url": "https://planet4589.org/space/stats/active.html",
+     "source": "Jonathan McDowell (GCAT, CC BY)",
+     "checked_at": "2026-12-30T14:46:16.059Z",
+     "attempted_at": "2026-12-30T14:46:16.059Z"
+    },
+    "srcs": [
+     [
+      "GCAT (satellites actifs)",
+      "https://planet4589.org/space/stats/active.html"
+     ],
+     [
+      "Sources historiques des demandes FCC",
+      "https://satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation"
+     ]
+    ]
    },
    "rev": {
     "t": "Coût de lancement vers l'orbite",
