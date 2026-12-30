@@ -22,6 +22,7 @@ import { collectSec, SEC_ACTORS } from "./sec.mjs";
 import { buildActeurs } from "./acteurs.mjs";
 import { collectSegments } from "./segments.mjs";
 import { collectMarketReports } from "./market-reports.mjs";
+import { collectNarrative, projectNarrative } from "./narrative-sources.mjs";
 import { projectFinancialSeries } from "./referentiel/financial-series.mjs";
 import { collectFx } from "./fx.mjs";
 import { guardFlux, idsConnus, purgeIds, readState, noteTemoins, writeState } from "./garde-chiffres.mjs";
@@ -868,6 +869,16 @@ export async function run(opts = {}) {
   let mlive = { doc: mlPrev, summary: {} };
   try { mlive = await collectMarcheLive({ ua: env.SEC_USER_AGENT, fetchImpl, sec: secRes.doc, prev: mlPrev, now: nowMs, sleep: opts.sleep, log }); }
   catch (e) { log("Marché en direct : " + String(e.message || e)); }
+  if(indicatorsDoc)indicatorsDoc=structuredClone(indicatorsDoc);
+  if(marketDoc)marketDoc=structuredClone(marketDoc);
+  // Rapports de sociétés et réseau sol : six lectures HTTP max, échéances calendaires, aucune IA.
+  let narrative={state:state.narrative||{},summary:{requests:0,errors:[]},changes:{}};
+  try {
+    narrative=await collectNarrative({chain:chainRes.chain,space:chainSpace,indicators:indicatorsDoc,market:marketDoc,http,ua:env.SEC_USER_AGENT,previous:state.narrative,now:nowMs});
+    if(narrative.changes.chain&&chainRes.chain){chainRes.changes.push({key:"narrative",added:[]});chainRes.stale=staleCharts(chainRes.chain,nowMs);}
+    if(narrative.changes.space)fleetRes.changed=true;
+    projectNarrative({indicators:indicatorsDoc,market:marketDoc,series:evoRes.doc||seriesPrev,marcheLive:mlive.doc},nowMs);
+  }catch(e){log("Rapports spécialisés : "+String(e.message||e).slice(0,140));}
   // Revenus par activité IA (communiqués de résultats officiels) ; ne bloque jamais la collecte
   const segPrev = await readJson("segments.json", null);
   let seg = { doc: segPrev, reason: "erreur" };
@@ -981,6 +992,7 @@ export async function run(opts = {}) {
 
   const status = await readJson("status.json", {});
   const errors = [...evoRes.alerts];
+  for(const e of narrative.summary.errors||[])errors.push("Rapport spécialisé "+e.key+" : "+e.error+" ; ancienne valeur conservée");
   if(chainRes.chain?.fm?.hbm?.chart?.check_error)errors.push("DRAM : lecture impossible, ancien chiffre conservé ("+chainRes.chain.fm.hbm.chart.check_error+")");
   const sitesFailed=(sitesRes.extra?.sites||[]).filter(x=>x.capacity_check?.check_error||x.operator_directory_attempt?.check_error).length+(sitesRes.fabs?.fabs||[]).filter(x=>x.operation_check?.check_error||x.annual_fab_profile?.check_error).length+(sitesRes.fabs?.tsmc_annual_check?.check_error?1:0);
   if(sitesFailed)errors.push("Sites officiels : "+sitesFailed+" vérifications en échec, données précédentes conservées");
@@ -1004,14 +1016,14 @@ export async function run(opts = {}) {
   const lastRun = {
     started_at: new Date(started).toISOString(), duration_s: Math.round((Date.now() - started) / 1000),
     candidates: cands.length, new_unique: uniq.length, queued: queue.length, classified_calls: calls, generation_attempts: classifier?.state.calls || 0, gemini_budget: classifier?.state.budget || null, model: classifier?.state.model || null,
-    added: added.length, fallback, watch: watchRes.summary.counts ? { total: watchRes.summary.total, counts: watchRes.summary.counts } : watchRes.summary, rejected: rejectedNow, total_items: keep.length, errors, stories: stories.reason, translate: { changed: tr.changed, reason: tr.reason, left: tr.left || 0 }, gnews: { changed: gl.changed, failed: gl.failed, left: gl.left, reason: gl.reason }, i18n: { added: enRes.added, left: enRes.left, reason: enRes.reason }, focus: { regenerated: focus.regenerated, reason: focus.reason, ...(focus.diag && focus.diag.length ? { diag: focus.diag.slice(0, 8) } : {}) }, figures: { regenerated: figs.regenerated, reason: figs.reason, results: resSrc.reason }, ...(seg.unread && seg.unread.length ? { segments_unread: seg.unread } : {}), sec: secRes.summary, acteurs: { n: acteurs ? acteurs.actors.length : 0, sec: secAct.summary }, voix: voix.summary, datacenters: dcRes.summary, sites_verifies:sitesRes.summary, industrial:industrialRes.summary, dram:dramRes, chain_sources:{quarterly:quarterReports,fleets:fleetRes,active_satellites:activeRes}, chain: { changes: chainRes.changes, skipped: chainRes.skipped, stale: chainRes.stale.map((s) => s.key) }, shares: sharesRes.summary, evolution: evoRes.summary, resume: { regenerated: resume.regenerated, reason: resume.reason, generated_at: resume.doc?.generated_at || null }, espace_live: espLive.summary, marche_live: mlive.summary, gemini: classifier?.state.diag || [], yield: Object.entries(yieldStats).map(([name, v]) => ({ name, k: v.k, r: v.r })).sort((a, b) => (b.k + b.r) - (a.k + a.r)).slice(0, 40), rejected_samples: rejSamples.slice(-30).reverse(), sources: health,
+    added: added.length, fallback, watch: watchRes.summary.counts ? { total: watchRes.summary.total, counts: watchRes.summary.counts } : watchRes.summary, rejected: rejectedNow, total_items: keep.length, errors, stories: stories.reason, translate: { changed: tr.changed, reason: tr.reason, left: tr.left || 0 }, gnews: { changed: gl.changed, failed: gl.failed, left: gl.left, reason: gl.reason }, i18n: { added: enRes.added, left: enRes.left, reason: enRes.reason }, focus: { regenerated: focus.regenerated, reason: focus.reason, ...(focus.diag && focus.diag.length ? { diag: focus.diag.slice(0, 8) } : {}) }, figures: { regenerated: figs.regenerated, reason: figs.reason, results: resSrc.reason }, ...(seg.unread && seg.unread.length ? { segments_unread: seg.unread } : {}), sec: secRes.summary, acteurs: { n: acteurs ? acteurs.actors.length : 0, sec: secAct.summary }, voix: voix.summary, datacenters: dcRes.summary, sites_verifies:sitesRes.summary, industrial:industrialRes.summary, dram:dramRes, chain_sources:{quarterly:quarterReports,fleets:fleetRes,active_satellites:activeRes,narrative:narrative.summary}, chain: { changes: chainRes.changes, skipped: chainRes.skipped, stale: chainRes.stale.map((s) => s.key) }, shares: sharesRes.summary, evolution: evoRes.summary, resume: { regenerated: resume.regenerated, reason: resume.reason, generated_at: resume.doc?.generated_at || null }, espace_live: espLive.summary, marche_live: mlive.summary, gemini: classifier?.state.diag || [], yield: Object.entries(yieldStats).map(([name, v]) => ({ name, k: v.k, r: v.r })).sort((a, b) => (b.k + b.r) - (a.k + a.r)).slice(0, 40), rejected_samples: rejSamples.slice(-30).reverse(), sources: health,
   };
   const out = { ...status, last_run: lastRun, last_attempt: new Date().toISOString(), mode: "live" };
   if (okCount > 0) out.updated_at = new Date().toISOString();
   if (!opts.dry) {
     await fs.mkdir(dataDir, { recursive: true });
     if (okCount > 0 && (added.length || tr.changed || gl.changed || gl.failed || keep.length !== feedDoc.items.length)) await fs.writeFile(path.join(dataDir, "feed.json"), JSON.stringify({ items: keep }, null, 1));
-    await fs.writeFile(path.join(dataDir, "state.json"), JSON.stringify({ official_announcements:officialState, industrial:industrialRes.state||state.industrial||{}, promptV: PROMPT_V, yield: yieldStats, rejSamples, newsdata: nd, rejected, gemini: classifier ? { date: pacificDayOf(nowMs), dead: [...classifier.state.dead] } : state.gemini }));
+    await fs.writeFile(path.join(dataDir, "state.json"), JSON.stringify({ official_announcements:officialState, industrial:industrialRes.state||state.industrial||{}, narrative:narrative.state, promptV: PROMPT_V, yield: yieldStats, rejSamples, newsdata: nd, rejected, gemini: classifier ? { date: pacificDayOf(nowMs), dead: [...classifier.state.dead] } : state.gemini }));
     if (focus.doc) await fs.writeFile(path.join(dataDir, "focus.json"), JSON.stringify(focus.doc, null, 1));
     if (fin.doc && (fin.doc !== finPrev || finPurged)) await fs.writeFile(path.join(dataDir, "finance.json"), JSON.stringify(fin.doc, null, 1));
     if (resume.regenerated && resume.doc) await fs.writeFile(path.join(dataDir, "resume.json"), JSON.stringify(resume.doc, null, 1));
