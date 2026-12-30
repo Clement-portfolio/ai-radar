@@ -34,7 +34,7 @@ import {collectOfficial,projectCapexChain} from "./official-announcements.mjs";
 import {fmt as fmtMarket} from "./review.mjs";
 import { collectDatacenters } from "./datacenters.mjs";
 import { collectVerifiedSites } from "./site-verified.mjs";
-import { collectIndustrial, INDUSTRIAL_SYSTEM, INDUSTRIAL_SCHEMA } from "./industrial.mjs";
+import { collectIndustrial } from "./industrial.mjs";
 import { collectDram } from "./dram.mjs";
 import {collectQuarterReports, collectFleets, collectActiveSatellites} from "./chain-sources.mjs";
 import { collectRecherche, RECH_SYSTEM, RECH_SCHEMA } from "./recherche.mjs";
@@ -949,7 +949,7 @@ export async function run(opts = {}) {
   // carte des datacenters (Epoch AI, CC BY 4.0) : une panne de la source garde la carte précédente
   const dcPrev = await readJson("datacenters.json", null);
   const extraPrev=await readJson("dc-extra.json",null), fabsPrev=await readJson("fabs.json",null);
-  const sitesRes=await collectVerifiedSites({extra:extraPrev,fabs:fabsPrev,fetchImpl,now:nowMs,log});
+  const sitesRes=await collectVerifiedSites({extra:extraPrev,fabs:fabsPrev,fetchImpl,ua:env.SEC_USER_AGENT,now:nowMs,log});
   // Veille mutualisée : stock de preuves par site, pas de remplacement des capacités historiques.
   // État du budget et de la rotation dans state.json (non chargé par les visiteurs).
   let industrialRes={fabs:sitesRes.fabs,extra:sitesRes.extra,state:state.industrial,summary:{reason:"erreur"}};
@@ -958,7 +958,7 @@ export async function run(opts = {}) {
       feeds:[{items:keep},await readJson("fast-feed.json",{items:[]}),watchRes.doc],
       previous:state.industrial||{},fetchImpl,parseFeed,
       resolveLinks:(items,max)=>resolveGoogleLinks({items,max,fetchImpl,log,...(opts.sleep?{sleep:opts.sleep}:{})}),
-      generate:mkGen(INDUSTRIAL_SYSTEM,INDUSTRIAL_SCHEMA,"industrial"),now:nowMs,log,enabled:env.INDUSTRIAL_WATCH!=="0"});
+      now:nowMs,log,enabled:env.INDUSTRIAL_WATCH!=="0"});
     sitesRes.fabs=industrialRes.fabs;sitesRes.extra=industrialRes.extra;
   } catch(e){industrialRes.summary.reason=String(e.message||e).slice(0,120);log("Veille industrielle : "+industrialRes.summary.reason);}
   let dcRes = { doc: null, summary: { reason: "erreur" } };
@@ -982,7 +982,7 @@ export async function run(opts = {}) {
   const status = await readJson("status.json", {});
   const errors = [...evoRes.alerts];
   if(chainRes.chain?.fm?.hbm?.chart?.check_error)errors.push("DRAM : lecture impossible, ancien chiffre conservé ("+chainRes.chain.fm.hbm.chart.check_error+")");
-  const sitesFailed=(sitesRes.extra?.sites||[]).filter(x=>x.capacity_check?.check_error).length+(sitesRes.fabs?.fabs||[]).filter(x=>x.operation_check?.check_error).length;
+  const sitesFailed=(sitesRes.extra?.sites||[]).filter(x=>x.capacity_check?.check_error||x.operator_directory_attempt?.check_error).length+(sitesRes.fabs?.fabs||[]).filter(x=>x.operation_check?.check_error||x.annual_fab_profile?.check_error).length+(sitesRes.fabs?.tsmc_annual_check?.check_error?1:0);
   if(sitesFailed)errors.push("Sites officiels : "+sitesFailed+" vérifications en échec, données précédentes conservées");
   if(dcRes.doc?.check_error)errors.push("Epoch datacenters : "+dcRes.doc.check_error);
   for (const c of sharesRes.doc?.charts || []) if (c.auto && c.check_error) errors.push(`Parts de marché « ${c.title} » : lecture impossible, ancien chiffre conservé (${c.check_error})`);
