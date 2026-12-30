@@ -26,7 +26,7 @@ import { collectNarrative, projectNarrative } from "./narrative-sources.mjs";
 import { projectFinancialSeries } from "./referentiel/financial-series.mjs";
 import { collectFx } from "./fx.mjs";
 import { guardFlux, idsConnus, purgeIds, readState, noteTemoins, writeState } from "./garde-chiffres.mjs";
-import { buildFinance, LABEL_SYSTEM, LABEL_SCHEMA, GENERAL_SYSTEM, GENERAL_SCHEMA, INSIDER_SYSTEM, INSIDER_SCHEMA, CASES_SYSTEM, CASES_SCHEMA } from "./finance.mjs";
+import { buildFinance, LABEL_SYSTEM, LABEL_SCHEMA, GENERAL_SYSTEM, GENERAL_SCHEMA, INSIDER_SYSTEM, INSIDER_SCHEMA } from "./finance.mjs";
 import { collectVoix, translateVoix, hotVoix, annotateVoix, VOIX_SYSTEM, VOIX_SCHEMA } from "./voix.mjs";
 import { collectShares } from "./shares.mjs";
 import { collectPublicMarket, fmtIndicators } from "./public-market.mjs";
@@ -949,7 +949,7 @@ export async function run(opts = {}) {
     resume = await buildResume({ prev: resumePrev, stories: stories.doc || storiesPrev, voix: voix.doc, x: await readJson("x.json", { items: [] }), outlook: await readJson("outlook.json", {}), now: nowMs, generate: mkGen(RESUME_SYSTEM, RESUME_SCHEMA, "resume") });
   } catch (e) { resume.reason = String(e.message || e).slice(0, 120); }
   log("Résumé du jour : " + resume.reason);
-  // Finance : libellés haussier/neutre/baissier par article et scénarios par société cotée ; ne bloque jamais la collecte
+  // Finance : libellés haussier/neutre/baissier par article ; ne bloque jamais la collecte
   let finPrev = await readJson("finance.json", null), finPurged = false;
   if (finPrev) { const r = purgeIds(finPrev, await idsConnus(dataDir)); if (r.n) { log(`Garde chiffres — ${r.n} entrée(s) retirée(s) de finance.json`); finPrev = r.doc; finPurged = true; } } // finance reprend ses entrées précédentes : on en retire les articles retenus
   let fin = { doc: finPrev, reason: "erreur" };
@@ -959,7 +959,7 @@ export async function run(opts = {}) {
       ...(xd.items || []).map((it) => ({ id: it.id, ts: it.ts, who: xd.who?.[it.handle]?.name || "@" + it.handle, text: it.text_fr || it.text || it.title })),
       ...(vd.people || []).flatMap((p) => (p.items || []).map((n) => ({ id: n.url, ts: n.ts, who: p.n, text: n.title_fr || n.title }))),
     ];
-    fin = await buildFinance({ insiders, generateInsiders: mkGen(INSIDER_SYSTEM, INSIDER_SCHEMA, "finance-insiders"), acteurs, feed: { items: keep }, outlook: await readJson("outlook.json", {}), prev: finPrev, now: nowMs, generateLabels: mkGen(LABEL_SYSTEM, LABEL_SCHEMA, "finance-labels"), generateGeneral: mkGen(GENERAL_SYSTEM, GENERAL_SCHEMA, "finance-general"), stories: stories.doc || storiesPrev, generateCases: mkGen(CASES_SYSTEM, CASES_SCHEMA, "finance-cases") });
+    fin = await buildFinance({ insiders, generateInsiders: mkGen(INSIDER_SYSTEM, INSIDER_SCHEMA, "finance-insiders"), acteurs, feed: { items: keep }, outlook: await readJson("outlook.json", {}), prev: finPrev, now: nowMs, generateLabels: mkGen(LABEL_SYSTEM, LABEL_SCHEMA, "finance-labels"), generateGeneral: mkGen(GENERAL_SYSTEM, GENERAL_SCHEMA, "finance-general"), stories: stories.doc || storiesPrev });
   } catch (e) { fin.reason = String(e.message || e).slice(0, 120); }
   log("Finance : " + fin.reason);
 
