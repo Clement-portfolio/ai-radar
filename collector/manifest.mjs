@@ -59,6 +59,7 @@ export const FILES = {
   "finance.json": { nature: "collecte", producteur: "finance.mjs", cadence: "toutes les 3 h", max_age_h: 8, sources: ["sec", "rss_presse", "google_news"], note: "Libellés rédigés par l'IA ; ni prévision ni conseil." },
   "voix.json": { nature: "collecte", producteur: "voix.mjs", cadence: "toutes les 3 h", max_age_h: 8, sources: ["google_news", "youtube"] },
   "voix-fast.json": { nature: "collecte", producteur: "fast-voix.mjs", cadence: "toutes les 5 min", max_age_h: 3, sources: ["google_news"] },
+  "insiders-espace.json": { nature: "collecte", producteur: "insiders-espace.mjs (appelé par collect.mjs)", cadence: "toutes les 3 h", max_age_h: 8, sources: ["google_news", "sec"], note: "Déclarations des dirigeants du secteur spatial et dépôts SEC Form 4 (90 jours) des sociétés spatiales cotées." },
   "x.json": { nature: "collecte", producteur: "x.mjs", cadence: "arrêtée", max_age_h: null, sources: ["x"] },
   "stories.json": { nature: "calcul", producteur: "stories.mjs", cadence: "toutes les 5 min", max_age_h: 4, sources: ["rss_presse"] },
   "resume.json": { nature: "calcul", producteur: "resume.mjs", cadence: "à chaque collecte approfondie (barrière 2 h 30)", max_age_h: 8, sources: ["rss_presse"] },
