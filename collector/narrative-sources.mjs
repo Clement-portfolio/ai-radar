@@ -94,7 +94,7 @@ export async function collectNarrative({chain,space,indicators,market,http,ua,pr
  await job("ground",!!ground,async()=>{
   const p=parseGround(await read(KSAT)),m=meta("KSAT — réseau officiel",KSAT,day(now),at,"official#ksat-network");
   const mark=/more than|over/.test(p.qualifier)?"> ":p.qualifier?"≈ ":"";
-  Object.assign(ground,m,{v:fmt(p.locations,0)+" · "+mark+fmt(p.antennas,0),l:"Implantations · antennes du réseau KSAT (décompte déclaré sur son site)",as_of:"Vérifié le "+day(now),src:m.source,u:KSAT,observation:p});
+  Object.assign(ground,m,{v:fmt(p.locations,0)+" · "+mark+fmt(p.antennas,0),l:"Implantations · antennes du réseau KSAT (décompte déclaré sur son site)",as_of:day(now),src:m.source,u:KSAT,observation:p});
   delete ground.check_error;changes.space=true;
  },e=>fail(ground,"space",e));
  const chip=chain?.u?.chipD,year=annual(now);
