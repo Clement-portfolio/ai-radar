@@ -414,10 +414,15 @@
      "figs": [
       {
        "v": "46,72 Md$",
-       "l": "revenu TSMC au T3 2026 (+ 41,2 %) ; le 3 nm pèse 33 % et le 2 nm 8 % du revenu wafers",
+       "l": "revenu consolidé de TSMC en dollars (trimestre réalisé)",
        "as_of": "T3 2026",
-       "src": "TSMC (SEC)",
-       "u": "https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000726/a3q26e_withguidancexfinal.htm"
+       "src": "TSMC (communiqué SEC 6-K)",
+       "u": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26e_withguidancexfinal.htm",
+       "auto": true,
+       "derived_from": "quarter-report#tsmc",
+       "period_key": "2026Q3",
+       "checked_at": "2026-12-30T21:00:59.058Z",
+       "attempted_at": "2026-12-30T21:00:59.058Z"
       }
      ]
     }
@@ -3761,8 +3766,8 @@
      }
     ],
     "oth": [],
-    "attempted_at": "2026-12-29T20:10:46.306Z",
-    "check_error": "HTTP 403"
+    "attempted_at": "2026-12-30T21:00:59.058Z",
+    "check_error": "Ventes ASML réalisées en EUR non trouvées"
    },
    "ten": {
     "t": 9,
@@ -3797,8 +3802,12 @@
    "name": "Fonderie de pointe",
    "pie": {
     "t": "Chiffre d'affaires de TSMC par procédé",
-    "m": "T3 2026 · part du chiffre d'affaires des wafers, 46,72 Md$ au total",
+    "m": "T3 2026 · parts du chiffre d’affaires des wafers",
     "items": [
+     {
+      "n": "2 nm",
+      "v": 8
+     },
      {
       "n": "3 nm",
       "v": 33
@@ -3812,19 +3821,20 @@
       "v": 10
      },
      {
-      "n": "2 nm",
-      "v": 8
-     },
-     {
       "n": "Procédés plus anciens (calculé)",
       "v": 21
      }
     ],
-    "as_of": "15 oct. 2026",
-    "src": "TSMC (résultats T3 2026, SEC)",
-    "u": "https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000726/a3q26e_withguidancexfinal.htm",
-    "note": "Parts publiées par TSMC pour les procédés de 7 nm et en dessous (79 % du total) ; les procédés plus anciens sont calculés comme le complément à 100 %. Le 2 nm pesait 3 % au T2 : il est en montée rapide.",
-    "indep": true
+    "as_of": "2026Q3",
+    "src": "TSMC (communiqué SEC 6-K)",
+    "u": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26e_withguidancexfinal.htm",
+    "note": "Parts de revenu des wafers par procédé publiées par TSMC ; procédés plus anciens = complément à 100 %. Les revenus consolidés en dollars sont présentés séparément.",
+    "indep": true,
+    "attempted_at": "2026-12-30T21:00:59.058Z",
+    "auto": true,
+    "derived_from": "quarter-report#tsmc-nodes",
+    "period_key": "2026Q3",
+    "checked_at": "2026-12-30T21:00:59.058Z"
    },
    "chart": {
     "t": "Chiffre d'affaires trimestriel de TSMC",
@@ -3854,8 +3864,12 @@
       ]
      }
     ],
-    "as_of": "15 oct. 2026",
+    "as_of": "T3 2026",
     "srcs": [
+     [
+      "TSMC (communiqué SEC 6-K)",
+      "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26e_withguidancexfinal.htm"
+     ],
      [
       "TSMC T3 2026 (SEC)",
       "https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000726/a3q26e_withguidancexfinal.htm"
@@ -3877,7 +3891,7 @@
       "https://www.trendforce.com/presscenter/news/20250310-12510.html"
      ]
     ],
-    "note": "Chiffre d'affaires publié par TSMC en dollars (TrendForce pour les trimestres intermédiaires). Le calcul haute performance (HPC) représente 68 % du T3 2026, contre 66 % au T2 : c'est lui qui tire la croissance.",
+    "note": "Revenus consolidés réalisés publiés en dollars par TSMC. Les parts par procédé figurent séparément, avec leur propre date.",
     "proj": [
      {
       "v": "52,3 à 54,3 Md$",
@@ -3888,8 +3902,13 @@
      }
     ],
     "oth": [],
-    "attempted_at": "2026-12-29T20:10:46.306Z",
-    "check_error": "HTTP 403"
+    "attempted_at": "2026-12-30T21:00:59.058Z",
+    "auto": true,
+    "derived_from": "quarter-report#tsmc",
+    "checked_at": "2026-12-30T21:00:59.058Z",
+    "period_key": "2026Q3",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26e_withguidancexfinal.htm",
+    "src": "TSMC (communiqué SEC 6-K)"
    },
    "ten": {
     "t": 8,
