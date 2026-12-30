@@ -435,7 +435,10 @@ export function recordUsage(env, ev) {
   } catch { /* jamais bloquant */ }
 }
 const quotaBody = (body) => /PerDay|per[_ ]day|daily.{0,25}quota|limit:\s*0\b/i.test(body);
-const AGENT_BUDGETS = {collect: [150, 24], fast: [8, 2], "fast-voix": [8, 2], review: [6, 4]};
+const AGENT_BUDGETS = {collect: [150, 24], fast: [16, 2], "fast-voix": [8, 2], review: [6, 4]};
+// Les titres (classement, traduction) passent avant les synthèses : les autres tâches ne peuvent pas entamer
+// la réserve (25 % du budget du jour, un tiers de celui de la collecte) qui leur reste destinée.
+const PRIORITY_TASKS = new Set(["classification", "translation"]);
 const usageAgent = (env) => env.USAGE_AGENT || path.basename(process.argv[1] || "").replace(/\.mjs$/, "");
 const limit = (value, fallback) => value != null && value !== "" && Number.isSafeInteger(+value) && +value >= 0 ? +value : fallback;
 function usageToday(env, agent) {
@@ -474,27 +477,40 @@ export async function makeClassifier(env, fetchImpl, log, deadInit = []) {
   const kill = m => { dead.add(m); recordUsage(env, { event: "dead", dead: [m] }); };
   const cool = (m, duration) => { const until = Date.now() + duration; cooldowns.set(m, until); recordUsage(env, { event: "cooldown", model: m, cooldown: until }); };
   const exhausted = () => { recordUsage(env, { event: "exhausted", dead: [...dead] }); state.error = "quota Gemini épuisé sur les modèles disponibles (minuit, heure du Pacifique)"; state.fatal = true; return null; };
-  const budgetOk = () => {
+  const reserveDay = Math.floor(daily * 0.25), reserveRun = Math.floor(perRun / 3);
+  const budgetOk = (task = "classification") => {
     const day = pacificDayOf(Date.now());
     if (day !== countedDay) { countedDay = day; dayCalls = usageToday(env, agent).calls || 0; dead.clear(); cooldowns.clear(); readPeers(); }
     if (dayCalls >= daily || calls >= perRun) {
       state.error = dayCalls >= daily ? "quota interne quotidien Gemini atteint" : "budget Gemini par collecte atteint";
       state.fatal = true; return false;
     }
+    // Réserve des titres : une synthèse s'arrête avant, sans bloquer le classement ni la traduction qui suivent.
+    if (!PRIORITY_TASKS.has(task) && (dayCalls >= daily - reserveDay || calls >= perRun - reserveRun)) {
+      state.error = "budget Gemini réservé au classement et à la traduction des titres"; return false;
+    }
     return true;
   };
+  // Une panne passagère (503, délai dépassé) coûte une minute de repos au modèle, pas cinq : la collecte attend
+  // au plus 90 s qu'il revienne au lieu d'abandonner tous les lots restants.
+  const transientMs = +env.GEMINI_COOLDOWN_MS || 60000, maxWaitMs = env.GEMINI_COOLDOWN_WAIT_MS != null && env.GEMINI_COOLDOWN_WAIT_MS !== "" ? +env.GEMINI_COOLDOWN_WAIT_MS : 90000;
   // Deux essais physiques maximum par lot, jamais de répétition d'un modèle en échec.
   // Une erreur de quota ou de disponibilité est mémorisée entre collectes via usage/.
   async function call(list, opts = {}) {
-    if (!budgetOk() || state.fatal) return null;
+    const task = opts.task || "classification";
+    if (!budgetOk(task) || state.fatal) return null;
     if (models.every(m => dead.has(m))) return exhausted();
     const order = state.model ? [state.model, ...models.filter(m => m !== state.model)] : models;
-    const usable = order.filter(m => !dead.has(m) && (cooldowns.get(m) || 0) <= Date.now()).slice(0, 2);
+    const pick = () => order.filter(m => !dead.has(m) && (cooldowns.get(m) || 0) <= Date.now()).slice(0, 2);
+    let usable = pick();
+    if (!usable.length) {
+      const back = Math.min(...order.filter(m => !dead.has(m)).map(m => cooldowns.get(m) || 0)) - Date.now();
+      if (Number.isFinite(back) && back <= maxWaitMs) { note(`pause de ${Math.max(0, Math.round(back / 1000))} s : modèles au repos après une panne passagère`); await sleep(Math.max(0, back) + 50); usable = pick(); }
+    }
     if (!usable.length) { state.error = "Gemini temporairement indisponible (pause des modèles)"; return null; }
-    const task = opts.task || "classification";
     for (const model of usable) {
       const wait = last + minGap - Date.now(); if (wait > 0) await sleep(wait);
-      if (!budgetOk()) return null;
+      if (!budgetOk(task)) return null;
       last = Date.now(); calls++; dayCalls++;
       let r, body;
       try {
@@ -503,7 +519,7 @@ export async function makeClassifier(env, fetchImpl, log, deadInit = []) {
           body: JSON.stringify({ systemInstruction: { parts: [{ text: opts.system || SYSTEM }] }, contents: [{ role: "user", parts: [{ text: JSON.stringify(list) }] }], generationConfig: { temperature: 0.1, responseMimeType: "application/json", responseSchema: opts.schema || SCHEMA } }),
         });
         body = await r.text();
-      } catch (e) { recordUsage(env, { kind: "net", model, task }); note(`${model} : réseau (${e.message})`); cool(model, 5 * 60000); continue; }
+      } catch (e) { recordUsage(env, { kind: "net", model, task }); note(`${model} : réseau (${e.message})`); cool(model, transientMs); continue; }
       if (r.ok) {
         let um = {}; try { um = JSON.parse(body).usageMetadata || {}; } catch {}
         recordUsage(env, { kind: "ok", model, task, usage: { in: um.promptTokenCount, out: um.candidatesTokenCount, total: um.totalTokenCount } });
@@ -519,7 +535,7 @@ export async function makeClassifier(env, fetchImpl, log, deadInit = []) {
       if (/API_KEY_INVALID|API key not valid/i.test(body) || (r.status === 403 && /API key|PERMISSION|leaked/i.test(body))) { state.error = "clé Gemini invalide ou refusée"; state.fatal = true; return null; }
       if (daily429 || r.status === 404) kill(model);
       else if (r.status === 429) cool(model, Math.max(10 * 60000, 1000 * (+(body.match(/"retryDelay":\s*"(\d+)/)?.[1] || 0) + 2)));
-      else if (r.status >= 500 || r.status === 403) cool(model, 5 * 60000);
+      else if (r.status >= 500 || r.status === 403) cool(model, transientMs);
       // Un 400 peut dépendre du lot ou du schéma : ne pas invalider le modèle pour toute la journée.
     }
     if (models.every(m => dead.has(m))) return exhausted();

@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { makeClassifier, recordUsage, pacificDayOf } from "./collect.mjs";
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "usage-"));
-const env = { GEMINI_API_KEY: "k", GEMINI_MODELS: "m-a,m-b", GEMINI_MIN_GAP_MS: "1", GEMINI_BACKOFF_MS: "1", USAGE_DIR: dir, USAGE_AGENT: "unit" };
+const env = { GEMINI_API_KEY: "k", GEMINI_MODELS: "m-a,m-b", GEMINI_MIN_GAP_MS: "1", GEMINI_BACKOFF_MS: "1", GEMINI_COOLDOWN_WAIT_MS: "0", USAGE_DIR: dir, USAGE_AGENT: "unit" };
 const res = (body, status = 200) => ({ ok: status < 400, status, text: async () => (typeof body === "string" ? body : JSON.stringify(body)) });
 const okBody = (text, t = 100) => ({ candidates: [{ content: { parts: [{ text }] } }], usageMetadata: { promptTokenCount: 60, candidatesTokenCount: 40, totalTokenCount: t } });
 const read = () => JSON.parse(fs.readFileSync(path.join(dir, "unit.json"), "utf8"));
@@ -92,6 +92,30 @@ const today = () => pacificDayOf(Date.now());
   assert.equal(await a.call([]),null); assert.equal(n,2);
   const b = await makeClassifier({...e, USAGE_AGENT:"fast"}, async url => {assert.ok(url.includes("test-c"));return res(okBody("[4]",10));}, () => {});
   assert.deepEqual(await b.call([]),[4]);
+}
+// 9. les titres d'abord : les autres tâches s'arrêtent avant la réserve, sans bloquer le classement ni la traduction
+{
+  const e = { ...env, USAGE_AGENT: "reserve", GEMINI_DAILY_CALLS: "8", GEMINI_RUN_CALLS: "100" }; // réserve = 2 appels du jour
+  const clf = await makeClassifier(e, async () => res(okBody("[1]", 5)), () => {});
+  for (let i = 0; i < 6; i++) assert.deepEqual(await clf.call([], { task: "focus" }), [1], "synthèse " + i);
+  assert.equal(await clf.call([], { task: "focus" }), null);
+  assert.match(clf.state.error, /réservé/); assert.equal(clf.state.fatal, false, "la réserve ne bloque pas le reste");
+  assert.deepEqual(await clf.call([]), [1], "classement possible"); assert.deepEqual(await clf.call([], { task: "translation" }), [1], "traduction possible");
+  assert.equal(await clf.call([]), null); assert.match(clf.state.error, /quotidien/); assert.equal(clf.state.fatal, true, "plafond dur inchangé");
+}
+// 10. panne passagère : le modèle se repose peu de temps et le lot suivant repart dans la même collecte
+{
+  const e = { ...env, USAGE_AGENT: "transient", GEMINI_MODELS: "m-a", GEMINI_COOLDOWN_MS: "30", GEMINI_COOLDOWN_WAIT_MS: "2000" };
+  let n = 0;
+  const clf = await makeClassifier(e, async () => (++n === 1 ? res("busy", 503) : res(okBody("[5]", 5))), () => {});
+  assert.equal(await clf.call([{ i: 0 }]), null, "1er lot : 503");
+  assert.deepEqual(await clf.call([{ i: 1 }]), [5], "2e lot : repris après une courte attente");
+  assert.ok(clf.state.diag.some((d) => /pause de/.test(d)));
+  // attente trop longue pour la collecte : on n'attend pas, on le dit
+  const e2 = { ...e, USAGE_AGENT: "transient2", GEMINI_COOLDOWN_MS: "60000", GEMINI_COOLDOWN_WAIT_MS: "0" };
+  const c2 = await makeClassifier(e2, async () => res("busy", 503), () => {});
+  assert.equal(await c2.call([{ i: 0 }]), null); assert.equal(await c2.call([{ i: 1 }]), null);
+  assert.match(c2.state.error, /temporairement indisponible/);
 }
 fs.rmSync(dir, { recursive: true, force: true });
 console.log("usage Gemini : OK");
