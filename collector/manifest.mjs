@@ -56,7 +56,7 @@ export const FILES = {
   "fast-feed.json": { nature: "collecte", producteur: "fast.mjs", cadence: "toutes les 5 min", max_age_h: 3, sources: ["rss_presse"] },
   "fast-translation.json": { nature: "calcul", producteur: "fast.mjs", cadence: "toutes les 5 min", max_age_h: null, sources: [], interne: true },
   "recherche.json": { nature: "collecte", producteur: "recherche.mjs", cadence: "toutes les 3 h", max_age_h: 8, sources: ["arxiv", "biorxiv", "google_news"], note: "Papiers et laboratoires, sources dans collector/listes/recherche-sources.json." },
-  "finance.json": { nature: "collecte", producteur: "finance.mjs", cadence: "toutes les 3 h", max_age_h: 8, sources: ["sec", "rss_presse", "google_news"], note: "Libellés et scénarios rédigés par l'IA ; ni prévision ni conseil." },
+  "finance.json": { nature: "collecte", producteur: "finance.mjs", cadence: "toutes les 3 h", max_age_h: 8, sources: ["sec", "rss_presse", "google_news"], note: "Libellés rédigés par l'IA ; ni prévision ni conseil." },
   "voix.json": { nature: "collecte", producteur: "voix.mjs", cadence: "toutes les 3 h", max_age_h: 8, sources: ["google_news", "youtube"] },
   "voix-fast.json": { nature: "collecte", producteur: "fast-voix.mjs", cadence: "toutes les 5 min", max_age_h: 3, sources: ["google_news"] },
   "x.json": { nature: "collecte", producteur: "x.mjs", cadence: "arrêtée", max_age_h: null, sources: ["x"] },

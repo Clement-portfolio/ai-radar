@@ -26,36 +26,25 @@ const mf = macroFacts(outlook, now);
 assert.equal(mf.length, 2); assert.ok(!mf.some((m) => /Passé/.test(m.text)));
 
 const labelsFor = (stances) => async (inputs) => inputs.map((x, k) => ({ i: x.i, stance: stances[k % stances.length], scope: "societe", why: "L'article le dit : " + x.titre.slice(0, 60) }));
-let calls = 0;
-const genCases = (pts) => async (inputs) => { calls++; return inputs.map((x) => ({ i: x.i, bear: [pts.bear], base: [pts.base], bull: [pts.bull] })); };
-const goodPts = { bear: { t: "De nouvelles restrictions à l'export pourraient peser sur les ventes.", ref: "n2" }, base: { t: "Les revenus du trimestre progressent de 24,7 % sur un an.", ref: "f1" }, bull: { t: "La demande dépasse l'offre, ce qui pourrait soutenir l'activité.", ref: "n1" } };
 
-let r = await buildFinance({ acteurs, feed, outlook, prev: null, now, generateLabels: labelsFor(["haussier", "baissier", "neutre", "haussier"]), generateCases: genCases(goodPts) });
+let r = await buildFinance({ acteurs, feed, outlook, prev: null, now, generateLabels: labelsFor(["haussier", "baissier", "neutre", "haussier"]) });
 assert.equal(r.doc.companies.length, 2, "tout le périmètre Acteurs, avec ou sans chiffres SEC");
 assert.equal(r.doc.companies.find((c) => c.id === "sans-chiffres").labels.length, 0, "société sans article : aucun libellé inventé");
 assert.deepEqual(companyArticles({ id: "tsmc", n: "TSMC" }, { items: [art("t1", 1, "Taiwan Semiconductor investit 22 Md$ dans une usine", "Arizona")] }, now).map((x) => x.id), ["t1"], "alias TERMS : Taiwan Semiconductor = TSMC");
 let co = r.doc.companies[0];
-assert.equal(co.labels.length, 4); assert.equal(r.stats.labeled, 4); assert.ok(co.cases, "scénarios rédigés");
+assert.equal(co.labels.length, 4); assert.equal(r.stats.labeled, 4); assert.ok(!("cases" in co), "aucun scénario rédigé par le site");
 assert.equal(co.tone.n, 4); assert.equal(co.tone.haussier, 2); assert.equal(co.tone.baissier, 1);
 assert.ok(co.labels.every((l) => l.url && l.stance && l.id));
-assert.deepEqual(Object.keys(co.cases).filter((k) => ["bear", "base", "bull"].includes(k)), ["bear", "base", "bull"]);
 
 // deuxième passage identique : rien n'est refait, document inchangé
-calls = 0; let lc = 0;
-const r2 = await buildFinance({ acteurs, feed, outlook, prev: r.doc, now: now + 36e5, generateLabels: async (i) => { lc++; return []; }, generateCases: genCases(goodPts) });
-assert.equal(lc, 0, "aucun article neuf : aucun appel de libellés"); assert.equal(calls, 0, "scénarios non réécrits sans nouveauté");
+let lc = 0;
+const r2 = await buildFinance({ acteurs, feed, outlook, prev: r.doc, now: now + 36e5, generateLabels: async (i) => { lc++; return []; } });
+assert.equal(lc, 0, "aucun article neuf : aucun appel de libellés");
 
-// un chiffre inventé dans un point de scénario : refusé, scénarios précédents conservés
-calls = 0;
+// nouveaux articles : libellés ajoutés
 const feed2 = { items: [...feed.items, art("n1", 0, "Nvidia annonce un partenariat", "Partenariat de long terme."), art("n2", 0.1, "Nvidia ouvre un site", "Nouveau site."), art("n3", 0.2, "Nvidia recrute", "Embauches.")] };
-const bad = { ...goodPts, bull: { t: "Les revenus pourraient atteindre 999 milliards de dollars.", ref: "f1" } };
-const r3 = await buildFinance({ acteurs, feed: feed2, outlook, prev: r.doc, now: now + 25 * 36e5, generateLabels: labelsFor(["haussier"]), generateCases: genCases(bad) });
-assert.equal(r3.doc.companies[0].cases.at, r.doc.companies[0].cases.at, "points invalides : on garde les scénarios précédents");
+const r3 = await buildFinance({ acteurs, feed: feed2, outlook, prev: r.doc, now: now + 25 * 36e5, generateLabels: labelsFor(["haussier"]) });
 assert.equal(r3.doc.companies[0].labels.length, 7, "nouveaux libellés ajoutés");
-
-// référence inconnue / ref absente : rejeté
-const r4 = await buildFinance({ acteurs, feed, outlook, prev: null, now, generateLabels: labelsFor(["neutre"]), generateCases: genCases({ ...goodPts, base: { t: "Phrase sans source.", ref: "zzz" } }) });
-assert.equal(r4.doc.companies[0].cases, null, "un scénario sans source valide : trois scénarios ou rien");
 
 // libellé avec chiffre inventé ou stance invalide : rejeté, essai compté
 const r5 = await buildFinance({ acteurs, feed, outlook, prev: null, now, generateLabels: async (inputs) => inputs.map((x) => ({ i: x.i, stance: x.i === 0 ? "super" : "haussier", scope: "societe", why: x.i === 1 ? "Hausse de 87 % annoncée." : "Texte conforme." })), generateCases: null });

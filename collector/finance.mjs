@@ -1,13 +1,13 @@
 // Mode Finance : pour chaque société cotée de la chaîne IA qui a des chiffres SEC,
 //  1) un libellé haussier / neutre / baissier PAR ARTICLE, toujours rattaché à la société nommée (jamais un libellé flottant) ;
-//  2) trois scénarios (baissier / de base / haussier) bâtis uniquement sur des faits sourcés : chiffres SEC, articles libellés, contexte macro.
+// Les scénarios bull / bear ne sont plus rédigés ici : un seul agent les écrit, hors du site (privé), à partir de ces libellés.
 // Aucun objectif de cours, aucune probabilité, aucun conseil : chaque point renvoie à son article ou à son chiffre.
 import { digitsOf } from "./brief.mjs";
 import { foreignScript } from "./translate.mjs";
 import { unitsOk, normalizeFr, stripAmounts, UNITS_RULE } from "./units.mjs";
 import { nameRe, TERMS } from "./acteurs.mjs";
 
-export const FIN_RULES = { insiderDays: 7, keepInsiders: 500, maxInsiderCalls: 2, days: 30, perCompany: 12, keepLabels: 40, labelBatch: 40, maxLabelCalls: 8, tries: 2, minLabeled: 3, minNew: 2, genDays: 7, marketDays: 30, keepGeneral: 700, fullGeneral: 80, maxGeneralCalls: 3, regenH: 20, maxCases: 10, whyMax: 140, pointMax: 170, pointsMax: 3, tone: 0.25, macro: 3 };
+export const FIN_RULES = { insiderDays: 7, keepInsiders: 500, maxInsiderCalls: 2, days: 30, perCompany: 12, keepLabels: 40, labelBatch: 40, maxLabelCalls: 8, tries: 2, minLabeled: 3, genDays: 7, marketDays: 30, keepGeneral: 700, fullGeneral: 80, maxGeneralCalls: 3, whyMax: 140, tone: 0.25, macro: 3 };
 const STANCES = ["haussier", "neutre", "baissier"], SCOPES = ["societe", "secteur", "macro"];
 const clean = (s) => String(s || "").trim().replace(/\s+/g, " ");
 const DAY = 864e5, HOUR = 36e5;
@@ -44,18 +44,6 @@ Renvoie :
 - scope : « secteur » dans tous les cas (champ requis).
 - why : une phrase française de 140 caractères au plus, en reprenant uniquement ce que dit le texte.
 Règles : aucune prédiction ; en cas de doute, « neutre ». Réponds uniquement par un tableau JSON, un objet par propos, avec le même champ i.`;
-
-export const CASES_SYSTEM = `Tu rédiges, pour la page « Finance » d'un site sur l'infrastructure de l'intelligence artificielle, trois scénarios pour une société cotée : baissier, de base, haussier. Pour chaque société (i, nom, faits), les faits sont des éléments sourcés, chacun avec une référence (ref) : « f… » = chiffres officiels, « n… » = articles déjà classés, « m… » = contexte macro.
-Renvoie, pour chaque société, trois listes de 1 à 3 points chacune (bear, base, bull). Chaque point a :
-- t : une phrase française de 170 caractères au plus ;
-- ref : la référence du fait unique sur lequel il s'appuie (une des références fournies).
-Sens : bull = ce qui pourrait jouer en faveur de la société si les faits favorables se confirment ; bear = ce qui pourrait jouer contre elle ; base = ce qui se dégage de l'ensemble si la tendance actuelle se poursuit.
-Règles : n'utilise que les faits fournis ; aucun chiffre, nom ou date absent de ces faits ; aucun objectif de cours, aucune probabilité, aucun conseil d'achat ou de vente, aucune formule accrocheuse ; ton neutre, au conditionnel quand c'est une hypothèse. ${UNITS_RULE} Réponds uniquement par un tableau JSON, un objet par société, avec les champs i, bear, base, bull.`;
-const POINT = { type: "OBJECT", properties: { t: { type: "STRING" }, ref: { type: "STRING" } }, required: ["t", "ref"] };
-export const CASES_SCHEMA = {
-  type: "ARRAY",
-  items: { type: "OBJECT", properties: { i: { type: "INTEGER" }, bear: { type: "ARRAY", items: POINT }, base: { type: "ARRAY", items: POINT }, bull: { type: "ARRAY", items: POINT } }, required: ["i", "bear", "base", "bull"] },
-};
 
 const fmtMoney = (v) => { const a = Math.abs(v); return a >= 1e9 ? `${(v / 1e9).toFixed(1).replace(".", ",")} Md$` : `${Math.round(v / 1e6).toLocaleString("fr-FR")} M$`; };
 const fmtCur = (v, cur) => (Math.abs(v) >= 1e9 ? `${(v / 1e9).toFixed(1).replace(".", ",")} Md ${cur}` : `${Math.round(v / 1e6).toLocaleString("fr-FR")} M ${cur}`);
@@ -164,20 +152,19 @@ export function macroRisks(feed, now = Date.now()) {
 }
 
 /**
- * buildFinance({ acteurs, feed, outlook, prev, now, generateLabels, generateCases }) → { doc, reason, stats }
- * Le périmètre = les acteurs qui ont des chiffres SEC. Les libellés déjà posés ne sont jamais refaits ; les scénarios ne sont réécrits
- * que s'il y a au moins `minNew` nouveaux articles libellés (ou de nouveaux chiffres) depuis la dernière rédaction.
+ * buildFinance({ acteurs, feed, outlook, prev, now, generateLabels }) → { doc, reason, stats }
+ * Le périmètre = les acteurs de l'onglet « Acteurs ». Les libellés déjà posés ne sont jamais refaits.
  */
 /** Sociétés cotées sans chiffres SEC exploitables pour l'instant (introduction récente : premier 10-Q pas encore déposé). */
 export const LISTED_NO_FIGURES = new Set(["anthropic"]);
 
-export async function buildFinance({ acteurs, feed, outlook, prev, now, generateLabels, generateCases, generateGeneral, generateInsiders, insiders: insiderPool, stories }) {
-  const R = FIN_RULES, storyOf = storyIndex(stories), actors = acteurs?.actors || []; // tout le périmètre « Acteurs » : cotées avec ou sans chiffres SEC, et non cotées (libellés d'articles ; scénarios dès 3 articles libellés)
+export async function buildFinance({ acteurs, feed, outlook, prev, now, generateLabels, generateGeneral, generateInsiders, insiders: insiderPool, stories }) {
+  const R = FIN_RULES, storyOf = storyIndex(stories), actors = acteurs?.actors || []; // tout le périmètre « Acteurs » : cotées avec ou sans chiffres SEC, et non cotées (libellés d'articles)
   if (!actors.length) return { doc: prev || null, reason: "aucune société avec chiffres SEC", stats: {} };
   const prevBy = new Map((prev?.companies || []).map((c) => [c.id, c]));
   const cos = actors.map((a) => {
     const p = prevBy.get(a.id);
-    return { id: a.id, n: a.n, c: a.c, labels: (p?.labels || []).filter((l) => now - Date.parse(l.ts) <= R.days * DAY), tries: { ...(p?.tries || {}) }, cases: p?.cases || null, _arts: companyArticles(a, feed, now), fund: fundamentals(a.fin) };
+    return { id: a.id, n: a.n, c: a.c, labels: (p?.labels || []).filter((l) => now - Date.parse(l.ts) <= R.days * DAY), tries: { ...(p?.tries || {}) }, _arts: companyArticles(a, feed, now), fund: fundamentals(a.fin) };
   });
 
   // 1) libellés : seulement les articles pas encore classés
@@ -265,40 +252,8 @@ export async function buildFinance({ acteurs, feed, outlook, prev, now, generate
   ins = ins.sort((a, b) => b.ts.localeCompare(a.ts)).slice(0, R.keepInsiders);
   for (const k of Object.keys(iTries)) if (!ins.some((l) => l.id === k) && !iTodo.some((i) => i.id === k)) delete iTries[k];
 
-  // 2) scénarios : sociétés avec assez d'articles libellés et de la nouveauté, les plus anciennes d'abord
   const macro = macroFacts(outlook, now);
-  const sigOf = (co) => JSON.stringify([co.fund.map((f) => f.text), co.labels.slice(0, 8).map((l) => l.id)]);
-  const due = cos.filter((co) => {
-    const L = co.labels.filter((l) => now - Date.parse(l.ts) <= R.days * DAY);
-    if (L.length < R.minLabeled) return false;
-    if (!co.cases) return true;
-    if ((now - Date.parse(co.cases.at)) / HOUR < R.regenH) return false;
-    const used = new Set(co.cases.ids || []);
-    return L.filter((l) => !used.has(l.id)).length >= R.minNew || co.cases.sig !== sigOf(co);
-  }).sort((a, b) => (Date.parse(a.cases?.at) || 0) - (Date.parse(b.cases?.at) || 0)).slice(0, R.maxCases);
-  let written = 0;
-  if (generateCases && due.length) {
-    const inputs = due.map((co, i) => {
-      const L = co.labels.filter((l) => now - Date.parse(l.ts) <= R.days * DAY).slice(0, 8);
-      return { i, nom: co.n, faits: [...co.fund.map((f) => ({ ref: f.k, texte: f.text })), ...L.map((l, k) => ({ ref: "n" + (k + 1), texte: `${l.title} (${l.source}) — classé ${l.stance} : ${l.why}` })), ...macro.map((m) => ({ ref: m.k, texte: m.text }))], _L: L };
-    });
-    let res = null;
-    try { res = await generateCases(inputs.map(({ _L, ...x }) => x)); } catch { res = null; }
-    if (Array.isArray(res)) for (const r of res) {
-      const inp = inputs[Number(r?.i)]; if (!inp) continue;
-      const co = due[inp.i], refs = new Map(inp.faits.map((f) => [f.ref, f.texte])), all = inp.faits.map((f) => f.texte).join(" ");
-      const pool = new Set(digitsOf(stripAmounts(all)));
-      const okPts = (arr) => (Array.isArray(arr) ? arr : []).map((p) => ({ t: clean(p?.t), ref: clean(p?.ref) }))
-        .filter((p) => p.t && p.t.length <= R.pointMax && refs.has(p.ref) && !foreignScript(p.t) && digitsOf(stripAmounts(p.t)).every((d) => pool.has(d)) && unitsOk(all, p.t, "fr", false))
-        .slice(0, R.pointsMax).map((p) => ({ t: normalizeFr(all, p.t), ref: p.ref }));
-      const bear = okPts(r.bear), base = okPts(r.base), bull = okPts(r.bull);
-      if (!bear.length || !base.length || !bull.length) continue; // trois scénarios ou rien : on garde les précédents
-      co.cases = { at: new Date(now).toISOString(), bear, base, bull, ids: inp._L.map((l) => l.id), refs: inp._L.map((l, k) => ["n" + (k + 1), l.id]), sig: sigOf(co) };
-      written++;
-    }
-  }
-
-  const doc = { v: 1, generated_at: new Date(now).toISOString(), note: "Scénarios et libellés rédigés par IA à partir de sources citées ; ce ne sont ni des prévisions ni un conseil en investissement.", companies: cos.map((co) => ({ id: co.id, n: co.n, c: co.c, tone: tone(co.labels, now, storyOf), trend: weekTrend(co.labels, now, storyOf), fund: co.fund, labels: co.labels, tries: co.tries, cases: co.cases })) };
+  const doc = { v: 1, generated_at: new Date(now).toISOString(), note: "Libellés rédigés par IA à partir de sources citées ; ce ne sont ni des prévisions ni un conseil en investissement.", companies: cos.map((co) => ({ id: co.id, n: co.n, c: co.c, tone: tone(co.labels, now, storyOf), trend: weekTrend(co.labels, now, storyOf), fund: co.fund, labels: co.labels, tries: co.tries })) };
   doc.macro = macro;
   doc.general = gen; doc.general_tries = gTries; doc.insiders = ins; doc.insiders_tries = iTries;
   doc.market = { all: tone(gen, now, storyOf, R.marketDays), macro: tone(gen.filter((l) => l.scope === "macro"), now, storyOf, R.marketDays), secteur: tone(gen.filter((l) => l.scope !== "macro"), now, storyOf, R.marketDays) };
@@ -306,5 +261,5 @@ export async function buildFinance({ acteurs, feed, outlook, prev, now, generate
   doc.risks = macroRisks(feed, now);
   doc.week = weekRanking({ companies: doc.companies, now, storyOf, days: R.genDays });
   const same = prev && JSON.stringify({ ...prev, generated_at: 0 }) === JSON.stringify({ ...doc, generated_at: 0 });
-  return { doc: same ? prev : doc, reason: `${cos.length} société(s) ; ${labeled} libellé(s) posé(s)${rejected ? `, ${rejected} rejeté(s)` : ""} ; ${written} scénario(s) rédigé(s) ; ${gLabeled} actualité(s) générale(s) libellée(s) ; ${iLabeled} propos d'insiders libellé(s)${gRejected ? `, ${gRejected} rejetée(s)` : ""}`, stats: { labeled, rejected, written, todo: todo.length, due: due.length, gLabeled, gRejected, gTodo: gTodo.length } };
+  return { doc: same ? prev : doc, reason: `${cos.length} société(s) ; ${labeled} libellé(s) posé(s)${rejected ? `, ${rejected} rejeté(s)` : ""} ; ${gLabeled} actualité(s) générale(s) libellée(s) ; ${iLabeled} propos d'insiders libellé(s)${gRejected ? `, ${gRejected} rejetée(s)` : ""}`, stats: { labeled, rejected, todo: todo.length, gLabeled, gRejected, gTodo: gTodo.length } };
 }
