@@ -63,7 +63,7 @@ function srcLinks(a){return (a||[]).map(function(s){return'<a href="'+esc(link(s
 
 /* Les fichiers publics ont des cycles de collecte différents. Ne pas contourner le cache
    à chaque visite ; l'actualisation explicite demande une nouvelle réponse HTTP. */
-var DATA_FILES={feed:"feed",fast:"fast-feed",market:"market",layers:"layers",status:"status",sec:"sec",shares:"shares",series:"series",focus:"focus",en:"en",ind:"indicators",outlook:"outlook",figs:"chiffres",acteurs:"acteurs",voix:"voix",fastVoix:"voix-fast",rech:"recherche",chain:"chain",stories:"stories",resume:"resume",fin:"finance",revue:"revue",dom:"domaines",live:"marche-live",chsp:"chain-espace",esl:"espace-live",ies:"insiders-espace"};
+var DATA_FILES={feed:"feed",fast:"fast-feed",market:"market",layers:"layers",status:"status",sec:"sec",shares:"shares",series:"series",focus:"focus",en:"en",ind:"indicators",outlook:"outlook",figs:"chiffres",acteurs:"acteurs",voix:"voix",fastVoix:"voix-fast",rech:"recherche",chain:"chain",stories:"stories",resume:"resume",fin:"finance",revue:"revue",dom:"domaines",live:"marche-live",chsp:"chain-espace",esl:"espace-live",ies:"insiders-espace",aes:"acteurs-espace"};
 var DATA_STATE={},HOME_FIRST=["status","resume","focus","feed","fast"],HOME_MORE=["voix","fastVoix","figs","outlook","layers","shares","acteurs"];
 var PAGE_FILES={
   actualites:["feed","fast","voix","fastVoix","stories","fin"],
@@ -72,7 +72,7 @@ var PAGE_FILES={
   infrastructure:["acteurs","layers"],plateformes:["feed","fast","fin","stories"],
   espace:["dom","feed","fast","fin","esl"],
   "marche-espace":["chsp","esl"],domaines:["dom","feed","fast","fin","stories"],
-  "chaine-espace":["acteurs","chsp"],"acteurs-espace":["dom","esl"],"insiders-espace":["ies"],acteurs:["acteurs","feed","fast","fin","stories","voix","fastVoix"],
+  "chaine-espace":["acteurs","chsp","aes"],"acteurs-espace":["dom","esl","aes","feed","fast"],"insiders-espace":["ies"],acteurs:["acteurs","feed","fast","fin","stories","voix","fastVoix"],
   carte:[],methode:["feed","fast","layers"]
 };
 var SEARCH_FILES=["acteurs","feed","fast","layers","rech","voix","fastVoix"];
@@ -836,7 +836,7 @@ function rChaineEspace(sel){
   $("sp-list").innerHTML='<div class="lstack">'+C.blocks.map(function(b){
     var open=S.open["sp"+b.id]?" open":"";
     return'<div class="layer'+open+'" id="sp-'+esc(b.id)+'"><button class="lhead" data-toggle="sp'+esc(b.id)+'" aria-label="Ouvrir '+esc(b.name)+'"><span class="lmain"><span class="lname">'+b.n+'. '+esc(b.name)+'</span><span class="lstat">'+esc(b.key)+'</span></span><span class="lgo">'+ARW+'</span></button>'+
-     '<div class="lbody"><div class="leaders">'+b.lead.map(function(x){return'<span class="leader c-'+esc(x.c)+'">'+leaderHtml(x.n)+'</span>'}).join("")+'</div><p>'+esc(b.why)+'</p><p><b>'+(en?'Bottleneck':'Goulot')+'.</b> '+esc(b.goulot)+'</p>'+
+     '<div class="lbody"><div class="leaders">'+b.lead.map(function(x){return'<span class="leader c-'+esc(x.c)+'">'+leaderHtml(x.n,true)+'</span>'}).join("")+'</div><p>'+esc(b.why)+'</p><p><b>'+(en?'Bottleneck':'Goulot')+'.</b> '+esc(b.goulot)+'</p>'+
      '<div class="lcap"><button class="pill" data-spgo="'+esc(b.id)+'">'+(en?'See this screen':'Voir l\'écran')+'</button></div><div class="srcs">'+srcLinks(spSources(b))+'</div></div></div>'}).join("")+'</div>';
 }
 function spLang(){if(!spFrame)return;try{var w=spFrame.contentWindow;if(w&&w.ChainFrame)w.ChainFrame.setLang(S.lang)}catch(e){}if(S.chsp&&S.tab==="chaine-espace")rChaineEspace(S.route&&S.route.parts[1])}
@@ -861,13 +861,13 @@ window.addEventListener("message",function(e){
 /* Liens entre Infrastructure, Acteurs et Insiders */
 var ALIAS={google:"alphabet"};
 function nz(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
-function aMatchName(nm){
-  var A=(S.acteurs&&S.acteurs.actors)||[],ps=String(nm).split(/\(|\)/).map(function(x){return nz(x).trim()}).filter(Boolean);
+function aMatchName(nm,esp){
+  var A=((esp?S.aes:S.acteurs)&&(esp?S.aes:S.acteurs).actors)||[],ps=String(nm).split(/\(|\)/).map(function(x){return nz(x).trim()}).filter(Boolean);
   for(var i=0;i<ps.length;i++){var q=ALIAS[ps[i]]||ps[i];for(var j=0;j<A.length;j++)if(nz(A[j].n)===q||A[j].id===q)return A[j]}
   return null;
 }
-function leaderHtml(n){
-  return String(n).split(/,\s*/).map(function(part){var a=aMatchName(part);return a?'<a href="#acteurs/'+esc(a.id)+'" title="Fiche '+esc(a.n)+'">'+esc(part)+'</a>':esc(part)}).join(", ");
+function leaderHtml(n,esp){
+  return String(n).split(/,\s*/).map(function(part){var a=aMatchName(part,esp);return a?'<a href="#'+(esp?'acteurs-espace':'acteurs')+'/'+esc(a.id)+'" title="Fiche '+esc(a.n)+'">'+esc(part)+'</a>':esc(part)}).join(", ");
 }
 function layersOf(a){
   return((S.layers&&S.layers.layers)||[]).filter(function(l){return(l.leaders||[]).some(function(o){return String(o.n).split(/,\s*/).some(function(part){var m=aMatchName(part);return m&&m.id===a.id})})});
@@ -945,7 +945,8 @@ function aMd(v){var b=v/1e9;return b>=1?(Math.round(b*10)/10).toString().replace
 function aMc(v,cur){var b=v/1e9;return(b>=1?(Math.round(b*10)/10).toLocaleString(loc()):Math.round(v/1e6).toLocaleString(loc()))+(b>=1?" Md ":" M ")+cur}
 function aSigned(x){if(x==null)return"";var v=Math.abs(x)>=10?Math.round(x):Math.round(x*10)/10;return(v>0?"+":v<0?"−":"")+String(Math.abs(v)).replace(".",",")+" %"}
 function aLink(u,t){return'<a href="'+esc(link(u))+'" target="_blank" rel="noopener">'+esc(t)+' ↗</a>'}
-function aById(id){return((S.acteurs&&S.acteurs.actors)||[]).filter(function(a){return a.id===id})[0]}
+var AXC=false;
+function aById(id){return(((AXC?S.aes:S.acteurs)&&(AXC?S.aes:S.acteurs).actors)||[]).filter(function(a){return a.id===id})[0]}
 var AHYPER=["alphabet","amazon","microsoft","meta","alibaba","bytedance","spacex"];
 var AGN={infra:["Infrastructure IA","AI infrastructure"],hyper:["Hyperscalers","Hyperscalers"],labs:["Laboratoires IA","Frontier labs"]};
 function aGroup(a){return a.roles.some(function(r){return r.blockId==="modeles"})?"labs":AHYPER.indexOf(a.id)>=0?"hyper":"infra"}
@@ -1125,8 +1126,8 @@ function fCoOnly(c){
 function top3(a){var t=a&&a.rank&&a.rank.text;return!!t&&/^(n°\s*[123]\b|[123](er|e|ème)\b|seul)/i.test(String(t).trim())}
 /* Chiffre d'affaires dans le secteur de l'acteur (infrastructure IA, pas ses autres métiers) : dernier trimestre, annualisé, croissance sur un an */
 function aRevenue(a,en){
-  var sg=a.fin&&a.fin.segment,sub="Ses revenus dans l'infrastructure IA";
-  var h='<section class="tile">'+tHead("Chiffre d'affaires",sg?(sg.whole?"Les revenus de "+a.n+" : chiffre d'affaires total":"Les revenus de "+a.n+" dans l'infrastructure IA"):sub);
+  var sg=a.fin&&a.fin.segment,esp=a.sector==="espace",sub=esp?"Son chiffre d'affaires":"Ses revenus dans l'infrastructure IA";
+  var h='<section class="tile">'+tHead("Chiffre d'affaires",sg?(sg.whole||esp?"Les revenus de "+a.n+(sg.whole?" : chiffre d'affaires total":""):"Les revenus de "+a.n+" dans l'infrastructure IA"):sub);
   if(!sg)return h+'<p class="empty">Non disponible : aucune source de revenus trouvée pour cette société.</p></section>';
   /* tout en dollars : les montants en devise locale sont convertis au taux du jour de clôture (collector/fx.mjs) */
   var fm=function(v,k){if(sg.fx&&k>0)return"≈ "+aMd(k);var t=(!sg.cur||sg.cur==="USD")?aMd(v):aMc(v,sg.cur);return(sg.approx?"≈ ":"")+t};
@@ -1138,10 +1139,10 @@ function aRevenue(a,en){
   var note='';
   if(sg.na)return h+'<div class="cards3"><div class="share stat1"><h4>Sans objet</h4><div class="bigv mutev">—</div><div class="sm2">'+esc(sg.na)+'</div>'+src+'</div></div></section>';
   if(!(sg.value>0)&&!sg.ann)return h+'<div class="cards3"><div class="share stat1"><h4>Revenus de l\'activité IA</h4><div class="bigv mutev">Non publié</div><div class="sm2">'+esc(sg.nodata||"Chiffre non publié par la société.")+'</div>'+src+'</div>'+note+'</div></section>';
-  var per=sg.per==="semestre"?"semestre":"trimestre",mult=sg.mult||4;
+  var per=sg.per==="semestre"?"semestre":"trimestre",mult=sg.mult||4,perT=sg.perLabel||('Dernier '+per);
   var nd=function(t,why){return'<div class="share stat1"><h4>'+t+'</h4><div class="bigv mutev">Non publié</div><div class="sm2">'+esc(why)+'</div></div>'};
   var sm=sg.whole?"Chiffre d'affaires total":sg.label;
-  var c1=sg.value>0?'<div class="share stat1"><h4>Dernier '+per+'</h4><div class="bigv">'+esc(fm(sg.value,sg.usd))+'</div><div class="sm2">'+esc(sm)+'</div>'+src+'</div>':nd("Dernier trimestre",sg.nodata||"Chiffre non publié par la société.");
+  var c1=sg.value>0?'<div class="share stat1"><h4>'+esc(perT)+'</h4><div class="bigv">'+esc(fm(sg.value,sg.usd))+'</div><div class="sm2">'+esc(sm)+'</div>'+src+'</div>':nd("Dernier trimestre",sg.nodata||"Chiffre non publié par la société.");
   var t=sg.t12,
     c2=t&&t.value>0?'<div class="share stat1"><h4>Annualisé</h4><div class="bigv">'+esc(fm(t.value,sg.fx?sg.t12Usd:0))+'</div><div class="sm2">'+esc(t.label||"Somme des quatre derniers trimestres")+(t.end?' (jusqu\'au '+esc(fmtD(t.end))+')':'')+'</div>'+(t.url?'<div class="sf">'+aLink(t.url,t.src||"Source")+'</div>':'')+(fxl?'<div class="fr"><span class="small">'+esc(fxl)+'</span></div>':'')+'</div>':
     sg.ann?'<div class="share stat1"><h4>Annualisé</h4><div class="bigv">'+esc(fm(sg.ann.value,sg.annUsd))+'</div><div class="sm2">'+esc(sg.ann.label)+'</div>'+src+'</div>':
@@ -1150,17 +1151,34 @@ function aRevenue(a,en){
     nd("Croissance sur un an",sg.value>0?(sg.qoq!=null?"Variation sur un an non publiée ; "+aSigned(sg.qoq)+" sur le "+per+" précédent.":"Variation non publiée."):(sg.nodata||"Variation non publiée."));
   return h+'<div class="cards3">'+c1+c2+c3+note+'</div></section>';
 }
+function aBacklogTile(a,en){
+  var b=a.fin&&a.fin.backlog,h='<section class="tile">'+tHead(en?'Backlog':'Carnet de commandes',en?'Orders still to be delivered':'Commandes restant à livrer');
+  if(!b)return h+aBox('<div class="bigv mutev">Non disponible</div><div class="sm2">'+(a.sector==="espace"?'Aucun carnet publié dans une source collectée.':'Aucun carnet publié dans une source collectée.')+'</div>')+'</section>';
+  if(b.kind==="rpo")return h+aBox('<div class="bigv">'+esc(aMd(b.value))+'</div><div class="sm2">Contrats signés restant à facturer (RPO), déclarés à la SEC. Les commandes non contractualisées n\'y figurent pas.</div><div class="sf">'+aLink(b.url,"SEC ("+b.form+")")+'</div><div class="fr"><span class="small">Au '+esc(fmtD(b.end))+'</span></div>')+'</section>';
+  return h+aBox('<div class="bigv">'+esc(b.text||b.v)+'</div><div class="sm2">'+esc(b.label||"")+'</div><div class="sf">'+aLink(b.url||b.u,b.src)+'</div><div class="fr"><span class="small">'+esc(b.as_of||"")+'</span></div>')+'</section>';
+}
+function aEspNews(a){
+  var ds=(S.dom&&S.dom.domains)||[],d=ds.filter(function(x){return x.id==="space"})[0]||ds[0];if(!d||!S.feed||!a.terms)return[];
+  var strict=a.terms.filter(function(t){return t===t.toUpperCase()&&t.length<=4}),loose=a.terms.filter(function(t){return strict.indexOf(t)<0});
+  var q=function(l){return l.length?"(?:^|[^\\p{L}\\p{N}])(?:"+l.map(function(t){return t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}).join("|")+")(?![\\p{L}\\p{N}])":null};
+  var ra=q(loose),rb=q(strict),A=ra&&new RegExp(ra,"iu"),B=rb&&new RegExp(rb,"u");
+  return domItems(d).filter(function(x){var t=[x.orig,x.title_en,x.title].filter(Boolean).join(" ");return(A&&A.test(t))||(B&&B.test(t))}).slice(0,5).map(function(x){return{id:x.id,ts:x.ts,title:x.title,title_en:x.title_en||"",source:x.source,url:x.url}});
+}
 function coFiche(a,c,from){
   var en=isEn();
   var blocks=a.roles.map(function(r){return r.block}).filter(function(x,i,l){return l.indexOf(x)===i});
-  var h=(from==="finance"?'<a class="back" href="#finance/entreprises">'+(en?'← Companies':'← Entreprises')+'</a>':'<a class="back" href="#acteurs">← Tous les acteurs</a>')+'<h2 class="sec">'+esc(a.n)+'</h2>'+
-   '<p class="lede">'+esc(AGN[aGroup(a)][en?1:0])+' · '+esc(a.pays)+(top3(a)?' · '+esc(a.rank.text)+(a.rank.u||a.rank.as_of?' <span class="small rdt">('+(a.rank.as_of?esc(a.rank.as_of)+' ':'')+(a.rank.u?'<a class="rlk" href="'+esc(link(a.rank.u))+'" target="_blank" rel="noopener" aria-label="'+esc(a.rank.src||'Source')+'">↗</a>':'')+')</span>':''):'')+'</p>'+
-   '<div class="achips">'+blocks.map(function(b){return'<span class="chip">'+esc(b)+'</span>'}).join("")+'</div>';
+  var esp=from==="espace";
+  var h=(from==="finance"?'<a class="back" href="#finance/entreprises">'+(en?'← Companies':'← Entreprises')+'</a>':esp?'<a class="back" href="#acteurs-espace">'+(en?'← All players':'← Tous les acteurs')+'</a>':'<a class="back" href="#acteurs">'+(en?'← All players':'← Tous les acteurs')+'</a>')+'<h2 class="sec">'+esc(a.n)+'</h2>'+
+   '<p class="lede">'+esc(esp?(a.roles[0]?a.roles[0].block:"Espace"):AGN[aGroup(a)][en?1:0])+' · '+esc(a.pays)+(top3(a)?' · '+esc(a.rank.text)+(a.rank.u||a.rank.as_of?' <span class="small rdt">('+(a.rank.as_of?esc(a.rank.as_of)+' ':'')+(a.rank.u?'<a class="rlk" href="'+esc(link(a.rank.u))+'" target="_blank" rel="noopener" aria-label="'+esc(a.rank.src||'Source')+'">↗</a>':'')+')</span>':''):'')+'</p>'+
+   '<div class="achips">'+blocks.map(function(b){return'<span class="chip">'+esc(b)+'</span>'}).join("")+'</div>'+
+   ((en&&a.desc_en?a.desc_en:a.desc)?'<p class="adesc">'+esc(en&&a.desc_en?a.desc_en:a.desc)+'</p>':'');
   h+=aRevenue(a,en);
+  h+=aBacklogTile(a,en);
   h+='<section class="tile">'+tHead('Position',en?'Against its competitors':'Face aux concurrents')+(a.markets&&a.markets.length?'<div class="cards3">'+a.markets.map(aMarketCard).join("")+'</div>':aBox('<div class="bigv mutev">Non disponible</div><div class="sm2">Aucune part de marché sourcée pour cet acteur.</div>'))+'</section>';
   h+=aRivals(a);
   h+='<section class="tile">'+tHead('Clients principaux',en?'Who buys from it':'Qui lui achète')+aClients(a)+'</section>';
   var an=a;
+  if(esp)an=Object.assign({},a,{news:aEspNews(a)});
   if(c){
     h+=fCoBlocks(c);
     var seen={};(c.labels||[]).forEach(function(l){seen[l.url]=1});
@@ -1648,14 +1666,16 @@ function axRanks(){
   r.forEach(function(k,i){out[map[k]]={rank:i+1,year:yr}});return out}
 function rActeursEspace(){
   var el=$("v-acteurs-espace");if(!el)return;
-  var ds=(S.dom&&S.dom.domains)||[];if(!ds.length){el.innerHTML="";return}
+  var ds=(S.dom&&S.dom.domains)||[];if(!ds.length||!S.aes){el.innerHTML="";return}
   var d=ds.filter(function(x){return x.id===S.dm})[0]||ds[0],en=isEn(),rk=axRanks();
-  var h='<h2 class="sec">'+(en?'Players':'Acteurs')+'</h2><p class="lede">'+(en?'The companies to watch in space, by stage of the value chain.':'Les sociétés à suivre dans l\'espace, par étage de la chaîne de valeur.')+'</p>';
-  (d.groups||[]).filter(function(g){return g.cos&&g.cos.length}).forEach(function(g){
+  var id=S.route&&S.route.parts[1],fa=id&&(S.aes.actors||[]).filter(function(x){return x.id===id})[0];
+  if(fa){AXC=true;try{el.innerHTML=coFiche(fa,null,"espace")}finally{AXC=false}return}
+  var h='<h2 class="sec">'+(en?'Players':'Acteurs')+'</h2><p class="lede">'+(en?'The companies that matter in space: market leaders, innovators and challengers. Open a company for its revenue, backlog, customers and market position.':'Les entreprises qui comptent dans l\'espace : dominantes, innovantes ou challengers. Ouvre une société pour son chiffre d\'affaires, son carnet de commandes, ses clients et sa position.')+'</p>';
+  (d.groups||[]).filter(function(g){return g.cos&&g.cos.some(function(c){return c.ac})}).forEach(function(g){
     h+='<h3 class="sub2 axh">'+esc(String(tx(g,"name")).replace(/^(Espace|Space) · /,""))+'</h3><div class="axg">';
-    g.cos.forEach(function(c){
+    g.cos.filter(function(c){return c.ac}).forEach(function(c){
       var p=AX_PAYS[c.c],r=rk[c.n],desc=en&&c.d_en?c.d_en:c.d;
-      h+='<div class="axc"><b class="axn">'+esc(c.n)+'</b><span class="axp">'+esc(p?p[en?1:0]:c.c)+'</span>'+(desc?'<p class="axd">'+esc(desc)+'</p>':'')+(r?'<span class="axr">'+(en?'No. '+r.rank+' in launches in '+r.year:'N°'+r.rank+' des lancements '+r.year)+'</span>':'')+'</div>'})
+      h+='<a class="axc" href="#acteurs-espace/'+esc(c.id)+'"><b class="axn">'+esc(c.n)+'</b><span class="axp">'+esc(p?p[en?1:0]:c.c)+'</span>'+(desc?'<p class="axd">'+esc(desc)+'</p>':'')+(r?'<span class="axr">'+(en?'No. '+r.rank+' in launches in '+r.year:'N°'+r.rank+' des lancements '+r.year)+'</span>':'')+'</a>'});
     h+='</div>'});
   el.innerHTML=h;
 }

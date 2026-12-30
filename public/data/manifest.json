@@ -282,8 +282,8 @@
     "rss_presse"
    ],
    "note": "Domaines d'application de l'IA (espace) : règles de classement et comptage par période.",
-   "taille": 29047,
-   "date": "2026-12-30T18:12:57.032Z",
+   "taille": 30170,
+   "date": "2026-12-30T19:32:14.887Z",
    "as_of": null,
    "count": null
   },
@@ -296,7 +296,7 @@
     "rss_presse"
    ],
    "note": "État de la garde sur les gros chiffres : articles en attente de recoupement, écartés et témoins. Non publié sur le site.",
-   "taille": 81266,
+   "taille": 81061,
    "date": null,
    "as_of": null,
    "count": null
@@ -487,7 +487,7 @@
    "sources": [
     "editorial"
    ],
-   "taille": 69095,
+   "taille": 69707,
    "date": null,
    "as_of": "2026-12-26",
    "count": 26
@@ -543,10 +543,10 @@
     "sec"
    ],
    "interne": true,
-   "taille": 68257,
-   "date": "2026-12-30T18:01:09.963Z",
+   "taille": 90944,
+   "date": "2026-12-30T19:32:24.394Z",
    "as_of": null,
-   "count": 33
+   "count": 43
   },
   "segments.json": {
    "nature": "calcul",
@@ -632,6 +632,22 @@
    "as_of": null,
    "count": 14
   },
+  "acteurs-espace.json": {
+   "nature": "calcul",
+   "producteur": "acteurs-espace.mjs (appelé par collect.mjs)",
+   "cadence": "toutes les 3 h",
+   "max_age_h": 8,
+   "sources": [
+    "sec",
+    "ll2",
+    "editorial"
+   ],
+   "note": "Fiches des 19 acteurs de l'Espace : chiffre d'affaires, carnet, position, clients, concurrents. Même forme que acteurs.json.",
+   "taille": 38281,
+   "date": "2026-12-30T19:39:21.404Z",
+   "as_of": null,
+   "count": 19
+  },
   "acteurs.json": {
    "nature": "calcul",
    "producteur": "acteurs.mjs",
@@ -675,7 +691,7 @@
     "ll2",
     "gcat"
    ],
-   "taille": 56874,
+   "taille": 57227,
    "date": null,
    "as_of": "2026-12-26",
    "count": null
@@ -905,7 +921,7 @@
     "fx"
    ],
    "interne": true,
-   "taille": 383,
+   "taille": 401,
    "date": null,
    "as_of": null,
    "count": null
@@ -929,7 +945,7 @@
    "max_age_h": 8,
    "sources": [],
    "note": "Santé de la collecte et des sources.",
-   "taille": 47555,
+   "taille": 47683,
    "date": "2026-12-30T18:12:54.986Z",
    "as_of": null,
    "count": null
@@ -960,7 +976,7 @@
     "rss_presse"
    ],
    "note": "Fiches structurées, couverture et pistes de veille. Les dates de vérification proviennent uniquement des collecteurs sources.",
-   "taille": 986988,
+   "taille": 987164,
    "date": null,
    "as_of": null,
    "count": null

@@ -21,6 +21,10 @@ export const SEC_ACTORS = [
   { name: "Anthropic", cik: "2130357" },
   { name: "Vistra", cik: "1692819" }, { name: "Constellation Energy", cik: "1868275" },
   { name: "SpaceX", cik: "1181412" },
+  // Espace (fiches « Acteurs » de l'Espace) : sociétés spatiales cotées aux États-Unis
+  { name: "Rocket Lab", cik: "1819994" }, { name: "Firefly Aerospace", cik: "1860160" }, { name: "AST SpaceMobile", cik: "1780312" }, { name: "Iridium", cik: "1418819" },
+  { name: "Viasat", cik: "797721" }, { name: "Planet Labs", cik: "1836833" }, { name: "BlackSky Technology", cik: "1753539" }, { name: "Redwire", cik: "1819810" },
+  { name: "Intuitive Machines", cik: "1844452" }, { name: "Voyager Technologies", cik: "1788060" },
   // Émetteurs étrangers : dépôts annuels 20-F, en devise locale (jamais convertie : rien n'est estimé)
   { name: "TSMC", cik: "1046179", tax: "ifrs-full", cur: "TWD", revenueConcepts: ["Revenue", "RevenueFromContractsWithCustomers"], capexConcepts: ["PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities"] },
   { name: "ASML", cik: "937966", cur: "EUR", revenueConcepts: ["RevenueFromContractWithCustomerExcludingAssessedTax"], capexConcepts: ["PaymentsToAcquirePropertyPlantAndEquipment"] },
