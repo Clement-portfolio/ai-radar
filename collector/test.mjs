@@ -89,7 +89,7 @@ assert.equal(JSON.parse(await fs.readFile(path.join(dir, "feed.json"), "utf8")).
     }
     return fetchImpl(url, init);
   };
-  const s3 = await run({ dataDir: d3, sourcesFile: cfgFile, fetchImpl: f503, now, sleep: async () => {}, env: { ...process.env, GEMINI_API_KEY: "k", NEWSDATA_API_KEY: "n", SEC_USER_AGENT: "test", GEMINI_MIN_GAP_MS: "1", GEMINI_BACKOFF_MS: "1", GEMINI_PAUSE_MS: "1", GEMINI_MODELS: "gemini-3.5-flash,gemini-2.5-flash" }, log: () => {} });
+  const s3 = await run({ dataDir: d3, sourcesFile: cfgFile, fetchImpl: f503, now, sleep: async () => {}, env: { ...process.env, GEMINI_API_KEY: "k", NEWSDATA_API_KEY: "n", SEC_USER_AGENT: "test", GEMINI_MIN_GAP_MS: "1", GEMINI_BACKOFF_MS: "1", GEMINI_COOLDOWN_WAIT_MS: "0", GEMINI_PAUSE_MS: "1", GEMINI_MODELS: "gemini-3.5-flash,gemini-2.5-flash" }, log: () => {} });
   assert.ok(s3.last_run.added > 0, "classement réussi malgré le 503 du 1er modèle");
   assert.equal(s3.last_run.model, "gemini-2.5-flash");
   assert.ok(s3.last_run.gemini.some((x) => /503/.test(x)), "diagnostic Gemini conservé");
@@ -99,13 +99,13 @@ assert.equal(JSON.parse(await fs.readFile(path.join(dir, "feed.json"), "utf8")).
   await fs.rm(path.join(d4, "state.json"), { force: true });
   await fs.writeFile(path.join(d4, "feed.json"), JSON.stringify({ items: [] }));
   const fAll = async (url, init = {}) => String(url).includes("generativelanguage") ? { ok: false, status: 503, text: async () => "{}" } : fetchImpl(url, init);
-  const s4 = await run({ dataDir: d4, sourcesFile: cfgFile, fetchImpl: fAll, now, sleep: async () => {}, env: { ...process.env, GEMINI_API_KEY: "k", NEWSDATA_API_KEY: "n", GEMINI_MIN_GAP_MS: "1", GEMINI_BACKOFF_MS: "1", GEMINI_PAUSE_MS: "1" }, log: () => {} });
+  const s4 = await run({ dataDir: d4, sourcesFile: cfgFile, fetchImpl: fAll, now, sleep: async () => {}, env: { ...process.env, GEMINI_API_KEY: "k", NEWSDATA_API_KEY: "n", GEMINI_MIN_GAP_MS: "1", GEMINI_BACKOFF_MS: "1", GEMINI_COOLDOWN_WAIT_MS: "0", GEMINI_PAUSE_MS: "1" }, log: () => {} });
   assert.ok(s4.last_run.errors.some((e) => /saturé|temporairement indisponible/.test(e)), "saturation signalée");
   const feed4 = JSON.parse(await fs.readFile(path.join(d4, "feed.json"), "utf8")).items;
   assert.ok(s4.last_run.fallback > 0 && feed4.length === s4.last_run.added && feed4.every((x) => x.pending && x.importance === 1), "secours : articles publiés sans IA");
   assert.ok(feed4.some((x) => /Nvidia unveils/.test(x.title)), "titre d'origine conservé");
   // Gemini revient : les articles en attente sont reclassés (plus de drapeau)
-  const s5 = await run({ dataDir: d4, sourcesFile: cfgFile, fetchImpl, now, sleep: async () => {}, env: { ...process.env, GEMINI_API_KEY: "k", NEWSDATA_API_KEY: "n", GEMINI_MIN_GAP_MS: "1", GEMINI_BACKOFF_MS: "1", GEMINI_PAUSE_MS: "1" }, log: () => {} });
+  const s5 = await run({ dataDir: d4, sourcesFile: cfgFile, fetchImpl, now, sleep: async () => {}, env: { ...process.env, GEMINI_API_KEY: "k", NEWSDATA_API_KEY: "n", GEMINI_MIN_GAP_MS: "1", GEMINI_BACKOFF_MS: "1", GEMINI_COOLDOWN_WAIT_MS: "0", GEMINI_PAUSE_MS: "1" }, log: () => {} });
   const feed5 = JSON.parse(await fs.readFile(path.join(d4, "feed.json"), "utf8")).items;
   assert.ok(feed5.every((x) => !x.pending) && feed5.some((x) => /^FR /.test(x.title)), "reclassement des articles en attente");
 }
