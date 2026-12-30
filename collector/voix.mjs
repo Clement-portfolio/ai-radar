@@ -180,11 +180,11 @@ const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
  * collectVoix({ http, parseFeed, now, prev, log }) → { doc, summary }
  * `http(url)` renvoie le texte ; une personne ou une chaîne en échec n'arrête pas les autres.
  */
-export async function collectVoix({ http, parseFeed, now, prev, log = () => {}, pause = 1000, sleep = (t) => new Promise((r) => setTimeout(r, t)) }) {
+export async function collectVoix({ http, parseFeed, now, prev, log = () => {}, pause = 1000, sleep = (t) => new Promise((r) => setTimeout(r, t)), people: ROSTER = PEOPLE, channels = CHANNELS, topic = onTopic, statement = isStatement }) {
   const cutoff = now - VOIX_RULES.days * DAY;
-  const byPerson = new Map(PEOPLE.map((p) => [p.id, new Map()]));
+  const byPerson = new Map(ROSTER.map((p) => [p.id, new Map()]));
   for (const p of prev?.people || []) if (byPerson.has(p.id)) for (const it of p.items || []) byPerson.get(p.id).set(canon(it.url), it);
-  const alerts = new Map(PEOPLE.map((p) => [p.id, new Map()]));
+  const alerts = new Map(ROSTER.map((p) => [p.id, new Map()]));
   for (const p of prev?.people || []) if (alerts.has(p.id)) for (const a of p.alerts || []) alerts.get(p.id).set(canon(a.url), a);
   let added = 0, failed = 0;
   const add = (p, it) => {
@@ -194,7 +194,7 @@ export async function collectVoix({ http, parseFeed, now, prev, log = () => {}, 
     if (m.has(k) || dup) return;
     m.set(k, it); added++;
   };
-  for (const p of PEOPLE) {
+  for (const p of ROSTER) {
     try {
       const q = p.q || `"${p.n}"`;
       const xml = await withRetry(() => http(`https://news.google.com/rss/search?q=${encodeURIComponent(q + " when:14d")}&hl=en-US&gl=US&ceid=${encodeURIComponent("US:en")}`), sleep);
@@ -205,30 +205,30 @@ export async function collectVoix({ http, parseFeed, now, prev, log = () => {}, 
         const title = (sfx ? x.title.slice(0, -sfx.length) : x.title.replace(/\s+-\s+[^-]{2,40}$/, "")).trim();
         // alerte de poste : un titre récent annonce peut-être un changement (démission, nomination…) pour cette personne
         if (p.watch !== false && ts > Date.parse(ROLES_AS_OF + "T23:59:59Z") && p.re.test(title) && CHANGE.test(title)) alerts.get(p.id).set(canon(x.link), markCut({ ts: new Date(ts).toISOString(), title, url: x.link, source: x.source || "Presse" }));
-        if (!onTopic(p, title)) continue;
-        if (!isStatement(title, p.re, p.cat === "investisseurs" ? INVEST_CUE : "")) continue;
+        if (!topic(p, title)) continue;
+        if (!statement(title, p.re, p.cat === "investisseurs" ? INVEST_CUE : "")) continue;
         add(p, { ts: new Date(ts).toISOString(), title, url: x.link, source: String(x.source || "").split(/\s[-–|]\s/)[0] || (x.title.match(/\s-\s([^-]{2,40})$/) || [])[1] || "Presse", kind: "presse" });
       }
     } catch (e) { failed++; log(`Voix ${p.n} : ${String(e.message || e).slice(0, 80)}`); }
     await sleep(pause);
   }
-  for (const c of CHANNELS) {
+  for (const c of channels) {
     try {
       const xml = await http(`https://www.youtube.com/feeds/videos.xml?channel_id=${c.id}`);
       for (const x of parseFeed(xml).slice(0, 15)) {
         const ts = Date.parse(x.date); if (!(ts >= cutoff) || ts > now + DAY) continue;
-        for (const p of PEOPLE) if (p.re.test(x.title) && onTopic(p, x.title)) add(p, { ts: new Date(ts).toISOString(), title: x.title, url: x.link, source: c.name, kind: "video" });
+        for (const p of ROSTER) if (p.re.test(x.title) && topic(p, x.title)) add(p, { ts: new Date(ts).toISOString(), title: x.title, url: x.link, source: c.name, kind: "video" });
       }
     } catch (e) { failed++; log(`Voix ${c.name} : ${String(e.message || e).slice(0, 80)}`); }
   }
-  const people = PEOPLE.map((p) => ({
+  const people = ROSTER.map((p) => ({
     id: p.id, cat: p.cat, w: p.w ?? 1, n: p.n, role: p.role, co: p.co, actor: p.actor,
     alerts: [...alerts.get(p.id).values()].filter((a) => Date.parse(a.ts) >= cutoff).sort((a, b) => b.ts.localeCompare(a.ts)).slice(0, 2),
-    items: [...byPerson.get(p.id).values()].filter((it) => Date.parse(it.ts) >= cutoff && onTopic(p, it.title)).sort((a, b) => b.ts.localeCompare(a.ts)).slice(0, VOIX_RULES.perPerson),
+    items: [...byPerson.get(p.id).values()].filter((it) => Date.parse(it.ts) >= cutoff && topic(p, it.title)).sort((a, b) => b.ts.localeCompare(a.ts)).slice(0, VOIX_RULES.perPerson),
   }));
   for (const p of people) { p.items.forEach(markCut); p.alerts.forEach(markCut); } // anciens éléments déjà enregistrés tronqués
   const total = people.reduce((s, p) => s + p.items.length, 0);
-  return { doc: { v: 1, generated_at: new Date(now).toISOString(), people }, summary: { added, failed, total, reason: failed >= PEOPLE.length + CHANNELS.length ? "toutes les sources en échec" : "" } };
+  return { doc: { v: 1, generated_at: new Date(now).toISOString(), people }, summary: { added, failed, total, reason: failed >= ROSTER.length + channels.length ? "toutes les sources en échec" : "" } };
 }
 
 export const VOIX_SYSTEM = `Tu traduis en français des titres d'articles de presse et de vidéos sur l'intelligence artificielle. Pour chaque titre (i, en), renvoie fr = la traduction française fidèle, naturelle, au même niveau d'affirmation (« says » reste une déclaration, « warns » un avertissement, pas plus fort ni plus faible).

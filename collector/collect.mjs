@@ -43,6 +43,7 @@ import { collectEvolution, fmtSeries } from "./evolution.mjs";
 import { updateChain, staleCharts } from "./chainauto.mjs";
 import { staleFigures as staleEspace } from "./espace.mjs";
 import { collectEspaceLive } from "./espace-live.mjs";
+import { collectInsidersEspace } from "./insiders-espace.mjs";
 import { collectMarcheLive, staleMarche } from "./marche-live.mjs";
 import { compileWatchlist, watchJobs, watchCandidateOk, buildWatch } from "./watch.mjs";
 
@@ -942,6 +943,18 @@ export async function run(opts = {}) {
     voix.doc.hot = hotVoix(voix.doc, nowMs); // les titres déjà traduits et les liens résolus sont repris tels quels
   } catch (e) { voix.summary.reason = String(e.message || e).slice(0, 120); }
   log(`Voix : ${voix.summary.total} déclaration(s), ${voix.summary.added} nouvelle(s)${voix.summary.reason ? " — " + voix.summary.reason : ""}`);
+  // Insiders de l'Espace : déclarations des dirigeants du secteur + dépôts SEC Form 4 des sociétés spatiales cotées ; ne bloque jamais la collecte
+  const insEspPrev = await readJson("insiders-espace.json", null);
+  let insEsp = { doc: insEspPrev, summary: { reason: "erreur" } };
+  try {
+    insEsp = await collectInsidersEspace({ http, parseFeed, ua: env.SEC_USER_AGENT, fetchImpl, now: nowMs, prev: insEspPrev, log, ...(opts.sleep ? { sleep: opts.sleep } : {}) });
+    const knownE = new Map(((insEspPrev && insEspPrev.voix && insEspPrev.voix.people) || []).flatMap((p) => p.items).filter((i) => i.title_fr).map((i) => [i.url, i]));
+    for (const it of insEsp.doc.voix.people.flatMap((p) => p.items)) { const k = knownE.get(it.url); if (k && k.title === it.title) it.title_fr = k.title_fr; }
+    insEsp.summary.translate = (await translateVoix({ doc: insEsp.doc.voix, generate: mkGen(VOIX_SYSTEM, VOIX_SCHEMA, "voix") })).reason;
+    await resolveGoogleLinks({ items: insEsp.doc.voix.people.flatMap((p) => p.items), fetchImpl, max: +env.GNEWS_MAX || 0, log });
+    annotateVoix(insEsp.doc.voix);
+  } catch (e) { insEsp.summary.reason = String(e.message || e).slice(0, 120); }
+  log(`Insiders Espace : ${insEsp.doc && insEsp.doc.voix ? insEsp.doc.voix.people.reduce((n, p) => n + p.items.length, 0) : 0} déclaration(s), ${insEsp.doc && insEsp.doc.depots ? insEsp.doc.depots.filter((r) => !r.none).length : 0} dépôt(s) SEC${insEsp.summary.reason ? " — " + insEsp.summary.reason : ""}`);
   // Résumé du jour : un paragraphe de synthèse (à chaque collecte approfondie, au plus toutes les 2 h 30) ; ne bloque jamais la collecte
   const resumePrev = await readJson("resume.json", null);
   let resume = { doc: resumePrev, regenerated: false, reason: "erreur" };
@@ -1061,6 +1074,7 @@ export async function run(opts = {}) {
     if (espLive.doc && JSON.stringify(espLive.doc) !== JSON.stringify(espLivePrev)) await fs.writeFile(path.join(dataDir, "espace-live.json"), JSON.stringify(espLive.doc, null, 1));
     if (mlive.doc && JSON.stringify({ ...mlive.doc, updated_at: 0 }) !== JSON.stringify({ ...mlPrev, updated_at: 0 })) await fs.writeFile(path.join(dataDir, "marche-live.json"), JSON.stringify(mlive.doc, null, 1));
     if (voix.doc && JSON.stringify({ ...voix.doc, generated_at: 0 }) !== JSON.stringify({ ...(voixPrev || {}), generated_at: 0 })) await fs.writeFile(path.join(dataDir, "voix.json"), JSON.stringify(voix.doc, null, 1));
+    if (insEsp.doc && JSON.stringify({ ...insEsp.doc, generated_at: 0 }) !== JSON.stringify({ ...(insEspPrev || {}), generated_at: 0 })) await fs.writeFile(path.join(dataDir, "insiders-espace.json"), JSON.stringify(insEsp.doc, null, 1));
     if (rech.doc && JSON.stringify({ ...rech.doc, generated_at: 0 }) !== JSON.stringify({ ...(rechPrev || {}), generated_at: 0 })) await fs.writeFile(path.join(dataDir, "recherche.json"), JSON.stringify(rech.doc));
     if (dcRes.doc && JSON.stringify(dcRes.doc)!==JSON.stringify(dcPrev)) await fs.writeFile(path.join(dataDir,"datacenters.json"),JSON.stringify(dcRes.doc));
     if (sitesRes.extra && JSON.stringify(sitesRes.extra)!==JSON.stringify(extraPrev)) await fs.writeFile(path.join(dataDir,"dc-extra.json"),JSON.stringify(sitesRes.extra,null,1));

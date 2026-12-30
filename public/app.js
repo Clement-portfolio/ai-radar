@@ -27,7 +27,7 @@ function stripAttribution(t){
 var COUNTRIES=[["ALL","Tous"],["US","États-Unis"],["CN","Chine"],["EU","Europe"],["GULF","Golfe"],["JP","Japon"],["KR","Corée du Sud"],["TW","Taïwan"],["IN","Inde"],["OTHER","Autres"]];
 var CLABEL={US:"États-Unis",CN:"Chine",EU:"Europe",GULF:"Golfe",JP:"Japon",KR:"Corée du Sud",TW:"Taïwan",IN:"Inde",OTHER:"Autres",UK:"Royaume-Uni"};
 var CATS={modeles:"LLMs",puces:"Puces",energie:"Énergie",capex:"Finance",politique:"Politique",regul:"Régulation",adoption:"Adoption",recherche:"Recherche"};
-var TABS=["une","actualites","recherche","marche","finance","infrastructure","plateformes","applications","espace","marche-espace","domaines","chaine-espace","acteurs-espace","acteurs","carte","methode"];
+var TABS=["une","actualites","recherche","marche","finance","infrastructure","plateformes","espace","marche-espace","domaines","chaine-espace","acteurs-espace","insiders-espace","acteurs","carte","methode"];
 var S={catg:"ia",xfo:false,xq:"",nq:"",lang:"fr",feed:[],brief:null,sec:null,market:null,layers:null,status:null,country:"ALL",cat:"ALL",top:false,tab:"une",layerSort:"tension",open:{},limit:120,run:null,fo:null,focus:null,figs:null,acteurs:null,voix:null,vc:"ALL",vv:"flux",vfo:null,vq:"",ve:false,vlimit:80,actor:null,aq:"",ab:"ALL",afo:false,arv:false,rech:null,rd:"ALL",rk:"ALL",rtop:false,rfo:null,rlimit:100,vsrc:"decl",xk:"ALL",xnr:false,xlimit:100};
 
 function frameFin(fr){try{var d=fr&&fr.contentDocument;if(d&&d.documentElement)d.documentElement.classList.toggle("fin",!!S.fm)}catch(e){}}
@@ -63,16 +63,16 @@ function srcLinks(a){return (a||[]).map(function(s){return'<a href="'+esc(link(s
 
 /* Les fichiers publics ont des cycles de collecte différents. Ne pas contourner le cache
    à chaque visite ; l'actualisation explicite demande une nouvelle réponse HTTP. */
-var DATA_FILES={feed:"feed",fast:"fast-feed",market:"market",layers:"layers",status:"status",sec:"sec",shares:"shares",series:"series",focus:"focus",en:"en",ind:"indicators",outlook:"outlook",figs:"chiffres",acteurs:"acteurs",voix:"voix",fastVoix:"voix-fast",rech:"recherche",chain:"chain",stories:"stories",resume:"resume",fin:"finance",revue:"revue",dom:"domaines",live:"marche-live",chsp:"chain-espace",esl:"espace-live"};
+var DATA_FILES={feed:"feed",fast:"fast-feed",market:"market",layers:"layers",status:"status",sec:"sec",shares:"shares",series:"series",focus:"focus",en:"en",ind:"indicators",outlook:"outlook",figs:"chiffres",acteurs:"acteurs",voix:"voix",fastVoix:"voix-fast",rech:"recherche",chain:"chain",stories:"stories",resume:"resume",fin:"finance",revue:"revue",dom:"domaines",live:"marche-live",chsp:"chain-espace",esl:"espace-live",ies:"insiders-espace"};
 var DATA_STATE={},HOME_FIRST=["status","resume","focus","feed","fast"],HOME_MORE=["voix","fastVoix","figs","outlook","layers","shares","acteurs"];
 var PAGE_FILES={
   actualites:["feed","fast","voix","fastVoix","stories","fin"],
   recherche:["rech"],marche:["market","chain","ind","live","outlook","revue","sec","series","shares"],
   finance:["acteurs","feed","fast","fin","stories"],
   infrastructure:["acteurs","layers"],plateformes:["feed","fast","fin","stories"],
-  applications:["dom","feed","fast"],espace:["dom","feed","fast","fin","esl"],
+  espace:["dom","feed","fast","fin","esl"],
   "marche-espace":["chsp","esl"],domaines:["dom","feed","fast","fin","stories"],
-  "chaine-espace":["acteurs","chsp"],"acteurs-espace":["dom","esl"],acteurs:["acteurs","feed","fast","fin","stories","voix","fastVoix"],
+  "chaine-espace":["acteurs","chsp"],"acteurs-espace":["dom","esl"],"insiders-espace":["ies"],acteurs:["acteurs","feed","fast","fin","stories","voix","fastVoix"],
   carte:[],methode:["feed","fast","layers"]
 };
 var SEARCH_FILES=["acteurs","feed","fast","layers","rech","voix","fastVoix"];
@@ -367,11 +367,11 @@ function catOfTab(tab){var has=function(k){return k.tabs.some(function(t){return
   var f=CATEGORIES.filter(has)[0];return f?f.id:"ia"}
 /* Panneau latéral : Secteurs (filtre) / Données (vues) ; chaque entrée de Données pointe vers l'onglet qui existe pour le secteur choisi, grisée sinon */
 var PN_DATA=[
- {fr:"Général",en:"Overview",hide:1,t:{ia:"une",plateformes:"plateformes",applications:"applications"}},
+ {fr:"Général",en:"Overview",hide:1,t:{ia:"une",plateformes:"plateformes",applications:"espace"}},
  {fr:"Actualités",en:"News",t:{ia:"actualites",infra:"actualites",plateformes:"actualites",applications:"domaines"}},
  {fr:"Chaîne de valeur",en:"Value chain",dom:1,t:{infra:"infrastructure",applications:"chaine-espace"}},
  {fr:"Recherche",en:"Research",t:{ia:"recherche",plateformes:"recherche",applications:"recherche"}},
- {fr:"Insiders",en:"Insiders",t:{ia:"acteurs/voix",plateformes:"acteurs/voix"}},
+ {fr:"Insiders",en:"Insiders",t:{ia:"acteurs/voix",plateformes:"acteurs/voix",applications:"insiders-espace"}},
  {fr:"Marché",en:"Market",dom:1,t:{ia:"marche",infra:"marche",applications:"marche-espace"}},
  {fr:"Acteurs",en:"Players",t:{ia:"acteurs",plateformes:"acteurs",applications:"acteurs-espace"}},
  {fr:"Carte",en:"Map",t:{infra:"carte"}}];
@@ -379,25 +379,24 @@ function pnCur(){return(location.hash||"#une").slice(1)||"une"}
 function pnOn(t,cur){if(t==="acteurs/voix")return cur.indexOf("acteurs/voix")===0;if(t==="acteurs")return(cur==="acteurs"||cur.indexOf("acteurs/")===0)&&cur.indexOf("acteurs/voix")!==0;return cur===t||cur.indexOf(t+"/")===0}
 function rCats(){
   var sec=$("pn-sec"),dat=$("pn-dat");if(!sec||!dat)return;
-  var en=isEn(),cat=curCat(),cur=pnCur(),dom=(S.dom&&S.dom.domains)||[{id:"space",label:"Espace",label_en:"Space"}],appCat=CATEGORIES.filter(function(k){return k.id==="applications"})[0]||{},atApp=cat.id==="applications"&&cur==="applications";
+  var en=isEn(),cat=curCat(),cur=pnCur(),dom=(S.dom&&S.dom.domains)||[{id:"space",label:"Espace",label_en:"Space"}],appCat=CATEGORIES.filter(function(k){return k.id==="applications"})[0]||{};
   var h='<button class="pn-it'+(cat.id==="ia"?' on':'')+'" data-sect="ia">'+(en?'All':'Tout')+'</button>';
   CATEGORIES.filter(function(c){return c.id!=="ia"}).forEach(function(c){
     var on=c.id===cat.id,grp=c.id==="applications"||c.id==="plateformes",open=grp&&(on||S.appOpen===c.id);
     h+='<button class="pn-it'+(grp?' grp'+(open?' open':''):(on?' on':''))+'" data-sect="'+esc(c.id)+'"'+(on?' aria-current="true"':'')+(grp?' aria-expanded="'+(open?'true':'false')+'"':'')+'>'+esc(tx(c,"label"))+'</button>';
     if(open&&c.id==="plateformes"){PF_SUBS.forEach(function(p){h+='<button class="pn-it sub'+(on&&S.pf===p.id?' sel':'')+'" data-psub="'+p.id+'">'+esc(tx(p,"label"))+'</button>'})}
     if(open&&c.id==="applications"){
-      dom.forEach(function(d){h+='<button class="pn-it sub'+(on&&!atApp&&(S.dm||dom[0].id)===d.id?' sel':'')+'" data-pdom="'+esc(d.id)+'">'+esc(tx(d,"label"))+'</button>'});
+      dom.forEach(function(d){h+='<button class="pn-it sub'+(on&&(S.dm||dom[0].id)===d.id?' sel':'')+'" data-pdom="'+esc(d.id)+'">'+esc(tx(d,"label"))+'</button>'});
       (appCat.soon||[]).forEach(function(d){h+='<button class="pn-it sub soon" type="button" disabled>'+esc(tx(d,"label"))+' <em>'+(en?'soon':'bientôt')+'</em></button>'})}});
   sec.innerHTML=h;
   var dh="",curLabel="",d0=null;
   var p0=cat.id==="plateformes"?pfSub():null;
   if(p0)dh+='<div class="pn-ttl">'+esc(tx(p0,"label"))+'</div>';
-  if(cat.id==="applications"&&!atApp){d0=dom.filter(function(d){return d.id===(S.dm||dom[0].id)})[0]||dom[0];if(d0)dh+='<div class="pn-ttl">'+esc(tx(d0,"label"))+'</div>'}
+  if(cat.id==="applications"){d0=dom.filter(function(d){return d.id===(S.dm||dom[0].id)})[0]||dom[0];if(d0)dh+='<div class="pn-ttl">'+esc(tx(d0,"label"))+'</div>'}
   PN_DATA.forEach(function(it){
     var t=it.t[cat.id],lab=en?it.en:it.fr;
     if(!t)return;
-    if(cat.id==="applications"){if(atApp&&it.dom)return;if(!atApp&&it.fr==="Général")t="espace"}
-    var on=pnOn(t,cur);if(on)curLabel=it.hide?"":lab;
+        var on=pnOn(t,cur);if(on)curLabel=it.hide?"":lab;
     dh+='<button class="pn-it'+(on?' on':'')+'" data-go="'+esc(t)+'"'+(on?' aria-current="page"':'')+'>'+lab+'</button>'});
   dat.innerHTML=dh;
   var L=[["pn-l1",en?"Sectors":"Secteurs"],["pn-l2",en?"Data":"Données"],["pn-l3",en?"Languages":"Langues"],["pn-l4",en?"Theme":"Thème"]];
@@ -1592,15 +1591,6 @@ function rDomaines(){
   if(total>rows.length)h+='<div style="text-align:center;padding:24px 0"><button class="btn" data-dmore="1">Voir plus d\'articles ('+(total-rows.length)+' restants)</button></div>';
   el.innerHTML=h;
 }
-/* Général d'Applications de l'IA : une carte par domaine */
-function rApplications(){
-  var el=$("v-applications");if(!el)return;
-  var c=CATEGORIES.filter(function(k){return k.id==="applications"})[0]||{},ds=(S.dom&&S.dom.domains)||[],en=isEn();
-  var h='<h2 class="sec">'+esc(tx(c,"label"))+'</h2><p class="lede">'+esc(tx(c,"intro"))+'</p><div class="shares" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">';
-  ds.forEach(function(d){h+='<div class="share stat1"><h4>'+esc(tx(d,"label"))+'</h4><div class="bigv">'+domItems(d).length+'</div><div class="sm2">'+(en?'articles tracked. ':'articles suivis. ')+esc(tx(d,"intro"))+'</div><div class="sf"><button class="chip" data-pdom="'+esc(d.id)+'">'+(en?'Open ':'Ouvrir ')+esc(tx(d,"label"))+'</button></div></div>'});
-  (c.soon||[]).forEach(function(d){h+='<div class="share stat1" style="opacity:.5"><h4>'+esc(tx(d,"label"))+'</h4><div class="bigv">—</div><div class="sm2">'+(en?'Coming soon':'Bientôt')+'</div></div>'});
-  el.innerHTML=h+'</div>';
-}
 /* Général d'un domaine (Espace) : chiffres en direct, derniers articles, étages de la chaîne */
 /* Espace > Marché : chiffres clés en direct, une carte par étage, revenus des sociétés cotées (tout vient de chain-espace.json et espace-live.json) */
 var ME_ST={acces:"launch",connect:"constel",obs:"eo",equip:"manuf",logis:"logis",sol:"sol"};
@@ -1667,6 +1657,30 @@ function rActeursEspace(){
       var p=AX_PAYS[c.c],r=rk[c.n],desc=en&&c.d_en?c.d_en:c.d;
       h+='<div class="axc"><b class="axn">'+esc(c.n)+'</b><span class="axp">'+esc(p?p[en?1:0]:c.c)+'</span>'+(desc?'<p class="axd">'+esc(desc)+'</p>':'')+(r?'<span class="axr">'+(en?'No. '+r.rank+' in launches in '+r.year:'N°'+r.rank+' des lancements '+r.year)+'</span>':'')+'</div>'})
     h+='</div>'});
+  el.innerHTML=h;
+}
+var IE_CATS=[["ALL","Tous","All"],["dirigeants","Dirigeants","Executives"],["pouvoirs","Pouvoirs publics","Public bodies"]];
+function ieNum(n){return Number(n).toLocaleString(loc())}
+function rInsidersEspace(){
+  var el=$("v-insiders-espace");if(!el)return;
+  var en=isEn(),D=S.ies||{},P=((D.voix&&D.voix.people)||[]),dep=(D.depots||[]).filter(function(r){return!r.none}),vc=S.iec||"ALL",cut=Date.now()-30*864e5;
+  var h='<h2 class="sec">Insiders</h2><p class="lede">'+(en?'What space leaders say in the press, and what insiders of listed space companies buy and sell, as filed with the SEC.':'Ce que disent les dirigeants du secteur spatial dans la presse, et ce que les initiés des sociétés spatiales cotées achètent et vendent, tel que déclaré à la SEC.')+'</p>';
+  h+='<h3 class="sec" style="margin-top:28px">'+(en?'Statements':'Déclarations')+'</h3><div class="fpanel">'+IE_CATS.map(function(c){var n=P.filter(function(p){return c[0]==="ALL"||p.cat===c[0]}).reduce(function(a,p){return a+(p.items||[]).length},0);return'<button class="chip'+(vc===c[0]?' on':'')+'" data-iec="'+c[0]+'">'+(en?c[2]:c[1])+' ('+n+')</button>'}).join("")+'</div>';
+  var L=[];P.forEach(function(p){if(vc!=="ALL"&&p.cat!==vc)return;(p.items||[]).forEach(function(n){if(new Date(n.ts).getTime()>=cut)L.push({p:p,n:n})})});
+  L.sort(function(a,b){return b.n.ts<a.n.ts?-1:b.n.ts>a.n.ts?1:0});
+  if(!L.length)h+='<div class="empty">'+(en?'No statement in the last 30 days.':'Aucune déclaration sur les 30 derniers jours.')+'</div>';
+  var day="";L.slice(0,40).forEach(function(x){
+    var n=x.n,d=dayKey(n.ts),ttl=esc(ctt(!en&&n.title_fr?n.title_fr:n.title));
+    if(d!==day){day=d;h+='<div class="day">'+esc(fmtDay(n.ts))+'</div>'}
+    h+='<div class="vrow ie"><span class="time">'+esc(fmtTime(n.ts))+'</span><span class="vwho"><b>'+esc(x.p.n)+'</b><span class="small">'+esc(x.p.role)+'</span></span><a class="ttl" href="'+esc(link(n.url))+'" target="_blank" rel="noopener">'+ttl+'</a><span class="rsrc">'+esc(n.source)+'</span></div>';
+  });
+  h+='<h3 class="sec" style="margin-top:36px">'+(en?'SEC filings (Form 4)':'Dépôts SEC (Form 4)')+'</h3><p class="small">'+(en?'Open-market purchases and sales by directors and officers of the listed space companies, last 90 days. Grants, tax withholdings and option exercises are left out. "Plan" = pre-scheduled sale (Rule 10b5-1).':'Achats et ventes sur le marché par les dirigeants et administrateurs des sociétés spatiales cotées, 90 derniers jours. Attributions, retenues d\'impôt et exercices d\'options exclus. « Plan » = vente programmée à l\'avance (règle 10b5-1).')+'</p>';
+  if(!dep.length)h+='<div class="empty">'+(en?'No filing yet.':'Aucun dépôt pour l\'instant.')+'</div>';
+  var dd="";dep.slice(0,80).forEach(function(r){
+    var buy=r.side==="achat",what=(buy?(en?'Bought ':'Achat de '):(en?'Sold ':'Vente de '))+ieNum(r.shares)+(en?' shares':' actions')+(r.price?(en?' at $':' à ')+r.price.toLocaleString(loc(),{minimumFractionDigits:2,maximumFractionDigits:2})+(en?'':' $'):'');
+    h+='<div class="vrow ie dep"><span class="time">'+esc(new Date(r.ts+"T12:00:00").toLocaleDateString(loc(),{day:"numeric",month:"short"}))+'</span><span class="vwho"><b>'+esc(r.who)+'</b><span class="small">'+esc(r.role)+' · '+esc(r.company)+'</span></span><a class="ttl" href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(what)+'</a><span class="rsrc dv '+(buy?'up':'dn')+'">'+(r.value?(en?'$'+ieNum(r.value):ieNum(r.value)+' $'):'')+(r.plan?' · '+(en?'plan':'plan'):'')+'</span></div>';
+  });
+  h+='<p class="small" style="margin-top:14px">'+(en?'Source: SEC EDGAR':'Source : SEC EDGAR')+(D.generated_at?' · '+(en?'updated ':'mis à jour le ')+new Date(D.generated_at).toLocaleDateString(loc(),{day:"numeric",month:"long"}):'')+'</p>';
   el.innerHTML=h;
 }
 function rEspace(){
@@ -1736,7 +1750,7 @@ function renderAll(){
   var t=S.tab;
   fApply();rCats();
   // Les fonctions historiques de ces pages requièrent un fichier structurant valide.
-  if((t==="marche"&&!S.market)||((t==="infrastructure"||t==="methode")&&!S.layers)||(t==="acteurs"&&!S.acteurs)||(["domaines","applications","espace","acteurs-espace"].indexOf(t)>=0&&!S.dom)||(["marche-espace","chaine-espace"].indexOf(t)>=0&&!S.chsp)){
+  if((t==="marche"&&!S.market)||((t==="infrastructure"||t==="methode")&&!S.layers)||(t==="acteurs"&&!S.acteurs)||(["domaines","espace","acteurs-espace"].indexOf(t)>=0&&!S.dom)||(["marche-espace","chaine-espace"].indexOf(t)>=0&&!S.chsp)){
     if(!viewRendered[t])emptyView(t,true);return;
   }
   switch(t){
@@ -1748,11 +1762,11 @@ function renderAll(){
     case "finance":rFinance();break;
     case "infrastructure":rInfra();break;
     case "domaines":rDomaines();break;
-    case "applications":rApplications();break;
     case "espace":rEspace();break;
     case "marche-espace":rMarcheEspace();break;
     case "chaine-espace":rChaineEspace(S.route&&S.route.parts[1]);break;
     case "acteurs-espace":rActeursEspace();break;
+    case "insiders-espace":rInsidersEspace();break;
     case "carte":rCarte();break;
     case "acteurs":rActeurs();break;
     case "methode":rMethod();break;
@@ -1807,6 +1821,7 @@ function ensurePage(route,force){
 }
 function show(tab){
   var parts=String(tab||"").split("/");tab=parts[0];if(tab==="usa-chine")tab="marche";
+  if(tab==="applications")tab="espace";
   if(TABS.indexOf(tab)<0)tab="une";
   if(tab==="finance")S.fm=true;
   S.catg=catOfTab(tab);
@@ -1842,6 +1857,7 @@ document.addEventListener("click",function(e){
   var lg=e.target.closest("[data-lang]");if(lg){setLang(lg.getAttribute("data-lang"));return}
   var j=e.target.closest("[data-jump]");
   if(j){e.preventDefault();var id=j.getAttribute("data-jump"),el=$(id);if(el){if(el.tagName==="DETAILS")el.open=true;el.scrollIntoView({behavior:"smooth",block:"start"})}return}
+  var iec=e.target.closest("[data-iec]");if(iec){S.iec=iec.getAttribute("data-iec");rInsidersEspace();return}
   var vcb=e.target.closest("[data-vc]");if(vcb){S.vc=vcb.getAttribute("data-vc");S.vlimit=80;S.vfo=null;vRefresh();return}
   var vfo=e.target.closest("[data-vfo]");if(vfo){var vf=vfo.getAttribute("data-vfo");S.vfo=S.vfo===vf?null:vf;vRefresh();return}
   var vvb=e.target.closest("[data-vv]");if(vvb){S.vv=vvb.getAttribute("data-vv");S.vfo=null;vRefresh();return}
@@ -1860,7 +1876,7 @@ document.addEventListener("click",function(e){
   if(t.hasAttribute("data-psub")){S.pf=t.getAttribute("data-psub");S.catg="plateformes";S.appOpen=null;S.ag=S.pf;S.ab="ALL";S.rk=S.pf==="labs"?"frontier":"hyper";S.plimit=60;var ok=CATEGORIES.filter(function(k){return k.id==="plateformes"})[0].tabs.some(function(x){return x.split("/")[0]===S.tab});if(ok&&S.tab!=="acteurs"&&S.tab!=="recherche"&&S.tab!=="acteurs/voix"){renderAll();rCats();window.scrollTo(0,0)}else if(S.tab==="acteurs"||S.tab==="recherche"){renderAll();rCats()}else go("plateformes");return}
   if(t.hasAttribute("data-pdom")){S.dm=t.getAttribute("data-pdom");S.dreg=null;S.dsel=null;S.dstg=null;S.dq="";S.dlimit=60;S.catg="applications";if(location.hash==="#espace")show("espace");else go("espace");return}
   if(t.hasAttribute("data-sect")){var nc=t.getAttribute("data-sect");
-    if(nc==="applications"){S.appOpen="applications";S.catg="applications";if(location.hash==="#applications")show("applications");else go("applications");return}
+    if(nc==="applications"){S.appOpen="applications";S.catg="applications";var ac=CATEGORIES.filter(function(k){return k.id==="applications"})[0];if(ac&&ac.tabs.some(function(x){return x.split("/")[0]===S.tab})){rCats();window.scrollTo(0,0)}else if(location.hash==="#espace")show("espace");else go("espace");return}
     if((nc==="applications"||nc==="plateformes")&&S.catg!==nc){S.appOpen=S.appOpen===nc?null:nc;rCats();return}
     if(nc==="applications")return;
     if(nc==="plateformes"){S.pf=null;S.appOpen=null;if(S.tab==="plateformes"){rPlateformes();rCats();window.scrollTo(0,0)}else go("plateformes");return}
