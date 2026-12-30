@@ -172,3 +172,11 @@ import { autoOk, applyAuto } from "./review.mjs";
   assert.equal(autoOk(p, files), false, "pas de republication du même trimestre");
   console.log("test-review indicateur VC : OK");
 }
+
+// Une série prise en charge par la projection SEC n'est plus modifiée par la revue Gemini.
+{
+  const series={curves:[{id:"cloud_growth",auto:false,title:"Cloud",unit:"%",series:[{name:"Azure",points:[{d:"2026-09-30",v:48,auto_source:"sec_market_report_azure_yoy",projection_verified:true}]},{name:"OCI",points:[{d:"2026-08-31",v:121}]}]}]};
+  assert.deepEqual(flattenPoints(series).map(x=>x.k),["point:cloud_growth:1"]);
+  const r=applyProposals({series},[{k:"point:cloud_growth:0",point:{d:"2026-12-31",v:52},evidence:[{source:"Média",url:"https://example.test"}]}]);
+  assert.equal(r.applied.length,0);assert.equal(series.curves[0].series[0].points.length,1);
+}
