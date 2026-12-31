@@ -2,7 +2,7 @@
  "v": 2,
  "methode": "v0-provisoire",
  "today": "2026-12-31",
- "generated": "2026-12-31T00:10:39.717Z",
+ "generated": "2026-12-31T09:09:17.823Z",
  "affiche": false,
  "faits_auto": [
   "p-broadcom-rpo",
@@ -22,6 +22,8 @@
   "w-thestraitstimes-dies-flag-bottleneck",
   "w-trendforce-dies-flag-booked",
   "w-trendforce-hbm-flag-bottleneck",
+  "w-trendforce-opt-flag-bottleneck",
+  "w-trendforce-opt-price",
   "w-trendforce-sub-flag-bottleneck"
  ],
  "faits_demande": [
@@ -775,20 +777,20 @@
   },
   "opt": {
    "t": 8.9,
-   "target": 8.9,
-   "raw": 8.9,
-   "lo": 7.7,
+   "target": 8.5,
+   "raw": 8.5,
+   "lo": 6.6,
    "hi": 10,
    "level90": true,
    "conf": "moyenne",
-   "c": 0.62,
+   "c": 0.53,
    "zone": "rouge",
    "stale": false,
    "pub_day": "2026-12-31",
    "since": "2026-12-11",
-   "n_used": 5,
+   "n_used": 7,
    "n_stale": 0,
-   "spread": 0.9,
+   "spread": 1.8,
    "v1_t": 9,
    "ecart_v1": -0.1,
    "familles": {
@@ -805,9 +807,9 @@
      "poids": 0.18
     },
     "T3": {
-     "n": 0,
-     "masse": 0,
-     "note": null,
+     "n": 1,
+     "masse": 0.44,
+     "note": 6.5,
      "poids": 0.14
     },
     "T4": {
@@ -823,9 +825,9 @@
      "poids": 0.1
     },
     "T6": {
-     "n": 1,
-     "masse": 0.57,
-     "note": 8,
+     "n": 2,
+     "masse": 1,
+     "note": 7.8,
      "poids": 0.08
     },
     "T7": {
@@ -836,7 +838,6 @@
     }
    },
    "non_couvertes": [
-    "T3",
     "T4",
     "T5"
    ],
@@ -942,6 +943,40 @@
      "dir": 0.9,
      "fiabilite": 1,
      "poids": 0.57,
+     "plafonne": true
+    },
+    {
+     "id": "w-trendforce-opt-flag-bottleneck",
+     "auto": true,
+     "lu": true,
+     "famille": "T6",
+     "etat": "used",
+     "sous_note": 7.5,
+     "age": 0,
+     "S": 0.9,
+     "F": 1,
+     "C": 0.9,
+     "P": 1,
+     "dir": 0.7,
+     "fiabilite": 0.81,
+     "poids": 0.43,
+     "plafonne": true
+    },
+    {
+     "id": "w-trendforce-opt-price",
+     "auto": true,
+     "lu": true,
+     "famille": "T3",
+     "etat": "used",
+     "sous_note": 6.5,
+     "age": 0,
+     "S": 0.9,
+     "F": 1,
+     "C": 0.8,
+     "P": 1,
+     "dir": 0.8,
+     "fiabilite": 0.72,
+     "poids": 0.44,
      "plafonne": true
     },
     {
