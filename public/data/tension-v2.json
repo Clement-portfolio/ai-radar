@@ -2,7 +2,7 @@
  "v": 2,
  "methode": "v0-provisoire",
  "today": "2026-12-31",
- "generated": "2026-12-31T09:09:17.823Z",
+ "generated": "2026-12-31T12:09:32.070Z",
  "affiche": false,
  "faits_auto": [
   "p-broadcom-rpo",
@@ -18,6 +18,8 @@
   "w-digitimes-sub-flag-booked",
   "w-digitimes-sub-flag-bottleneck",
   "w-digitimes-tsmc-util",
+  "w-scmptech-fnd-flag-bottleneck",
+  "w-scmptech-hbm-flag-bottleneck",
   "w-skhynix-hbm-flag-booked",
   "w-thestraitstimes-dies-flag-bottleneck",
   "w-trendforce-dies-flag-booked",
@@ -245,14 +247,14 @@
    "hi": 10,
    "level90": true,
    "conf": "faible",
-   "c": 0.46,
+   "c": 0.47,
    "zone": "rouge",
    "stale": false,
    "pub_day": "2026-12-31",
    "since": "2026-12-11",
-   "n_used": 7,
+   "n_used": 8,
    "n_stale": 0,
-   "spread": 3.8,
+   "spread": 3.6,
    "v1_t": 8,
    "ecart_v1": -0.2,
    "familles": {
@@ -287,8 +289,8 @@
      "poids": 0.1
     },
     "T6": {
-     "n": 3,
-     "masse": 1.98,
+     "n": 4,
+     "masse": 2.54,
      "note": 7.8,
      "poids": 0.08
     },
@@ -390,6 +392,23 @@
      "fiabilite": 0.64,
      "poids": 0.51,
      "plafonne": true
+    },
+    {
+     "id": "w-scmptech-hbm-flag-bottleneck",
+     "auto": true,
+     "lu": true,
+     "famille": "T6",
+     "etat": "used",
+     "sous_note": 7.5,
+     "age": 0,
+     "S": 0.8,
+     "F": 1,
+     "C": 1,
+     "P": 1,
+     "dir": 0.7,
+     "fiabilite": 0.8,
+     "poids": 0.56,
+     "plafonne": false
     },
     {
      "id": "w-skhynix-hbm-flag-booked",
@@ -1562,20 +1581,20 @@
   },
   "fnd": {
    "t": 8.2,
-   "target": 8.2,
-   "raw": 8.2,
+   "target": 8.1,
+   "raw": 8.1,
    "lo": 6.2,
    "hi": 10,
    "level90": true,
    "conf": "moyenne",
-   "c": 0.58,
+   "c": 0.6,
    "zone": "rouge",
    "stale": false,
    "pub_day": "2026-12-31",
    "since": "2026-12-11",
-   "n_used": 3,
+   "n_used": 4,
    "n_stale": 0,
-   "spread": 1.6,
+   "spread": 1.4,
    "v1_t": 7,
    "ecart_v1": 1.2,
    "familles": {
@@ -1610,9 +1629,9 @@
      "poids": 0.1
     },
     "T6": {
-     "n": 0,
-     "masse": 0,
-     "note": null,
+     "n": 1,
+     "masse": 0.45,
+     "note": 7.5,
      "poids": 0.08
     },
     "T7": {
@@ -1626,8 +1645,7 @@
     "T1",
     "T2",
     "T3",
-    "T4",
-    "T6"
+    "T4"
    ],
    "non_applicables": [],
    "faits": [
@@ -1663,6 +1681,23 @@
      "dir": 1,
      "fiabilite": 0.9,
      "poids": 0.9,
+     "plafonne": false
+    },
+    {
+     "id": "w-scmptech-fnd-flag-bottleneck",
+     "auto": true,
+     "lu": true,
+     "famille": "T6",
+     "etat": "used",
+     "sous_note": 7.5,
+     "age": 0,
+     "S": 0.8,
+     "F": 1,
+     "C": 0.8,
+     "P": 1,
+     "dir": 0.7,
+     "fiabilite": 0.64,
+     "poids": 0.45,
      "plafonne": false
     },
     {
