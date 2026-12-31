@@ -1,14 +1,16 @@
 // Tests hors ligne des fiches « Acteurs » de l'Espace : liste retenue, forme identique à l'infrastructure IA, sources, conversion en dollars.
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { buildActeursEspace, acteursEspaceList } from "./acteurs-espace.mjs";
-import { slug } from "./acteurs.mjs";
+import { buildActeursDomaine, acteursList } from "./acteurs.mjs";
+import { slug } from "../acteurs.mjs";
+import { loadPacks } from "./packs.mjs";
+const PACK = loadPacks().find((p) => p.slug === "espace");
 
 const J = (f) => JSON.parse(fs.readFileSync(new URL(f, import.meta.url), "utf8"));
-const watch = J("../public/data/watchlist.json"), doc = J("../public/data/acteurs-espace.json"), fiches = J("./listes/acteurs-espace-fiches.json").actors;
+const watch = J("../../public/data/watchlist.json"), doc = J("../../public/data/acteurs-espace.json"), fiches = J("./espace/fiches.json").actors;
 
 // liste : exactement les sociétés marquées « ac », toutes dans la watchlist globale (Actualités, Insiders), qui reste plus large
-const list = acteursEspaceList(watch).map((c) => c.n);
+const list = acteursList(watch, "space").map((c) => c.n);
 assert.equal(list.length, 19, "19 acteurs retenus");
 assert.ok(list.includes("HawkEye 360") && list.includes("MDA Space") && list.includes("Capella Space"), "HawkEye 360, MDA Space, Capella retenus");
 const global = watch.groups.flatMap((g) => g.cos).length;
@@ -39,7 +41,7 @@ assert.ok(doc.actors.find((a) => a.id === "spacex").fin.segment.value > 1e10, "S
 for (const id of ["spacex", "casc", "rocket-lab"]) assert.ok(/lancements 2026/.test(doc.actors.find((a) => a.id === id).rank.text), id + " : rang des lancements");
 
 // construction : sans fiche ni SEC, rien n'est inventé
-const empty = buildActeursEspace({ watchlist: watch, chain: J("../public/data/chain-espace.json"), sec: null, fiches: {}, live: null, now: 0 });
+const empty = buildActeursDomaine({ pack: PACK, watchlist: watch, chain: J("../../public/data/chain-espace.json"), sec: null, fiches: {}, live: null, now: 0 });
 assert.equal(empty.actors.length, 19);
 assert.ok(empty.actors.every((a) => !a.fin?.segment && !(a.clients || []).length), "sans source : rien de chiffré");
-console.log("test-acteurs-espace : OK");
+console.log("test-acteurs : OK");

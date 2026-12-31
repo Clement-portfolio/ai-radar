@@ -34,6 +34,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Dossiers de domaine
+        run: |
+          node collector/domaines/build.mjs --check
+          node collector/domaines/test-packs.mjs
+          node collector/domaines/test-domaine-neuf.mjs
+          node collector/domaines/test-guard.mjs
       - name: Tests hors ligne
         run: |
           node collector/test.mjs
@@ -52,10 +58,10 @@ jobs:
           node collector/test-lecture-pages.mjs
           node collector/test-lecture-depots.mjs
           node collector/test-manifest.mjs
-          node collector/test-espace.mjs
-          node collector/test-espace-live.mjs
-          node collector/test-insiders-espace.mjs
-          node collector/test-acteurs-espace.mjs
+          node collector/domaines/test-figures.mjs
+          node collector/domaines/test-live.mjs
+          node collector/domaines/test-insiders.mjs
+          node collector/domaines/test-acteurs.mjs
           node collector/test-marche-live.mjs
           node collector/test-registry.mjs
           node collector/test-usage.mjs

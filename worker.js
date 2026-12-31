@@ -3,6 +3,8 @@
 import { isGnewsUrl, resolveOne } from "./collector/gnews.mjs";
 
 const DATA_URL = "https://raw.githubusercontent.com/Clement-portfolio/ai-radar/main/public/data/";
+// Fichiers produits pour chaque domaine (collector/domaines/<slug>/) : chain-, acteurs-, insiders-, live-<slug>.json
+const DOMAIN_FILE = /^(?:chain|acteurs|insiders|live)-[a-z0-9-]+\.json$/;
 const DATA_FILES = new Set(["referentiel.json", "feed.json", "fast-feed.json", "market.json", "layers.json", "status.json", "brief.json", "focus.json", "chiffres.json", "acteurs.json", "acteurs-espace.json", "voix.json", "voix-fast.json", "stories.json", "resume.json", "finance.json", "recherche.json", "x.json", "sec.json", "shares.json", "series.json", "indicators.json", "outlook.json", "chain.json", "chain-espace.json", "tension.json", "tension-history.json", "manifest.json", "revue.json", "en.json", "watch.json", "watchlist.json", "datacenters.json", "fabs.json", "dc-extra.json", "domaines.json", "espace-live.json", "insiders-espace.json", "marche-live.json"]);
 // La durée du cache navigateur est volontairement très inférieure aux cadences de collecte.
 const QUICK = new Set(["status.json","fast-feed.json","voix-fast.json","stories.json"]);
@@ -47,7 +49,7 @@ export default {
 
       if (p.startsWith("/data/")) {
         const name = p.slice(6);
-        if (!DATA_FILES.has(name)) return text(404, "Not found");
+        if (!DATA_FILES.has(name) && !DOMAIN_FILE.test(name)) return text(404, "Not found");
         const result = await data(name, env);
         if (!result) return text(404, "Not found", { "cache-control": "no-store" });
         const { buf, source } = result;

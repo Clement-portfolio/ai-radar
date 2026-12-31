@@ -1,34 +1,21 @@
-// Insiders de l'Espace : (1) ce que disent les dirigeants et responsables du secteur (presse, mêmes règles que « Voix » : la personne doit être celle qui parle) ;
-// (2) les dépôts SEC « Form 4 » des dirigeants et administrateurs des sociétés spatiales cotées : achats et ventes sur le marché, tels que déclarés. Aucune source payante.
-import { collectVoix, isStatement } from "./voix.mjs";
-import { SEC_ESPACE } from "./espace-live.mjs";
+// Insiders d'un domaine : (1) ce que disent les dirigeants et responsables du secteur (presse, mêmes règles que « Voix » : la personne doit être celle qui parle) ;
+// (2) les dépôts SEC « Form 4 » des dirigeants et administrateurs des sociétés cotées du domaine (sec.json) : achats et ventes sur le marché, tels que déclarés. Aucune source payante.
+// Les personnes et le filtre de sujet viennent de collector/domaines/<slug>/personnes.json.
+import { collectVoix, isStatement } from "../voix.mjs";
 
 export const DEPOTS_DAYS = 90;
-// Intitulés vérifiés le 30/12/2026 pour Isaacman (NASA), Limp (Blue Origin) et Aschbacher (ESA) ; les autres sont les fonctions publiques connues, à revoir si la presse signale un changement.
-export const SPACE_PEOPLE = [
-  { id: "elon-musk", w: 1.6, cat: "dirigeants", n: "Elon Musk", role: "PDG de SpaceX", co: "SpaceX", actor: null, re: /\bMusk\b/, q: '"Elon Musk" (SpaceX OR Starship OR Starlink OR Mars OR rocket)' },
-  { id: "gwynne-shotwell", cat: "dirigeants", n: "Gwynne Shotwell", role: "Présidente et directrice des opérations de SpaceX", co: "SpaceX", actor: null, re: /\bShotwell\b|\bSpaceX (?:president|COO)\b/i, q: '"Gwynne Shotwell"' },
-  { id: "peter-beck", cat: "dirigeants", n: "Peter Beck", role: "Fondateur et PDG de Rocket Lab", co: "Rocket Lab", actor: null, re: /\bPeter Beck\b|\bRocket Lab (?:CEO|chief|founder)\b/i, q: '"Peter Beck" "Rocket Lab"' },
-  { id: "dave-limp", cat: "dirigeants", n: "Dave Limp", role: "PDG de Blue Origin", co: "Blue Origin", actor: null, re: /\bDave Limp\b|\bBlue Origin (?:CEO|chief)\b/i, q: '"Dave Limp" "Blue Origin"' },
-  { id: "jeff-bezos", w: 1.3, cat: "dirigeants", n: "Jeff Bezos", role: "Fondateur de Blue Origin et d'Amazon", co: "Blue Origin", actor: null, re: /\bBezos\b/, q: '"Jeff Bezos" ("Blue Origin" OR "New Glenn" OR "Blue Moon" OR Kuiper OR "Amazon Leo")' },
-  { id: "abel-avellan", cat: "dirigeants", n: "Abel Avellan", role: "Fondateur et PDG d'AST SpaceMobile", co: "AST SpaceMobile", actor: null, re: /\bAvellan\b|\bAST SpaceMobile (?:CEO|chief|founder)\b/i, q: '"Abel Avellan" AST SpaceMobile' },
-  { id: "will-marshall", cat: "dirigeants", n: "Will Marshall", role: "Cofondateur et PDG de Planet Labs", co: "Planet Labs", actor: null, re: /\bWill Marshall\b|\bPlanet(?: Labs)? (?:CEO|chief|founder)\b/i, q: '"Will Marshall" "Planet Labs"' },
-  { id: "jared-isaacman", w: 1.3, cat: "pouvoirs", n: "Jared Isaacman", role: "Administrateur de la NASA", co: "NASA", actor: null, re: /\bIsaacman\b|\bNASA (?:chief|administrator|head|boss)\b/i, q: '"Isaacman" NASA' },
-  { id: "josef-aschbacher", cat: "pouvoirs", n: "Josef Aschbacher", role: "Directeur général de l'ESA", co: "ESA", actor: null, re: /\bAschbacher\b|\bESA (?:chief|director[- ]general|head|boss)\b/i, q: '"Aschbacher" ESA' },
-];
-export const SPACE_TOPIC = /\b(?:SpaceX|Starship|Starlink|Falcon(?: ?\d| Heavy)?|rockets?|launch(?:es|ed|ers?)?|NASA|Artemis|Moon|lunar|satellites?|space(?:craft|flight|port| station| force| agency)?|orbit(?:al|er)?|Blue Origin|New Glenn|Blue Moon|Rocket Lab|Neutron|AST SpaceMobile|Amazon Leo|Kuiper|ESA|Ariane|astronauts?|Mars|ISS|constellations?|Planet Labs|Golden Dome)\b/i;
-/** Un titre n'a sa place que s'il parle d'espace : ces personnalités parlent de bien d'autres choses. */
-export const spaceTopic = (_p, title) => SPACE_TOPIC.test(title);
-/** Même règle que « Voix » (la personne doit être celle qui parle), plus deux écartés propres à l'Espace : un autre dirigeant du secteur qui parle de lui (« Musk praises Bezos »), et un article d'archive (année passée seule dans le titre). */
-export function spaceStatement(title, re, extra = "") {
+/** Un titre n'a sa place que s'il parle du domaine : ces personnalités parlent de bien d'autres choses. */
+export const domainTopic = (pack) => (_p, title) => !pack.personnes?.sujet || pack.personnes.sujet.test(title);
+/** Même règle que « Voix » (la personne doit être celle qui parle), plus deux écartés : un autre dirigeant du secteur qui parle de lui (« Musk praises Bezos »), et un article d'archive (année passée seule dans le titre). */
+export const domainStatement = (pack) => (title, re, extra = "") => {
   const m = re.exec(title);
   if (!m) return false;
   const before = title.slice(0, m.index);
-  if (SPACE_PEOPLE.some((o) => o.re.source !== re.source && o.re.test(before))) return false;
+  if ((pack.personnes?.people || []).some((o) => o.re.source !== re.source && o.re.test(before))) return false;
   const years = title.match(/\b20\d\d\b/g) || [];
   if (years.length && years.every((y) => +y <= 2025)) return false;
   return isStatement(title, re, extra);
-}
+};
 
 const dec = (s) => String(s || "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").trim();
 const tag = (xml, name) => { const m = new RegExp(`<${name}>\\s*([\\s\\S]*?)\\s*</${name}>`).exec(xml); return m ? dec(m[1]) : ""; };
@@ -77,7 +64,7 @@ const pause = (t) => new Promise((r) => setTimeout(r, t));
 /**
  * Dépôts SEC Form 4 des sociétés spatiales cotées sur les DEPOTS_DAYS derniers jours. Les dépôts déjà lus (prev) ne sont pas relus ; une société en échec garde ses lignes précédentes.
  */
-export async function collectDepots({ ua, fetchImpl = fetch, prev = [], now = Date.now(), companies = SEC_ESPACE, days = DEPOTS_DAYS, maxNew = 200, sleep = pause, log = () => {} } = {}) {
+export async function collectDepots({ ua, fetchImpl = fetch, prev = [], now = Date.now(), companies = [], days = DEPOTS_DAYS, maxNew = 200, sleep = pause, log = () => {} } = {}) {
   const cutoff = new Date(now - days * 864e5).toISOString().slice(0, 10), headers = { "user-agent": ua || "whatsgoingonwithai.com research", accept: "application/json" };
   const accOf = (id) => (/^(\d{10}-\d{2}-\d{6})/.exec(id) || [])[1], rows = new Map(prev.map((r) => [r.id, r])), doneAcc = new Set(prev.map((r) => accOf(r.id)).filter(Boolean));
   let fetched = 0, failed = 0;
@@ -108,10 +95,10 @@ export async function collectDepots({ ua, fetchImpl = fetch, prev = [], now = Da
   return { rows: out, summary: { fetched, failed, total: out.filter((r) => !r.none).length, reason: failed >= companies.length ? "toutes les sociétés en échec" : "" } };
 }
 
-/** Document public/data/insiders-espace.json : déclarations (même forme que voix.json) et dépôts SEC. */
-export async function collectInsidersEspace({ http, parseFeed, ua, fetchImpl, now, prev = null, log = () => {}, sleep, pauseMs }) {
-  const voix = await collectVoix({ http, parseFeed, now, prev: prev?.voix || null, log, people: SPACE_PEOPLE, channels: [], topic: spaceTopic, statement: spaceStatement, ...(sleep ? { sleep } : {}), ...(pauseMs != null ? { pause: pauseMs } : {}) });
-  const dep = await collectDepots({ ua, fetchImpl, prev: prev?.depots || [], now, log, ...(sleep ? { sleep } : {}) });
+/** Document public/data/insiders-<slug>.json : déclarations (même forme que voix.json) et dépôts SEC. */
+export async function collectInsiders({ pack, http, parseFeed, ua, fetchImpl, now, prev = null, log = () => {}, sleep, pauseMs }) {
+  const voix = await collectVoix({ http, parseFeed, now, prev: prev?.voix || null, log, people: pack.personnes?.people || [], channels: [], topic: domainTopic(pack), statement: domainStatement(pack), ...(sleep ? { sleep } : {}), ...(pauseMs != null ? { pause: pauseMs } : {}) });
+  const dep = await collectDepots({ ua, fetchImpl, prev: prev?.depots || [], now, log, companies: pack.sec, ...(sleep ? { sleep } : {}) });
   const doc = { v: 1, generated_at: new Date(now).toISOString(), voix: voix.doc, depots: dep.rows, depots_days: DEPOTS_DAYS, source: "SEC EDGAR (Form 4)" };
   return { doc, summary: { voix: voix.summary, depots: dep.summary } };
 }

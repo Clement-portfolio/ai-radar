@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
 import vm from "node:vm";
+import { loadPacks, domainsConfig } from "./domaines/packs.mjs";
 const root = new URL("../", import.meta.url);
 const rd = (f) => fs.readFileSync(new URL(f, root), "utf8");
 const app = rd("public/app.js"), html = rd("public/index.html"), col = rd("collector/collect.mjs");
@@ -40,7 +41,7 @@ for (const it of PN) for (const [k, t] of Object.entries(it.t)) assert.ok(CATS.f
 const hors = LAYERS.filter((l) => !seen.has(l));
 assert.deepEqual(hors.sort(), ["Autre", "Financement", "Recherche", "Régulation"].sort(), `couches sans catégorie inattendues : ${hors}`);
 // chaque domaine de domaines.json vit dans Applications
-const dom = JSON.parse(rd("collector/listes/domaines.json"));
+const dom = domainsConfig(loadPacks()); // dossiers collector/domaines/<slug>/
 assert.ok(CATS.find((c) => c.id === "infra").label === "Infrastructure IA" && CATS.find((c) => c.id === "plateformes").label === "Modèles et Clouds" && CATS.find((c) => c.id === "applications").label === "Applications de l'IA");
 assert.ok(dom.domains.length >= 1 && CATS.find((c) => c.id === "applications").tabs.includes("domaines"));
 assert.ok(CATS.find((c) => c.id === "applications").tabs.includes("chaine-espace") && navTabs.includes("chaine-espace") && TABS.includes("chaine-espace"), "la chaîne de valeur de l'Espace doit être dans Applications, le menu et TABS");

@@ -1,0 +1,107 @@
+{
+ "_note": "Dirigeants et responsables dont on suit les déclarations (presse) : id, nom, fonction, société, re = expression qui reconnaît la personne dans un titre, q = recherche Google Actualités. « sujet » : un titre n'est retenu que s'il parle du domaine. Intitulés vérifiés le 30/12/2026 pour Isaacman (NASA), Limp (Blue Origin) et Aschbacher (ESA).",
+ "sujet": "\\b(?:SpaceX|Starship|Starlink|Falcon(?: ?\\d| Heavy)?|rockets?|launch(?:es|ed|ers?)?|NASA|Artemis|Moon|lunar|satellites?|space(?:craft|flight|port| station| force| agency)?|orbit(?:al|er)?|Blue Origin|New Glenn|Blue Moon|Rocket Lab|Neutron|AST SpaceMobile|Amazon Leo|Kuiper|ESA|Ariane|astronauts?|Mars|ISS|constellations?|Planet Labs|Golden Dome)\\b",
+ "sujet_flags": "i",
+ "people": [
+  {
+   "id": "elon-musk",
+   "w": 1.6,
+   "cat": "dirigeants",
+   "n": "Elon Musk",
+   "role": "PDG de SpaceX",
+   "co": "SpaceX",
+   "actor": null,
+   "q": "\"Elon Musk\" (SpaceX OR Starship OR Starlink OR Mars OR rocket)",
+   "re": "\\bMusk\\b"
+  },
+  {
+   "id": "gwynne-shotwell",
+   "cat": "dirigeants",
+   "n": "Gwynne Shotwell",
+   "role": "Présidente et directrice des opérations de SpaceX",
+   "co": "SpaceX",
+   "actor": null,
+   "q": "\"Gwynne Shotwell\"",
+   "re": "\\bShotwell\\b|\\bSpaceX (?:president|COO)\\b",
+   "re_flags": "i"
+  },
+  {
+   "id": "peter-beck",
+   "cat": "dirigeants",
+   "n": "Peter Beck",
+   "role": "Fondateur et PDG de Rocket Lab",
+   "co": "Rocket Lab",
+   "actor": null,
+   "q": "\"Peter Beck\" \"Rocket Lab\"",
+   "re": "\\bPeter Beck\\b|\\bRocket Lab (?:CEO|chief|founder)\\b",
+   "re_flags": "i"
+  },
+  {
+   "id": "dave-limp",
+   "cat": "dirigeants",
+   "n": "Dave Limp",
+   "role": "PDG de Blue Origin",
+   "co": "Blue Origin",
+   "actor": null,
+   "q": "\"Dave Limp\" \"Blue Origin\"",
+   "re": "\\bDave Limp\\b|\\bBlue Origin (?:CEO|chief)\\b",
+   "re_flags": "i"
+  },
+  {
+   "id": "jeff-bezos",
+   "w": 1.3,
+   "cat": "dirigeants",
+   "n": "Jeff Bezos",
+   "role": "Fondateur de Blue Origin et d'Amazon",
+   "co": "Blue Origin",
+   "actor": null,
+   "q": "\"Jeff Bezos\" (\"Blue Origin\" OR \"New Glenn\" OR \"Blue Moon\" OR Kuiper OR \"Amazon Leo\")",
+   "re": "\\bBezos\\b"
+  },
+  {
+   "id": "abel-avellan",
+   "cat": "dirigeants",
+   "n": "Abel Avellan",
+   "role": "Fondateur et PDG d'AST SpaceMobile",
+   "co": "AST SpaceMobile",
+   "actor": null,
+   "q": "\"Abel Avellan\" AST SpaceMobile",
+   "re": "\\bAvellan\\b|\\bAST SpaceMobile (?:CEO|chief|founder)\\b",
+   "re_flags": "i"
+  },
+  {
+   "id": "will-marshall",
+   "cat": "dirigeants",
+   "n": "Will Marshall",
+   "role": "Cofondateur et PDG de Planet Labs",
+   "co": "Planet Labs",
+   "actor": null,
+   "q": "\"Will Marshall\" \"Planet Labs\"",
+   "re": "\\bWill Marshall\\b|\\bPlanet(?: Labs)? (?:CEO|chief|founder)\\b",
+   "re_flags": "i"
+  },
+  {
+   "id": "jared-isaacman",
+   "w": 1.3,
+   "cat": "pouvoirs",
+   "n": "Jared Isaacman",
+   "role": "Administrateur de la NASA",
+   "co": "NASA",
+   "actor": null,
+   "q": "\"Isaacman\" NASA",
+   "re": "\\bIsaacman\\b|\\bNASA (?:chief|administrator|head|boss)\\b",
+   "re_flags": "i"
+  },
+  {
+   "id": "josef-aschbacher",
+   "cat": "pouvoirs",
+   "n": "Josef Aschbacher",
+   "role": "Directeur général de l'ESA",
+   "co": "ESA",
+   "actor": null,
+   "q": "\"Aschbacher\" ESA",
+   "re": "\\bAschbacher\\b|\\bESA (?:chief|director[- ]general|head|boss)\\b",
+   "re_flags": "i"
+  }
+ ]
+}

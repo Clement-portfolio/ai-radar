@@ -1,6 +1,6 @@
 // Hors ligne : lecture des dates, seuils, détection des chiffres périmés, et contrôle du vrai chain-espace.json.
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
-import { parseAsOf, figures, problems, staleFigures } from "./espace.mjs";
+import { parseAsOf, figures, problems, staleFigures } from "./figures.mjs";
 let ko = 0; const t = (c, m) => { if (!c) { console.error("✗ " + m); ko++; } };
 const D = (y, m, d) => Date.UTC(y, m - 1, d);
 
@@ -22,9 +22,9 @@ t(st.length === 1 && st[0].as_of === "avr. 2026", "seul « avr. 2026 » (241 j) 
 t(staleFigures({ x: { as_of: "janv. 2026", src: "S", u: "https://x.org", max_age_d: 400 } }, now).length === 0, "seuil propre au chiffre");
 t(staleFigures({ x: { as_of: "2025", src: "S", u: "https://x.org" } }, D(2027, 6, 1)).length === 0 && staleFigures({ x: { as_of: "2025", src: "S", u: "https://x.org" } }, D(2027, 7, 15)).length === 1, "annuel : 548 j");
 
-const real = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "public", "data", "chain-espace.json"), "utf8"));
+const real = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "public", "data", "chain-espace.json"), "utf8"));
 const rp = problems(real);
 t(rp.length === 0, "chain-espace.json : chiffres sans source, lien ou date lisible → " + rp.slice(0, 5).join(" | "));
 t(figures(real).length >= 20, "chain-espace.json : au moins 20 blocs sourcés (" + figures(real).length + ")");
-if (ko) { console.error(`test-espace : ${ko} échec(s)`); process.exit(1); }
-console.log("test-espace : OK");
+if (ko) { console.error(`test-figures : ${ko} échec(s)`); process.exit(1); }
+console.log("test-figures : OK");

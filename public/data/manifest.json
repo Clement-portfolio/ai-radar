@@ -296,7 +296,7 @@
     "rss_presse"
    ],
    "note": "État de la garde sur les gros chiffres : articles en attente de recoupement, écartés et témoins. Non publié sur le site.",
-   "taille": 83313,
+   "taille": 83078,
    "date": null,
    "as_of": null,
    "count": null
@@ -309,10 +309,10 @@
    "sources": [
     "rss_presse"
    ],
-   "taille": 241299,
-   "date": "2026-12-31T12:00:52.035Z",
+   "taille": 237483,
+   "date": "2026-12-31T13:00:46.176Z",
    "as_of": null,
-   "count": 196
+   "count": 193
   },
   "fast-translation.json": {
    "nature": "calcul",
@@ -387,7 +387,7 @@
   },
   "insiders-espace.json": {
    "nature": "collecte",
-   "producteur": "insiders-espace.mjs (appelé par collect.mjs)",
+   "producteur": "domaines/insiders.mjs (appelé par collect.mjs)",
    "cadence": "toutes les 3 h",
    "max_age_h": 8,
    "sources": [
@@ -422,7 +422,7 @@
     "rss_presse"
    ],
    "taille": 28937,
-   "date": "2026-12-31T12:01:01.054Z",
+   "date": "2026-12-31T12:10:38.321Z",
    "as_of": null,
    "count": null
   },
@@ -507,7 +507,7 @@
   },
   "espace-live.json": {
    "nature": "collecte",
-   "producteur": "espace-live.mjs (appelé par collect.mjs)",
+   "producteur": "domaines/live.mjs + domaines/modules/launches.mjs (appelé par collect.mjs)",
    "cadence": "lancements : toutes les 6 h ; revenus SEC : lecture quotidienne",
    "max_age_h": 30,
    "sources": [
@@ -634,7 +634,7 @@
   },
   "acteurs-espace.json": {
    "nature": "calcul",
-   "producteur": "acteurs-espace.mjs (appelé par collect.mjs)",
+   "producteur": "domaines/acteurs.mjs (appelé par collect.mjs)",
    "cadence": "toutes les 3 h",
    "max_age_h": 8,
    "sources": [
@@ -976,7 +976,7 @@
     "rss_presse"
    ],
    "note": "Fiches structurées, couverture et pistes de veille. Les dates de vérification proviennent uniquement des collecteurs sources.",
-   "taille": 992925,
+   "taille": 993333,
    "date": null,
    "as_of": null,
    "count": null

@@ -1,4 +1,5 @@
 // Flux rapide : publication des nouvelles actualités sans Gemini ni enrichissements.
+import { readRssConfig } from "./domaines/packs.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -32,7 +33,7 @@ async function fetchText(url) {
 async function pool(items,n,fn) {
   let i=0; await Promise.all(Array.from({length:Math.min(n,items.length)},async()=>{while(i<items.length){const k=i++;try{await fn(items[k]);}catch(e){console.log(items[k].name+": "+e.message)}}}));
 }
-const cfg=JSON.parse(await fs.readFile(path.join(HERE,"listes","flux-rss.json"),"utf8"));
+const cfg=readRssConfig(path.join(HERE,"listes","flux-rss.json")); // liste commune + flux de chaque domaine (collector/domaines/<slug>/flux-rss.json)
 const previous=JSON.parse(await fs.readFile(path.join(DATA,"fast-feed.json"),"utf8").catch(()=>"{\"items\":[]}"));
 const main=JSON.parse(await fs.readFile(path.join(DATA,"feed.json"),"utf8").catch(()=>"{\"items\":[]}"));
 const known=new Set([...main.items,...previous.items].flatMap(x=>[x.id,canonical(x.url)]));

@@ -65,7 +65,7 @@ export async function collectMarcheLive({ ua, fetchImpl = fetch, sec, prev = nul
 }
 
 // ---- Fraîcheur des chiffres de la page Marché saisis à la main (ou relus par l'IA) ----
-import { parseAsOf, maxAgeDays } from "./espace.mjs";
+import { parseAsOf, maxAgeDays } from "./domaines/figures.mjs";
 const MOIS = { janv: 1, févr: 2, fevr: 2, mars: 3, avr: 4, mai: 5, juin: 6, juil: 7, août: 8, aout: 8, sept: 9, oct: 10, nov: 11, déc: 12, dec: 12 };
 
 /** Date de fin de période d'un libellé libre (« T3 2026 », « à fin sept. 2026 (publiés…) », « 5 oct. 2026 », « 2026 ») ; null si rien de lisible. */
