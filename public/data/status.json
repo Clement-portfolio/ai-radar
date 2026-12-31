@@ -1,47 +1,47 @@
 {
- "updated_at": "2026-12-31T18:16:51.713Z",
+ "updated_at": "2026-12-31T21:10:38.847Z",
  "mode": "live",
  "last_run": {
-  "started_at": "2026-12-31T18:01:11.406Z",
-  "duration_s": 940,
-  "candidates": 3958,
-  "new_unique": 204,
-  "queued": 197,
+  "started_at": "2026-12-31T21:00:48.684Z",
+  "duration_s": 590,
+  "candidates": 3980,
+  "new_unique": 187,
+  "queued": 222,
   "classified_calls": 3,
   "generation_attempts": 16,
   "gemini_budget": {
    "daily": 150,
    "perRun": 24,
-   "dayCalls": 64,
+   "dayCalls": 80,
    "runCalls": 16
   },
-  "model": "gemini-3.5-flash-lite",
-  "added": 196,
-  "fallback": 146,
+  "model": "gemini-3.1-flash-lite",
+  "added": 214,
+  "fallback": 72,
   "watch": {
-   "total": 368,
+   "total": 366,
    "counts": {
     "smr": 20,
     "gas": 20,
     "grid": 23,
-    "dcbuild": 32,
+    "dcbuild": 33,
     "cooling": 19,
     "elec": 21,
-    "chips": 61,
+    "chips": 60,
     "foundry": 46,
     "litho": 21,
-    "leadfab": 26,
+    "leadfab": 25,
     "otherfab": 20,
     "memory": 27,
-    "packaging": 22,
+    "packaging": 21,
     "substrate": 20,
     "optics": 26,
     "copper": 7,
     "network": 20,
-    "models": 28,
+    "models": 27,
     "orbit": 20,
     "space-acces": 29,
-    "space-connect": 5,
+    "space-connect": 6,
     "space-eo": 3,
     "space-primes": 1,
     "space-orbital": 2,
@@ -62,29 +62,30 @@
     "robotics-integration": 0
    }
   },
-  "rejected": 0,
-  "total_items": 1499,
+  "rejected": 8,
+  "total_items": 1498,
   "errors": [
    "Sites officiels : 5 vérifications en échec, données précédentes conservées",
+   "Résumé du jour : non régénéré depuis plus de 8 h (Gemini indisponible)",
    "Chaîne de valeur Espace : 3 chiffre(s) à revoir, plus vieux que leur seuil — « Pelican-4 de Planet détecte des avions à bord (puce NVIDIA Jetson Orin), précisi » (7 avr. 2026) ; « au plus tôt : lancement de Haven-1 de Vast (prévu en 2026 à l'origine) » (janv. 2026) ; « Les satellites de Planet commencent à faire tourner l'IA à bord : le 25 mars 202 » (7 avr. 2026)",
    "Fiche « Réseau : commutateurs et interconnexions » : le trimestre T3 26 est attendu, le graphique s'arrête à T2 26 (à mettre à jour à la main)",
    "budget Gemini réservé au classement et à la traduction des titres"
   ],
-  "stories": "52 histoire(s) ; 4 histoire(s) rédigée(s)",
+  "stories": "53 histoire(s) ; 2 histoire(s) rédigée(s)",
   "translate": {
-   "changed": 40,
+   "changed": 0,
    "reason": "Gemini indisponible",
    "left": 0
   },
   "gnews": {
    "changed": 0,
    "failed": 0,
-   "left": 673,
+   "left": 662,
    "reason": "rien à faire"
   },
   "i18n": {
    "added": 0,
-   "left": 123,
+   "left": 167,
    "reason": "Gemini indisponible"
   },
   "focus": {
@@ -93,7 +94,12 @@
    "diag": [
     "histoire 1 : titre déjà publié (« Google confirme le vol du code source de ses modèl »)",
     "histoire 2 : puce retirée (aucun fait nouveau)",
-    "histoire 5 : titre déjà publié (« Le Pentagone retire le fabricant chinois de puces  »)"
+    "histoire 2 : moins de 2 puces utiles",
+    "histoire 3 : puce retirée (aucun fait nouveau)",
+    "histoire 3 : moins de 2 puces utiles",
+    "histoire 4 : puce retirée (aucun fait nouveau)",
+    "histoire 5 : puce retirée (aucun fait nouveau)",
+    "histoire 5 : moins de 2 puces utiles"
    ]
   },
   "figures": {
@@ -111,8 +117,8 @@
    "n": 48,
    "sec": {
     "refreshed": true,
-    "ok": 33,
-    "skipped": 10,
+    "ok": 10,
+    "skipped": 33,
     "ko": [
      "GlobalFoundries : aucune donnée XBRL exploitable",
      "Anthropic : aucune donnée XBRL exploitable"
@@ -120,9 +126,9 @@
    }
   },
   "voix": {
-   "added": 68,
+   "added": 69,
    "failed": 0,
-   "total": 480,
+   "total": 479,
    "reason": "",
    "translate": "Gemini indisponible"
   },
@@ -222,7 +228,7 @@
    "refreshed": false,
    "charts": {
     "hbm": "ignoré (lu récemment)",
-    "foundry": "pas de nouvelle publication",
+    "foundry": "ignoré (lu récemment)",
     "cloud": "ignoré (lu récemment)",
     "traffic_share": "non dû"
    },
@@ -269,7 +275,7 @@
    },
    "financial_projection": {
     "added": 0,
-    "updated": 2,
+    "updated": 0,
     "conflicts": 0,
     "failed": 0
    }
@@ -285,9 +291,9 @@
     "reason": "déjà à jour"
    },
    "sec": {
-    "refreshed": true,
-    "ok": 12,
-    "skipped": 0,
+    "refreshed": false,
+    "ok": 0,
+    "skipped": 12,
     "ko": []
    }
   },
@@ -298,17 +304,17 @@
      "reason": "déjà à jour"
     },
     "sec": {
-     "refreshed": true,
-     "ok": 12,
-     "skipped": 0,
+     "refreshed": false,
+     "ok": 0,
+     "skipped": 12,
      "ko": []
     }
    },
    "robotique": {
     "sec": {
-     "refreshed": true,
-     "ok": 7,
-     "skipped": 0,
+     "refreshed": false,
+     "ok": 0,
+     "skipped": 7,
      "ko": [
       "Agility Robotics : aucune donnée XBRL exploitable",
       "ATS Corporation : aucune donnée XBRL exploitable"
@@ -321,21 +327,15 @@
    "reason": null
   },
   "gemini": [
-   "gemini-3.5-flash-lite : réseau (The operation was aborted due to timeout)",
-   "gemini-3.1-flash-lite : HTTP 503",
-   "pause de 22 s : modèles au repos après une panne passagère",
-   "gemini-3.5-flash-lite : HTTP 503",
-   "pause de 5 s : modèles au repos après une panne passagère",
-   "gemini-3.1-flash-lite : HTTP 503",
-   "pause de 41 s : modèles au repos après une panne passagère",
    "gemini-3.5-flash-lite : HTTP 503",
    "gemini-3.1-flash-lite : HTTP 503",
-   "pause de 55 s : modèles au repos après une panne passagère"
+   "pause de 29 s : modèles au repos après une panne passagère",
+   "gemini-3.5-flash-lite : HTTP 503"
   ],
   "yield": [
    {
     "name": "googlenews · US",
-    "k": 28317,
+    "k": 28394,
     "r": 21
    },
    {
@@ -345,12 +345,12 @@
    },
    {
     "name": "Digitimes",
-    "k": 612,
+    "k": 614,
     "r": 4
    },
    {
     "name": "newsdata · KR",
-    "k": 491,
+    "k": 495,
     "r": 6
    },
    {
@@ -360,17 +360,17 @@
    },
    {
     "name": "googlenews · SA",
-    "k": 428,
-    "r": 4
+    "k": 430,
+    "r": 5
    },
    {
     "name": "googlenews · GB",
-    "k": 401,
+    "k": 402,
     "r": 19
    },
    {
     "name": "AWS Machine Learning",
-    "k": 335,
+    "k": 336,
     "r": 2
    },
    {
@@ -380,22 +380,22 @@
    },
    {
     "name": "Hugging Face blog",
-    "k": 284,
+    "k": 285,
     "r": 2
    },
    {
     "name": "Tom's Hardware",
-    "k": 234,
+    "k": 237,
     "r": 36
    },
    {
     "name": "ZDNet IA",
-    "k": 258,
+    "k": 259,
     "r": 8
    },
    {
     "name": "TechCrunch IA",
-    "k": 249,
+    "k": 251,
     "r": 4
    },
    {
@@ -419,19 +419,19 @@
     "r": 5
    },
    {
-    "name": "googlenews · JP",
-    "k": 162,
-    "r": 7
-   },
-   {
     "name": "googlenews · IN",
-    "k": 167,
+    "k": 169,
     "r": 2
    },
    {
+    "name": "googlenews · JP",
+    "k": 162,
+    "r": 8
+   },
+   {
     "name": "newsdata · AE",
-    "k": 158,
-    "r": 0
+    "k": 159,
+    "r": 1
    },
    {
     "name": "edgar",
@@ -440,7 +440,7 @@
    },
    {
     "name": "newsdata · SG",
-    "k": 147,
+    "k": 148,
     "r": 4
    },
    {
@@ -460,7 +460,7 @@
    },
    {
     "name": "Nikkei Asia",
-    "k": 132,
+    "k": 133,
     "r": 3
    },
    {
@@ -470,7 +470,7 @@
    },
    {
     "name": "newsdata · FR",
-    "k": 120,
+    "k": 122,
     "r": 7
    },
    {
@@ -484,19 +484,19 @@
     "r": 8
    },
    {
+    "name": "Arab News",
+    "k": 98,
+    "r": 18
+   },
+   {
     "name": "The National",
     "k": 100,
     "r": 16
    },
    {
-    "name": "Arab News",
-    "k": 97,
-    "r": 18
-   },
-   {
     "name": "googlenews · KR",
     "k": 109,
-    "r": 4
+    "r": 5
    },
    {
     "name": "The Next Platform",
@@ -510,7 +510,7 @@
    },
    {
     "name": "newsdata · TW",
-    "k": 104,
+    "k": 105,
     "r": 2
    },
    {
@@ -530,11 +530,59 @@
    },
    {
     "name": "googlenews · DE",
-    "k": 98,
+    "k": 99,
     "r": 2
    }
   ],
   "rejected_samples": [
+   {
+    "ti": "How Spielberg, Emily Blunt Made Up Alien Language for 'Disclosure Day'",
+    "s": "Al-sharq Al-awsat",
+    "r": "Sujet culturel, l'IA n'a finalement pas été utilisée.",
+    "d": "2026-12-31"
+   },
+   {
+    "ti": "光の時代、半導体・宇宙・量子で到来か 編集長の注目点",
+    "s": "日本経済新聞",
+    "r": "Article d'opinion généraliste sur les technologies.",
+    "d": "2026-12-31"
+   },
+   {
+    "ti": "علوم وتقنيات / اختتام فعاليات مهرجان العلوم والتقنية \"الذكاء الطبيعي يقود الذكاء الاصطناعي\" بتعليم الشرقية",
+    "s": "وكالة الأنباء السعودية",
+    "r": "Événement éducatif local sans impact industriel majeur.",
+    "d": "2026-12-31"
+   },
+   {
+    "ti": "새해 한국 경제, 반도체 날개 달고 4% 성장 내다본다",
+    "s": "매일경제 마켓",
+    "r": "Sujet macroéconomique général, pas spécifique à l'IA.",
+    "d": "2026-12-31"
+   },
+   {
+    "ti": "Seven Bold Predictions for the AI-Powered Workplace in 2027",
+    "s": "Bloomberg.com",
+    "r": "Article de prédictions prospectives sans faits précis.",
+    "d": "2026-12-31"
+   },
+   {
+    "ti": "Bloomberg CTO Shawn Edwards Recognized on Constellation Research’s 2024-2025 Artificial Intelligence 150",
+    "s": "Bloomberg.com",
+    "r": "Distinction individuelle sans portée économique ou industrielle majeur",
+    "d": "2026-12-31"
+   },
+   {
+    "ti": "2026 was the year that AI became impossible to ignore",
+    "s": "NPR",
+    "r": "Bilan général sans fait précis ni information industrielle.",
+    "d": "2026-12-31"
+   },
+   {
+    "ti": "2027 will test Europe’s AI infrastructure ambitions",
+    "s": "Data Centre Solutions",
+    "r": "Titre générique sans fait précis",
+    "d": "2026-12-31"
+   },
    {
     "ti": "Budget GTX 1650 unlocked to full RTX 2070 core count via USB tool — salvaged TU106 GPU hits up to 3.5X the per",
     "s": "Tom's Hardware",
@@ -666,59 +714,11 @@
     "s": "FAZ",
     "r": "Article d'opinion ou de prévision générale.",
     "d": "2026-12-30"
-   },
-   {
-    "ti": "Diese 50 Köpfe haben die KI-Branche 2026 geprägt",
-    "s": "FAZ",
-    "r": "Article de type classement ou sélection.",
-    "d": "2026-12-30"
-   },
-   {
-    "ti": "Duelling monsters, tech bros and gory possessions: 30 films to look forward to in 2027",
-    "s": "Theguardiantheguardian",
-    "r": "Sujet sur le cinéma, pas l'IA.",
-    "d": "2026-12-29"
-   },
-   {
-    "ti": "Alphabet files 8-K — 8-K",
-    "s": "SEC EDGAR (Alphabet)",
-    "r": "Dépôt administratif sans information spécifique.",
-    "d": "2026-12-29"
-   },
-   {
-    "ti": "Fitness trends for 2027, from hybrid workouts to strength-focused Pilates",
-    "s": "The National",
-    "r": "Sujet sans rapport avec l'IA.",
-    "d": "2026-12-29"
-   },
-   {
-    "ti": "الذكاء الاصطناعي لن يقلب القانون كما فعل بالرياضيات",
-    "s": "الشرق الأوسط",
-    "r": "Opinion sans fait industriel ou économique précis.",
-    "d": "2026-12-29"
-   },
-   {
-    "ti": "JNTU Anantapur secures 56th rank in IIRF Artificial Intelligence Rankings 2026",
-    "s": "The Hindu",
-    "r": "Classement académique sans impact économique majeur.",
-    "d": "2026-12-29"
-   },
-   {
-    "ti": "Why innovation will shape China’s bright artificial intelligence future in a global tech race",
-    "s": "Global Times",
-    "r": "Article d'opinion généraliste sans fait nouveau.",
-    "d": "2026-12-29"
-   },
-   {
-    "ti": "[Opinion] When AI Becomes the Teacher, What Is Left for Universities to Offer?",
-    "s": "Yicai Global",
-    "r": "Opinion sans fait industriel ou économique précis.",
-    "d": "2026-12-29"
    }
   ],
   "sources": [
    {
-    "name": "Google DeepMind",
+    "name": "OpenAI",
     "kind": "rss",
     "ok": true,
     "n": 25
@@ -730,19 +730,19 @@
     "n": 18
    },
    {
+    "name": "Google DeepMind",
+    "kind": "rss",
+    "ok": true,
+    "n": 25
+   },
+   {
     "name": "Hugging Face blog",
     "kind": "rss",
     "ok": true,
     "n": 25
    },
    {
-    "name": "OpenAI",
-    "kind": "rss",
-    "ok": true,
-    "n": 25
-   },
-   {
-    "name": "TechCrunch IA",
+    "name": "Google AI",
     "kind": "rss",
     "ok": true,
     "n": 20
@@ -754,7 +754,13 @@
     "n": 20
    },
    {
-    "name": "Google AI",
+    "name": "Crunchbase News",
+    "kind": "rss",
+    "ok": true,
+    "n": 10
+   },
+   {
+    "name": "TechCrunch IA",
     "kind": "rss",
     "ok": true,
     "n": 20
@@ -772,12 +778,6 @@
     "n": 10
    },
    {
-    "name": "Crunchbase News",
-    "kind": "rss",
-    "ok": true,
-    "n": 10
-   },
-   {
     "name": "MIT Technology Review IA",
     "kind": "rss",
     "ok": true,
@@ -790,22 +790,22 @@
     "n": 10
    },
    {
-    "name": "Tom's Hardware",
-    "kind": "rss",
-    "ok": true,
-    "n": 25
-   },
-   {
     "name": "CNBC Tech",
     "kind": "rss",
     "ok": true,
     "n": 25
    },
    {
-    "name": "DatacenterDynamics",
+    "name": "Tom's Hardware",
     "kind": "rss",
     "ok": true,
-    "n": 20
+    "n": 25
+   },
+   {
+    "name": "The Register IA",
+    "kind": "rss",
+    "ok": true,
+    "n": 25
    },
    {
     "name": "EE Times",
@@ -826,7 +826,38 @@
     "n": 25
    },
    {
-    "name": "The Register IA",
+    "name": "DatacenterDynamics",
+    "kind": "rss",
+    "ok": true,
+    "n": 20
+   },
+   {
+    "name": "SCMP Tech",
+    "kind": "rss",
+    "ok": true,
+    "n": 25
+   },
+   {
+    "name": "Sifted",
+    "kind": "rss",
+    "ok": true,
+    "n": 24
+   },
+   {
+    "name": "Semiconductor Engineering",
+    "kind": "rss",
+    "ok": true,
+    "n": 10
+   },
+   {
+    "name": "VentureBeat IA",
+    "kind": "rss",
+    "ok": false,
+    "n": 0,
+    "err": "HTTP 429"
+   },
+   {
+    "name": "Euractiv",
     "kind": "rss",
     "ok": true,
     "n": 25
@@ -838,41 +869,17 @@
     "n": 20
    },
    {
-    "name": "Sifted",
+    "name": "TechNode",
     "kind": "rss",
-    "ok": true,
-    "n": 24
-   },
-   {
-    "name": "Euractiv",
-    "kind": "rss",
-    "ok": true,
-    "n": 25
-   },
-   {
-    "name": "SCMP Tech",
-    "kind": "rss",
-    "ok": true,
-    "n": 25
-   },
-   {
-    "name": "Semiconductor Engineering",
-    "kind": "rss",
-    "ok": true,
-    "n": 10
+    "ok": false,
+    "n": 0,
+    "err": "HTTP 403"
    },
    {
     "name": "Interconnects",
     "kind": "rss",
     "ok": true,
     "n": 20
-   },
-   {
-    "name": "VentureBeat IA",
-    "kind": "rss",
-    "ok": false,
-    "n": 0,
-    "err": "HTTP 429"
    },
    {
     "name": "Epoch AI",
@@ -893,38 +900,7 @@
     "n": 10
    },
    {
-    "name": "Meta Newsroom",
-    "kind": "rss",
-    "ok": true,
-    "n": 10
-   },
-   {
-    "name": "Mistral AI",
-    "kind": "rss",
-    "ok": true,
-    "n": 25
-   },
-   {
-    "name": "Arab News",
-    "kind": "rss",
-    "ok": true,
-    "n": 25
-   },
-   {
-    "name": "TechNode",
-    "kind": "rss",
-    "ok": false,
-    "n": 0,
-    "err": "HTTP 403"
-   },
-   {
     "name": "The National",
-    "kind": "rss",
-    "ok": true,
-    "n": 25
-   },
-   {
-    "name": "Nikkei Asia",
     "kind": "rss",
     "ok": true,
     "n": 25
@@ -937,13 +913,25 @@
     "err": "HTTP 403"
    },
    {
-    "name": "ServeTheHome",
+    "name": "Mistral AI",
     "kind": "rss",
     "ok": true,
-    "n": 6
+    "n": 25
    },
    {
-    "name": "Data Center Knowledge",
+    "name": "Meta Newsroom",
+    "kind": "rss",
+    "ok": true,
+    "n": 10
+   },
+   {
+    "name": "Nikkei Asia",
+    "kind": "rss",
+    "ok": true,
+    "n": 25
+   },
+   {
+    "name": "Arab News",
     "kind": "rss",
     "ok": true,
     "n": 25
@@ -962,16 +950,16 @@
     "err": "HTTP 403"
    },
    {
+    "name": "ServeTheHome",
+    "kind": "rss",
+    "ok": true,
+    "n": 6
+   },
+   {
     "name": "ZDNet IA",
     "kind": "rss",
     "ok": true,
     "n": 25
-   },
-   {
-    "name": "NASA",
-    "kind": "rss",
-    "ok": true,
-    "n": 10
    },
    {
     "name": "IEEE Spectrum",
@@ -985,6 +973,18 @@
     "ok": false,
     "n": 0,
     "err": "HTTP 403"
+   },
+   {
+    "name": "NASA",
+    "kind": "rss",
+    "ok": true,
+    "n": 10
+   },
+   {
+    "name": "Data Center Knowledge",
+    "kind": "rss",
+    "ok": true,
+    "n": 25
    },
    {
     "name": "Ars Technica Espace",
@@ -1005,12 +1005,6 @@
     "n": 25
    },
    {
-    "name": "ESA – Space Science",
-    "kind": "rss",
-    "ok": true,
-    "n": 15
-   },
-   {
     "name": "IEEE Spectrum Robotics",
     "kind": "rss",
     "ok": true,
@@ -1023,10 +1017,10 @@
     "n": 15
    },
    {
-    "name": "Cognex – News",
+    "name": "ESA – Space Science",
     "kind": "rss",
     "ok": true,
-    "n": 5
+    "n": 15
    },
    {
     "name": "TrendForce",
@@ -1035,10 +1029,16 @@
     "n": 20
    },
    {
-    "name": "Robotics & Automation News",
+    "name": "Cognex – News",
     "kind": "rss",
     "ok": true,
-    "n": 15
+    "n": 5
+   },
+   {
+    "name": "NASASpaceflight",
+    "kind": "rss",
+    "ok": true,
+    "n": 10
    },
    {
     "name": "SpaceNews",
@@ -1048,10 +1048,10 @@
     "err": "HTTP 403"
    },
    {
-    "name": "NASASpaceflight",
+    "name": "Robotics & Automation News",
     "kind": "rss",
     "ok": true,
-    "n": 10
+    "n": 15
    },
    {
     "name": "Intuitive Surgical – News Releases",
@@ -1061,13 +1061,13 @@
     "err": "The operation was aborted due to timeout"
    },
    {
-    "name": "Google News États-Unis · AI chips Nvidia data center",
+    "name": "Google News États-Unis · OpenAI Anthropic Google Gemini",
     "kind": "googlenews",
     "ok": true,
     "n": 12
    },
    {
-    "name": "Google News États-Unis · OpenAI Anthropic Google Gemini",
+    "name": "Google News États-Unis · AI chips Nvidia data center",
     "kind": "googlenews",
     "ok": true,
     "n": 12
@@ -1079,19 +1079,19 @@
     "n": 12
    },
    {
-    "name": "Google News États-Unis · artificial intelligence",
-    "kind": "googlenews",
-    "ok": true,
-    "n": 12
-   },
-   {
-    "name": "Google News États-Unis · AI regulation law",
+    "name": "Google News États-Unis · AI startup funding valuation",
     "kind": "googlenews",
     "ok": true,
     "n": 12
    },
    {
     "name": "Google News États-Unis · chip export controls China",
+    "kind": "googlenews",
+    "ok": true,
+    "n": 12
+   },
+   {
+    "name": "Google News États-Unis · Lutnick Commerce Department chips",
     "kind": "googlenews",
     "ok": true,
     "n": 12
@@ -1109,7 +1109,13 @@
     "n": 12
    },
    {
-    "name": "Google News États-Unis · Congress AI bill Senate",
+    "name": "Google News États-Unis · artificial intelligence",
+    "kind": "googlenews",
+    "ok": true,
+    "n": 12
+   },
+   {
+    "name": "Google News États-Unis · AI regulation law",
     "kind": "googlenews",
     "ok": true,
     "n": 12
@@ -1121,25 +1127,13 @@
     "n": 12
    },
    {
-    "name": "Google News États-Unis · AI bubble stocks market",
-    "kind": "googlenews",
-    "ok": true,
-    "n": 12
-   },
-   {
-    "name": "Google News États-Unis · AI startup funding valuation",
-    "kind": "googlenews",
-    "ok": true,
-    "n": 12
-   },
-   {
-    "name": "Google News États-Unis · Lutnick Commerce Department chips",
-    "kind": "googlenews",
-    "ok": true,
-    "n": 10
-   },
-   {
     "name": "Google News États-Unis · Trump administration AI",
+    "kind": "googlenews",
+    "ok": true,
+    "n": 12
+   },
+   {
+    "name": "Google News États-Unis · AI bubble stocks market",
     "kind": "googlenews",
     "ok": true,
     "n": 12
@@ -1151,7 +1145,7 @@
     "n": 12
    },
    {
-    "name": "Google News Royaume-Uni · OpenAI Anthropic Google Gemini",
+    "name": "Google News Royaume-Uni · artificial intelligence",
     "kind": "googlenews",
     "ok": true,
     "n": 12
@@ -1163,13 +1157,26 @@
     "n": 12
    },
    {
-    "name": "Google News Royaume-Uni · AI stocks market investors",
+    "name": "Google News Royaume-Uni · AI data center electricity power",
     "kind": "googlenews",
     "ok": true,
     "n": 12
    },
    {
-    "name": "Google News France · intelligence artificielle",
+    "name": "Google News États-Unis · Congress AI bill Senate",
+    "kind": "googlenews",
+    "ok": false,
+    "n": 0,
+    "err": "HTTP 429"
+   },
+   {
+    "name": "Google News Royaume-Uni · Trump AI chips Nvidia China",
+    "kind": "googlenews",
+    "ok": true,
+    "n": 12
+   },
+   {
+    "name": "Google News Royaume-Uni · AI stocks market investors",
     "kind": "googlenews",
     "ok": true,
     "n": 12
@@ -1178,13 +1185,7 @@
     "name": "Google News France · IA puces datacenter",
     "kind": "googlenews",
     "ok": true,
-    "n": 10
-   },
-   {
-    "name": "Google News Allemagne · künstliche Intelligenz",
-    "kind": "googlenews",
-    "ok": true,
-    "n": 12
+    "n": 11
    },
    {
     "name": "Google News Émirats · artificial intelligence",
@@ -1193,14 +1194,13 @@
     "n": 12
    },
    {
-    "name": "Google News Royaume-Uni · artificial intelligence",
+    "name": "Google News Allemagne · künstliche Intelligenz",
     "kind": "googlenews",
-    "ok": false,
-    "n": 0,
-    "err": "HTTP 429"
+    "ok": true,
+    "n": 12
    },
    {
-    "name": "Google News Royaume-Uni · AI data center electricity power",
+    "name": "Google News Émirats · AI chips Nvidia data center",
     "kind": "googlenews",
     "ok": true,
     "n": 12
@@ -1212,7 +1212,7 @@
     "n": 12
    },
    {
-    "name": "Google News Royaume-Uni · Trump AI chips Nvidia China",
+    "name": "Google News Taïwan · 人工智慧 晶片",
     "kind": "googlenews",
     "ok": true,
     "n": 12
@@ -1224,7 +1224,7 @@
     "n": 12
    },
    {
-    "name": "Google News Taïwan · 人工智慧 晶片",
+    "name": "Google News Royaume-Uni · OpenAI Anthropic Google Gemini",
     "kind": "googlenews",
     "ok": true,
     "n": 12
@@ -1236,10 +1236,17 @@
     "n": 12
    },
    {
-    "name": "Google News Corée · 인공지능 반도체",
+    "name": "Google News Inde · artificial intelligence",
     "kind": "googlenews",
     "ok": true,
     "n": 12
+   },
+   {
+    "name": "Google News France · intelligence artificielle",
+    "kind": "googlenews",
+    "ok": false,
+    "n": 0,
+    "err": "HTTP 429"
    },
    {
     "name": "Google News Inde · AI chips Nvidia data center",
@@ -1272,22 +1279,10 @@
     "n": 12
    },
    {
-    "name": "Google News Émirats · AI chips Nvidia data center",
+    "name": "Google News Corée · 인공지능 반도체",
     "kind": "googlenews",
     "ok": true,
     "n": 12
-   },
-   {
-    "name": "Google News Inde · artificial intelligence",
-    "kind": "googlenews",
-    "ok": true,
-    "n": 12
-   },
-   {
-    "name": "Watchlist smr · Westinghouse OR Holtec OR \"Last Energy\" OR \"Aalo",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 19
    },
    {
     "name": "Watchlist smr · small modular reactor data center",
@@ -1308,6 +1303,49 @@
     "n": 30
    },
    {
+    "name": "Watchlist gas · \"Bloom Energy\" OR Caterpillar OR Wärtsilä on-sit",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 30
+   },
+   {
+    "name": "Watchlist grid · data center grid interconnection large load PJM ",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 30
+   },
+   {
+    "name": "Watchlist grid · transformer shortage lead times data center",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 21
+   },
+   {
+    "name": "Watchlist dcbuild · CoreWeave OR Nebius OR IREN OR Nscale OR Crusoe ",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 30
+   },
+   {
+    "name": "Watchlist dcbuild · Stargate OR Humain OR G42 OR Khazna data center ",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 30
+   },
+   {
+    "name": "Watchlist dcbuild · Equinix OR \"Digital Realty\" OR Vantage OR Aligne",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 30
+   },
+   {
+    "name": "Watchlist smr · Westinghouse OR Holtec OR \"Last Energy\" OR \"Aalo",
+    "kind": "watchlist",
+    "ok": false,
+    "n": 0,
+    "err": "HTTP 429"
+   },
+   {
     "name": "Watchlist gas · gas turbine shortage backlog",
     "kind": "watchlist",
     "ok": true,
@@ -1320,68 +1358,7 @@
     "n": 16
    },
    {
-    "name": "Watchlist grid · data center grid interconnection large load PJM ",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 30
-   },
-   {
-    "name": "Watchlist dcbuild · CoreWeave OR Nebius OR IREN OR Nscale OR Crusoe ",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 30
-   },
-   {
-    "name": "Watchlist dcbuild · Equinix OR \"Digital Realty\" OR Vantage OR Aligne",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 30
-   },
-   {
-    "name": "Watchlist cooling · Vertiv OR nVent OR CoolIT OR LiquidStack OR Acce",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 21
-   },
-   {
     "name": "Watchlist cooling · \"Schneider Electric\" OR Motivair OR Modine OR Tr",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 30
-   },
-   {
-    "name": "Watchlist gas · \"Bloom Energy\" OR Caterpillar OR Wärtsilä on-sit",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 30
-   },
-   {
-    "name": "Watchlist grid · transformer shortage lead times data center",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 20
-   },
-   {
-    "name": "Watchlist elec · \"Delta Electronics\" OR Legrand OR \"Monolithic Po",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 28
-   },
-   {
-    "name": "Watchlist dcbuild · Stargate OR Humain OR G42 OR Khazna data center ",
-    "kind": "watchlist",
-    "ok": false,
-    "n": 0,
-    "err": "HTTP 429"
-   },
-   {
-    "name": "Watchlist elec · solid-state transformer data center",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 14
-   },
-   {
-    "name": "Watchlist chips · Nvidia OR AMD OR Broadcom OR Marvell AI accelera",
     "kind": "watchlist",
     "ok": true,
     "n": 30
@@ -1390,16 +1367,40 @@
     "name": "Watchlist cooling · liquid cooling data center Nvidia Blackwell OR R",
     "kind": "watchlist",
     "ok": true,
-    "n": 6
+    "n": 7
    },
    {
-    "name": "Watchlist chips · Huawei Ascend OR Cambricon OR \"Moore Threads\" OR",
+    "name": "Watchlist elec · solid-state transformer data center",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 14
+   },
+   {
+    "name": "Watchlist elec · \"Delta Electronics\" OR Legrand OR \"Monolithic Po",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 28
+   },
+   {
+    "name": "Watchlist chips · Nvidia OR AMD OR Broadcom OR Marvell AI accelera",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 30
+   },
+   {
+    "name": "Watchlist chips · Cerebras OR Groq OR Etched OR Tenstorrent OR Sam",
     "kind": "watchlist",
     "ok": true,
     "n": 30
    },
    {
     "name": "Watchlist chips · TPU OR Trainium OR Maia OR MTIA custom AI chip",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 30
+   },
+   {
+    "name": "Watchlist chips · Huawei Ascend OR Cambricon OR \"Moore Threads\" OR",
     "kind": "watchlist",
     "ok": true,
     "n": 30
@@ -1417,22 +1418,10 @@
     "n": 30
    },
    {
-    "name": "Watchlist elec · 800V DC data center power Nvidia Vertiv OR Eaton",
+    "name": "Watchlist cooling · Vertiv OR nVent OR CoolIT OR LiquidStack OR Acce",
     "kind": "watchlist",
     "ok": true,
-    "n": 8
-   },
-   {
-    "name": "Watchlist foundry · ASML OR \"Applied Materials\" OR \"Lam Research\" OR",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 30
-   },
-   {
-    "name": "Watchlist litho · ASML EUV High-NA lithography",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 14
+    "n": 21
    },
    {
     "name": "Watchlist foundry · SMEE OR Naura OR SiCarrier China lithography EUV",
@@ -1441,10 +1430,22 @@
     "n": 2
    },
    {
+    "name": "Watchlist elec · 800V DC data center power Nvidia Vertiv OR Eaton",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 12
+   },
+   {
+    "name": "Watchlist litho · ASML EUV High-NA lithography",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 15
+   },
+   {
     "name": "Watchlist litho · Zeiss SMT OR TRUMPF OR Lasertec OR Canon OR Niko",
     "kind": "watchlist",
     "ok": true,
-    "n": 2
+    "n": 3
    },
    {
     "name": "Watchlist litho · SMEE OR Naura OR SiCarrier OR Xlight lithography",
@@ -1459,12 +1460,6 @@
     "n": 30
    },
    {
-    "name": "Watchlist leadfab · TSMC 2nm 3nm production capacity",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 11
-   },
-   {
     "name": "Watchlist leadfab · Samsung Foundry OR \"Intel Foundry\" OR Rapidus 2n",
     "kind": "watchlist",
     "ok": true,
@@ -1474,19 +1469,13 @@
     "name": "Watchlist otherfab · SMIC OR \"Hua Hong\" foundry capacity utilization",
     "kind": "watchlist",
     "ok": true,
-    "n": 5
+    "n": 4
    },
    {
-    "name": "Watchlist chips · Cerebras OR Groq OR Etched OR Tenstorrent OR Sam",
+    "name": "Watchlist otherfab · UMC OR GlobalFoundries OR \"Tower Semiconductor\" ",
     "kind": "watchlist",
     "ok": true,
-    "n": 30
-   },
-   {
-    "name": "Watchlist leadfab · TSMC Arizona OR Japan OR Germany fab",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 30
+    "n": 21
    },
    {
     "name": "Watchlist otherfab · mature node foundry China legacy chips",
@@ -1495,19 +1484,19 @@
     "n": 0
    },
    {
-    "name": "Watchlist otherfab · UMC OR GlobalFoundries OR \"Tower Semiconductor\" ",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 20
-   },
-   {
-    "name": "Watchlist memory · CXMT OR YMTC OR Kioxia OR SanDisk memory",
+    "name": "Watchlist foundry · ASML OR \"Applied Materials\" OR \"Lam Research\" OR",
     "kind": "watchlist",
     "ok": true,
     "n": 30
    },
    {
     "name": "Watchlist memory · \"SK hynix\" OR Micron OR \"Samsung\" HBM4",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 30
+   },
+   {
+    "name": "Watchlist memory · CXMT OR YMTC OR Kioxia OR SanDisk memory",
     "kind": "watchlist",
     "ok": true,
     "n": 30
@@ -1525,10 +1514,16 @@
     "n": 30
    },
    {
-    "name": "Watchlist packaging · hybrid bonding OR \"panel-level packaging\" OR gla",
+    "name": "Watchlist packaging · CoWoS capacity TSMC OR ASE OR Amkor advanced pac",
     "kind": "watchlist",
     "ok": true,
-    "n": 4
+    "n": 9
+   },
+   {
+    "name": "Watchlist leadfab · TSMC 2nm 3nm production capacity",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 11
    },
    {
     "name": "Watchlist packaging · Amkor OR \"ASE Technology\" OR JCET OR Powertech p",
@@ -1537,16 +1532,16 @@
     "n": 28
    },
    {
+    "name": "Watchlist packaging · hybrid bonding OR \"panel-level packaging\" OR gla",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 4
+   },
+   {
     "name": "Watchlist substrate · Nittobo OR Ibiden OR Unimicron OR Ajinomoto subs",
     "kind": "watchlist",
     "ok": true,
     "n": 11
-   },
-   {
-    "name": "Watchlist substrate · glass substrate OR \"glass core\" AI chip Intel OR",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 22
    },
    {
     "name": "Watchlist substrate · T-glass shortage",
@@ -1555,10 +1550,16 @@
     "n": 2
    },
    {
+    "name": "Watchlist leadfab · TSMC Arizona OR Japan OR Germany fab",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 30
+   },
+   {
     "name": "Watchlist optics · Coherent OR Lumentum OR Innolight OR Eoptolink O",
     "kind": "watchlist",
     "ok": true,
-    "n": 27
+    "n": 28
    },
    {
     "name": "Watchlist optics · \"Ayar Labs\" OR Lightmatter OR \"Celestial AI\" OR ",
@@ -1567,10 +1568,10 @@
     "n": 3
    },
    {
-    "name": "Watchlist optics · Corning OR Prysmian OR Fujikura OR YOFC optical ",
+    "name": "Watchlist optics · co-packaged optics Nvidia OR Broadcom silicon ph",
     "kind": "watchlist",
     "ok": true,
-    "n": 11
+    "n": 18
    },
    {
     "name": "Watchlist copper · Credo OR Amphenol OR \"TE Connectivity\" OR Molex ",
@@ -1606,13 +1607,7 @@
     "name": "Watchlist network · Ciena OR Nokia OR Infinera data center interconn",
     "kind": "watchlist",
     "ok": true,
-    "n": 6
-   },
-   {
-    "name": "Watchlist packaging · CoWoS capacity TSMC OR ASE OR Amkor advanced pac",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 9
+    "n": 7
    },
    {
     "name": "Watchlist models · DeepSeek OR Qwen OR Moonshot OR Kimi OR Zhipu OR",
@@ -1627,19 +1622,25 @@
     "n": 30
    },
    {
-    "name": "Watchlist orbit · SpaceX Starmind orbital data center FCC",
+    "name": "Watchlist substrate · glass substrate OR \"glass core\" AI chip Intel OR",
     "kind": "watchlist",
     "ok": true,
-    "n": 27
+    "n": 22
    },
    {
-    "name": "Watchlist optics · co-packaged optics Nvidia OR Broadcom silicon ph",
+    "name": "Watchlist models · Mistral OR Cohere OR \"Safe Superintelligence\" OR",
     "kind": "watchlist",
     "ok": true,
-    "n": 18
+    "n": 30
    },
    {
     "name": "Watchlist models · open-weight model release",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 30
+   },
+   {
+    "name": "Watchlist orbit · SpaceX Starmind orbital data center FCC",
     "kind": "watchlist",
     "ok": true,
     "n": 30
@@ -1651,13 +1652,19 @@
     "n": 30
    },
    {
-    "name": "Watchlist space-acces · SpaceX OR \"Blue Origin\" OR \"United Launch Allian",
+    "name": "Watchlist optics · Corning OR Prysmian OR Fujikura OR YOFC optical ",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 10
+   },
+   {
+    "name": "Watchlist orbit · orbital data center launch cost Starship",
     "kind": "watchlist",
     "ok": true,
     "n": 30
    },
    {
-    "name": "Watchlist space-acces · \"Rocket Lab\" OR \"Firefly Aerospace\" OR LandSpace",
+    "name": "Watchlist space-acces · SpaceX OR \"Blue Origin\" OR \"United Launch Allian",
     "kind": "watchlist",
     "ok": true,
     "n": 30
@@ -1669,13 +1676,7 @@
     "n": 30
    },
    {
-    "name": "Watchlist space-connect · Starlink OR \"Amazon Leo\" OR \"Project Kuiper\" OR ",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 30
-   },
-   {
-    "name": "Watchlist space-connect · Eutelsat OR OneWeb OR Viasat OR Globalstar OR Ir",
+    "name": "Watchlist space-acces · \"Rocket Lab\" OR \"Firefly Aerospace\" OR LandSpace",
     "kind": "watchlist",
     "ok": true,
     "n": 30
@@ -1685,6 +1686,12 @@
     "kind": "watchlist",
     "ok": true,
     "n": 9
+   },
+   {
+    "name": "Watchlist space-connect · Starlink OR \"Amazon Leo\" OR \"Project Kuiper\" OR ",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 30
    },
    {
     "name": "Watchlist space-eo · \"Planet Labs\" OR Vantor OR \"Maxar Intelligence\" ",
@@ -1699,7 +1706,7 @@
     "n": 19
    },
    {
-    "name": "Watchlist models · Mistral OR Cohere OR \"Safe Superintelligence\" OR",
+    "name": "Watchlist space-eo · Earth observation AI satellite imagery analytics",
     "kind": "watchlist",
     "ok": true,
     "n": 30
@@ -1711,49 +1718,43 @@
     "n": 30
    },
    {
-    "name": "Watchlist space-eo · Earth observation AI satellite imagery analytics",
+    "name": "Watchlist space-primes · \"Lockheed Martin\" OR \"Northrop Grumman\" space sa",
     "kind": "watchlist",
     "ok": true,
-    "n": 30
-   },
-   {
-    "name": "Watchlist space-orbital · Astroscale OR \"Impulse Space\" on-orbit servicing",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 1
+    "n": 26
    },
    {
     "name": "Watchlist space-primes · \"Golden Dome\" OR Redwire satellite",
     "kind": "watchlist",
     "ok": true,
-    "n": 28
-   },
-   {
-    "name": "Watchlist orbit · orbital data center launch cost Starship",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 30
+    "n": 27
    },
    {
     "name": "Watchlist space-orbital · \"Intuitive Machines\" OR \"Axiom Space\" OR \"Blue M",
     "kind": "watchlist",
     "ok": true,
-    "n": 24
+    "n": 26
    },
    {
     "name": "Watchlist space-orbital · \"Vast\" \"Haven-1\" OR \"commercial space station\" O",
     "kind": "watchlist",
     "ok": true,
-    "n": 9
+    "n": 8
    },
    {
     "name": "Watchlist space-orbital · \"Voyager Technologies\" OR Starlab space station",
     "kind": "watchlist",
     "ok": true,
-    "n": 27
+    "n": 28
    },
    {
     "name": "Watchlist space-sol · AWS OR \"Amazon Web Services\" satellite OR \"groun",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 30
+   },
+   {
+    "name": "Watchlist space-sol · Microsoft Azure Space OR satellite OR \"Earth obs",
     "kind": "watchlist",
     "ok": true,
     "n": 30
@@ -1765,12 +1766,6 @@
     "n": 16
    },
    {
-    "name": "Watchlist space-sol · Microsoft Azure Space OR satellite OR \"Earth obs",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 30
-   },
-   {
     "name": "Watchlist space-secteur · ESA OR Arianespace OR \"European Space Agency\" OR",
     "kind": "watchlist",
     "ok": true,
@@ -1778,6 +1773,12 @@
    },
    {
     "name": "Watchlist space-secteur · Europe launcher OR satellite OR \"space policy\" G",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 30
+   },
+   {
+    "name": "Watchlist space-connect · Eutelsat OR OneWeb OR Viasat OR Globalstar OR Ir",
     "kind": "watchlist",
     "ok": true,
     "n": 30
@@ -1801,7 +1802,13 @@
     "n": 30
    },
    {
-    "name": "Watchlist space-secteur · JAXA OR \"Japan space\" OR \"Korea Aerospace\" OR KA",
+    "name": "Watchlist space-orbital · Astroscale OR \"Impulse Space\" on-orbit servicing",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 1
+   },
+   {
+    "name": "Watchlist space-secteur · \"UAE Space Agency\" OR \"Saudi Space Agency\" OR \"G",
     "kind": "watchlist",
     "ok": true,
     "n": 30
@@ -1811,30 +1818,6 @@
     "kind": "watchlist",
     "ok": true,
     "n": 30
-   },
-   {
-    "name": "Watchlist space-secteur · \"UAE Space Agency\" OR \"Saudi Space Agency\" OR \"G",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 30
-   },
-   {
-    "name": "Watchlist space-secteur · NASA OR \"Space Force\" OR FAA launch OR \"Golden D",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 30
-   },
-   {
-    "name": "Watchlist space-primes · \"Lockheed Martin\" OR \"Northrop Grumman\" space sa",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 26
-   },
-   {
-    "name": "Watchlist robotics-motion · maxon OR Nidec OR Inovance robot actuator",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 0
    },
    {
     "name": "Watchlist robotics-motion · \"Harmonic Drive Systems\" OR Nabtesco OR Leaderdr",
@@ -1849,6 +1832,12 @@
     "n": 2
    },
    {
+    "name": "Watchlist robotics-perception · Keyence OR Cognex OR SICK robot vision",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 10
+   },
+   {
     "name": "Watchlist robotics-perception · SCHUNK OR Robotiq OR \"ATI Industrial Automation\"",
     "kind": "watchlist",
     "ok": true,
@@ -1861,28 +1850,28 @@
     "n": 2
    },
    {
-    "name": "Watchlist robotics-perception · Keyence OR Cognex OR SICK robot vision",
+    "name": "Watchlist space-secteur · NASA OR \"Space Force\" OR FAA launch OR \"Golden D",
     "kind": "watchlist",
     "ok": true,
-    "n": 9
+    "n": 30
    },
    {
-    "name": "Watchlist robotics-physical-ai · \"Physical Intelligence\" OR \"Skild AI\" robot foun",
+    "name": "Watchlist space-secteur · JAXA OR \"Japan space\" OR \"Korea Aerospace\" OR KA",
     "kind": "watchlist",
     "ok": true,
-    "n": 15
-   },
-   {
-    "name": "Watchlist robotics-physical-ai · FieldAI OR \"Intrinsic Robotics\" robot autonomy",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 2
+    "n": 30
    },
    {
     "name": "Watchlist robotics-physical-ai · robot foundation model vision language action em",
     "kind": "watchlist",
     "ok": true,
-    "n": 11
+    "n": 13
+   },
+   {
+    "name": "Watchlist robotics-motion · maxon OR Nidec OR Inovance robot actuator",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 0
    },
    {
     "name": "Watchlist robotics-industrial · FANUC OR Yaskawa OR KUKA industrial robot",
@@ -1891,10 +1880,10 @@
     "n": 30
    },
    {
-    "name": "Watchlist robotics-industrial · \"ABB Robotics\" OR Estun robot manufacturing",
+    "name": "Watchlist robotics-industrial · industrial robotics robot arms factory automatio",
     "kind": "watchlist",
     "ok": true,
-    "n": 8
+    "n": 30
    },
    {
     "name": "Watchlist robotics-cobots · \"Universal Robots\" OR \"Doosan Robotics\" cobot",
@@ -1909,16 +1898,16 @@
     "n": 3
    },
    {
+    "name": "Watchlist robotics-physical-ai · \"Physical Intelligence\" OR \"Skild AI\" robot foun",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 15
+   },
+   {
     "name": "Watchlist robotics-cobots · collaborative robots cobot industrial automation",
     "kind": "watchlist",
     "ok": true,
     "n": 10
-   },
-   {
-    "name": "Watchlist robotics-industrial · industrial robotics robot arms factory automatio",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 30
    },
    {
     "name": "Watchlist robotics-amr · \"Mobile Industrial Robots\" OR Hikrobot AMR",
@@ -1930,7 +1919,7 @@
     "name": "Watchlist robotics-amr · Geek+ OR \"Geekplus\" OR \"Locus Robotics\" warehous",
     "kind": "watchlist",
     "ok": true,
-    "n": 9
+    "n": 10
    },
    {
     "name": "Watchlist robotics-amr · autonomous mobile robots intralogistics warehous",
@@ -1942,19 +1931,25 @@
     "name": "Watchlist robotics-warehouse · Symbotic OR AutoStore OR Exotec warehouse automa",
     "kind": "watchlist",
     "ok": true,
-    "n": 9
+    "n": 8
    },
    {
     "name": "Watchlist robotics-warehouse · \"Ocado Technology\" OR Daifuku OR Dematic automat",
     "kind": "watchlist",
     "ok": true,
-    "n": 7
+    "n": 6
+   },
+   {
+    "name": "Watchlist robotics-physical-ai · FieldAI OR \"Intrinsic Robotics\" robot autonomy",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 2
    },
    {
     "name": "Watchlist robotics-warehouse · robotic warehouse automation automated storage r",
     "kind": "watchlist",
     "ok": true,
-    "n": 12
+    "n": 13
    },
    {
     "name": "Watchlist robotics-legged · \"Figure AI\" OR \"Tesla Optimus\" OR \"Agility Robot",
@@ -1975,16 +1970,22 @@
     "n": 30
    },
    {
-    "name": "Watchlist robotics-medical · Stryker Mako OR \"CMR Surgical\" Versius",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 9
-   },
-   {
     "name": "Watchlist robotics-medical · \"Intuitive Surgical\" OR \"da Vinci\" robotic surge",
     "kind": "watchlist",
     "ok": true,
     "n": 30
+   },
+   {
+    "name": "Watchlist robotics-medical · Stryker Mako OR \"CMR Surgical\" Versius",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 10
+   },
+   {
+    "name": "Watchlist robotics-industrial · \"ABB Robotics\" OR Estun robot manufacturing",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 8
    },
    {
     "name": "Watchlist robotics-medical · surgical robotics robot assisted surgery orthope",
@@ -1993,13 +1994,13 @@
     "n": 30
    },
    {
-    "name": "Watchlist robotics-domestic · Roborock OR Dreame OR Ecovacs robot vacuum",
+    "name": "Watchlist robotics-domestic · robot vacuum autonomous home cleaning robot",
     "kind": "watchlist",
     "ok": true,
     "n": 30
    },
    {
-    "name": "Watchlist robotics-domestic · robot vacuum autonomous home cleaning robot",
+    "name": "Watchlist robotics-domestic · Roborock OR Dreame OR Ecovacs robot vacuum",
     "kind": "watchlist",
     "ok": true,
     "n": 30
@@ -2015,6 +2016,12 @@
     "kind": "watchlist",
     "ok": true,
     "n": 30
+   },
+   {
+    "name": "Watchlist robotics-field · agricultural robots autonomous tractors mining a",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 0
    },
    {
     "name": "Watchlist robotics-field · Komatsu OR \"Built Robotics\" autonomous machinery",
@@ -2035,18 +2042,6 @@
     "n": 30
    },
    {
-    "name": "Watchlist robotics-air-marine · autonomous drones underwater robotics robotic in",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 9
-   },
-   {
-    "name": "Watchlist robotics-integration · \"ATS Corporation\" OR Dürr robotic integration au",
-    "kind": "watchlist",
-    "ok": true,
-    "n": 0
-   },
-   {
     "name": "Watchlist robotics-integration · InOrbit OR Formant robot fleet management",
     "kind": "watchlist",
     "ok": true,
@@ -2059,7 +2054,13 @@
     "n": 6
    },
    {
-    "name": "Watchlist robotics-field · agricultural robots autonomous tractors mining a",
+    "name": "Watchlist robotics-air-marine · autonomous drones underwater robotics robotic in",
+    "kind": "watchlist",
+    "ok": true,
+    "n": 10
+   },
+   {
+    "name": "Watchlist robotics-integration · \"ATS Corporation\" OR Dürr robotic integration au",
     "kind": "watchlist",
     "ok": true,
     "n": 0
@@ -2302,56 +2303,56 @@
    }
   ]
  },
- "last_attempt": "2026-12-31T18:16:51.713Z",
+ "last_attempt": "2026-12-31T21:10:38.847Z",
  "quality": {
   "v": 1,
-  "audited_at": "2026-12-31T18:16:53.858Z",
+  "audited_at": "2026-12-31T21:10:41.494Z",
   "files": {
    "feed.json": {
     "state": "ok",
-    "at": "2026-12-31T18:16:51.713Z",
+    "at": "2026-12-31T21:10:38.847Z",
     "as_of": null,
     "max_age_h": 8
    },
    "domaines.json": {
     "state": "ok",
-    "at": "2026-12-31T18:16:53.568Z",
+    "at": "2026-12-31T21:10:41.187Z",
     "as_of": null,
     "max_age_h": 8
    },
    "fast-feed.json": {
     "state": "ok",
-    "at": "2026-12-31T17:30:36.771Z",
+    "at": "2026-12-31T20:40:31.475Z",
     "as_of": null,
     "max_age_h": 3
    },
    "recherche.json": {
     "state": "ok",
-    "at": "2026-12-31T18:01:11.406Z",
+    "at": "2026-12-31T21:00:48.684Z",
     "as_of": null,
     "max_age_h": 8
    },
    "finance.json": {
     "state": "ok",
-    "at": "2026-12-31T18:01:11.406Z",
+    "at": "2026-12-31T21:00:48.684Z",
     "as_of": null,
     "max_age_h": 8
    },
    "voix.json": {
     "state": "ok",
-    "at": "2026-12-31T18:01:11.406Z",
+    "at": "2026-12-31T21:00:48.684Z",
     "as_of": null,
     "max_age_h": 8
    },
    "voix-fast.json": {
-    "state": "late",
-    "at": "2026-12-31T08:10:41.349Z",
+    "state": "ok",
+    "at": "2026-12-31T18:40:51.847Z",
     "as_of": null,
     "max_age_h": 3
    },
    "insiders-espace.json": {
     "state": "ok",
-    "at": "2026-12-31T18:01:11.406Z",
+    "at": "2026-12-31T21:00:48.684Z",
     "as_of": null,
     "max_age_h": 8
    },
@@ -2363,12 +2364,12 @@
    },
    "stories.json": {
     "state": "ok",
-    "at": "2026-12-31T18:01:11.406Z",
+    "at": "2026-12-31T21:00:48.684Z",
     "as_of": null,
     "max_age_h": 4
    },
    "resume.json": {
-    "state": "ok",
+    "state": "late",
     "at": "2026-12-31T12:01:01.054Z",
     "as_of": null,
     "max_age_h": 8
@@ -2387,7 +2388,7 @@
    },
    "watch.json": {
     "state": "ok",
-    "at": "2026-12-31T18:01:11.406Z",
+    "at": "2026-12-31T21:00:48.684Z",
     "as_of": null,
     "max_age_h": 8
    },
@@ -2429,7 +2430,7 @@
    },
    "acteurs.json": {
     "state": "ok",
-    "at": "2026-12-31T18:01:11.406Z",
+    "at": "2026-12-31T21:00:48.684Z",
     "as_of": null,
     "max_age_h": 8
    },
@@ -2447,7 +2448,7 @@
    },
    "datacenters.json": {
     "state": "ok",
-    "at": "2026-12-31T18:01:11.406Z",
+    "at": "2026-12-31T21:00:48.684Z",
     "as_of": "2026-12-31",
     "max_age_h": 30
    },
@@ -2519,7 +2520,7 @@
    },
    "status.json": {
     "state": "ok",
-    "at": "2026-12-31T18:16:51.713Z",
+    "at": "2026-12-31T21:10:38.847Z",
     "as_of": null,
     "max_age_h": 8
    },
@@ -2581,7 +2582,7 @@
     "max_age_h": 48
    }
   ],
-  "source_failures": 17,
+  "source_failures": 18,
   "file_warnings": 3,
   "note": "Dates des fichiers : publication ou génération, pas vérification du chiffre. Les données sans contrôle attesté restent non vérifiées ; les périodes historiques ne sont pas des retards en soi."
  }
