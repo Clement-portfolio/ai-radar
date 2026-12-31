@@ -1,0 +1,877 @@
+{
+ "groups": [
+  {
+   "id": "robotics-motion",
+   "name": "Robotique · Actionnement et transmission",
+   "name_en": "Robotics · Actuation & transmission",
+   "domain": "robotics",
+   "scope": "Réducteurs de précision, moteurs et servocommandes pour robots",
+   "q": [
+    "\"Harmonic Drive Systems\" OR Nabtesco OR Leaderdrive robotics",
+    "maxon OR Nidec OR Inovance robot actuator",
+    "robot precision gearbox harmonic drive servo motor"
+   ],
+   "kw": "\\b(?:robot(?:ic)? (?:actuators?|joints?|servomotors?|gearboxes?)|strain.wave gears?|harmonic drives?|cycloidal reducers?)\\b",
+   "cx": "\\b(?:robots?|robotics?|robotic|cobots?|humanoids?|quadrupeds?|physical ai|embodied ai|autonomous mobile robots?|warehouse automation|machine vision|autonomous (?:tractor|haulage|vehicle|drone)s?)\\b",
+   "cos": [
+    {
+     "n": "Harmonic Drive Systems",
+     "c": "JP",
+     "k": "k",
+     "d": "Réducteurs à onde de déformation et actionneurs de précision pour articulations robotiques.",
+     "d_en": "Strain-wave gears and precision actuators for robot joints.",
+     "a": [
+      "Harmonic Drive Systems",
+      "Harmonic Drive robotics"
+     ],
+     "x": 1
+    },
+    {
+     "n": "Nabtesco",
+     "c": "JP",
+     "k": "k",
+     "d": "Réducteurs cycloïdaux de précision pour robots industriels.",
+     "d_en": "Precision cycloidal reducers for industrial robots.",
+     "a": [
+      "Nabtesco Precision Reduction Gears"
+     ]
+    },
+    {
+     "n": "Leaderdrive",
+     "c": "CN",
+     "k": "k",
+     "d": "Réducteurs harmoniques et composants de transmission pour robots.",
+     "d_en": "Strain-wave gearboxes and transmission components for robots.",
+     "a": [
+      "Leader Harmonious Drive Systems"
+     ]
+    },
+    {
+     "n": "maxon",
+     "c": "CH",
+     "k": "k",
+     "d": "Moteurs compacts et entraînements de précision pour robots mobiles et articulés.",
+     "d_en": "Compact motors and precision drive systems for mobile and articulated robots.",
+     "a": [
+      "maxon motor",
+      "maxon robotics"
+     ],
+     "x": 1
+    },
+    {
+     "n": "Nidec",
+     "c": "JP",
+     "k": "k",
+     "d": "Motorisation et réducteurs de précision destinés notamment aux robots.",
+     "d_en": "Motors and precision gearboxes for applications including robotics.",
+     "a": [
+      "Nidec Drive Technology",
+      "Nidec-Shimpo"
+     ],
+     "w": 1
+    },
+    {
+     "n": "Inovance",
+     "c": "CN",
+     "k": "k",
+     "d": "Servomoteurs et systèmes de commande de mouvement pour l’automatisation robotique.",
+     "d_en": "Servo motors and motion control systems for robotic automation.",
+     "a": [
+      "Inovance Technology",
+      "Inovance Robotics"
+     ],
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "robotics-perception",
+   "name": "Robotique · Perception et préhension",
+   "name_en": "Robotics · Sensing & gripping",
+   "domain": "robotics",
+   "scope": "Vision industrielle, capteurs et effecteurs dédiés à la robotique",
+   "q": [
+    "Keyence OR Cognex OR SICK robot vision",
+    "SCHUNK OR Robotiq OR \"ATI Industrial Automation\" gripper",
+    "robot machine vision force torque sensor end effector"
+   ],
+   "kw": "\\b(?:robot (?:vision|grippers?|hands?|sensors?)|vision.guided robotics|machine vision|end.effectors?|force.torque sensors?)\\b",
+   "cx": "\\b(?:robots?|robotics?|robotic|cobots?|humanoids?|quadrupeds?|physical ai|embodied ai|autonomous mobile robots?|warehouse automation|machine vision|autonomous (?:tractor|haulage|vehicle|drone)s?)\\b",
+   "cos": [
+    {
+     "n": "Keyence",
+     "c": "JP",
+     "k": "k",
+     "d": "Capteurs et systèmes de vision pour guidage et contrôle des robots.",
+     "d_en": "Sensors and vision systems for robot guidance and inspection.",
+     "w": 1
+    },
+    {
+     "n": "Cognex",
+     "c": "US",
+     "k": "k",
+     "d": "Vision industrielle et identification pour automatisation et guidage robotique.",
+     "d_en": "Machine vision and identification systems for robotic guidance and automation.",
+     "a": [
+      "In-Sight",
+      "Cognex Vision"
+     ]
+    },
+    {
+     "n": "SICK",
+     "c": "DE",
+     "k": "k",
+     "d": "Capteurs de sécurité et de navigation pour robots industriels et mobiles.",
+     "d_en": "Safety and navigation sensors for industrial and mobile robots.",
+     "a": [
+      "SICK Sensor Intelligence",
+      "SICK AG"
+     ],
+     "x": 1,
+     "w": 1
+    },
+    {
+     "n": "SCHUNK",
+     "c": "DE",
+     "k": "k",
+     "d": "Pinces, effecteurs et systèmes de préhension pour robots industriels.",
+     "d_en": "Grippers, end effectors and gripping systems for industrial robots."
+    },
+    {
+     "n": "Robotiq",
+     "c": "CA",
+     "k": "k",
+     "d": "Pinces, capteurs et solutions de manipulation pour robots collaboratifs.",
+     "d_en": "Grippers, sensors and manipulation solutions for collaborative robots."
+    },
+    {
+     "n": "ATI Industrial Automation",
+     "c": "US",
+     "k": "k",
+     "d": "Changeurs d’outils et capteurs d’effort pour robots industriels.",
+     "d_en": "Tool changers and force sensing systems for industrial robots.",
+     "a": [
+      "ATI robotic tool changer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "robotics-physical-ai",
+   "name": "Robotique · IA physique et logiciels de commande",
+   "name_en": "Robotics · Physical AI & control software",
+   "domain": "robotics",
+   "scope": "Modèles robotiques, manipulation généralisable et programmation des robots",
+   "q": [
+    "\"Physical Intelligence\" OR \"Skild AI\" robot foundation model",
+    "FieldAI OR \"Intrinsic Robotics\" robot autonomy",
+    "robot foundation model vision language action embodied AI"
+   ],
+   "kw": "\\b(?:robot foundation models?|robot learning|robot policy|physical ai|embodied ai|vision.language.action models?)\\b",
+   "cx": "\\b(?:robots?|robotics?|robotic|cobots?|humanoids?|quadrupeds?|physical ai|embodied ai|autonomous mobile robots?|warehouse automation|machine vision|autonomous (?:tractor|haulage|vehicle|drone)s?)\\b",
+   "cos": [
+    {
+     "n": "Physical Intelligence",
+     "c": "US",
+     "k": "e",
+     "d": "Modèles de comportement généralistes pour la manipulation robotique.",
+     "d_en": "General-purpose robot policies for robotic manipulation.",
+     "a": [
+      "Physical Intelligence robotics",
+      "Physical Intelligence AI",
+      "Physical Intelligence's robot"
+     ],
+     "x": 1
+    },
+    {
+     "n": "Skild AI",
+     "c": "US",
+     "k": "e",
+     "d": "Modèles d’IA physique pour contrôler différents types de robots.",
+     "d_en": "Physical AI models for controlling different robot embodiments.",
+     "a": [
+      "Skild Brain"
+     ]
+    },
+    {
+     "n": "FieldAI",
+     "c": "US",
+     "k": "e",
+     "d": "Logiciels d’autonomie et modèles robotiques pour environnements complexes.",
+     "d_en": "Robot autonomy software and models for complex environments.",
+     "a": [
+      "Field AI robotics",
+      "FieldAI"
+     ]
+    },
+    {
+     "n": "Intrinsic",
+     "c": "US",
+     "k": "k",
+     "d": "Plateforme de développement et programmation de robots industriels.",
+     "d_en": "Development and programming platform for industrial robots.",
+     "a": [
+      "Intrinsic Robotics",
+      "Intrinsic Flowstate",
+      "Alphabet Intrinsic"
+     ],
+     "x": 1
+    }
+   ]
+  },
+  {
+   "id": "robotics-industrial",
+   "name": "Robotique · Robots industriels",
+   "name_en": "Robotics · Industrial robots",
+   "domain": "robotics",
+   "scope": "Bras articulés et robots destinés aux lignes de production",
+   "q": [
+    "FANUC OR Yaskawa OR KUKA industrial robot",
+    "\"ABB Robotics\" OR Estun robot manufacturing",
+    "industrial robotics robot arms factory automation"
+   ],
+   "kw": "\\b(?:industrial robots?|robotic arms?|articulated robots?|robot welding|robot palletiz(?:ing|ation))\\b",
+   "cx": "\\b(?:robots?|robotics?|robotic|cobots?|humanoids?|quadrupeds?|physical ai|embodied ai|autonomous mobile robots?|warehouse automation|machine vision|autonomous (?:tractor|haulage|vehicle|drone)s?)\\b",
+   "cos": [
+    {
+     "n": "FANUC",
+     "c": "JP",
+     "k": "k",
+     "d": "Robots industriels et systèmes de commande pour automatiser les usines.",
+     "d_en": "Industrial robots and control systems for factory automation.",
+     "a": [
+      "FANUC Robotics"
+     ]
+    },
+    {
+     "n": "ABB Robotics",
+     "c": "CH",
+     "k": "k",
+     "d": "Robots industriels et collaboratifs pour assemblage, manutention et production.",
+     "d_en": "Industrial and collaborative robots for assembly, material handling and manufacturing.",
+     "a": [
+      "ABB robot",
+      "ABB Robotics",
+      "ABB GoFa",
+      "ABB YuMi"
+     ],
+     "x": 1
+    },
+    {
+     "n": "Yaskawa",
+     "c": "JP",
+     "k": "k",
+     "d": "Robots Motoman et systèmes de mouvement pour la production industrielle.",
+     "d_en": "Motoman robots and motion systems for industrial manufacturing.",
+     "a": [
+      "Yaskawa Motoman",
+      "Motoman"
+     ]
+    },
+    {
+     "n": "KUKA",
+     "c": "DE",
+     "k": "k",
+     "d": "Robots industriels et cellules robotisées pour la production et la logistique.",
+     "d_en": "Industrial robots and robotic cells for manufacturing and logistics."
+    },
+    {
+     "n": "Estun",
+     "c": "CN",
+     "k": "k",
+     "d": "Robots industriels et systèmes de commande de mouvement.",
+     "d_en": "Industrial robots and motion control systems.",
+     "a": [
+      "Estun Automation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "robotics-cobots",
+   "name": "Robotique · Robots collaboratifs",
+   "name_en": "Robotics · Collaborative robots",
+   "domain": "robotics",
+   "scope": "Bras cobotiques pour postes de travail et petites séries",
+   "q": [
+    "\"Universal Robots\" OR \"Doosan Robotics\" cobot",
+    "Dobot OR \"JAKA Robotics\" collaborative robot",
+    "collaborative robots cobot industrial automation"
+   ],
+   "kw": "\\b(?:cobots?|collaborative robots?|collaborative robot arms?)\\b",
+   "cx": "\\b(?:robots?|robotics?|robotic|cobots?|humanoids?|quadrupeds?|physical ai|embodied ai|autonomous mobile robots?|warehouse automation|machine vision|autonomous (?:tractor|haulage|vehicle|drone)s?)\\b",
+   "cos": [
+    {
+     "n": "Universal Robots",
+     "c": "DK",
+     "k": "k",
+     "d": "Bras collaboratifs modulaires pour automatiser des tâches de production.",
+     "d_en": "Modular collaborative arms for automating production tasks.",
+     "a": [
+      "Teradyne Universal Robots",
+      "Universal Robots cobot"
+     ]
+    },
+    {
+     "n": "Doosan Robotics",
+     "c": "KR",
+     "k": "k",
+     "d": "Bras collaboratifs pour manipulation, soudage et services.",
+     "d_en": "Collaborative arms for handling, welding and service applications."
+    },
+    {
+     "n": "Dobot",
+     "c": "CN",
+     "k": "k",
+     "d": "Bras robotiques collaboratifs et industriels pour l’automatisation.",
+     "d_en": "Collaborative and industrial robot arms for automation.",
+     "a": [
+      "Dobot Robotics"
+     ]
+    },
+    {
+     "n": "JAKA Robotics",
+     "c": "CN",
+     "k": "e",
+     "d": "Bras collaboratifs et solutions de commande pour automatiser les ateliers.",
+     "d_en": "Collaborative arms and control solutions for workshop automation.",
+     "a": [
+      "JAKA cobot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "robotics-amr",
+   "name": "Robotique · Robots mobiles autonomes",
+   "name_en": "Robotics · Autonomous mobile robots",
+   "domain": "robotics",
+   "scope": "AMR et robots intralogistiques de transport, picking et tri",
+   "q": [
+    "Geek+ OR \"Geekplus\" OR \"Locus Robotics\" warehouse robots",
+    "\"Mobile Industrial Robots\" OR Hikrobot AMR",
+    "autonomous mobile robots intralogistics warehouse robotics"
+   ],
+   "kw": "\\b(?:autonomous mobile robots?|mobile robotics|warehouse robots?|goods.to.person|robotic picking|robotic sortation)\\b",
+   "cx": "\\b(?:robots?|robotics?|robotic|cobots?|humanoids?|quadrupeds?|physical ai|embodied ai|autonomous mobile robots?|warehouse automation|machine vision|autonomous (?:tractor|haulage|vehicle|drone)s?)\\b",
+   "cos": [
+    {
+     "n": "Geek+",
+     "c": "CN",
+     "k": "k",
+     "d": "Robots mobiles et systèmes de préparation de commandes pour entrepôts.",
+     "d_en": "Mobile robots and order fulfillment systems for warehouses.",
+     "a": [
+      "Geekplus",
+      "Geek Plus",
+      "Geek+ Robotics"
+     ]
+    },
+    {
+     "n": "Mobile Industrial Robots",
+     "c": "DK",
+     "k": "k",
+     "d": "Robots mobiles autonomes de transport interne pour l’industrie.",
+     "d_en": "Autonomous mobile robots for internal material transport in industry.",
+     "a": [
+      "=MiR",
+      "MiR robots",
+      "Mobile Industrial Robots"
+     ]
+    },
+    {
+     "n": "Locus Robotics",
+     "c": "US",
+     "k": "k",
+     "d": "Flottes de robots mobiles pour la préparation de commandes.",
+     "d_en": "Mobile robot fleets for warehouse order picking."
+    },
+    {
+     "n": "Hikrobot",
+     "c": "CN",
+     "k": "k",
+     "d": "Robots mobiles et vision industrielle appliqués à l’intralogistique.",
+     "d_en": "Mobile robots and machine vision for intralogistics.",
+     "a": [
+      "Hikrobotics"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "robotics-warehouse",
+   "name": "Robotique · Entrepôts robotisés intégrés",
+   "name_en": "Robotics · Integrated warehouse robotics",
+   "domain": "robotics",
+   "scope": "Systèmes intégrés de stockage, préparation, convoyage et distribution robotisés",
+   "q": [
+    "Symbotic OR AutoStore OR Exotec warehouse automation",
+    "\"Ocado Technology\" OR Daifuku OR Dematic automated warehouse",
+    "robotic warehouse automation automated storage retrieval distribution center"
+   ],
+   "kw": "\\b(?:warehouse automation|robotic warehouses?|automated warehouses?|automated storage and retrieval|robotic fulfillment|robotic fulfilment)\\b",
+   "cx": "\\b(?:robots?|robotics?|robotic|cobots?|humanoids?|quadrupeds?|physical ai|embodied ai|autonomous mobile robots?|warehouse automation|machine vision|autonomous (?:tractor|haulage|vehicle|drone)s?)\\b",
+   "cos": [
+    {
+     "n": "Symbotic",
+     "c": "US",
+     "k": "k",
+     "d": "Systèmes intégrés de distribution et de stockage pilotés par des robots et des logiciels.",
+     "d_en": "Integrated robotic and software-driven distribution and storage systems.",
+     "a": [
+      "Symbotic System",
+      "Fox Robotics"
+     ]
+    },
+    {
+     "n": "AutoStore",
+     "c": "NO",
+     "k": "k",
+     "d": "Systèmes robotisés de stockage cubique et préparation de commandes.",
+     "d_en": "Robotic cube storage and order fulfillment systems.",
+     "a": [
+      "AutoStore robots"
+     ]
+    },
+    {
+     "n": "Exotec",
+     "c": "FR",
+     "k": "k",
+     "d": "Robots Skypod et systèmes de stockage et de préparation de commandes.",
+     "d_en": "Skypod robots and automated storage and order fulfillment systems.",
+     "a": [
+      "Skypod"
+     ]
+    },
+    {
+     "n": "Ocado Technology",
+     "c": "GB",
+     "k": "k",
+     "d": "Plateforme robotisée pour les entrepôts de préparation de commandes alimentaires.",
+     "d_en": "Robotic fulfillment platform for grocery warehouses.",
+     "a": [
+      "Ocado Smart Platform",
+      "Ocado robotics"
+     ]
+    },
+    {
+     "n": "Daifuku",
+     "c": "JP",
+     "k": "k",
+     "d": "Systèmes intégrés de manutention et de stockage automatisés.",
+     "d_en": "Integrated automated material handling and storage systems.",
+     "a": [
+      "Daifuku warehouse"
+     ]
+    },
+    {
+     "n": "Dematic",
+     "c": "US",
+     "k": "k",
+     "d": "Solutions intégrées de manutention et d’automatisation des entrepôts.",
+     "d_en": "Integrated warehouse material handling and automation solutions.",
+     "a": [
+      "Dematic robotics"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "robotics-legged",
+   "name": "Robotique · Humanoïdes et robots à pattes",
+   "name_en": "Robotics · Humanoids & legged robots",
+   "domain": "robotics",
+   "scope": "Robots humanoïdes généralistes et quadrupèdes d’inspection et de manutention",
+   "q": [
+    "\"Figure AI\" OR \"Tesla Optimus\" OR \"Agility Robotics\" humanoid",
+    "Unitree OR Agibot OR UBTECH OR \"NEURA Robotics\" humanoid",
+    "\"Boston Dynamics\" OR ANYbotics quadruped humanoid robotics"
+   ],
+   "kw": "\\b(?:humanoids?|bipedal robots?|quadrupeds?|legged robots?|robot dogs?|general.purpose robots?)\\b",
+   "cx": "\\b(?:robots?|robotics?|robotic|cobots?|humanoids?|quadrupeds?|physical ai|embodied ai|autonomous mobile robots?|warehouse automation|machine vision|autonomous (?:tractor|haulage|vehicle|drone)s?)\\b",
+   "cos": [
+    {
+     "n": "Figure AI",
+     "c": "US",
+     "k": "e",
+     "d": "Robots humanoïdes polyvalents pour des tâches physiques en entreprise.",
+     "d_en": "General-purpose humanoid robots for physical work in commercial settings.",
+     "a": [
+      "Figure humanoid",
+      "Figure Robotics"
+     ]
+    },
+    {
+     "n": "Tesla Optimus",
+     "c": "US",
+     "k": "e",
+     "d": "Programme de robot humanoïde pour la manipulation et les tâches physiques.",
+     "d_en": "Humanoid robot program for manipulation and physical tasks.",
+     "a": [
+      "Tesla Bot",
+      "Optimus humanoid",
+      "Tesla Optimus"
+     ],
+     "x": 1
+    },
+    {
+     "n": "Agility Robotics",
+     "c": "US",
+     "k": "e",
+     "d": "Robots humanoïdes Digit pour la manutention et la logistique.",
+     "d_en": "Digit humanoid robots for material handling and logistics.",
+     "a": [
+      "Agility Digit",
+      "Digit humanoid"
+     ]
+    },
+    {
+     "n": "Unitree Robotics",
+     "c": "CN",
+     "k": "k",
+     "d": "Robots quadrupèdes et humanoïdes pour recherche et applications commerciales.",
+     "d_en": "Quadruped and humanoid robots for research and commercial applications.",
+     "a": [
+      "Unitree"
+     ]
+    },
+    {
+     "n": "Agibot",
+     "c": "CN",
+     "k": "e",
+     "d": "Robots humanoïdes et plateformes généralistes pour des tâches physiques.",
+     "d_en": "Humanoid robots and general-purpose platforms for physical tasks.",
+     "a": [
+      "AgiBot",
+      "Zhiyuan Robotics"
+     ]
+    },
+    {
+     "n": "UBTECH Robotics",
+     "c": "CN",
+     "k": "k",
+     "d": "Robots humanoïdes destinés aux applications industrielles et de service.",
+     "d_en": "Humanoid robots for industrial and service applications.",
+     "a": [
+      "UBTECH",
+      "Walker humanoid"
+     ]
+    },
+    {
+     "n": "Boston Dynamics",
+     "c": "US",
+     "k": "k",
+     "d": "Robots à pattes et robots de manutention pour inspection et opérations industrielles.",
+     "d_en": "Legged robots and material handling robots for inspection and industrial operations.",
+     "a": [
+      "Boston Dynamics Spot",
+      "Boston Dynamics Atlas",
+      "Stretch robot"
+     ]
+    },
+    {
+     "n": "ANYbotics",
+     "c": "CH",
+     "k": "e",
+     "d": "Robots quadrupèdes autonomes d’inspection industrielle.",
+     "d_en": "Autonomous quadruped robots for industrial inspection.",
+     "a": [
+      "ANYmal"
+     ]
+    },
+    {
+     "n": "NEURA Robotics",
+     "c": "DE",
+     "k": "e",
+     "d": "Robots cognitifs collaboratifs et humanoïdes pour les tâches physiques.",
+     "d_en": "Cognitive collaborative robots and humanoids for physical tasks.",
+     "a": [
+      "Neura Robotics"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "robotics-medical",
+   "name": "Robotique · Robotique médicale",
+   "name_en": "Robotics · Medical robotics",
+   "domain": "robotics",
+   "scope": "Systèmes robotiques d’assistance chirurgicale",
+   "q": [
+    "\"Intuitive Surgical\" OR \"da Vinci\" robotic surgery",
+    "Stryker Mako OR \"CMR Surgical\" Versius",
+    "surgical robotics robot assisted surgery orthopedic robot"
+   ],
+   "kw": "\\b(?:surgical robots?|robotic surgery|robot.assisted surgery|orthop(?:a)?edic robots?)\\b",
+   "cx": "\\b(?:robots?|robotics?|robotic|cobots?|humanoids?|quadrupeds?|physical ai|embodied ai|autonomous mobile robots?|warehouse automation|machine vision|autonomous (?:tractor|haulage|vehicle|drone)s?)\\b",
+   "cos": [
+    {
+     "n": "Intuitive Surgical",
+     "c": "US",
+     "k": "k",
+     "d": "Systèmes da Vinci et Ion pour chirurgie et interventions mini-invasives.",
+     "d_en": "da Vinci and Ion systems for minimally invasive surgery and procedures.",
+     "a": [
+      "da Vinci surgical",
+      "Intuitive Surgical",
+      "Ion robotic bronchoscopy"
+     ]
+    },
+    {
+     "n": "Stryker",
+     "c": "US",
+     "k": "k",
+     "d": "Robotique orthopédique Mako pour la chirurgie assistée.",
+     "d_en": "Mako orthopedic robotic systems for robot-assisted surgery.",
+     "a": [
+      "Stryker Mako",
+      "Mako robotic"
+     ],
+     "w": 1
+    },
+    {
+     "n": "CMR Surgical",
+     "c": "GB",
+     "k": "e",
+     "d": "Système de chirurgie robotisée Versius pour interventions mini-invasives.",
+     "d_en": "Versius robotic surgical system for minimally invasive procedures.",
+     "a": [
+      "Versius"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "robotics-domestic",
+   "name": "Robotique · Robotique domestique",
+   "name_en": "Robotics · Consumer robotics",
+   "domain": "robotics",
+   "scope": "Robots autonomes de nettoyage et d’entretien domestique",
+   "q": [
+    "Roborock OR Dreame OR Ecovacs robot vacuum",
+    "robot vacuum autonomous home cleaning robot",
+    "home service robot cleaning robotics"
+   ],
+   "kw": "\\b(?:robot vacuums?|robotic vacuums?|robot mops?|robotic cleaning|home robots?|domestic robots?)\\b",
+   "cx": "\\b(?:robots?|robotics?|robotic|cobots?|humanoids?|quadrupeds?|physical ai|embodied ai|autonomous mobile robots?|warehouse automation|machine vision|autonomous (?:tractor|haulage|vehicle|drone)s?)\\b",
+   "cos": [
+    {
+     "n": "Roborock",
+     "c": "CN",
+     "k": "k",
+     "d": "Robots aspirateurs et laveurs autonomes pour l’entretien domestique.",
+     "d_en": "Autonomous robot vacuums and mops for home cleaning."
+    },
+    {
+     "n": "Dreame",
+     "c": "CN",
+     "k": "k",
+     "d": "Robots de nettoyage domestique et d’entretien des sols.",
+     "d_en": "Home cleaning robots and floor care systems.",
+     "a": [
+      "Dreame Technology",
+      "Dreame robot"
+     ],
+     "x": 1
+    },
+    {
+     "n": "Ecovacs",
+     "c": "CN",
+     "k": "k",
+     "d": "Robots autonomes de nettoyage des sols et des surfaces vitrées.",
+     "d_en": "Autonomous robots for cleaning floors and glass surfaces.",
+     "a": [
+      "Ecovacs Robotics",
+      "Deebot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "robotics-field",
+   "name": "Robotique · Agriculture et engins autonomes",
+   "name_en": "Robotics · Agriculture & autonomous machinery",
+   "domain": "robotics",
+   "scope": "Robots agricoles, tracteurs autonomes et engins de chantier ou de mine",
+   "q": [
+    "\"John Deere\" OR Kubota autonomous tractor robot",
+    "Komatsu OR \"Built Robotics\" autonomous machinery",
+    "agricultural robots autonomous tractors mining autonomous haulage"
+   ],
+   "kw": "\\b(?:agricultural robots?|farm robots?|autonomous tractors?|robotic harvesting|autonomous haulage|autonomous excavators?|robotic construction)\\b",
+   "cx": "\\b(?:robots?|robotics?|robotic|cobots?|humanoids?|quadrupeds?|physical ai|embodied ai|autonomous mobile robots?|warehouse automation|machine vision|autonomous (?:tractor|haulage|vehicle|drone)s?)\\b",
+   "cos": [
+    {
+     "n": "John Deere",
+     "c": "US",
+     "k": "k",
+     "d": "Tracteurs autonomes et solutions agricoles automatisées de précision.",
+     "d_en": "Autonomous tractors and precision agricultural automation solutions.",
+     "a": [
+      "Deere autonomous tractor",
+      "John Deere autonomy",
+      "See & Spray"
+     ],
+     "w": 1
+    },
+    {
+     "n": "Kubota",
+     "c": "JP",
+     "k": "k",
+     "d": "Tracteurs autonomes et systèmes automatisés pour l’agriculture.",
+     "d_en": "Autonomous tractors and automated agricultural systems.",
+     "a": [
+      "Kubota autonomous tractor",
+      "Kubota Agri Robo"
+     ],
+     "w": 1
+    },
+    {
+     "n": "Komatsu",
+     "c": "JP",
+     "k": "k",
+     "d": "Systèmes autonomes pour engins de chantier et transport minier.",
+     "d_en": "Autonomous systems for construction machinery and mining haulage.",
+     "a": [
+      "Komatsu Autonomous Haulage",
+      "Komatsu FrontRunner"
+     ],
+     "w": 1
+    },
+    {
+     "n": "Built Robotics",
+     "c": "US",
+     "k": "e",
+     "d": "Systèmes robotisés pour la construction et l’automatisation des engins.",
+     "d_en": "Robotic systems for construction and machinery automation."
+    }
+   ]
+  },
+  {
+   "id": "robotics-air-marine",
+   "name": "Robotique · Robotique aérienne et sous-marine",
+   "name_en": "Robotics · Aerial & underwater robotics",
+   "domain": "robotics",
+   "scope": "Drones autonomes civils, inspection aérienne et robots sous-marins",
+   "q": [
+    "DJI OR Skydio OR Zipline autonomous drone",
+    "Kongsberg OR Saab underwater robot AUV ROV",
+    "autonomous drones underwater robotics robotic inspection"
+   ],
+   "kw": "\\b(?:autonomous drones?|delivery drones?|inspection drones?|underwater robots?|autonomous underwater vehicles?|remotely operated underwater vehicles?)\\b",
+   "cx": "\\b(?:robots?|robotics?|robotic|cobots?|humanoids?|quadrupeds?|physical ai|embodied ai|autonomous mobile robots?|warehouse automation|machine vision|autonomous (?:tractor|haulage|vehicle|drone)s?)\\b",
+   "cos": [
+    {
+     "n": "DJI",
+     "c": "CN",
+     "k": "k",
+     "d": "Drones civils et systèmes de vol et d’inspection automatisés.",
+     "d_en": "Civil drones and automated flight and inspection systems.",
+     "a": [
+      "=DJI"
+     ]
+    },
+    {
+     "n": "Skydio",
+     "c": "US",
+     "k": "k",
+     "d": "Drones autonomes pour inspection et cartographie.",
+     "d_en": "Autonomous drones for inspection and mapping."
+    },
+    {
+     "n": "Zipline",
+     "c": "US",
+     "k": "e",
+     "d": "Réseaux de livraison par drones autonomes.",
+     "d_en": "Autonomous drone delivery networks.",
+     "a": [
+      "Zipline drones",
+      "Zipline delivery"
+     ],
+     "x": 1
+    },
+    {
+     "n": "Kongsberg Discovery",
+     "c": "NO",
+     "k": "k",
+     "d": "Véhicules sous-marins autonomes et systèmes d’exploration marine.",
+     "d_en": "Autonomous underwater vehicles and ocean exploration systems.",
+     "a": [
+      "Kongsberg HUGIN",
+      "Kongsberg Discovery"
+     ]
+    },
+    {
+     "n": "Saab Seaeye",
+     "c": "GB",
+     "k": "k",
+     "d": "Véhicules sous-marins téléopérés et systèmes robotiques d’inspection marine.",
+     "d_en": "Remotely operated underwater vehicles and marine inspection robotics.",
+     "a": [
+      "Saab Seaeye",
+      "Seaeye"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "robotics-integration",
+   "name": "Robotique · Intégration et gestion des flottes",
+   "name_en": "Robotics · Integration & fleet orchestration",
+   "domain": "robotics",
+   "scope": "Intégration des cellules robotisées et orchestration multirobots",
+   "q": [
+    "\"ATS Corporation\" OR Dürr robotic integration automation",
+    "InOrbit OR Formant robot fleet management",
+    "robot fleet orchestration robotic system integrator"
+   ],
+   "kw": "\\b(?:robot fleet management|robot orchestration|multirobot systems?|robotic systems? integration|robotic cells?)\\b",
+   "cx": "\\b(?:robots?|robotics?|robotic|cobots?|humanoids?|quadrupeds?|physical ai|embodied ai|autonomous mobile robots?|warehouse automation|machine vision|autonomous (?:tractor|haulage|vehicle|drone)s?)\\b",
+   "cos": [
+    {
+     "n": "ATS Corporation",
+     "c": "CA",
+     "k": "k",
+     "d": "Conception et intégration de systèmes d’automatisation et de cellules robotisées.",
+     "d_en": "Design and integration of automation systems and robotic cells.",
+     "a": [
+      "ATS Automation",
+      "ATS Corporation"
+     ],
+     "x": 1
+    },
+    {
+     "n": "Dürr",
+     "c": "DE",
+     "k": "k",
+     "d": "Systèmes robotisés intégrés pour peinture et fabrication industrielle.",
+     "d_en": "Integrated robotic systems for industrial painting and manufacturing.",
+     "a": [
+      "Durr robotics",
+      "Dürr robot"
+     ],
+     "w": 1
+    },
+    {
+     "n": "InOrbit",
+     "c": "US",
+     "k": "e",
+     "d": "Orchestration et supervision de flottes de robots hétérogènes.",
+     "d_en": "Orchestration and monitoring of heterogeneous robot fleets."
+    },
+    {
+     "n": "Formant",
+     "c": "US",
+     "k": "e",
+     "d": "Logiciel d’observabilité, de télésurveillance et de gestion des robots.",
+     "d_en": "Software for robot observability, remote monitoring and fleet management.",
+     "a": [
+      "Formant robotics",
+      "Formant robot"
+     ],
+     "x": 1
+    }
+   ]
+  }
+ ]
+}
