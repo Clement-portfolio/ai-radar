@@ -7,11 +7,11 @@
    "domain": "robotics",
    "scope": "Réducteurs de précision, moteurs et servocommandes pour robots",
    "q": [
-    "\"Harmonic Drive Systems\" OR Nabtesco OR Leaderdrive robotics",
-    "maxon OR Nidec OR Inovance robot actuator",
-    "robot precision gearbox harmonic drive servo motor"
+    "(\"Harmonic Drive Systems\" OR Nabtesco OR Leaderdrive) (robotics OR actuator OR reducer)",
+    "(maxon OR Nidec OR Inovance) (robot actuator OR servo motor OR robotics)",
+    "(\"robot actuator\" OR \"robot joint\" OR \"precision reducer\" OR \"harmonic drive\") (robotics OR robot OR humanoid)"
    ],
-   "kw": "\\b(?:robot(?:ic)? (?:actuators?|joints?|servomotors?|gearboxes?)|strain.wave gears?|harmonic drives?|cycloidal reducers?)\\b",
+   "kw": "\\b(?:robot(?:ic)? (?:actuators?|joints?|servomotors?|gearboxes?)|strain.wave gears?|harmonic drives?|cycloidal reducers?|robot(?:ic)?[- ](?:actuation|servo[- ]?motors?|precision (?:gears?|reducers?))|(?:actuators?|gearboxes?|reduction gears?|precision reducers?) for robots?|robot(?:ic)?[- ](?:drive systems?|motion control))\\b",
    "cx": "\\b(?:robots?|robotics?|robotic|cobots?|humanoids?|quadrupeds?|physical ai|embodied ai|autonomous mobile robots?|warehouse automation|machine vision|autonomous (?:tractor|haulage|vehicle|drone)s?)\\b",
    "cos": [
     {
@@ -93,11 +93,11 @@
    "domain": "robotics",
    "scope": "Vision industrielle, capteurs et effecteurs dédiés à la robotique",
    "q": [
-    "Keyence OR Cognex OR SICK robot vision",
-    "SCHUNK OR Robotiq OR \"ATI Industrial Automation\" gripper",
-    "robot machine vision force torque sensor end effector"
+    "(Keyence OR Cognex OR \"SICK AG\") (\"machine vision\" OR \"robot vision\" OR robotics)",
+    "(SCHUNK OR Robotiq OR \"ATI Industrial Automation\") (gripper OR robotic OR robot)",
+    "(\"robotic gripper\" OR \"robotic hand\" OR \"vision-guided robotics\" OR \"force torque sensor\" OR \"end effector\")"
    ],
-   "kw": "\\b(?:robot (?:vision|grippers?|hands?|sensors?)|vision.guided robotics|machine vision|end.effectors?|force.torque sensors?)\\b",
+   "kw": "\\b(?:robot (?:vision|grippers?|hands?|sensors?)|vision.guided robotics|machine vision|end.effectors?|force.torque sensors?|robotic[- ](?:vision|grippers?|hands?|sensors?|perception)|vision[- ]guided robots?|robotic[- ](?:tool changers?|dexterous manipulation)|robot(?:ic)?[- ](?:force[- ]torque|tactile) sensors?)\\b",
    "cx": "\\b(?:robots?|robotics?|robotic|cobots?|humanoids?|quadrupeds?|physical ai|embodied ai|autonomous mobile robots?|warehouse automation|machine vision|autonomous (?:tractor|haulage|vehicle|drone)s?)\\b",
    "cos": [
     {
@@ -172,7 +172,7 @@
     "FieldAI OR \"Intrinsic Robotics\" robot autonomy",
     "robot foundation model vision language action embodied AI"
    ],
-   "kw": "\\b(?:robot foundation models?|robot learning|robot policy|physical ai|embodied ai|vision.language.action models?)\\b",
+   "kw": "\\b(?:robot foundation models?|robot learning|robot policy|physical ai|embodied ai|vision.language.action models?|embodied intelligence|robotics foundation models?|robotic foundation models?|robot learning models?)\\b",
    "cx": "\\b(?:robots?|robotics?|robotic|cobots?|humanoids?|quadrupeds?|physical ai|embodied ai|autonomous mobile robots?|warehouse automation|machine vision|autonomous (?:tractor|haulage|vehicle|drone)s?)\\b",
    "cos": [
     {
@@ -238,7 +238,7 @@
     "\"ABB Robotics\" OR Estun robot manufacturing",
     "industrial robotics robot arms factory automation"
    ],
-   "kw": "\\b(?:industrial robots?|robotic arms?|articulated robots?|robot welding|robot palletiz(?:ing|ation))\\b",
+   "kw": "\\b(?:industrial robots?|robotic arms?|articulated robots?|robot welding|robot palletiz(?:ing|ation)|industrial robotics|(?:welding|palletizing|palletising|factory|assembly) robots?|robotic (?:welding|palletizing|palletising|assembly|sanding))\\b",
    "cx": "\\b(?:robots?|robotics?|robotic|cobots?|humanoids?|quadrupeds?|physical ai|embodied ai|autonomous mobile robots?|warehouse automation|machine vision|autonomous (?:tractor|haulage|vehicle|drone)s?)\\b",
    "cos": [
     {
@@ -361,11 +361,11 @@
    "domain": "robotics",
    "scope": "AMR et robots intralogistiques de transport, picking et tri",
    "q": [
-    "Geek+ OR \"Geekplus\" OR \"Locus Robotics\" warehouse robots",
-    "\"Mobile Industrial Robots\" OR Hikrobot AMR",
-    "autonomous mobile robots intralogistics warehouse robotics"
+    "(\"Geek+\" OR Geekplus OR \"Locus Robotics\") (\"warehouse robot\" OR robotics OR \"autonomous mobile\")",
+    "(\"Mobile Industrial Robots\" OR Hikrobot) (AMR OR \"mobile robot\" OR robotics)",
+    "(\"autonomous mobile robots\" OR \"warehouse AMRs\" OR \"intralogistics robots\" OR \"autonomous forklifts\")"
    ],
-   "kw": "\\b(?:autonomous mobile robots?|mobile robotics|warehouse robots?|goods.to.person|robotic picking|robotic sortation)\\b",
+   "kw": "\\b(?:autonomous mobile robots?|mobile robotics|warehouse robots?|goods.to.person|robotic picking|robotic sortation|autonomous mobile robotics|warehouse AMRs?|AMRs? (?:for|in) (?:warehouses?|intralogistics)|intralogistics robots?|autonomous (?:forklifts?|lift trucks?)|tote[- ]to[- ]person|robotic order picking)\\b",
    "cx": "\\b(?:robots?|robotics?|robotic|cobots?|humanoids?|quadrupeds?|physical ai|embodied ai|autonomous mobile robots?|warehouse automation|machine vision|autonomous (?:tractor|haulage|vehicle|drone)s?)\\b",
    "cos": [
     {
@@ -377,7 +377,9 @@
      "a": [
       "Geekplus",
       "Geek Plus",
-      "Geek+ Robotics"
+      "Geek+ Robotics",
+      "RoboShuttle",
+      "Geek+ Warehouse Brain"
      ],
      "ac": 1
     },
@@ -419,11 +421,11 @@
    "domain": "robotics",
    "scope": "Systèmes intégrés de stockage, préparation, convoyage et distribution robotisés",
    "q": [
-    "Symbotic OR AutoStore OR Exotec warehouse automation",
-    "\"Ocado Technology\" OR Daifuku OR Dematic automated warehouse",
-    "robotic warehouse automation automated storage retrieval distribution center"
+    "(Symbotic OR AutoStore OR Exotec) (\"warehouse automation\" OR robotics OR \"warehouse robotics\")",
+    "(\"Ocado Technology\" OR Daifuku OR Dematic) (\"warehouse automation\" OR \"automated warehouse\" OR robotics)",
+    "(\"automated storage and retrieval\" OR \"robotic fulfillment\" OR \"robotic fulfilment\" OR \"warehouse robotics\" OR \"cube-based storage\")"
    ],
-   "kw": "\\b(?:warehouse automation|robotic warehouses?|automated warehouses?|automated storage and retrieval|robotic fulfillment|robotic fulfilment)\\b",
+   "kw": "\\b(?:warehouse automation|robotic warehouses?|automated warehouses?|automated storage and retrieval|robotic fulfillment|robotic fulfilment|warehouse[- ](?:robotic automation|robotics systems?)|automated storage (?:and )?retrieval|AS\\/RS (?:systems?|automation)|cube[- ]based storage|robotic (?:fulfilment|fulfillment|distribution) cent(?:er|re)s?)\\b",
    "cx": "\\b(?:robots?|robotics?|robotic|cobots?|humanoids?|quadrupeds?|physical ai|embodied ai|autonomous mobile robots?|warehouse automation|machine vision|autonomous (?:tractor|haulage|vehicle|drone)s?)\\b",
    "cos": [
     {
@@ -516,7 +518,10 @@
      "d_en": "General-purpose humanoid robots for physical work in commercial settings.",
      "a": [
       "Figure humanoid",
-      "Figure Robotics"
+      "Figure Robotics",
+      "Figure 01",
+      "Figure 02",
+      "Figure 03"
      ],
      "ac": 1
     },
@@ -623,11 +628,11 @@
    "domain": "robotics",
    "scope": "Systèmes robotiques d’assistance chirurgicale",
    "q": [
-    "\"Intuitive Surgical\" OR \"da Vinci\" robotic surgery",
-    "Stryker Mako OR \"CMR Surgical\" Versius",
-    "surgical robotics robot assisted surgery orthopedic robot"
+    "(\"Intuitive Surgical\" OR \"da Vinci\") (\"robotic surgery\" OR \"surgical robot\" OR \"robot-assisted surgery\")",
+    "(\"Stryker Mako\" OR \"Mako robotic\" OR \"CMR Surgical\" OR Versius) (surgery OR robot OR robotic)",
+    "(\"surgical robotics\" OR \"robot-assisted surgery\" OR \"robotic surgery\" OR \"orthopedic robot\" OR \"orthopaedic robot\")"
    ],
-   "kw": "\\b(?:surgical robots?|robotic surgery|robot.assisted surgery|orthop(?:a)?edic robots?)\\b",
+   "kw": "\\b(?:surgical robots?|robotic surgery|robot.assisted surgery|orthop(?:a)?edic robots?|surgical robotics|robotic[- ]assisted (?:surgery|surgical systems?)|robot[- ]assisted surgical systems?|robotic (?:surgical systems?|bronchoscopy|orthop(?:a)?edic surgery)|orthop(?:a)?edic robotics|robotic surgery systems?)\\b",
    "cx": "\\b(?:robots?|robotics?|robotic|cobots?|humanoids?|quadrupeds?|physical ai|embodied ai|autonomous mobile robots?|warehouse automation|machine vision|autonomous (?:tractor|haulage|vehicle|drone)s?)\\b",
    "cos": [
     {
@@ -722,11 +727,11 @@
    "domain": "robotics",
    "scope": "Robots agricoles, tracteurs autonomes et engins de chantier ou de mine",
    "q": [
-    "\"John Deere\" OR Kubota autonomous tractor robot",
-    "Komatsu OR \"Built Robotics\" autonomous machinery",
-    "agricultural robots autonomous tractors mining autonomous haulage"
+    "(\"John Deere\" OR Kubota) (\"autonomous tractor\" OR \"robotic harvesting\" OR \"agricultural robot\" OR autonomy)",
+    "(Komatsu OR \"Built Robotics\") (\"autonomous haulage\" OR \"autonomous machinery\" OR \"robotic construction\" OR \"autonomous excavator\")",
+    "(\"agricultural robots\" OR \"robotic harvesters\" OR \"autonomous tractors\" OR \"autonomous mining trucks\" OR \"robotic construction\")"
    ],
-   "kw": "\\b(?:agricultural robots?|farm robots?|autonomous tractors?|robotic harvesting|autonomous haulage|autonomous excavators?|robotic construction)\\b",
+   "kw": "\\b(?:agricultural robots?|farm robots?|autonomous tractors?|robotic harvesting|autonomous haulage|autonomous excavators?|robotic construction|robotic (?:farming|harvesters?|weeders?|weeding)|autonomous (?:farming robots?|farm machinery|mining trucks?|haul trucks?|construction equipment)|agricultural robotics|construction robotics)\\b",
    "cx": "\\b(?:robots?|robotics?|robotic|cobots?|humanoids?|quadrupeds?|physical ai|embodied ai|autonomous mobile robots?|warehouse automation|machine vision|autonomous (?:tractor|haulage|vehicle|drone)s?)\\b",
    "cos": [
     {
@@ -854,11 +859,11 @@
    "domain": "robotics",
    "scope": "Intégration des cellules robotisées et orchestration multirobots",
    "q": [
-    "\"ATS Corporation\" OR Dürr robotic integration automation",
-    "InOrbit OR Formant robot fleet management",
-    "robot fleet orchestration robotic system integrator"
+    "(\"ATS Corporation\" OR \"ATS Automation\" OR Dürr) (\"robotic integration\" OR \"robotic cells\" OR \"robotics automation\")",
+    "(InOrbit OR Formant) (\"robot fleet\" OR \"robot operations\" OR robotics)",
+    "(\"robot fleet management\" OR \"robot fleet orchestration\" OR \"robotics integration\" OR \"robotic system integrators\" OR \"multi-robot systems\")"
    ],
-   "kw": "\\b(?:robot fleet management|robot orchestration|multirobot systems?|robotic systems? integration|robotic cells?)\\b",
+   "kw": "\\b(?:robot fleet management|robot orchestration|multirobot systems?|robotic systems? integration|robotic cells?|robot fleet orchestration|robotic fleet management|multi[- ]robot systems?|robotics integration|robot(?:ic)? systems? integrators?|robotics systems? integrators?|robot operations platforms?|robot fleet monitoring)\\b",
    "cx": "\\b(?:robots?|robotics?|robotic|cobots?|humanoids?|quadrupeds?|physical ai|embodied ai|autonomous mobile robots?|warehouse automation|machine vision|autonomous (?:tractor|haulage|vehicle|drone)s?)\\b",
    "cos": [
     {
