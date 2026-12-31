@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+import { violations } from "./guard.mjs";
+const open = (s) => s === "robotique";
+const D = "collector/domaines/";
+assert.deepEqual(violations([D + "robotique/watchlist.json", D + "robotique/flux-rss.json", "public/data/watchlist.json"], "codex/robotique-watchlist", open), []);
+assert.deepEqual(violations(["collector/collect.mjs"], "claude/refonte", open), [], "branches de Claude : non concernées");
+assert.ok(violations(["collector/collect.mjs"], "codex/x", open).length, "code commun interdit");
+assert.ok(violations(["public/app.js"], "codex/x", open).length, "site interdit");
+assert.ok(violations([D + "espace/watchlist.json"], "codex/x", open).length, "domaine fermé interdit");
+assert.ok(violations([D + "robotique/watchlist.json", D + "biologie/watchlist.json"], "codex/x", (s) => true).length, "un seul domaine par PR");
+assert.ok(violations([D + "robotique/watchlist.json"], "domaine/biologie/x", (s) => true).length, "la branche annonce un autre domaine");
+assert.ok(violations([D + "robotique/modules/x.mjs"], "codex/x", open).length, "pas de sous-dossier ni de code");
+assert.ok(violations([D + "robotique/script.mjs"], "codex/x", open).length, "pas de fichier hors format");
+assert.ok(violations([D + "modules/launches.mjs"], "codex/x", open).length, "modules interdits");
+console.log("test-guard : OK");

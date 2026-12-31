@@ -41,10 +41,12 @@ import {collectQuarterReports, collectFleets, collectActiveSatellites} from "./c
 import { collectRecherche, RECH_SYSTEM, RECH_SCHEMA } from "./recherche.mjs";
 import { collectEvolution, fmtSeries } from "./evolution.mjs";
 import { updateChain, staleCharts } from "./chainauto.mjs";
-import { staleFigures as staleEspace } from "./espace.mjs";
-import { collectEspaceLive } from "./espace-live.mjs";
-import { collectInsidersEspace } from "./insiders-espace.mjs";
-import { buildActeursEspace } from "./acteurs-espace.mjs";
+import { staleFigures as staleChain } from "./domaines/figures.mjs";
+import { collectLive } from "./domaines/live.mjs";
+import { collectInsiders } from "./domaines/insiders.mjs";
+import { buildActeursDomaine } from "./domaines/acteurs.mjs";
+import { loadPacks, readRssConfig, dataFile } from "./domaines/packs.mjs";
+import { modulesOf } from "./domaines/modules/index.mjs";
 import { collectMarcheLive, staleMarche } from "./marche-live.mjs";
 import { compileWatchlist, watchJobs, watchCandidateOk, buildWatch } from "./watch.mjs";
 
@@ -582,7 +584,8 @@ export async function run(opts = {}) {
   const fetchImpl = opts.fetchImpl || fetch;
   const log = opts.log || ((m) => console.log(m));
   const dataDir = opts.dataDir || path.join(HERE, "..", "public", "data");
-  const cfg = JSON.parse(await fs.readFile(opts.sourcesFile || path.join(HERE, "listes", "flux-rss.json"), "utf8"));
+  const PACKS = opts.packs || loadPacks(); // un dossier par domaine : collector/domaines/<slug>/
+  const cfg = opts.sourcesFile ? JSON.parse(await fs.readFile(opts.sourcesFile, "utf8")) : readRssConfig(undefined, PACKS);
   const nowMs = opts.now || Date.now();
   const started = Date.now();
   const http = makeHttp(fetchImpl);
@@ -877,11 +880,15 @@ export async function run(opts = {}) {
   let secAct = { doc: secActPrev, summary: { refreshed: false, reason: "erreur" } }, acteurs = null;
   try { secAct = await collectSec({ ua: env.SEC_USER_AGENT, fetchImpl, prev: secActPrev, now: nowMs, companies: SEC_ACTORS, metrics: ["revenue", "capex", "backlog", "stakes"], maxAgeH: 24, sleep: opts.sleep, log }); }
   catch (e) { secAct.summary.reason = String(e.message || e); log("SEC acteurs : " + secAct.summary.reason); }
-  // Chaîne de valeur Espace : lancements (Launch Library 2) et revenus SEC des sociétés spatiales cotées ; une source en échec garde l'ancienne valeur
-  const espLivePrev = await readJson("espace-live.json", null);
-  let espLive = { doc: espLivePrev, summary: { launches: { reason: "erreur" }, sec: { reason: "erreur" } } };
-  try { espLive = await collectEspaceLive({ ua: env.SEC_USER_AGENT, fetchImpl, prev: espLivePrev, now: nowMs, sleep: opts.sleep, log }); }
-  catch (e) { log("Espace en direct : " + String(e.message || e)); }
+  // Chiffres en direct de chaque domaine (modules du domaine, ex. lancements orbitaux de l'Espace, et revenus SEC des sociétés cotées) ; une source en échec garde l'ancienne valeur
+  const DOM = {};
+  for (const pk of PACKS) {
+    const prev = await readJson(dataFile(pk, "live"), null);
+    let live = { doc: prev, summary: { reason: "erreur" } };
+    try { live = await collectLive({ pack: pk, ua: env.SEC_USER_AGENT, fetchImpl, prev, now: nowMs, sleep: opts.sleep, log }); }
+    catch (e) { log(`${pk.slug} en direct : ` + String(e.message || e)); }
+    DOM[pk.slug] = { pack: pk, live, livePrev: prev };
+  }
   // Page Marché : capex réel des cinq géants et dette levée (SEC) ; une source en échec garde l'ancienne valeur
   const mlPrev = await readJson("marche-live.json", null);
   let mlive = { doc: mlPrev, summary: {} };
@@ -923,20 +930,21 @@ export async function run(opts = {}) {
   const fxPrev = await readJson("fx.json", null);
   let fxRes = { doc: fxPrev, reason: "erreur" };
   try {
-    const espFiches = JSON.parse(await fs.readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "listes", "acteurs-espace-fiches.json"), "utf8")).actors || {};
-    const ends = [...Object.values((seg.doc && seg.doc.items) || {}), ...Object.values(revEd.items || {}), ...Object.values(espFiches).map((f) => f.segment)].filter((x) => x && x.cur && x.cur !== "USD").map((x) => x.end || x.filed);
+    const domFiches = PACKS.flatMap((pk) => Object.values(pk.fiches));
+    const ends = [...Object.values((seg.doc && seg.doc.items) || {}), ...Object.values(revEd.items || {}), ...domFiches.map((f) => f.segment)].filter((x) => x && x.cur && x.cur !== "USD").map((x) => x.end || x.filed);
     fxRes = await collectFx({ http, dates: ends, prev: fxPrev, log });
   } catch (e) { fxRes.reason = String(e.message || e).slice(0, 120); }
   log("Taux de change : " + fxRes.reason);
   try { if (chainRes.chain) acteurs = buildActeurs({ chain: chainRes.chain, feed: { items: keep }, sec: secAct.doc, segments: seg.doc, releases: (resSrc.doc && resSrc.doc.items) || [], fiches: JSON.parse(await fs.readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "listes", "acteurs-fiches.json"), "utf8")).actors, revenus: revEd, fx: fxRes.doc, now: nowMs }); }
   catch (e) { log("Fiches acteurs : " + String(e.message || e).slice(0, 120)); }
-  // Fiches « Acteurs » de l'Espace : même assemblage sans IA, liste réduite (sociétés « ac » de la watchlist)
-  const actEspPrev = await readJson("acteurs-espace.json", null);
-  let actEsp = actEspPrev;
-  try {
-    const here = path.dirname(fileURLToPath(import.meta.url));
-    actEsp = buildActeursEspace({ watchlist: JSON.parse(await fs.readFile(path.join(dataDir, "watchlist.json"), "utf8")), chain: chainSpace || (await readJson("chain-espace.json", null)), sec: secAct.doc, live: espLive.doc, fiches: JSON.parse(await fs.readFile(path.join(here, "listes", "acteurs-espace-fiches.json"), "utf8")).actors, fx: fxRes.doc, now: nowMs });
-  } catch (e) { log("Acteurs Espace : " + String(e.message || e).slice(0, 120)); }
+  // Fiches « Acteurs » de chaque domaine : même assemblage sans IA, liste réduite (sociétés « ac » de la watchlist du domaine)
+  for (const d of Object.values(DOM)) {
+    d.actPrev = await readJson(dataFile(d.pack, "acteurs"), null); d.act = d.actPrev;
+    try {
+      const chainDom = d.pack.id === "space" && chainSpace ? chainSpace : await readJson(dataFile(d.pack, "chain"), null);
+      d.act = buildActeursDomaine({ pack: d.pack, watchlist: JSON.parse(await fs.readFile(path.join(dataDir, "watchlist.json"), "utf8")), chain: chainDom, sec: secAct.doc, live: d.live.doc, fx: fxRes.doc, now: nowMs });
+    } catch (e) { log(`Acteurs ${d.pack.slug} : ` + String(e.message || e).slice(0, 120)); }
+  }
   log(`Fiches acteurs : ${acteurs ? acteurs.actors.length : 0} fiche(s)`);
   // Voix : ce que disent les dirigeants (presse et vidéos), titres traduits ; ne bloque jamais la collecte
   const voixPrev = await readJson("voix.json", null);
@@ -952,18 +960,20 @@ export async function run(opts = {}) {
     voix.doc.hot = hotVoix(voix.doc, nowMs); // les titres déjà traduits et les liens résolus sont repris tels quels
   } catch (e) { voix.summary.reason = String(e.message || e).slice(0, 120); }
   log(`Voix : ${voix.summary.total} déclaration(s), ${voix.summary.added} nouvelle(s)${voix.summary.reason ? " — " + voix.summary.reason : ""}`);
-  // Insiders de l'Espace : déclarations des dirigeants du secteur + dépôts SEC Form 4 des sociétés spatiales cotées ; ne bloque jamais la collecte
-  const insEspPrev = await readJson("insiders-espace.json", null);
-  let insEsp = { doc: insEspPrev, summary: { reason: "erreur" } };
-  try {
-    insEsp = await collectInsidersEspace({ http, parseFeed, ua: env.SEC_USER_AGENT, fetchImpl, now: nowMs, prev: insEspPrev, log, ...(opts.sleep ? { sleep: opts.sleep } : {}) });
-    const knownE = new Map(((insEspPrev && insEspPrev.voix && insEspPrev.voix.people) || []).flatMap((p) => p.items).filter((i) => i.title_fr).map((i) => [i.url, i]));
-    for (const it of insEsp.doc.voix.people.flatMap((p) => p.items)) { const k = knownE.get(it.url); if (k && k.title === it.title) it.title_fr = k.title_fr; }
-    insEsp.summary.translate = (await translateVoix({ doc: insEsp.doc.voix, generate: mkGen(VOIX_SYSTEM, VOIX_SCHEMA, "voix") })).reason;
-    await resolveGoogleLinks({ items: insEsp.doc.voix.people.flatMap((p) => p.items), fetchImpl, max: +env.GNEWS_MAX || 0, log });
-    annotateVoix(insEsp.doc.voix);
-  } catch (e) { insEsp.summary.reason = String(e.message || e).slice(0, 120); }
-  log(`Insiders Espace : ${insEsp.doc && insEsp.doc.voix ? insEsp.doc.voix.people.reduce((n, p) => n + p.items.length, 0) : 0} déclaration(s), ${insEsp.doc && insEsp.doc.depots ? insEsp.doc.depots.filter((r) => !r.none).length : 0} dépôt(s) SEC${insEsp.summary.reason ? " — " + insEsp.summary.reason : ""}`);
+  // Insiders de chaque domaine : déclarations des dirigeants du secteur + dépôts SEC Form 4 des sociétés cotées ; ne bloque jamais la collecte
+  for (const d of Object.values(DOM)) {
+    if (!d.pack.personnes && !d.pack.sec.length) continue;
+    d.insPrev = await readJson(dataFile(d.pack, "insiders"), null); d.ins = { doc: d.insPrev, summary: { reason: "erreur" } };
+    try {
+      d.ins = await collectInsiders({ pack: d.pack, http, parseFeed, ua: env.SEC_USER_AGENT, fetchImpl, now: nowMs, prev: d.insPrev, log, ...(opts.sleep ? { sleep: opts.sleep } : {}) });
+      const known = new Map(((d.insPrev && d.insPrev.voix && d.insPrev.voix.people) || []).flatMap((p) => p.items).filter((i) => i.title_fr).map((i) => [i.url, i]));
+      for (const it of d.ins.doc.voix.people.flatMap((p) => p.items)) { const k = known.get(it.url); if (k && k.title === it.title) it.title_fr = k.title_fr; }
+      d.ins.summary.translate = (await translateVoix({ doc: d.ins.doc.voix, generate: mkGen(VOIX_SYSTEM, VOIX_SCHEMA, "voix") })).reason;
+      await resolveGoogleLinks({ items: d.ins.doc.voix.people.flatMap((p) => p.items), fetchImpl, max: +env.GNEWS_MAX || 0, log });
+      annotateVoix(d.ins.doc.voix);
+    } catch (e) { d.ins.summary.reason = String(e.message || e).slice(0, 120); }
+    log(`Insiders ${d.pack.slug} : ${d.ins.doc && d.ins.doc.voix ? d.ins.doc.voix.people.reduce((n, p) => n + p.items.length, 0) : 0} déclaration(s), ${d.ins.doc && d.ins.doc.depots ? d.ins.doc.depots.filter((r) => !r.none).length : 0} dépôt(s) SEC${d.ins.summary.reason ? " — " + d.ins.summary.reason : ""}`);
+  }
   // Résumé du jour : un paragraphe de synthèse (à chaque collecte approfondie, au plus toutes les 2 h 30) ; ne bloque jamais la collecte
   const resumePrev = await readJson("resume.json", null);
   let resume = { doc: resumePrev, regenerated: false, reason: "erreur" };
@@ -1036,7 +1046,7 @@ export async function run(opts = {}) {
   if(sitesFailed)errors.push("Sites officiels : "+sitesFailed+" vérifications en échec, données précédentes conservées");
   if(dcRes.doc?.check_error)errors.push("Epoch datacenters : "+dcRes.doc.check_error);
   for (const c of sharesRes.doc?.charts || []) if (c.auto && c.check_error) errors.push(`Parts de marché « ${c.title} » : lecture impossible, ancien chiffre conservé (${c.check_error})`);
-  { const ft = espLive.doc?.launches?.fetched_at; if (!ft || nowMs - Date.parse(ft) > 12 * 3600e3) errors.push("Chaîne de valeur Espace : lancements non rafraîchis depuis plus de 12 h (Launch Library 2)"); }
+  for (const d of Object.values(DOM)) for (const m of modulesOf(d.pack)) { const w = m.stale?.(d.live.doc?.[m.key], nowMs); if (w) errors.push(w); }
   { const ft = mlive.doc?.debt?.fetched_at; if (!ft || nowMs - Date.parse(ft) > 36 * 3600e3) errors.push("Marché : dette SEC non vérifiée depuis plus de 36 h"); }
   { const ft = resume.doc?.generated_at; if (!ft || nowMs - Date.parse(ft) > 8 * 3600e3) errors.push("Résumé du jour : non régénéré depuis plus de 8 h (" + resume.reason + ")"); }
   try {
@@ -1044,9 +1054,11 @@ export async function run(opts = {}) {
     if (sm.length) errors.push(`Page Marché : ${sm.length} chiffre(s) à revoir — ` + sm.slice(0, 5).map((x) => `« ${x.label} » (${x.as_of})`).join(" ; ") + (sm.length > 5 ? " …" : ""));
   } catch { /* fichiers absents en test */ }
   try {
-    const sp = staleEspace(await readJson("chain-espace.json", null), nowMs);
-    if (sp.length) errors.push(`Chaîne de valeur Espace : ${sp.length} chiffre(s) à revoir, plus vieux que leur seuil — ` + sp.slice(0, 5).map((x) => `« ${x.label} » (${x.as_of})`).join(" ; ") + (sp.length > 5 ? " …" : ""));
-  } catch { /* fichier absent ou illisible : signalé par test-espace */ }
+    for (const pk of PACKS) {
+    const sp = staleChain(await readJson(dataFile(pk, "chain"), null), nowMs);
+    if (sp.length) errors.push(`Chaîne de valeur ${pk.domaine.label} : ${sp.length} chiffre(s) à revoir, plus vieux que leur seuil — ` + sp.slice(0, 5).map((x) => `« ${x.label} » (${x.as_of})`).join(" ; ") + (sp.length > 5 ? " …" : ""));
+    }
+  } catch { /* fichier absent ou illisible : signalé par test-figures */ }
   for (const s of chainRes.stale) errors.push(`Fiche « ${s.name} » : le trimestre ${s.due} est attendu, le graphique s'arrête à ${s.last}${s.auto ? " (mise à jour automatique impossible, voir lastRun.chain)" : " (à mettre à jour à la main)"}`);
   if (okCount === 0) errors.push("aucune source n'a répondu");
   if (classifier?.state.error) errors.push(classifier.state.error);
@@ -1054,7 +1066,7 @@ export async function run(opts = {}) {
   const lastRun = {
     started_at: new Date(started).toISOString(), duration_s: Math.round((Date.now() - started) / 1000),
     candidates: cands.length, new_unique: uniq.length, queued: queue.length, classified_calls: calls, generation_attempts: classifier?.state.calls || 0, gemini_budget: classifier?.state.budget || null, model: classifier?.state.model || null,
-    added: added.length, fallback, watch: watchRes.summary.counts ? { total: watchRes.summary.total, counts: watchRes.summary.counts } : watchRes.summary, rejected: rejectedNow, total_items: keep.length, errors, stories: stories.reason, translate: { changed: tr.changed, reason: tr.reason, left: tr.left || 0 }, gnews: { changed: gl.changed, failed: gl.failed, left: gl.left, reason: gl.reason }, i18n: { added: enRes.added, left: enRes.left, reason: enRes.reason }, focus: { regenerated: focus.regenerated, reason: focus.reason, ...(focus.diag && focus.diag.length ? { diag: focus.diag.slice(0, 8) } : {}) }, figures: { regenerated: figs.regenerated, reason: figs.reason, results: resSrc.reason }, ...(seg.unread && seg.unread.length ? { segments_unread: seg.unread } : {}), sec: secRes.summary, acteurs: { n: acteurs ? acteurs.actors.length : 0, sec: secAct.summary }, voix: voix.summary, datacenters: dcRes.summary, sites_verifies:sitesRes.summary, industrial:industrialRes.summary, dram:dramRes, chain_sources:{quarterly:quarterReports,fleets:fleetRes,active_satellites:activeRes,narrative:narrative.summary}, chain: { changes: chainRes.changes, skipped: chainRes.skipped, stale: chainRes.stale.map((s) => s.key) }, shares: sharesRes.summary, evolution: evoRes.summary, resume: { regenerated: resume.regenerated, reason: resume.reason, generated_at: resume.doc?.generated_at || null }, espace_live: espLive.summary, marche_live: mlive.summary, gemini: classifier?.state.diag || [], yield: Object.entries(yieldStats).map(([name, v]) => ({ name, k: v.k, r: v.r })).sort((a, b) => (b.k + b.r) - (a.k + a.r)).slice(0, 40), rejected_samples: rejSamples.slice(-30).reverse(), sources: health,
+    added: added.length, fallback, watch: watchRes.summary.counts ? { total: watchRes.summary.total, counts: watchRes.summary.counts } : watchRes.summary, rejected: rejectedNow, total_items: keep.length, errors, stories: stories.reason, translate: { changed: tr.changed, reason: tr.reason, left: tr.left || 0 }, gnews: { changed: gl.changed, failed: gl.failed, left: gl.left, reason: gl.reason }, i18n: { added: enRes.added, left: enRes.left, reason: enRes.reason }, focus: { regenerated: focus.regenerated, reason: focus.reason, ...(focus.diag && focus.diag.length ? { diag: focus.diag.slice(0, 8) } : {}) }, figures: { regenerated: figs.regenerated, reason: figs.reason, results: resSrc.reason }, ...(seg.unread && seg.unread.length ? { segments_unread: seg.unread } : {}), sec: secRes.summary, acteurs: { n: acteurs ? acteurs.actors.length : 0, sec: secAct.summary }, voix: voix.summary, datacenters: dcRes.summary, sites_verifies:sitesRes.summary, industrial:industrialRes.summary, dram:dramRes, chain_sources:{quarterly:quarterReports,fleets:fleetRes,active_satellites:activeRes,narrative:narrative.summary}, chain: { changes: chainRes.changes, skipped: chainRes.skipped, stale: chainRes.stale.map((s) => s.key) }, shares: sharesRes.summary, evolution: evoRes.summary, resume: { regenerated: resume.regenerated, reason: resume.reason, generated_at: resume.doc?.generated_at || null }, espace_live: DOM.espace?.live.summary, domaines: Object.fromEntries(Object.entries(DOM).map(([k, d]) => [k, d.live.summary])), marche_live: mlive.summary, gemini: classifier?.state.diag || [], yield: Object.entries(yieldStats).map(([name, v]) => ({ name, k: v.k, r: v.r })).sort((a, b) => (b.k + b.r) - (a.k + a.r)).slice(0, 40), rejected_samples: rejSamples.slice(-30).reverse(), sources: health,
   };
   const out = { ...status, last_run: lastRun, last_attempt: new Date().toISOString(), mode: "live" };
   if (okCount > 0) out.updated_at = new Date().toISOString();
@@ -1080,16 +1092,16 @@ export async function run(opts = {}) {
     if (fxRes.doc && JSON.stringify(fxRes.doc) !== JSON.stringify(fxPrev || {})) await fs.writeFile(path.join(dataDir, "fx.json"), JSON.stringify(fxRes.doc, null, 1));
     if (seg.doc && JSON.stringify({ ...seg.doc, updated_at: 0 }) !== JSON.stringify({ ...(segPrev || {}), updated_at: 0 })) await fs.writeFile(path.join(dataDir, "segments.json"), JSON.stringify(seg.doc, null, 1));
     if (secAct.doc && JSON.stringify(secAct.doc) !== JSON.stringify(secActPrev)) await fs.writeFile(path.join(dataDir, "sec-acteurs.json"), JSON.stringify(secAct.doc, null, 1));
-    if (espLive.doc && JSON.stringify(espLive.doc) !== JSON.stringify(espLivePrev)) await fs.writeFile(path.join(dataDir, "espace-live.json"), JSON.stringify(espLive.doc, null, 1));
+    for (const d of Object.values(DOM)) if (d.live.doc && JSON.stringify(d.live.doc) !== JSON.stringify(d.livePrev)) await fs.writeFile(path.join(dataDir, dataFile(d.pack, "live")), JSON.stringify(d.live.doc, null, 1));
     if (mlive.doc && JSON.stringify({ ...mlive.doc, updated_at: 0 }) !== JSON.stringify({ ...mlPrev, updated_at: 0 })) await fs.writeFile(path.join(dataDir, "marche-live.json"), JSON.stringify(mlive.doc, null, 1));
     if (voix.doc && JSON.stringify({ ...voix.doc, generated_at: 0 }) !== JSON.stringify({ ...(voixPrev || {}), generated_at: 0 })) await fs.writeFile(path.join(dataDir, "voix.json"), JSON.stringify(voix.doc, null, 1));
-    if (insEsp.doc && JSON.stringify({ ...insEsp.doc, generated_at: 0 }) !== JSON.stringify({ ...(insEspPrev || {}), generated_at: 0 })) await fs.writeFile(path.join(dataDir, "insiders-espace.json"), JSON.stringify(insEsp.doc, null, 1));
+    for (const d of Object.values(DOM)) if (d.ins && d.ins.doc && JSON.stringify({ ...d.ins.doc, generated_at: 0 }) !== JSON.stringify({ ...(d.insPrev || {}), generated_at: 0 })) await fs.writeFile(path.join(dataDir, dataFile(d.pack, "insiders")), JSON.stringify(d.ins.doc, null, 1));
     if (rech.doc && JSON.stringify({ ...rech.doc, generated_at: 0 }) !== JSON.stringify({ ...(rechPrev || {}), generated_at: 0 })) await fs.writeFile(path.join(dataDir, "recherche.json"), JSON.stringify(rech.doc));
     if (dcRes.doc && JSON.stringify(dcRes.doc)!==JSON.stringify(dcPrev)) await fs.writeFile(path.join(dataDir,"datacenters.json"),JSON.stringify(dcRes.doc));
     if (sitesRes.extra && JSON.stringify(sitesRes.extra)!==JSON.stringify(extraPrev)) await fs.writeFile(path.join(dataDir,"dc-extra.json"),JSON.stringify(sitesRes.extra,null,1));
     if (sitesRes.fabs && JSON.stringify(sitesRes.fabs)!==JSON.stringify(fabsPrev)) await fs.writeFile(path.join(dataDir,"fabs.json"),JSON.stringify(sitesRes.fabs,null,1));
     if (acteurs && JSON.stringify({ ...acteurs, generated_at: 0 }) !== JSON.stringify({ ...(actPrev || {}), generated_at: 0 })) await fs.writeFile(path.join(dataDir, "acteurs.json"), JSON.stringify(acteurs));
-    if (actEsp && JSON.stringify({ ...actEsp, generated_at: 0 }) !== JSON.stringify({ ...(actEspPrev || {}), generated_at: 0 })) await fs.writeFile(path.join(dataDir, "acteurs-espace.json"), JSON.stringify(actEsp));
+    for (const d of Object.values(DOM)) if (d.act && JSON.stringify({ ...d.act, generated_at: 0 }) !== JSON.stringify({ ...(d.actPrev || {}), generated_at: 0 })) await fs.writeFile(path.join(dataDir, dataFile(d.pack, "acteurs")), JSON.stringify(d.act));
     if (marketDoc && JSON.stringify(marketDoc)!==JSON.stringify(marketPrev)) await fs.writeFile(path.join(dataDir,"market.json"),fmtMarket(marketDoc));
     if (indicatorsDoc && JSON.stringify(indicatorsDoc)!==JSON.stringify(indicatorsPrev)) await fs.writeFile(path.join(dataDir,"indicators.json"),fmtIndicators(indicatorsDoc));
     if (sharesRes.doc && JSON.stringify(sharesRes.doc) !== JSON.stringify(sharesPrev)) await fs.writeFile(path.join(dataDir, "shares.json"), fmtShares(sharesRes.doc));

@@ -1,6 +1,8 @@
 // Insiders de l'Espace : lecture des Form 4 (achat/vente sur le marché seulement), nom, rôle, plan 10b5-1, regroupement, et collecte sans réseau.
 import assert from "node:assert/strict";
-import { parseForm4, personName, collectDepots, collectInsidersEspace, SPACE_PEOPLE, spaceTopic, spaceStatement } from "./insiders-espace.mjs";
+import { parseForm4, personName, collectDepots, collectInsiders, domainTopic, domainStatement } from "./insiders.mjs";
+import { loadPacks } from "./packs.mjs";
+const PACK = loadPacks().find((p) => p.slug === "espace"), SPACE_PEOPLE = PACK.personnes.people, spaceTopic = domainTopic(PACK), spaceStatement = domainStatement(PACK);
 
 const form4 = (owner, txs, extra = "") => `<?xml version="1.0"?><ownershipDocument><documentType>4</documentType>${extra}<issuer><issuerName>Rocket Lab Corp</issuerName><issuerTradingSymbol>RKLB</issuerTradingSymbol></issuer>
 <reportingOwner><reportingOwnerId><rptOwnerName>${owner.name}</rptOwnerName></reportingOwnerId><reportingOwnerRelationship>${owner.rel}</reportingOwnerRelationship></reportingOwner><nonDerivativeTable>${txs.map((t) => `<nonDerivativeTransaction><transactionDate><value>${t.d}</value></transactionDate><transactionCoding><transactionCode>${t.c}</transactionCode></transactionCoding><transactionAmounts><transactionShares><value>${t.s}</value></transactionShares><transactionPricePerShare><value>${t.p}</value></transactionPricePerShare></transactionAmounts><postTransactionAmounts><sharesOwnedFollowingTransaction><value>${t.after ?? 1000}</value></sharesOwnedFollowingTransaction></postTransactionAmounts></nonDerivativeTransaction>`).join("")}</nonDerivativeTable></ownershipDocument>`;
@@ -61,10 +63,10 @@ assert.ok(!spaceStatement("Early Signals, 2021: Elon Musk Spoke Weeks Before Lau
 assert.ok(SPACE_PEOPLE.every((p) => p.id && p.n && p.role && p.re && p.q && p.cat));
 assert.equal(new Set(SPACE_PEOPLE.map((p) => p.id)).size, SPACE_PEOPLE.length);
 const feed = `<rss><channel><item><title>Isaacman says NASA will return to the Moon in 2028 - SpaceNews</title><link>https://example.com/a</link><pubDate>Mon, 29 Dec 2026 10:00:00 GMT</pubDate><source url="https://spacenews.com">SpaceNews</source></item><item><title>Isaacman on the budget fight - Politico</title><link>https://example.com/b</link><pubDate>Mon, 29 Dec 2026 11:00:00 GMT</pubDate><source url="https://politico.com">Politico</source></item></channel></rss>`;
-const out = await collectInsidersEspace({ http: async () => feed, parseFeed: (x) => [...x.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => ({ title: (/<title>(.*?)<\/title>/.exec(m[1]) || [])[1], url: (/<link>(.*?)<\/link>/.exec(m[1]) || [])[1], ts: new Date((/<pubDate>(.*?)<\/pubDate>/.exec(m[1]) || [])[1]).toISOString(), source: (/<source[^>]*>(.*?)<\/source>/.exec(m[1]) || [])[1] })), fetchImpl, now, sleep: async () => {}, pauseMs: 0 }).catch((e) => ({ err: e }));
+const out = await collectInsiders({ pack: PACK, http: async () => feed, parseFeed: (x) => [...x.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => ({ title: (/<title>(.*?)<\/title>/.exec(m[1]) || [])[1], url: (/<link>(.*?)<\/link>/.exec(m[1]) || [])[1], ts: new Date((/<pubDate>(.*?)<\/pubDate>/.exec(m[1]) || [])[1]).toISOString(), source: (/<source[^>]*>(.*?)<\/source>/.exec(m[1]) || [])[1] })), fetchImpl, now, sleep: async () => {}, pauseMs: 0 }).catch((e) => ({ err: e }));
 assert.ok(!out.err, out.err && out.err.message);
 assert.equal(out.doc.v, 1);
 assert.ok(Array.isArray(out.doc.voix.people) && Array.isArray(out.doc.depots) && out.doc.depots_days === 90);
 const isa = out.doc.voix.people.find((p) => p.id === "jared-isaacman");
 assert.ok(isa.items.every((i) => /Moon/.test(i.title)), "le titre hors espace est écarté");
-console.log("test-insiders-espace OK");
+console.log("test-insiders OK");

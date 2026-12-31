@@ -69,3 +69,7 @@ Le statut n'est réécrit pour un simple signal de vie qu'au bout de deux heures
 
 ## Projection financière depuis les collectes existantes
 Les séries historiques de croissance du cloud sont mixtes. AWS et Google Cloud sont alimentés par les historiques de communiqués SEC de `segments.json`, CoreWeave par les revenus trimestriels comparables de `sec-acteurs.json`. Le périmètre source et chaque observation sont contrôlés (les chiffres arrondis restent explicitement arrondis). Azure, Oracle et les points historiques sans dépôt comparable ne sont pas déduits d’autres métriques. La source doit avoir une lecture réussie attestée ; un échec conserve les dernières valeurs et ne renouvelle pas la date de contrôle. Les projections sont faites pendant la collecte approfondie, sans requête supplémentaire ; le référentiel et son contrôle qualité sont également régénérés après cette collecte, en plus du contrôle horaire existant. Tests : `node collector/test-financial-projections.mjs`.
+
+## Domaines d'application (Espace, Robotique…)
+
+Chaque domaine vit dans `collector/domaines/<slug>/` (watchlist, flux, sociétés cotées, personnes, chaîne, fiches). Le code commun ne contient aucune donnée de secteur. Format : `collector/domaines/README.md` ; règles pour un agent externe : `AGENTS.md`.

@@ -6,12 +6,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { compileWatchlist, tagText, itemText, titleText } from "./watch.mjs";
 import { slug } from "./acteurs.mjs";
+import { loadPacks, domainsConfig } from "./domaines/packs.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-export const CFG = JSON.parse(fs.readFileSync(path.join(HERE, "listes", "domaines.json"), "utf8"));
-
-export const CHAINS = Object.fromEntries(cfgChains());
-function cfgChains() { const out = []; for (const d of CFG.domains) { try { out.push([d.id, JSON.parse(fs.readFileSync(path.join(HERE, "listes", `chaine-${d.id === "space" ? "espace" : d.id}.json`), "utf8"))]); } catch {} } return out; }
+// Les domaines (règles de classement, chaîne de valeur) viennent des dossiers collector/domaines/<slug>/ ; ce fichier n'en contient aucun.
+export const PACKS = loadPacks();
+export const CFG = domainsConfig(PACKS);
+export const CHAINS = Object.fromEntries(PACKS.filter((p) => p.chaine).map((p) => [p.id, p.chaine]));
 
 const esc = (x) => String(x).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** Groupes de la watchlist rattachés à un domaine : entreprises suivies, noms utilisables dans une regex (hors alias sensibles à la casse et entreprises « larges »), contexte. */

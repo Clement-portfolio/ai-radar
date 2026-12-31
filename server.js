@@ -12,6 +12,8 @@ const PUBLIC = path.join(ROOT, "public");
 const PORT = +process.env.PORT || 3000;
 const DATA_URL = (process.env.DATA_SOURCE_URL || "https://raw.githubusercontent.com/Clement-portfolio/ai-radar/main/public/data/").replace(/\/?$/, "/");
 const CACHE_MS = (+process.env.DATA_CACHE_S || 120) * 1000;
+// Fichiers produits pour chaque domaine (collector/domaines/<slug>/) : chain-, acteurs-, insiders-, live-<slug>.json
+const DOMAIN_FILE = /^(?:chain|acteurs|insiders|live)-[a-z0-9-]+\.json$/;
 const DATA_FILES = new Set(["referentiel.json", "feed.json", "fast-feed.json", "market.json", "layers.json", "status.json", "brief.json", "focus.json", "chiffres.json", "acteurs.json", "acteurs-espace.json", "voix.json", "voix-fast.json", "stories.json", "resume.json", "finance.json", "revue.json", "recherche.json", "x.json", "sec.json", "shares.json", "series.json", "indicators.json", "outlook.json", "chain.json", "chain-espace.json", "tension.json", "tension-history.json", "manifest.json", "en.json", "watch.json", "watchlist.json", "datacenters.json", "fabs.json", "dc-extra.json", "domaines.json", "espace-live.json", "insiders-espace.json", "marche-live.json"]);
 const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".txt": "text/plain; charset=utf-8" };
 
@@ -66,7 +68,7 @@ const server = http.createServer(async (req, res) => {
 
     if (p.startsWith("/data/")) {
       const name = p.slice(6);
-      if (!DATA_FILES.has(name)) return send(res, 404, "Not found");
+      if (!DATA_FILES.has(name) && !DOMAIN_FILE.test(name)) return send(res, 404, "Not found");
       const buf = await readData(name);
       return buf ? send(res, 200, buf, { "content-type": MIME[".json"], "cache-control": "no-store" }) : send(res, 404, "Not found");
     }

@@ -4,7 +4,7 @@ import {projectChipRevenue,projectHbmFigure,projectLaunches} from "./referentiel
 import {parseUmc,parseGf,collectVerifiedSites,UMC_URL,GF_URL} from "./site-verified.mjs";
 import {normalize,INPUTS} from "./referentiel/adapters.mjs";
 import {recordFreshness} from "./referentiel/quality.mjs";
-import {problems} from "./espace.mjs";
+import {problems} from "./domaines/figures.mjs";
 const read=n=>JSON.parse(fs.readFileSync(new URL("../public/data/"+n+".json",import.meta.url)));
 const docs=Object.fromEntries(INPUTS.map(n=>[n,read(n)])),now=Date.parse("2026-12-29T20:00:00Z");
 // Fixtures figées : les tests ne dépendent pas du prochain trimestre publié.
