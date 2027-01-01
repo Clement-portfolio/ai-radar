@@ -18,6 +18,8 @@
    ],
    "pattern": "(?:\\b(spacex|starship|starlink|starbase|blue origin|rocket lab|arianespace|roscosmos|jaxa|isro|nasa|esa|spacecraft|space (station|agency|force|flight|exploration|industry|economy|tech(nology)?|telescope|based|probe|mission|data ?cent(er|re)s?)|spaceflight|outer space|deep space|in space|satellites?|cubesats?|megaconstellations?|earth observation|low earth orbit|geostationary|in orbit|orbital (data ?cent(er|re)s?|compute|computing|launch(es)?|debris|infrastructure|assembly)|launch vehicles?|rocket (launch(es)?|engines?|boosters?|lab|reuse|startups?)|astronauts?|exoplanets?|lunar (lander|mission|base|surface|orbit)|cislunar|mars (mission|rover|sample|landing|colon\\w+)|on mars)\\b)|\\b(?:SpaceX|Starship|Falcon\\s+9|Falcon\\s+Heavy|Starlink|Blue\\s+Origin|New\\s+Glenn|United\\s+Launch\\s+Alliance|Vulcan\\s+Centaur|ArianeGroup|Ariane\\s+6|CASC|China\\s+Aerospace\\s+Science\\s+and\\s+Technology\\s+Corporation|Long\\s+March|Rocket\\s+Lab|Firefly\\s+Aerospace|LandSpace|Zhuque|Galactic\\s+Energy|Amazon\\s+Leo|Project\\s+Kuiper|Amazon\\s+Kuiper|AST\\s+SpaceMobile|Eutelsat\\s+Group|Eutelsat|OneWeb|Viasat|Globalstar|China\\s+SatNet|Guowang|China\\s+Satellite\\s+Network\\s+Group|Planet\\s+Labs|Vantor|Maxar\\s+Intelligence|Maxar|Tensorglobe|BlackSky\\s+Technology|BlackSky|ICEYE|Capella\\s+Space|HawkEye\\s+360|Spire\\s+Global|Airbus\\s+Defence\\s+and\\s+Space|Airbus\\s+Defense\\s+and\\s+Space|Thales\\s+Alenia\\s+Space|MDA\\s+Space|Redwire|Intuitive\\s+Machines|Axiom\\s+Space|Impulse\\s+Space|Astroscale|Voyager\\s+Technologies|Starlab)\\b",
    "ids": [
+    "3099bd04fe5f",
+    "a206a13b1d95",
     "e8466ae32656",
     "253dfdf24d53",
     "046f0392cc4d",
@@ -38,8 +40,6 @@
     "732f51f92095",
     "fad75b0f08d4",
     "9a9de39b6c79",
-    "a61c37504eea",
-    "20e24d0d5a5b",
     "dca9084041b9",
     "1e05857ab8b1",
     "23e4517d78c9",
@@ -475,16 +475,16 @@
      "label": "Europe",
      "label_en": "Europe",
      "pattern": "\\b(?:europe\\w*|esa|arianespace|arianegroup|ariane|vega-c|eu space act|eutelsat|oneweb|airbus|thales alenia|ohb|isar aerospace|rfa|pld space|orbex|skyrora|maiaspace|exploration company|cnes|dlr|uk space agency|germany|german|france|french|italy|italian|spain|spanish|britain|british|uk|iris2|galileo|copernicus|sentinel|luxembourg|poland|sweden|norway|esrange|kourou|d-orbit|iceye|denmark|danish|czech|estonia|finland|belgium|belgian|netherlands|dutch|swiss|switzerland|portugal|telespazio|terma)\\b",
-     "d7": 2,
-     "total": 2
+     "d7": 3,
+     "total": 3
     },
     {
      "id": "cn",
      "label": "Chine",
      "label_en": "China",
      "pattern": "\\b(?:china|chinese|casc|casic|cnsa|long march|tiangong|shenzhou|chang'e|tianwen|beidou|guowang|qianfan|spacesail|china satnet|landspace|galactic energy|space pioneer|wenchang|jiuquan|kuaizhou|hong kong|taikonauts?)\\b",
-     "d7": 7,
-     "total": 7
+     "d7": 6,
+     "total": 6
     },
     {
      "id": "in",
@@ -499,8 +499,8 @@
      "label": "Japon, Corée, Golfe, autres",
      "label_en": "Japan, Korea, Gulf, others",
      "pattern": "\\b(?:japan\\w*|jaxa|ispace|axelspace|interstellar technologies|korea\\w*|kari|nuri|innospace|hanwha aerospace|uae|emirates|emirati|mbrsc|saudi|gulf|qatar|australia\\w*|canad\\w+|brazil\\w*|africa\\w*|russia\\w*|roscosmos|israel\\w*|türkiye|turkey|turkish|taiwan\\w*|pakistan\\w*|indonesia\\w*|new zealand|kazakhstan|baikonur)\\b",
-     "d7": 9,
-     "total": 9
+     "d7": 10,
+     "total": 10
     },
     {
      "id": "us",
@@ -692,10 +692,11 @@
           "n": "Eutelsat Group (OneWeb)",
           "co": "Eutelsat Group",
           "ids": [
+           "a206a13b1d95",
            "fad75b0f08d4"
           ],
-          "d7": 1,
-          "total": 1
+          "d7": 2,
+          "total": 2
          },
          {
           "n": "SES",
@@ -786,10 +787,11 @@
        "ad403b07c103",
        "806c873db303",
        "a7f85e90be60",
-       "2189c2cfd6f3"
+       "2189c2cfd6f3",
+       "a206a13b1d95"
       ],
-      "d7": 15,
-      "total": 15
+      "d7": 16,
+      "total": 16
      },
      {
       "id": "eo",
@@ -1109,11 +1111,11 @@
     ]
    },
    "counts": {
-    "d7": 48,
-    "d30": 48,
-    "total": 48
+    "d7": 49,
+    "d30": 49,
+    "total": 49
    },
-   "last_ts": "2027-01-01T14:58:01.000Z"
+   "last_ts": "2027-01-01T19:56:02.000Z"
   },
   {
    "id": "robotics",
@@ -2473,12 +2475,12 @@
     ]
    },
    "counts": {
-    "d7": 77,
-    "d30": 77,
-    "total": 77
+    "d7": 76,
+    "d30": 76,
+    "total": 76
    },
    "last_ts": "2027-01-01T13:12:57.000Z"
   }
  ],
- "generated_at": "2027-01-01T18:11:39.332Z"
+ "generated_at": "2027-01-01T21:16:40.315Z"
 }
