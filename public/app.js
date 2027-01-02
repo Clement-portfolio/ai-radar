@@ -27,7 +27,7 @@ function stripAttribution(t){
 var COUNTRIES=[["ALL","Tous"],["US","États-Unis"],["CN","Chine"],["EU","Europe"],["GULF","Golfe"],["JP","Japon"],["KR","Corée du Sud"],["TW","Taïwan"],["IN","Inde"],["OTHER","Autres"]];
 var CLABEL={US:"États-Unis",CN:"Chine",EU:"Europe",GULF:"Golfe",JP:"Japon",KR:"Corée du Sud",TW:"Taïwan",IN:"Inde",OTHER:"Autres",UK:"Royaume-Uni"};
 var CATS={modeles:"LLMs",puces:"Puces",energie:"Énergie",capex:"Finance",politique:"Politique",regul:"Régulation",adoption:"Adoption",recherche:"Recherche"};
-var TABS=["une","actualites","recherche","marche","finance","infrastructure","plateformes","espace","marche-espace","domaines","chaine-espace","acteurs-espace","insiders-espace","acteurs","carte","methode"];
+var TABS=["une","actualites","recherche","marche","finance","infrastructure","plateformes","espace","marche-espace","domaines","chaine-espace","acteurs-espace","insiders-espace","acteurs","carte","methode","retro"];
 var S={catg:"ia",xfo:false,xq:"",nq:"",lang:"fr",feed:[],brief:null,sec:null,market:null,layers:null,status:null,country:"ALL",cat:"ALL",top:false,tab:"une",layerSort:"tension",open:{},limit:120,run:null,fo:null,focus:null,figs:null,acteurs:null,voix:null,vc:"ALL",vv:"flux",vfo:null,vq:"",ve:false,vlimit:80,actor:null,aq:"",ab:"ALL",afo:false,arv:false,rech:null,rd:"ALL",rk:"ALL",rtop:false,rfo:null,rlimit:100,vsrc:"decl",xk:"ALL",xnr:false,xlimit:100};
 
 function frameFin(fr){try{var d=fr&&fr.contentDocument;if(d&&d.documentElement)d.documentElement.classList.toggle("fin",!!S.fm)}catch(e){}}
@@ -63,7 +63,7 @@ function srcLinks(a){return (a||[]).map(function(s){return'<a href="'+esc(link(s
 
 /* Les fichiers publics ont des cycles de collecte différents. Ne pas contourner le cache
    à chaque visite ; l'actualisation explicite demande une nouvelle réponse HTTP. */
-var DATA_FILES={feed:"feed",fast:"fast-feed",market:"market",layers:"layers",status:"status",sec:"sec",shares:"shares",series:"series",focus:"focus",en:"en",ind:"indicators",outlook:"outlook",figs:"chiffres",acteurs:"acteurs",voix:"voix",fastVoix:"voix-fast",rech:"recherche",chain:"chain",stories:"stories",resume:"resume",fin:"finance",revue:"revue",dom:"domaines",live:"marche-live",chsp:"chain-espace",esl:"espace-live",ies:"insiders-espace",aes:"acteurs-espace"};
+var DATA_FILES={retro:"retro-2026",feed:"feed",fast:"fast-feed",market:"market",layers:"layers",status:"status",sec:"sec",shares:"shares",series:"series",focus:"focus",en:"en",ind:"indicators",outlook:"outlook",figs:"chiffres",acteurs:"acteurs",voix:"voix",fastVoix:"voix-fast",rech:"recherche",chain:"chain",stories:"stories",resume:"resume",fin:"finance",revue:"revue",dom:"domaines",live:"marche-live",chsp:"chain-espace",esl:"espace-live",ies:"insiders-espace",aes:"acteurs-espace"};
 /* Un domaine = ses propres fichiers (déclarés dans domaines.json > files) : acteurs, insiders, chiffres en direct, chaîne éditoriale. Les pages de domaine lisent ceux du domaine choisi. */
 var DOMKEYS={chsp:"chain",esl:"live",ies:"insiders",aes:"acteurs"};
 function dmCur(){var ds=(S.dom&&S.dom.domains)||[];if(S.dm==null){try{S.dm=localStorage.getItem("dm")||null}catch(e){}}return ds.filter(function(x){return x.id===S.dm})[0]||ds[0]||null}
@@ -82,10 +82,11 @@ var PAGE_FILES={
   espace:["dom","feed","fast","fin","esl"],
   "marche-espace":["chsp","esl"],domaines:["dom","feed","fast","fin","stories"],
   "chaine-espace":["acteurs","chsp","aes"],"acteurs-espace":["dom","esl","aes","feed","fast"],"insiders-espace":["ies"],acteurs:["acteurs","feed","fast","fin","stories","voix","fastVoix"],
-  carte:[],methode:["feed","fast","layers"]
+  carte:[],methode:["feed","fast","layers"],retro:["retro"]
 };
 var SEARCH_FILES=["acteurs","feed","fast","layers","rech","voix","fastVoix"];
 function dataTTL(k){
+  if(k==="retro")return 600000;
   if(["status","fast","fastVoix","stories"].indexOf(k)>=0)return 60000;
   if(["market","layers","sec","shares","series","ind","outlook","chain","chsp","esl","live","en"].indexOf(k)>=0)return 300000;
   return 120000;
@@ -258,6 +259,7 @@ function rUne(){
     });
   }
   var h='<section class="hero"><span class="hdate">'+esc(fmtDay(u||new Date().toISOString()))+'</span><h1>'+(en?'AI, today':'L’IA, aujourd’hui')+'</h1><p>'+(en?'What’s happening, what’s being said, and what the numbers show.':'Ce qu’il se passe, ce qu’il se dit, et ce que les chiffres montrent.')+'</p></section>';
+  h+='<button type="button" class="tile rcard" data-go="retro">'+tHead('2026',en?'Everything that happened in 2026':'Tout ce qu’il s’est passé en 2026')+'<span class="rc-arw" aria-hidden="true">'+ARW+'</span></button>';
   var RS=S.resume,rtx=RS&&((en&&RS.text_en)||RS.text);
   if(rtx&&Date.now()-Date.parse(RS.generated_at)<30*36e5)h+='<section class="tile resume">'+tHead(en?'Summary':'Résumé du jour',en?'The essentials, in one paragraph':'L’essentiel, en un paragraphe')+'<p class="rtext">'+esc(rtx)+'</p><span class="rmeta">'+(en?'Written by AI from today’s stories · updated ':'Rédigé par IA à partir des actualités du jour · mis à jour ')+esc(ago(RS.generated_at))+'</span></section>';
   if(S.homeSummaryOnly){el.innerHTML=h+'<div class="empty" role="status">'+(en?"Loading today’s stories…":"Chargement des histoires du jour…")+'</div>';return}
@@ -423,6 +425,7 @@ function rCats(){
   var cr=$("crumb");if(cr){
     var parts=[tx(cat,"label")];if(cat.id==="ia")parts=[en?"All":"Tout"];
     if(d0)parts.push(tx(d0,"label"));if(p0)parts.push(tx(p0,"label"));
+    if(cur==="retro")curLabel=en?"2026 in review":"Rétrospective 2026";
     if(curLabel)parts.push(curLabel);
     cr.innerHTML=parts.map(function(p,i){return i===parts.length-1?'<b>'+esc(p)+'</b>':'<span>'+esc(p)+'</span>'}).join('<i aria-hidden="true">/</i>');
     cr.hidden=cur==="une"&&cat.id==="ia"}
@@ -1811,8 +1814,24 @@ function renderAll(){
     case "carte":rCarte();break;
     case "acteurs":rActeurs();break;
     case "methode":rMethod();break;
+    case "retro":rRetro();break;
   }
   viewRendered[t]=true;
+}
+/* Rétrospective 2026 : page éditoriale (data/retro-2026.json), sommaire à gauche, actes, sources liées, notes hors texte */
+function rRetro(){
+  var el=$("v-retro"),R=S.retro,en=isEn();if(!el)return;
+  if(!R||!R.acts||!R.acts.length){emptyView("retro",true);return}
+  var T=function(o,k){return en&&o[k+"_en"]!=null?o[k+"_en"]:o[k]},num=function(a){return en?String(a.num).replace(/^Acte/,"Act"):a.num};
+  var srcs=function(a){return(a||[]).map(function(x){return /^https?:\/\//.test(x.u||"")?'<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(en&&x.t_en?x.t_en:x.t)+'</a>':'<span>'+esc(en&&x.t_en?x.t_en:x.t)+'</span>'}).join('<i aria-hidden="true">·</i>')};
+  var toc='<nav class="rt-toc" aria-label="'+(en?'Contents':'Sommaire')+'"><span class="rt-tl">'+(en?'Contents':'Sommaire')+'</span><ol>'+R.acts.map(function(a){return'<li><a href="#rt-'+esc(a.id)+'" data-jump="rt-'+esc(a.id)+'"><i>'+esc(num(a))+'</i><span>'+esc(T(a,"title"))+'</span></a></li>'}).join('')+'<li><a href="#rt-notes" data-jump="rt-notes"><i>+</i><span>'+(en?'Notes and limits':'Notes et limites')+'</span></a></li></ol></nav>';
+  var body=R.acts.map(function(a,i){
+    var nx=R.acts[i+1];
+    return'<article class="rt-act" id="rt-'+esc(a.id)+'"><header><span class="rt-num">'+esc(num(a))+'</span><h2>'+esc(T(a,"title"))+'</h2></header>'+
+      a.paras.map(function(p){return'<div class="rt-p"><p>'+esc(en&&p.en?p.en:p.fr)+'</p>'+(p.src&&p.src.length?'<p class="rt-src"><b>'+(en?'Sources':'Sources')+'</b>'+srcs(p.src)+'</p>':'')+'</div>'}).join('')+
+      (nx&&T(a,"bridge")?'<a class="rt-bridge" href="#rt-'+esc(nx.id)+'" data-jump="rt-'+esc(nx.id)+'"><span class="rt-bl">'+(en?'Next act':'Acte suivant')+' · '+esc(en?num(nx):nx.num)+'</span><span class="rt-bt">'+esc(T(a,"bridge"))+'</span></a>':'')+'</article>'}).join('');
+  var notes='<details class="rt-notes" id="rt-notes"><summary>'+(en?'Notes and limits':'Notes et limites')+'</summary><ul>'+(R.notes||[]).map(function(n){return'<li>'+esc(en&&n.en?n.en:n.fr)+'</li>'}).join('')+'</ul></details>';
+  el.innerHTML='<div class="rt"><header class="rt-head"><span class="rt-eb">'+esc(T(R,"eyebrow"))+'</span><h1>'+esc(T(R,"title"))+'</h1><p class="rt-lede">'+esc(T(R,"lede"))+'</p><span class="rt-asof">'+(en?'As of ':'Arrêtée au ')+esc(fmtDay(R.as_of+"T12:00:00Z"))+'</span></header><div class="rt-grid">'+toc+'<div class="rt-body">'+body+notes+'</div></div></div>';
 }
 function routeScroll(route){
   if(!route||route!==S.route||route.scrolled)return;

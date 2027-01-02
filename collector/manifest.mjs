@@ -63,6 +63,7 @@ export const FILES = {
   "insiders-espace.json": { nature: "collecte", producteur: "domaines/insiders.mjs (appelé par collect.mjs)", cadence: "toutes les 3 h", max_age_h: 8, sources: ["google_news", "sec"], note: "Déclarations des dirigeants du secteur spatial et dépôts SEC Form 4 (90 jours) des sociétés spatiales cotées." },
   "x.json": { nature: "collecte", producteur: "x.mjs", cadence: "arrêtée", max_age_h: null, sources: ["x"] },
   "stories.json": { nature: "calcul", producteur: "stories.mjs", cadence: "toutes les 5 min", max_age_h: 4, sources: ["rss_presse"] },
+  "retro-2026.json": { nature: "editorial", producteur: "à la main (rétrospective 2026 : textes FR et EN, sources liées)", cadence: "manuelle", max_age_h: null, sources: ["editorial"], note: "Rétrospective éditoriale de l’année ; chaque chiffre est daté et sourcé dans le fichier. Comptages électoraux AP au 2 janvier 2027." },
   "resume.json": { nature: "calcul", producteur: "resume.mjs", cadence: "à chaque collecte approfondie (barrière 2 h 30)", max_age_h: 8, sources: ["rss_presse"] },
   "focus.json": { nature: "calcul", producteur: "focus.mjs", cadence: "toutes les 3 h", max_age_h: 8, sources: ["rss_presse"] },
   "brief.json": { nature: "calcul", producteur: "brief.mjs", cadence: "aucun workflow ne le lance", max_age_h: null, sources: ["rss_presse"] },

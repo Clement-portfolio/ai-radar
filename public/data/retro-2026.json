@@ -1,0 +1,971 @@
+{
+ "generated_at": "2027-01-02T16:00:00Z",
+ "as_of": "2027-01-02",
+ "title": "Tout ce qu’il s’est passé en 2026",
+ "title_en": "Everything that happened in 2026",
+ "eyebrow": "Rétrospective",
+ "eyebrow_en": "Year in review",
+ "lede": "L’IA en 2026, acte par acte : une chaîne matérielle sous tension, des goulots qui s’enchaînent, un bras de fer USA–Chine, des modèles qui se succèdent, des règles qui se cherchent. Chiffres datés, sources liées.",
+ "lede_en": "AI in 2026, act by act: a hardware chain under strain, bottlenecks that chain together, a US–China standoff, models that keep coming, rules still taking shape. Dated figures, linked sources.",
+ "card_sub": "L’année de l’IA, acte par acte",
+ "card_sub_en": "The year in AI, act by act",
+ "acts": [
+  {
+   "id": "prologue",
+   "num": "Prologue",
+   "title": "2025 : l’élan",
+   "title_en": "2025: the momentum",
+   "paras": [
+    {
+     "fr": "20 janvier 2025. DeepSeek publie R1. Modèle ouvert, licence MIT, niveau d’o1 d’OpenAI, raisonnement appris par renforcement. Le chiffre qui circule, 5,6 M$, ne couvre que l’entraînement final. Le choc est immédiat.",
+     "en": "20 January 2025. DeepSeek releases R1. Open model, MIT licence, on par with OpenAI’s o1, reasoning learned through reinforcement. The figure that circulates, $5.6M, covers the final training run only. The shock is immediate.",
+     "src": [
+      {
+       "t": "DeepSeek",
+       "u": "https://api-docs.deepseek.com/news/news250120"
+      },
+      {
+       "t": "TechCrunch",
+       "u": "https://techcrunch.com/2025/01/27/deepseek-claims-its-reasoning-model-beats-openais-o1-on-certain-benchmarks/"
+      },
+      {
+       "t": "arXiv",
+       "u": "https://arxiv.org/abs/2501.12948"
+      }
+     ]
+    },
+    {
+     "fr": "Le 21 janvier, Stargate : 100 Md$ d’abord, jusqu’à 500 Md$ sur quatre ans. Les quatre géants du cloud dépensent environ 410 Md$ en 2025. Les modèles suivent : GPT-5, Claude 4, Gemini 2.5. Les agents deviennent des produits. En juillet, OpenAI et DeepMind atteignent le niveau or aux Olympiades internationales de mathématiques : 35 points sur 42.",
+     "en": "On 21 January, Stargate: $100bn first, up to $500bn over four years. The four cloud giants spend about $410bn in 2025. Models follow: GPT-5, Claude 4, Gemini 2.5. Agents become products. In July, OpenAI and DeepMind reach gold-medal level at the International Mathematical Olympiad: 35 points out of 42.",
+     "src": [
+      {
+       "t": "Christian Science Monitor",
+       "u": "https://www.csmonitor.com//USA/2025/0122/stargate-AI-Trump-investment-500-billion"
+      },
+      {
+       "t": "Just Security",
+       "u": "https://justsecurity.org/106688/what-happened-trumps-announcement-stargate-ai-project"
+      },
+      {
+       "t": "Goldman Sachs via IndexBox",
+       "u": "https://www.indexbox.io/blog/goldman-sachs-big-tech-ai-spending-still-in-early-stages-53-trillion-projected-through-2030/"
+      },
+      {
+       "t": "Google DeepMind",
+       "u": "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/"
+      },
+      {
+       "t": "Axios",
+       "u": "https://www.axios.com/2025/07/21/openai-deepmind-math-olympiad-ai"
+      }
+     ]
+    },
+    {
+     "fr": "29 octobre : Nvidia franchit 5 000 Md$ de capitalisation, première entreprise à y parvenir. Elle avait atteint 4 000 Md$ en juillet.",
+     "en": "29 October: Nvidia crosses $5 trillion in market value, the first company to do so. It had reached $4 trillion in July.",
+     "src": [
+      {
+       "t": "AP via OPB",
+       "u": "https://www.opb.org/article/2025/10/29/ai-chipmaker-nvidia-is-the-first-dollar5-trillion-company"
+      },
+      {
+       "t": "Fortune",
+       "u": "https://fortune.com/2025/10/29/nvidia-first-5-trillion-company-ceo-jensen-huang-500-billion-revenue-blackwell-rubin-gpus-china/"
+      }
+     ]
+    }
+   ],
+   "bridge": "Tout repose sur une chaîne matérielle très étroite. 2026 est l’année où cela se voit.",
+   "bridge_en": "Everything rests on a very narrow hardware chain. 2026 is the year it shows."
+  },
+  {
+   "id": "acte-1",
+   "num": "Acte I",
+   "title": "Une infrastructure fragile",
+   "title_en": "A fragile infrastructure",
+   "paras": [
+    {
+     "fr": "Chaque couche de la chaîne a son maître. Lithographie EUV : ASML, 100 %. Gravure de pointe (5 nm et moins) : TSMC, environ 90 %. Mémoire HBM : SK Hynix et Samsung, 79 % du chiffre d’affaires. GPU de centres de données : Nvidia, environ 92 % des revenus du marché. Aucun pays ne détient deux couches.",
+     "en": "Each layer of the chain has its master. EUV lithography: ASML, 100%. Leading-edge manufacturing (5 nm and below): TSMC, about 90%. HBM memory: SK Hynix and Samsung, 79% of revenue. Data-centre GPUs: Nvidia, about 92% of market revenue. No country holds two layers.",
+     "src": [
+      {
+       "t": "Voronoi",
+       "u": "https://www.voronoiapp.com/technology/AI-GPU-supply-chain-each-layers-top-supplier-holds-79-to-100-and-no-country-holds-two-8643"
+      }
+     ]
+    },
+    {
+     "fr": "Un seul fournisseur livre les colonnes optiques des scanners EUV : Zeiss SMT. Le rapport annuel 2025 d’ASML l’écrit noir sur blanc : sans lui, l’entreprise ne pourrait plus exercer son activité. Achats auprès de Zeiss en 2025 : 4,41 Md€, soit 13,5 % du chiffre d’affaires net.",
+     "en": "A single supplier delivers the optical columns of EUV scanners: Zeiss SMT. ASML’s 2025 annual report says it plainly: without it, the company could no longer run its business. Purchases from Zeiss in 2025: €4.41bn, or 13.5% of net sales.",
+     "src": [
+      {
+       "t": "Implicator",
+       "u": "https://www.implicator.ai/zeiss-oberkochen-asml-euv-optics-capacity/"
+      },
+      {
+       "t": "Tom’s Hardware",
+       "u": "https://tomshardware.com/tech-industry/zeiss-expands-german-site-that-caps-asmls-euv-scanner-output"
+      },
+      {
+       "t": "FourWeekMBA",
+       "u": "https://fourweekmba.com/asml-asml-paid-zeiss-4-4b-in-2025-13-5-of-net-sales/"
+      }
+     ]
+    },
+    {
+     "fr": "14 octobre : ASML publie un trimestre record. 11,7 Md€ de ventes, 5,0 Md€ de bénéfice net, objectif 2026 de 44 à 45 Md€. L’offre de 2027-2028 ne suffira pas ; des clients demandent déjà des commandes pour 2029-2030. La capacité EUV Low-NA doit croître de 30 % en 2027, après environ 65 systèmes en 2026.",
+     "en": "14 October: ASML posts a record quarter. €11.7bn in sales, €5.0bn net income, 2026 target of €44–45bn. Supply in 2027–2028 will fall short; customers are already asking for 2029–2030 orders. Low-NA EUV capacity is to grow 30% in 2027, after about 65 systems in 2026.",
+     "src": [
+      {
+       "t": "ASML, formulaire 6-K (SEC)",
+       "t_en": "ASML, Form 6-K (SEC)",
+       "u": "https://www.sec.gov/Archives/edgar/data/0000937966/000162828026065813/pressreleasefinancialresul.htm"
+      },
+      {
+       "t": "eeNews Europe",
+       "u": "https://www.eenewseurope.com/en/asml-hits-record-e11-7-billion-sales-as-ai-chip-demand-surges/"
+      }
+     ]
+    },
+    {
+     "fr": "Autre fragilité : l’énergie. Fin février et début mars, des frappes iraniennes touchent Ras Laffan, au Qatar. Environ 30 % de l’hélium mondial est hors service ; les réparations prendront trois à cinq ans, selon un ministre qatari. Samsung et SK Hynix perdent plus de 200 Md$ de capitalisation depuis le début de la guerre. Aucun arrêt de production n’est établi : Oxford Economics, le 23 avril, n’attend pas de perturbation sévère, et TSMC dispose de quatre à six mois de tampon.",
+     "en": "Another fragility: energy. In late February and early March, Iranian strikes hit Ras Laffan in Qatar. About 30% of the world’s helium is offline; repairs will take three to five years, according to a Qatari minister. Samsung and SK Hynix lose more than $200bn in market value since the war began. No production stoppage is established: Oxford Economics, on 23 April, expects no severe disruption, and TSMC has a four-to-six-month buffer.",
+     "src": [
+      {
+       "t": "Tom’s Hardware",
+       "u": "https://www.tomshardware.com/tech-industry/semiconductors/the-global-helium-shortage-is-a-direct-threat-to-chipmaking"
+      },
+      {
+       "t": "Fortune / AP",
+       "u": "https://fortune.com/2026/03/21/iran-war-helium-shortage-qatar-chip-supply-chains-ai-boom/"
+      },
+      {
+       "t": "Environment+Energy Leader",
+       "u": "https://www.environmentenergyleader.com/articles/45108-qatar-helium-shock-keeps-asias-chip-supply-under-pressure"
+      }
+     ]
+    }
+   ],
+   "bridge": "Une chaîne aussi concentrée se grippe en un point, puis en un autre. En 2026, les goulots s’enchaînent : packaging, mémoire, optique, énergie. Le capital en devient un.",
+   "bridge_en": "A chain this concentrated jams at one point, then another. In 2026 the bottlenecks chain together: packaging, memory, optics, energy. Capital becomes one."
+  },
+  {
+   "id": "acte-2",
+   "num": "Acte II",
+   "title": "Les goulots",
+   "title_en": "The bottlenecks",
+   "paras": [
+    {
+     "fr": "Premier goulot : l’empaquetage avancé. La capacité CoWoS de TSMC double en 2025, d’environ 35 000 à 80 000 wafers par mois. Nvidia, AMD, Google et Amazon en absorbent encore 80 à 85 %.",
+     "en": "First bottleneck: advanced packaging. TSMC’s CoWoS capacity doubles in 2025, from about 35,000 to 80,000 wafers a month. Nvidia, AMD, Google and Amazon still absorb 80–85% of it.",
+     "src": [
+      {
+       "t": "Epoch AI",
+       "u": "https://epoch.ai/blog/introducing-the-ai-chip-components-explorer"
+      },
+      {
+       "t": "Tom’s Hardware",
+       "u": "https://www.tomshardware.com/tech-industry/why-tsmc-grew-four-times-faster-than-its-foundry-rivals-in-2025"
+      }
+     ]
+    },
+    {
+     "fr": "Deuxième : la mémoire. Une puce HBM consomme environ trois fois la surface de wafer d’une DRAM classique, selon un dirigeant de Micron. La capacité 2026 de SK Hynix est quasi vendue. Micron quitte le marché grand public. Prix contractuels de la DRAM : +90 à 95 % au premier trimestre (TrendForce). Deloitte : pénurie possible jusqu’en 2029-2030, avec des effets sur téléphones, PC et voitures.",
+     "en": "Second: memory. An HBM chip uses about three times the wafer area of standard DRAM, according to a Micron executive. SK Hynix’s 2026 capacity is essentially sold. Micron exits the consumer market. DRAM contract prices: +90–95% in the first quarter (TrendForce). Deloitte: shortage possibly lasting to 2029–2030, spilling over to phones, PCs and cars.",
+     "src": [
+      {
+       "t": "Network World",
+       "u": "https://www.networkworld.com/article/4113772/samsung-warns-of-memory-shortages-driving-industry-wide-price-surge-in-2026.html"
+      },
+      {
+       "t": "The Register",
+       "u": "https://www.theregister.com/2026/02/02/dram_prices_expected_to_double/"
+      },
+      {
+       "t": "GamesBeat",
+       "u": "https://gamesbeat.com/ramageddon-why-the-memory-chip-crisis-is-worse-than-expected-lasting-to-2029-or-2030-deloitte/?type=News"
+      }
+     ]
+    },
+    {
+     "fr": "Troisième : l’électricité. Délai de livraison d’un transformateur de puissance : 128 semaines ; d’un transformateur élévateur : 144 (AIE, via Quartz). Sightline : 30 à 50 % des projets de centres de données retardés en 2026. TD Economics : 5 GW en construction cet été, sur 16 GW annoncés. Files d’interconnexion : plus de 2 200 GW, contre 1 400 GW installés. Environ 56 GW de production sur site, soit 30 % des projets.",
+     "en": "Third: electricity. Lead time for a power transformer: 128 weeks; for a step-up transformer: 144 (IEA, via Quartz). Sightline: 30–50% of data-centre projects delayed in 2026. TD Economics: 5 GW under construction this summer, out of 16 GW announced. Interconnection queues: more than 2,200 GW, against 1,400 GW installed. About 56 GW of on-site generation, 30% of projects.",
+     "src": [
+      {
+       "t": "Quartz",
+       "u": "https://qz.com/us-power-grid-ai-data-center-demand-constraints-051326"
+      },
+      {
+       "t": "Semafor",
+       "u": "https://www.semafor.com/article/02/24/2026/data-centers-hit-by-power-delays-equipment-shortages"
+      },
+      {
+       "t": "Power Engineering",
+       "u": "https://www.power-eng.com/renewables/america-data-center-construction-delays/"
+      },
+      {
+       "t": "pv magazine USA",
+       "u": "https://pv-magazine-usa.com/?p=21541"
+      }
+     ]
+    },
+    {
+     "fr": "Quatrième : l’optique. En 2025, la demande de lasers InP dépasse d’environ 30 % la capacité de Lumentum. En mars, Nvidia investit 2 Md$ dans Lumentum et 2 Md$ dans Coherent. Le 9 octobre, Lumentum annonce sa capacité IA vendue jusqu’au début de 2029. Digitimes : les lasers freineront les transcepteurs dès 2027.",
+     "en": "Fourth: optics. In 2025, demand for InP lasers exceeds Lumentum’s capacity by about 30%. In March, Nvidia invests $2bn in Lumentum and $2bn in Coherent. On 9 October, Lumentum says its AI capacity is sold out to early 2029. Digitimes: lasers will be the first brake on transceivers from 2027.",
+     "src": [
+      {
+       "t": "Tom’s Hardware",
+       "u": "https://www.tomshardware.com/tech-industry/semiconductors/lumentum-ceo-says-the-indium-phosphide-shortage-will-become-worse-than-memory"
+      },
+      {
+       "t": "TrendForce",
+       "u": "https://trendforce.com/news/2026/08/06/news-inp-shortage-emerges-as-ai-optical-interconnect-bottleneck/"
+      },
+      {
+       "t": "Crypto Briefing",
+       "u": "https://cryptobriefing.com/laser-shortages-ai-optical-transceivers-2029/"
+      }
+     ]
+    },
+    {
+     "fr": "Cinquième : le capital. Dépenses d’investissement des quatre géants : environ 725 Md$ en 2026, contre 410 Md$ en 2025. Amazon lève 37 Md$ d’obligations le 10 mars, journée record pour les émissions d’entreprises américaines. La guerre en Iran pousse le pétrole au-dessus de 100 $ et relance l’inflation. Le 19 mai, le rendement à 30 ans atteint 5,2 %, plus haut depuis 2007. Les espoirs de baisse de taux s’évanouissent. À l’automne, les émetteurs se font rares ; Amazon revient début décembre avec 13 Md$ d’obligations convertibles. Le marché chiffre à 29 % le risque de défaut d’Oracle à cinq ans, contre moins de 10 % un an plus tôt. TD Economics retient comme hypothèse de travail une sécheresse de financement au second semestre 2027.",
+     "en": "Fifth: capital. Capital spending of the four giants: about $725bn in 2026, against $410bn in 2025. Amazon raises $37bn in bonds on 10 March, a record day for US corporate issuance. The Iran war pushes oil above $100 and revives inflation. On 19 May the 30-year yield hits 5.2%, the highest since 2007. Hopes of rate cuts fade. In autumn issuers become scarce; Amazon returns in early December with $13bn of convertible bonds. The market prices Oracle’s five-year default risk at 29%, against less than 10% a year earlier. TD Economics holds a funding drought in the second half of 2027 as a working hypothesis.",
+     "src": [
+      {
+       "t": "Tech Times",
+       "u": "https://www.techtimes.com/articles/316895/20260520/30-year-treasury-yield-hits-19-year-high-war-driven-inflation-strains-725b-ai-debt-cycle.htm"
+      },
+      {
+       "t": "Fortune (16 mars)",
+       "t_en": "Fortune (16 Mar)",
+       "u": "https://fortune.com/2026/03/16/us-debt-vs-corporate-bonds-record-supply-treasury-yields-iran-war-costs-deficit/"
+      },
+      {
+       "t": "Fortune (12 déc.)",
+       "t_en": "Fortune (12 Dec)",
+       "u": "https://fortune.com/2026/12/12/ai-debt-boom-hyperscaler-bond-stock-offerings-fed-rate-hikes-credit-bust-contagion-circular-financing/"
+      }
+     ]
+    }
+   ],
+   "bridge": "Ces goulots sont aussi des leviers. La Chine, coupée des meilleures puces, cherche à les contourner.",
+   "bridge_en": "These bottlenecks are also levers. China, cut off from the best chips, tries to get around them."
+  },
+  {
+   "id": "acte-3",
+   "num": "Acte III",
+   "title": "USA–Chine",
+   "title_en": "USA–China",
+   "paras": [
+    {
+     "fr": "Janvier : Washington autorise les exportations de H200 vers la Chine au cas par cas, avec inspection américaine et taxe de 25 %. Premières licences en février, en petit nombre. Pékin restreint lui-même les achats. Nvidia passe en charge 0,4 Md$ de stocks H200 en août et cesse les livraisons en novembre. En octobre 2025, Jensen Huang chiffrait la chute de sa part de marché chinoise : de 95 % à zéro.",
+     "en": "January: Washington allows H200 exports to China case by case, with US inspection and a 25% tax. First licences in February, in small numbers. Beijing itself restricts purchases. Nvidia writes down $0.4bn of H200 inventory in August and stops shipping in November. In October 2025, Jensen Huang put the fall in his China market share at 95% to zero.",
+     "src": [
+      {
+       "t": "Nvidia, formulaire 10-Q (SEC)",
+       "t_en": "Nvidia, Form 10-Q (SEC)",
+       "u": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000052/nvda-20260426.htm"
+      },
+      {
+       "t": "FourWeekMBA",
+       "u": "https://fourweekmba.com/nvidia-china-timeline/"
+      },
+      {
+       "t": "Fortune",
+       "u": "https://fortune.com/2025/10/29/nvidia-5-trillion-jensen-huang-china/"
+      }
+     ]
+    },
+    {
+     "fr": "Huawei vise environ 12 Md$ de revenus de puces IA en 2026, contre 7,5 Md$ en 2025. DeepSeek V4, en avril, est optimisé pour Ascend. SMIC grave en 7 nm sans EUV. Selon le CFR, les meilleures puces américaines valent environ cinq fois celles de Huawei, dix-sept fois en 2027. Epoch : trois à quatre ans de retard jusqu’en 2030, freinés par la HBM.",
+     "en": "Huawei expects about $12bn in AI-chip revenue in 2026, against $7.5bn in 2025. DeepSeek V4, in April, is optimised for Ascend. SMIC etches at 7 nm without EUV. According to the CFR, the best US chips are about five times Huawei’s, seventeen times in 2027. Epoch: three to four years behind through 2030, held back by HBM.",
+     "src": [
+      {
+       "t": "Tom’s Hardware",
+       "u": "https://www.tomshardware.com/tech-industry/huawei-expects-12-billion-in-ai-chip-revenue-this-year-as-nvidias-china-market-share-hits-zero"
+      },
+      {
+       "t": "CFR",
+       "u": "https://www.cfr.org/article/chinas-ai-chip-deficit-why-huawei-cant-catch-nvidia-and-us-export-controls-should-remain"
+      },
+      {
+       "t": "Epoch AI",
+       "u": "https://epoch.ai/publications/huaweis-roadmap-to-2031"
+      }
+     ]
+    },
+    {
+     "fr": "Fin février, un haut responsable américain affirme que DeepSeek a entraîné V4 sur des Blackwell en Mongolie-Intérieure. DeepSeek dément et cite des H800 et des Ascend. En novembre, un rapport relève une empreinte Blackwell dans six modèles chinois : indice statistique, pas preuve.",
+     "en": "In late February, a senior US official says DeepSeek trained V4 on Blackwell chips in Inner Mongolia. DeepSeek denies it and cites H800s and Ascends. In November, a report finds a Blackwell fingerprint in six Chinese models: a statistical clue, not proof.",
+     "src": [
+      {
+       "t": "Deccan Herald / Reuters",
+       "u": "https://www.deccanherald.com/world/chinas-deepseek-trained-ai-model-on-nvidias-best-chip-despite-us-ban-official-says-3909475"
+      },
+      {
+       "t": "CFR",
+       "u": "https://www.cfr.org/articles/deepseek-v4-signals-a-new-phase-in-the-u-s-china-ai-rivalry"
+      },
+      {
+       "t": "FourWeekMBA",
+       "u": "https://fourweekmba.com/ai-report-ties-deepseek-3-labs-to-500m-of-nvidia-blackwells/"
+      }
+     ]
+    },
+    {
+     "fr": "Megaspeed, cloud singapourien partenaire de Nvidia depuis fin 2023, est visé par une enquête du Commerce depuis 2024 et de Singapour en février 2025. Nvidia l’inscrit sur sa liste d’interdiction de vente en juin 2025. Le 29 octobre 2026, le New York Times rapporte que Washington soupçonne sa dirigeante, Alice Huang, d’être un agent de renseignement chinois. Le DOJ n’a pas conclu ; le FBI ne la tiendrait pas pour un officier ou un agent ; Megaspeed dit qu’elle est partie en août 2025. Le 8 novembre, Jensen Huang reconnaît en interne une liaison extraconjugale. Le 12, Nvidia annonce sa démission de la présidence et de la direction générale. Le 23, le conseil le rétablit à l’unanimité, Donald Trump ayant plaidé pour son retour : l’action gagne 31,5 % en une séance, sa meilleure depuis 2003. Le même jour, Megaspeed entre sur l’Entity List. Le 28 décembre, Singapour inculpe Megaspeed : 576 serveurs Nvidia, 161,8 M$ transférés illégalement, septième société poursuivie. Fraude au transfert ; livraison à la Chine non prouvée.",
+     "en": "Megaspeed, a Singapore cloud firm and Nvidia partner since late 2023, has been under a Commerce probe since 2024 and a Singapore probe since February 2025. Nvidia put it on its no-sale list in June 2025. On 29 October 2026, the New York Times reports that Washington suspects its head, Alice Huang, of being a Chinese intelligence asset. The DOJ has not concluded; the FBI reportedly does not view her as an officer or agent; Megaspeed says she left in August 2025. On 8 November, Jensen Huang admits internally to an extramarital relationship. On the 12th, Nvidia announces his resignation as chair and CEO. On the 23rd, the board reinstates him unanimously, Donald Trump having pleaded for his return: the stock gains 31.5% in one session, its best since 2003. The same day, Megaspeed is added to the Entity List. On 28 December, Singapore charges Megaspeed: 576 Nvidia servers, $161.8M illegally transferred, the seventh company charged. Transfer fraud; delivery to China not proven.",
+     "src": [
+      {
+       "t": "Washington Times",
+       "u": "https://www.washingtontimes.com/news/2026/nov/24/timeline-nvidias-megaspeed-probe-jensen-huangs-reported-affair-return/"
+      },
+      {
+       "t": "Wikipedia",
+       "u": "https://en.wikipedia.org/wiki/Jensen_Huang_spying_scandal"
+      },
+      {
+       "t": "Al Jazeera",
+       "u": "https://www.aljazeera.com/economy/2026/12/28/singapore-charges-megaspeed-with-illegally-transferring-nvidia-chips"
+      }
+     ]
+    },
+    {
+     "fr": "Le 20 décembre, le sénateur Tom Cotton dépose l’Export Controls Modernization Act of 2026 (S. 6088). Adopté le jour même au Sénat par consentement unanime, puis le 21 à la Chambre par 331 voix contre 0. Le 24, Donald Trump dit qu’il signera. Le 27, il annonce qu’il ne signera ni ne mettra son veto : texte inutile, qui nuit à la relation avec la Chine. Le texte devient loi le 1er janvier 2027, sans signature. Il regroupe plusieurs projets (AI Overwatch, Chip Security, MATCH, selon les sources). Licence toujours requise pour les puces avancées vers les pays préoccupants. Vérification de localisation. Amendes quadruplées, rétroactivité de dix ans, pouvoir sur l’accès à distance. Interdiction légale de licencier Blackwell vers la Chine.",
+     "en": "On 20 December, Senator Tom Cotton introduces the Export Controls Modernization Act of 2026 (S. 6088). It passes the Senate the same day by unanimous consent, then the House on the 21st by 331 to 0. On the 24th, Donald Trump says he will sign. On the 27th, he says he will neither sign nor veto: the bill is unnecessary and harms the relationship with China. It becomes law on 1 January 2027, without his signature. It bundles several bills (AI Overwatch, Chip Security, MATCH, depending on the source). A licence is always required for advanced chips going to countries of concern. Location verification. Penalties quadrupled, ten-year look-back, remote-access authority. A statutory bar on licensing Blackwell to China.",
+     "src": [
+      {
+       "t": "Troutman",
+       "u": "https://www.troutman.com/insights/the-export-controls-modernization-act-is-not-just-a-chip-law-quadrupled-penalties-a-10-year-look-back-and-new-remote-access-authority/"
+      },
+      {
+       "t": "Arnall Golden Gregory",
+       "u": "https://www.afslaw.com/perspectives/national-security-counsel/congress-wishes-the-semiconductor-industry-happy-new-year"
+      },
+      {
+       "t": "Holland & Knight",
+       "u": "https://hlc.com/en/publications/us-congress-passes-the-export-controls-modernization-act-of-2026"
+      },
+      {
+       "t": "Let’s Data Science",
+       "u": "https://letsdatascience.com/blog/trump-called-chip-bill-dangerous-letting-it-become-law"
+      },
+      {
+       "t": "WSET",
+       "u": "https://wset.com/news/nation-world/trump-abandons-pledge-to-sign-chip-bill-leaving-china-export-curbs-to-take-effect"
+      },
+      {
+       "t": "International Trade Insights",
+       "u": "https://www.internationaltradeinsights.com/2026/12/congress-unanimously-passes-comprehensive-export-controls-modernization-act/"
+      }
+     ]
+    }
+   ],
+   "bridge": "Pendant que la chaîne des puces se verrouille, les modèles continuent de sortir. Reste à savoir qui a le meilleur.",
+   "bridge_en": "While the chip chain locks down, models keep shipping. The question becomes who has the best one."
+  },
+  {
+   "id": "acte-4",
+   "num": "Acte IV",
+   "title": "Les modèles",
+   "title_en": "The models",
+   "paras": [
+    {
+     "fr": "Le duel OpenAI–Anthropic rythme l’année. Opus 4.6 en février, GPT-5.4 en mars, Opus 4.7 et GPT-5.5 à une semaine d’écart en avril. Le 9 juin, Fable 5 et Mythos 5 ; Mythos est réservé à des partenaires sélectionnés. Accès suspendu le 12 juin pour se conformer aux contrôles à l’exportation du Commerce, rétabli le 1er juillet. GPT-5.6 le 9 juillet, Opus 5 le 24, GPT-6 Astra le 3 septembre, Opus 5.5 le 22, Fable 5.2 en novembre, GPT-6.3 Astra le 11 décembre, Opus 5.6 le 21. En fin d’année, sur l’indice d’Artificial Analysis : Opus 5.6, 65 ; Fable 5.2, 62 ; GPT-6.3 Astra, 61.",
+     "en": "The OpenAI–Anthropic duel sets the year’s pace. Opus 4.6 in February, GPT-5.4 in March, Opus 4.7 and GPT-5.5 a week apart in April. On 9 June, Fable 5 and Mythos 5; Mythos is limited to vetted partners. Access suspended on 12 June to comply with Commerce export controls, restored on 1 July. GPT-5.6 on 9 July, Opus 5 on the 24th, GPT-6 Astra on 3 September, Opus 5.5 on the 22nd, Fable 5.2 in November, GPT-6.3 Astra on 11 December, Opus 5.6 on the 21st. At year-end, on the Artificial Analysis index: Opus 5.6, 65; Fable 5.2, 62; GPT-6.3 Astra, 61.",
+     "src": [
+      {
+       "t": "Anthropic",
+       "u": "https://www.anthropic.com/news/fable-mythos-access"
+      },
+      {
+       "t": "AIWiki",
+       "u": "https://aiwiki.ai/wiki/ai_model_release_timeline"
+      },
+      {
+       "t": "The Register",
+       "u": "https://assets.theregister.com/2026/09/23/2026/"
+      },
+      {
+       "t": "Crypto Briefing",
+       "u": "https://cryptobriefing.com/claude-opus-5-6-reportedly-tops-intelligence-index/"
+      }
+     ]
+    },
+    {
+     "fr": "Google oscille. Février : Gemini 3.1 Pro prend la tête de l’indice, quatre points devant Opus 4.6, pour moins de la moitié du coût. Milieu d’année : avec Gemini 3.5 Flash, Google sort du top 5 des laboratoires. Automne : Gemini 4, quatre modèles en sept semaines ; Carbon premier de l’indice v5 le 28 octobre. Le 18 novembre, Neon est troisième de l’indice de progression, à moins de dix points du premier. En fin d’année, Neon : 59, contre 65 pour Opus 5.6.",
+     "en": "Google swings. February: Gemini 3.1 Pro takes the lead on the index, four points ahead of Opus 4.6, at less than half the cost. Mid-year: with Gemini 3.5 Flash, Google drops out of the top five labs. Autumn: Gemini 4, four models in seven weeks; Carbon tops index v5 on 28 October. On 18 November, Neon ranks third on the progress index, less than ten points behind the leader. At year-end, Neon: 59, against 65 for Opus 5.6.",
+     "src": [
+      {
+       "t": "Artificial Analysis",
+       "u": "https://artificialanalysis.ai/articles/gemini-3-1-pro-preview-new-leader-in-ai"
+      },
+      {
+       "t": "OfficeChai",
+       "u": "https://officechai.com/ai/google-drops-out-of-top-5-ai-labs-on-artificial-analysis-intelligence-index-for-the-first-time/"
+      },
+      {
+       "t": "Artificial Analysis",
+       "u": "https://artificialanalysis.ai/articles/muse-glimmer"
+      },
+      {
+       "t": "Crypto Briefing",
+       "u": "https://cryptobriefing.com/google-third-artificial-analysis-progress-index/"
+      }
+     ]
+    },
+    {
+     "fr": "xAI est absorbée par SpaceX le 2 février : fusion d’actions, 1 250 Md$ au total, dont environ 250 Md$ pour xAI. Grok 5 entre en bêta fermée le 31 décembre, à 60 sur l’indice ; les tests internes avancés par SpaceX ne sont pas vérifiés. Meta lance Muse Spark le 8 avril, modèle fermé : 42,5 à ARC-AGI 2, contre 76,5 pour Gemini 3.1 Pro. Le 12 octobre, Muse Wonder Full : 56 (v4.3), derrière Opus 5.5 (58), devant GPT-6 Astra (53). Meta devient le deuxième laboratoire de l’indice. Pas de prix public ; l’API coûte 4,52 $ par tâche.",
+     "en": "xAI is absorbed by SpaceX on 2 February: share merger, $1,250bn in total, about $250bn of it for xAI. Grok 5 enters closed beta on 31 December, at 60 on the index; SpaceX’s internal-test claims are unverified. Meta launches Muse Spark on 8 April, a closed model: 42.5 on ARC-AGI 2, against 76.5 for Gemini 3.1 Pro. On 12 October, Muse Wonder Full: 56 (v4.3), behind Opus 5.5 (58), ahead of GPT-6 Astra (53). Meta becomes the index’s second lab. No public price; the API costs $4.52 per task.",
+     "src": [
+      {
+       "t": "Seedtable",
+       "u": "https://seedtable.com/exits/xai"
+      },
+      {
+       "t": "TestingCatalog",
+       "u": "https://www.testingcatalog.com/spacexsi-launches-grok-5-in-closed-beta-and-ultra-users/"
+      },
+      {
+       "t": "The Next Web",
+       "u": "https://thenextweb.com/news/meta-muse-spark-msl-first-model"
+      },
+      {
+       "t": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/sectors/technology/articles/meta-unveils-muse-spark-first-170548543.html"
+      },
+      {
+       "t": "OfficeChai",
+       "u": "https://officechai.com/ai/muse-wonder-artificial-analysis-intelligence-index/"
+      },
+      {
+       "t": "Cornford & Cross",
+       "u": "https://cornfordandcross.com/digital-ai-art/muse-wonder-full-and-muse-wonder-join-ai-s-charged-up-frontier/"
+      }
+     ]
+    },
+    {
+     "fr": "Quatre laboratoires chinois publient en dix-sept jours en avril : DeepSeek V4, Kimi K2.6, GLM-5.1, MiniMax M2.7. Le 30 avril, Kimi K2.6 et MiMo V2.5 Pro affichent 54, contre 60 pour GPT-5.5 ; les dix premiers modèles ouverts sont tous chinois. Le 16 juillet, Kimi K3 : 2 800 milliards de paramètres, plus grand modèle ouvert, troisième derrière Fable 5 et GPT-5.6 Sol. Selon Sebastian Raschka, le 16 décembre, le meilleur modèle ouvert accuse 106 jours de retard.",
+     "en": "Four Chinese labs release within seventeen days in April: DeepSeek V4, Kimi K2.6, GLM-5.1, MiniMax M2.7. On 30 April, Kimi K2.6 and MiMo V2.5 Pro score 54, against 60 for GPT-5.5; the top ten open models are all Chinese. On 16 July, Kimi K3: 2.8 trillion parameters, the largest open model, third behind Fable 5 and GPT-5.6 Sol. According to Sebastian Raschka, on 16 December, the best open model trails by 106 days.",
+     "src": [
+      {
+       "t": "Artificial Analysis",
+       "u": "https://artificialanalysis.ai/es/articles/recent-open-weights-model-launches"
+      },
+      {
+       "t": "DEV Community",
+       "u": "https://dev.to/peremptory/four-chinese-labs-rewrote-the-open-weights-leaderboard-in-18-days-5bph"
+      },
+      {
+       "t": "Scaling01",
+       "u": "https://scaling01.substack.com/p/have-chinese-ai-models-caught-up"
+      },
+      {
+       "t": "Sebastian Raschka",
+       "u": "https://sebastianraschka.com/blog/2026/kimi-k3-1-pro-vs-deepseek-v4-1-flash.html"
+      }
+     ]
+    },
+    {
+     "fr": "Le 17 décembre, Mistral publie 5 Flash (422 Md de paramètres, 24 Md actifs) et Nano (95 Md), à poids ouverts, avec Nvidia. Flash obtient 40 : meilleur modèle ouvert non chinois, 14 points de plus que Mistral Large 4 (26), sorti dix semaines plus tôt ; à égalité avec DeepSeek V4.1 Flash (40,6). Licence : les entreprises de plus de 1 Md$ de chiffre d’affaires doivent acheter. Le 19 juin, la Commission retient le consortium EUROPA, mené par Domyn, pour un modèle ouvert de plus de 400 Md de paramètres en 24 langues de l’UE. Pas de date de livraison.",
+     "en": "On 17 December, Mistral releases 5 Flash (422bn parameters, 24bn active) and Nano (95bn), open-weight, with Nvidia. Flash scores 40: best non-Chinese open model, 14 points above Mistral Large 4 (26), released ten weeks earlier; level with DeepSeek V4.1 Flash (40.6). Licence: firms above $1bn in revenue must buy. On 19 June, the Commission selects the EUROPA consortium, led by Domyn, for an open model of more than 400bn parameters in 24 EU languages. No delivery date.",
+     "src": [
+      {
+       "t": "Artificial Analysis",
+       "u": "https://artificialanalysis.ai/articles/mistral-5-flash-and-nano"
+      },
+      {
+       "t": "Tech Times",
+       "u": "https://www.techtimes.com/articles/332811/20261221/mistral-5-flash-preview-tops-non-chinese-open-models-firms-above-1b-revenue-must-buy-license.htm"
+      },
+      {
+       "t": "Commission européenne",
+       "t_en": "European Commission",
+       "u": "https://digital-strategy.ec.europa.eu/en/news/commission-selects-europa-consortium-winner-frontier-ai-grand-challenge-project-build-european-open"
+      }
+     ]
+    }
+   ],
+   "bridge": "La réglementation suit un autre rythme.",
+   "bridge_en": "Regulation moves at a different pace."
+  },
+  {
+   "id": "acte-5",
+   "num": "Acte V",
+   "title": "Réglementation",
+   "title_en": "Regulation",
+   "paras": [
+    {
+     "fr": "Le 11 décembre 2025, le décret 14365 fixe un cadre national pour l’IA : task force du DOJ sous 30 jours, évaluation par le Commerce des lois d’État jugées onéreuses sous 90 jours, fonds BEAD en levier. Seule loi d’État nommée : celle du Colorado. La task force est opérationnelle le 10 janvier ; la liste du Commerce cite Colorado, Californie et New York ; le cadre de politique nationale sort le 20 mars. Le Congrès a refusé la préemption : 99 voix contre 1 au Sénat en 2025, puis dans la loi de défense de décembre 2025.",
+     "en": "On 11 December 2025, Executive Order 14365 sets a national AI framework: a DOJ task force within 30 days, a Commerce review of state laws deemed onerous within 90 days, BEAD funds as leverage. The only state law named: Colorado’s. The task force is operational on 10 January; the Commerce list names Colorado, California and New York; the national policy framework comes out on 20 March. Congress has refused pre-emption: 99 votes to 1 in the Senate in 2025, then again in the December 2025 defence bill.",
+     "src": [
+      {
+       "t": "Maison-Blanche",
+       "t_en": "White House",
+       "u": "https://www.whitehouse.gov/presidential-actions/2025/12/eliminating-state-law-obstruction-of-national-artificial-intelligence-policy/"
+      },
+      {
+       "t": "DLA Piper",
+       "u": "https://www.dlapiper.com/en-eu/insights/publications/2025/12/new-executive-order-aims-to-preempt-state-ai-regulation"
+      },
+      {
+       "t": "Cooley",
+       "u": "https://www.cooley.com/news/insight/2025/2025-12-12-showdown-new-executive-order-puts-federal-government-and-states-on-a-collision-course-over-ai-regulation"
+      }
+     ]
+    },
+    {
+     "fr": "Les États continuent : 1 208 projets de loi et 145 textes adoptés en 2025 ; début 2026, 78 projets sur les chatbots dans 27 États. La loi SB 53 de Californie s’applique le 1er janvier 2026. À New York, la loi RAISE, signée le 19 décembre 2025, est amendée le 27 mars : seuil de 500 M$ de revenus, aligné sur la Californie ; amendes de 1 M$ puis 3 M$, contre 10 et 30 M$ ; bureau de contrôle au sein du DFS ; entrée en vigueur le 1er janvier 2027 ; rapport annuel dès le 1er janvier 2028.",
+     "en": "States keep going: 1,208 bills and 145 enactments in 2025; early 2026, 78 chatbot bills in 27 states. California’s SB 53 takes effect on 1 January 2026. In New York, the RAISE Act, signed on 19 December 2025, is amended on 27 March: $500M revenue threshold, aligned with California; fines of $1M then $3M, down from $10M and $30M; an oversight office within DFS; effective 1 January 2027; annual report from 1 January 2028.",
+     "src": [
+      {
+       "t": "Cooley",
+       "u": "https://www.cooley.com/news/insight/2026/2026-03-31-new-yorks-frontier-ai-law-gets-a-california-makeover-with-some-key-differences"
+      },
+      {
+       "t": "Morrison Foerster",
+       "u": "https://www.mofo.com/resources/insights/260403-new-york-amends-the-raise-act-to-align-more-closely"
+      },
+      {
+       "t": "Davis Polk",
+       "u": "https://www.davispolk.com/insights/client-update/governor-hochul-signs-final-version-responsible-ai-safety-and-education"
+      },
+      {
+       "t": "IAPP",
+       "u": "https://iapp.org/news/a/hochul-enacts-new-yorks-ai-safety-and-transparency-bill"
+      }
+     ]
+    },
+    {
+     "fr": "Colorado. Le 9 avril, xAI attaque la loi en justice ; le 24, le DOJ intervient, première fois contre une loi d’État sur l’IA. L’État suspend l’application, puis réécrit le texte en version allégée le 14 mai (SB 26-189) ; nouvelles exigences au 1er janvier 2027, avec trois mois de grâce. xAI se désiste le 18 décembre, le DOJ le 23, sans préjudice. Aucun tribunal ne s’est prononcé.",
+     "en": "Colorado. On 9 April, xAI sues over the law; on the 24th, the DOJ intervenes, its first move against a state AI law. The state suspends enforcement, then rewrites the law in scaled-back form on 14 May (SB 26-189); new requirements from 1 January 2027, with a three-month grace period. xAI drops its suit on 18 December, the DOJ on the 23rd, without prejudice. No court has ruled.",
+     "src": [
+      {
+       "t": "Axios",
+       "u": "https://axios.com/2026/04/24/justice-department-joins-xai-challenge-colorado-ai-law"
+      },
+      {
+       "t": "Department of Justice",
+       "u": "https://www.justice.gov/opa/pr/justice-department-intervenes-xai-lawsuit-challenging-colorados-algorithmic-discrimination"
+      },
+      {
+       "t": "Legal 500",
+       "u": "https://www.legal500.com/intelligence/united-states/privacy/colorados-ai-law-lawsuits-exit-compliance-enters"
+      },
+      {
+       "t": "Karmactive",
+       "u": "https://www.karmactive.com/colorado-ai-law-case-ends-doj-xai-drop-challenges/"
+      }
+     ]
+    },
+    {
+     "fr": "Le 2 juin, le décret 14409 crée un cadre volontaire. Les laboratoires peuvent soumettre des modèles de frontière couverts au gouvernement jusqu’à 30 jours avant déploiement. Benchmark cyber classifié, géré par la NSA. Agences chargées de définir les modèles couverts d’ici le 1er août. Ni licence, ni autorisation préalable. Côté exportations, la loi de modernisation des contrôles (acte III) impose aussi une notification au Congrès quinze jours avant certaines licences et des règles d’application sous 150 jours, prolongeables de 90. Pékin proteste et menace de représailles.",
+     "en": "On 2 June, Executive Order 14409 creates a voluntary framework. Labs may submit covered frontier models to the government up to 30 days before deployment. Classified cyber benchmark, run by the NSA. Agencies to define covered models by 1 August. No licensing, no pre-clearance. On exports, the controls-modernization law (Act III) also requires notifying Congress fifteen days before certain licences and implementing rules within 150 days, extendable by 90. Beijing protests and threatens retaliation.",
+     "src": [
+      {
+       "t": "PBS / AP",
+       "u": "https://pbs.org/newshour/nation/trump-signs-executive-order-that-allows-voluntary-federal-vetting-of-top-ai-models-for-national-security-risks"
+      },
+      {
+       "t": "Skadden",
+       "u": "https://skadden.com/insights/publications/2026/06/new-ai-executive-order"
+      },
+      {
+       "t": "Ropes & Gray",
+       "u": "https://www.ropesgray.com/en/insights/alerts/2026/06/trumps-ai-cybersecurity-order-a-voluntary-framework-with-mandatory-implications"
+      },
+      {
+       "t": "Holland & Knight",
+       "u": "https://hlc.com/en/publications/us-congress-passes-the-export-controls-modernization-act-of-2026"
+      }
+     ]
+    },
+    {
+     "fr": "Europe. Le Digital Omnibus sur l’IA, proposé le 19 novembre 2025, fait l’objet d’un accord provisoire le 7 mai 2026. Feu vert final du Conseil le 29 juin, adoption formelle le 8 juillet, entrée en vigueur le 27 juillet. Les systèmes à haut risque de l’annexe III sont repoussés au 2 décembre 2027, ceux de l’annexe I (produits) au 2 août 2028. Nouvelles interdictions, dont les applications de déshabillage et les contenus sexuels non consentis, dès le 2 décembre 2026. Bacs à sable nationaux repoussés au 2 août 2027. Le 2 août 2026, l’AI Office reçoit ses pouvoirs sur les modèles à usage général : demandes d’information, évaluations, mesures correctives, amendes jusqu’à 15 M€ ou 3 % du chiffre d’affaires mondial. Les modèles mis sur le marché avant août 2025 ont jusqu’au 2 août 2027.",
+     "en": "Europe. The Digital Omnibus on AI, proposed on 19 November 2025, reaches a provisional agreement on 7 May 2026. Final Council green light on 29 June, formal adoption on 8 July, entry into force on 27 July. Annex III high-risk systems are pushed to 2 December 2027, Annex I (product-embedded) ones to 2 August 2028. New prohibitions, including nudifier apps and non-consensual sexual content, from 2 December 2026. National sandboxes pushed to 2 August 2027. On 2 August 2026, the AI Office gains its powers over general-purpose models: information requests, evaluations, corrective measures, fines up to €15M or 3% of worldwide turnover. Models placed on the market before August 2025 have until 2 August 2027.",
+     "src": [
+      {
+       "t": "Parlement européen",
+       "t_en": "European Parliament",
+       "u": "https://www.europarl.europa.eu/legislative-train/spotlight-JD26/file-digital-omnibus-on-ai"
+      },
+      {
+       "t": "Conseil de l’UE",
+       "t_en": "Council of the EU",
+       "u": "https://eeas.europa.eu/delegations/chile/artificial-intelligence-council-gives-final-green-light-simplify-and-streamline-rules_en"
+      },
+      {
+       "t": "Orrick",
+       "u": "https://www.orrick.com/en/Insights/2026/07/EU-AI-Act-Update-Digital-Omnibus-Finalizes-8-Compliance-Changes"
+      },
+      {
+       "t": "DLA Piper",
+       "u": "https://www.dlapiper.com/insights/publications/law-in-tech/2026/digital-omnibus-on-ai"
+      },
+      {
+       "t": "Cuatrecasas",
+       "u": "https://www.cuatrecasas.com/en/global/intellectual-property/art/digital-omnibus-ai-has-been-published"
+      },
+      {
+       "t": "Euronews",
+       "u": "https://www.euronews.com/2025/11/19/european-commission-delays-full-implementation-of-ai-act-to-2027"
+      },
+      {
+       "t": "Wilson Sonsini",
+       "u": "https://www.wsgr.com/en/insights/eu-ai-act-enforcement-phase-begins.html"
+      },
+      {
+       "t": "AI Act Service Desk",
+       "u": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/faq/commissions-enforcement-powers-related-ai-act-obligations-providers-most-advanced-models"
+      }
+     ]
+    },
+    {
+     "fr": "Les élections du 3 novembre se jouent aussi à coups de millions. Leading the Future, proche de l’industrie (Greg Brockman, Marc Andreessen, Ben Horowitz), dépasse 140 M$ levés, affiliés compris, selon Axios en avril. En face, Public First : Anthropic lui a versé 20 M$ en février, Dario Amodei 1 M$ à titre personnel. Résultats contrastés.",
+     "en": "The 3 November elections were also fought with millions. Leading the Future, close to the industry (Greg Brockman, Marc Andreessen, Ben Horowitz), has raised more than $140M, affiliates included, according to Axios in April. Against it, Public First: Anthropic gave it $20M in February, Dario Amodei $1M personally. Mixed results.",
+     "src": [
+      {
+       "t": "NPR",
+       "u": "https://www.npr.org/2026/06/22/nx-s1-5856359/ai-anthropic-congress-spending-openai-midterms-election"
+      },
+      {
+       "t": "Axios",
+       "u": "https://axios.com/2026/04/16/ai-influence-network-cash"
+      },
+      {
+       "t": "The Intercept",
+       "u": "https://theintercept.com/2026/10/29/midterms-election-money-ai-super-pac/"
+      },
+      {
+       "t": "TechCrunch",
+       "u": "https://techcrunch.com/?p=3185268"
+      }
+     ]
+    }
+   ],
+   "bridge": "Ces règles encadrent des usages qui, eux, progressent vite.",
+   "bridge_en": "These rules govern uses that are moving fast."
+  },
+  {
+   "id": "acte-6",
+   "num": "Acte VI",
+   "title": "Société et entreprises",
+   "title_en": "Society and business",
+   "paras": [
+    {
+     "fr": "Fin février, ChatGPT compte 900 millions d’utilisateurs hebdomadaires et 50 millions d’abonnés payants. Selon Microsoft, 18,8 % de la population mondiale en âge de travailler utilise l’IA en juin, contre 17,8 % au premier trimestre. Émirats arabes unis : 73,3 %. Singapour : 64,3 %. États-Unis : 31,3 % au premier trimestre.",
+     "en": "In late February, ChatGPT has 900 million weekly users and 50 million paying subscribers. According to Microsoft, 18.8% of the world’s working-age population uses AI in June, up from 17.8% in the first quarter. United Arab Emirates: 73.3%. Singapore: 64.3%. United States: 31.3% in the first quarter.",
+     "src": [
+      {
+       "t": "TechCrunch",
+       "u": "https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users"
+      },
+      {
+       "t": "Microsoft (sept.)",
+       "t_en": "Microsoft (Sept.)",
+       "u": "https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/"
+      },
+      {
+       "t": "Microsoft (mai)",
+       "t_en": "Microsoft (May)",
+       "u": "https://blogs.microsoft.com/on-the-issues/2026/05/07/the-state-of-global-ai-diffusion-in-2026/"
+      },
+      {
+       "t": "Campus Technology",
+       "u": "https://campustechnology.com/articles/2026/05/18/report-global-ai-use-rises-as-adoption-gap-continues-to-widen.aspx?admgarea=news"
+      }
+     ]
+    },
+    {
+     "fr": "Au travail, selon Gallup (août) : 53 % des salariés américains utilisent l’IA au moins quelques fois par an, 32 % chaque semaine ou plus, 16 % chaque jour. En tête pour l’usage quotidien : technologie, 44 % ; finance, 29 % ; services professionnels, 24 %.",
+     "en": "At work, according to Gallup (August): 53% of US employees use AI at least a few times a year, 32% weekly or more, 16% daily. Leading on daily use: technology, 44%; finance, 29%; professional services, 24%.",
+     "src": [
+      {
+       "t": "Gallup",
+       "u": "https://www.gallup.com/699797/indicator-artificial-intelligence-ai-work.aspx"
+      },
+      {
+       "t": "Gallup",
+       "u": "https://www.gallup.com/699797/indicator-artificial-intelligence.aspx"
+      }
+     ]
+    },
+    {
+     "fr": "Les entreprises avancent moins vite. Census : 18 % des entreprises américaines utilisent l’IA dans une fonction (novembre 2025–janvier 2026), 32 % en pondérant par l’emploi, 37 % parmi celles de 250 salariés ou plus. Parmi les adoptantes, 57 % l’emploient dans trois fonctions au plus. Gallup : 49 % des salariés disent que leur organisation a intégré l’IA ; 26 % qu’elle a communiqué un plan clair ; 14 % (mai) que le travail y a été transformé.",
+     "en": "Companies move more slowly. Census: 18% of US firms use AI in a business function (November 2025–January 2026), 32% employment-weighted, 37% among those with 250 or more employees. Among adopters, 57% use it in three functions or fewer. Gallup: 49% of employees say their organisation has integrated AI; 26% that it has communicated a clear plan; 14% (May) that work there has been transformed.",
+     "src": [
+      {
+       "t": "Census Bureau (document de travail)",
+       "t_en": "Census Bureau (working paper)",
+       "u": "https://cdn.www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html"
+      },
+      {
+       "t": "Census Bureau",
+       "u": "https://census.gov/library/stories/2026/05/ai-use-businesses.html"
+      },
+      {
+       "t": "Gallup",
+       "u": "https://www.gallup.com/699797/indicator-artificial-intelligence-ai-work.aspx"
+      }
+     ]
+    },
+    {
+     "fr": "Emploi. Challenger : 142 393 suppressions de postes annoncées de janvier à novembre citent l’IA, soit 21 % du total et 160 % de plus qu’un an plus tôt ; 20 992 pour le seul mois de novembre, 28 %. Stanford et ADP : pas de destruction d’emplois généralisée, mais un écart d’emploi de 19 % pour les 22-25 ans dans les métiers les plus exposés (révision du 12 août) ; en octobre, leur emploi recule de 4,2 % sur un an.",
+     "en": "Jobs. Challenger: 142,393 announced job cuts from January to November cite AI, 21% of the total and 160% more than a year earlier; 20,992 in November alone, 28%. Stanford and ADP: no widespread job destruction, but a 19% employment gap for 22–25-year-olds in the most exposed jobs (12 August revision); in October their employment is down 4.2% year on year.",
+     "src": [
+      {
+       "t": "CFO Dive",
+       "u": "https://www.cfodive.com/news/ai-related-job-cuts-resurge-november-layoffs/876337/"
+      },
+      {
+       "t": "HCA Mag",
+       "u": "https://www.hcamag.com/us/specialization/recruitment/ai-job-cuts-near-21000-the-highest-monthly-total-since-may/600171"
+      },
+      {
+       "t": "FourWeekMBA",
+       "u": "https://fourweekmba.com/ai-blamed-for-20992-us-job-cuts-in-november-28-of-total/"
+      },
+      {
+       "t": "Stanford Digital Economy Lab",
+       "u": "https://digitaleconomy.stanford.edu/news/canariesaug26/"
+      },
+      {
+       "t": "Stanford (mise à jour de novembre)",
+       "t_en": "Stanford (November update)",
+       "u": "https://digitaleconomy.stanford.edu/app/uploads/2026/11/AIEI_MU_Nov26.pdf"
+      }
+     ]
+    },
+    {
+     "fr": "Opinion. Pew, juin : 52 % des Américains sont plus inquiets qu’enthousiastes face à l’IA, contre 37 % en 2021 ; 9 % sont plus enthousiastes. 71 % pensent que l’IA réduira le nombre d’emplois sur vingt ans. Pour la première fois, une majorité des moins de 30 ans, 55 %, se dit plus inquiète.",
+     "en": "Opinion. Pew, June: 52% of Americans are more concerned than excited about AI, up from 37% in 2021; 9% are more excited. 71% think AI will reduce the number of jobs over twenty years. For the first time, a majority of under-30s, 55%, say they are more concerned.",
+     "src": [
+      {
+       "t": "Pew Research Center",
+       "u": "https://www.pewresearch.org/short-reads/2026/08/18/young-adults-in-the-us-are-increasingly-wary-of-ai-concerned-it-will-take-jobs/"
+      },
+      {
+       "t": "TechSpot",
+       "u": "https://www.techspot.com/news/113545-young-americans-growing-increasingly-wary-ai.html?rand=98523"
+      }
+     ]
+    }
+   ],
+   "bridge": "Usage massif, ancrage encore léger, inquiétude croissante : 2027 s’ouvre sur ce décor.",
+   "bridge_en": "Mass usage, shallow roots, growing concern: 2027 opens on this backdrop."
+  },
+  {
+   "id": "acte-7",
+   "num": "Acte VII",
+   "title": "Perspectives 2027",
+   "title_en": "Outlook for 2027",
+   "paras": [
+    {
+     "fr": "Le nouveau Congrès s’ouvre le 3 janvier 2027. Comptages de l’AP au 2 janvier 2027, 18 h 19 GMT+3, susceptibles d’avoir changé depuis. Chambre : démocrates, 260 sièges remportés (« Won ») ; républicains, 175. Sénat : démocrates, 56 au total, dont 2 apparentés ; républicains, 44. Les libellés « Majority reached » (Chambre) et « Control reached » (Sénat) affichés à côté des démocrates ne sont pas une annonce de l’AP.",
+     "en": "The new Congress opens on 3 January 2027. AP counts as of 2 January 2027, 6:19pm GMT+3, which may have changed since. House: Democrats, 260 seats won (“Won”); Republicans, 175. Senate: Democrats, 56 in total, including 2 who caucus with them; Republicans, 44. The labels “Majority reached” (House) and “Control reached” (Senate) shown beside the Democrats are not a call by AP.",
+     "src": [
+      {
+       "t": "Associated Press, résultats des élections américaines (2 janv. 2027)",
+       "t_en": "Associated Press, US election results (2 Jan 2027)"
+      }
+     ]
+    },
+    {
+     "fr": "Côté démocrate, des responsables de commissions ont demandé à cinq laboratoires de frontière de signaler sous 48 heures leurs incidents de sécurité ou de désalignement. L’agenda, selon la presse : protection des consommateurs contre la hausse des factures d’électricité, tests indépendants de modèles (Trahan), responsabilité des développeurs, fiscalité de l’IA et des centres de données (fin de l’amortissement accéléré), conduite d’exportation de Nvidia. Le représentant Ted Lieu annonce des auditions et des garde-fous raisonnables.",
+     "en": "On the Democratic side, committee leaders have asked five frontier labs to report safety or misalignment incidents within 48 hours. The agenda, according to the press: shielding consumers from rising electricity bills, independent model testing (Trahan), developer liability, taxation of AI and data centres (ending bonus depreciation), Nvidia’s export conduct. Representative Ted Lieu announces hearings and reasonable guardrails.",
+     "src": [
+      {
+       "t": "National Law Review",
+       "u": "https://natlawreview.com/article/blue-wave-new-ai-rules-what-democratic-control-congress-means-ai-regulation"
+      },
+      {
+       "t": "KOMO News",
+       "u": "https://komonews.com/news/nation-world/incoming-democratic-majorities-put-ai-giants-on-notice-artificial-intelligence-energy-costs"
+      },
+      {
+       "t": "WJLA",
+       "u": "https://wjla.com/news/nation-world/incoming-democratic-majorities-put-ai-giants-on-notice-artificial-intelligence-energy-costs"
+      }
+     ]
+    },
+    {
+     "fr": "Dans les urnes, 56 % des électeurs interrogés à la sortie (SSRS) jugent l’IA et les centres de données un facteur crucial ou majeur. Des dizaines de mesures locales et d’État limitant les centres de données passent. Bernie Sanders et Alexandria Ocasio-Cortez déposent un moratoire national ; le gouverneur élu du Texas, Hinojosa, propose le sien ; l’Ohio compte 125 moratoires locaux. Les démocrates sont divisés.",
+     "en": "At the polls, 56% of voters in the exit poll (SSRS) call AI and data centres a crucial or major factor. Dozens of local and state measures limiting data centres pass. Bernie Sanders and Alexandria Ocasio-Cortez introduce a national moratorium; Texas Governor-elect Hinojosa proposes one; Ohio has 125 local moratoria. Democrats are divided.",
+     "src": [
+      {
+       "t": "KOMO News",
+       "u": "https://komonews.com/news/nation-world/incoming-democratic-majorities-put-ai-giants-on-notice-artificial-intelligence-energy-costs"
+      },
+      {
+       "t": "Fortune",
+       "u": "https://fortune.com/2026/11/22/ai-data-centers-power-grid-capacity/"
+      }
+     ]
+    },
+    {
+     "fr": "Capex : le rythme ralentit, pas le niveau. Morningstar : environ 1 200 Md$ pour les hyperscalers en 2027, soit environ 30 % de plus que les quelque 900 Md$ de 2026, après +82 % en 2025 et +87 % en 2026. Goldman : 1 200 Md$ en 2027 pour cinq hyperscalers dont Oracle, contre 800 Md$ en 2026 (+54 %), puis 1 400 Md$ en 2028. Morgan Stanley : environ 1 700 Md$ pour les hyperscalers américains, baux compris, avec 5 GW décalés de 2028 à 2029. S&P : 470, 870 puis 1 300 Md$ de 2025 à 2027. Apollo : flux de trésorerie disponible agrégé négatif en 2027, redressement en 2028.",
+     "en": "Capex: the pace slows, not the level. Morningstar: about $1.2 trillion for hyperscalers in 2027, roughly 30% above 2026’s ~$900bn, after +82% in 2025 and +87% in 2026. Goldman: $1.2 trillion in 2027 for five hyperscalers including Oracle, against $800bn in 2026 (+54%), then $1.4 trillion in 2028. Morgan Stanley: about $1.7 trillion for US hyperscalers, leases included, with 5 GW shifted from 2028 to 2029. S&P: $470bn, $870bn, then $1.3 trillion from 2025 to 2027. Apollo: aggregate free cash flow negative in 2027, recovering in 2028.",
+     "src": [
+      {
+       "t": "Morningstar",
+       "u": "https://www.morningstar.com/markets/ai-investment-nearly-doubled-this-year-investors-are-bracing-slowdown-2027"
+      },
+      {
+       "t": "S&P via Motley Fool",
+       "u": "https://fool.com/investing/2026/09/06/hyperscalers-driving-ai-capex-cash-flow"
+      },
+      {
+       "t": "Morgan Stanley via TIKR",
+       "u": "https://www.tikr.com/blog/opinion-us-hyperscalers-to-spend-around-1-7-trillion-in-2027-per-morgan-stanleys-serena-tang-so-who-collects-the-most"
+      },
+      {
+       "t": "Goldman Sachs via PYMNTS",
+       "u": "https://www.pymnts.com/big-tech/2026/goldman-sachs-projects-big-tech-ai-infrastructure-spending-to-hit-1-2-trillion-in-2027/"
+      },
+      {
+       "t": "Apollo via Benzinga",
+       "u": "https://www.benzinga.com/node/64326947"
+      }
+     ]
+    },
+    {
+     "fr": "SpaceX et Anthropic (81,3 Md$ levés) entrent en Bourse en 2026. OpenAI a déposé un dossier confidentiel en juin ; sa cotation n’est pas attendue avant le milieu ou la fin de 2027. Brûlure de trésorerie attendue d’OpenAI : 45 Md$ en 2026, 40 Md$ en 2027 (The Information).",
+     "en": "SpaceX and Anthropic ($81.3bn raised) list in 2026. OpenAI filed confidentially in June; its listing is not expected before mid-to-late 2027. OpenAI’s expected cash burn: $45bn in 2026, $40bn in 2027 (The Information).",
+     "src": [
+      {
+       "t": "PitchBook",
+       "u": "https://pitchbook.com/news/articles/after-going-big-can-tech-ipos-go-wide"
+      },
+      {
+       "t": "Morningstar",
+       "u": "https://www.morningstar.com/markets/3-factors-that-will-make-or-break-2027-ipo-market"
+      },
+      {
+       "t": "The Information via Longbridge",
+       "u": "https://longbridge.com/news/309977194"
+      }
+     ]
+    },
+    {
+     "fr": "Singularité : des prévisions, toutes attribuées. METR (20 novembre) : l’horizon temporel à 50 % de réussite double environ tous les 3,6 mois (intervalle à 95 % : 2,08 à 4,94), jusqu’à 27 heures sur des tâches vérifiables ; les modèles restent derrière les experts sur les tâches de jugement. AI Futures Project (10 novembre) : chercheur en IA surhumain probable en 2027, sauf ralentissement délibéré des laboratoires. Dario Amodei : IA puissante fin 2026 ou début 2027 ; le 15 décembre, il évoque la possibilité que la puissance de 2027 pousse des entreprises à envisager des fusions. OpenAI : stagiaire de recherche automatisé atteint en septembre, selon OpenAI ; chercheur entièrement automatisé visé pour 2028. Sam Altman : IA générale fin 2026, si l’on accepte sa définition. Sceptiques : Redwood Research.",
+     "en": "Singularity: forecasts, all attributed. METR (20 November): the 50%-success time horizon doubles about every 3.6 months (95% interval: 2.08 to 4.94), up to 27 hours on verifiable tasks; models still trail experts on judgment tasks. AI Futures Project (10 November): a superhuman AI researcher is likely in 2027, unless labs slow down deliberately. Dario Amodei: powerful AI in late 2026 or early 2027; on 15 December he raises the possibility that 2027’s power could push companies to consider merging. OpenAI: automated research intern achieved in September, according to OpenAI; fully automated researcher targeted for 2028. Sam Altman: AGI by end-2026, if you accept his definition. Sceptics: Redwood Research.",
+     "src": [
+      {
+       "t": "METR",
+       "u": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+      },
+      {
+       "t": "MIT Technology Review",
+       "u": "https://www.technologyreview.com/2026/11/20/1149399/the-most-misunderstood-graph-in-AI-just-got-a-major-update/"
+      },
+      {
+       "t": "Unite.AI",
+       "u": "https://unite.ai/metr-finds-ai-time-horizons-doubling-as-research-judgment-lags"
+      },
+      {
+       "t": "SBbit (AI Futures Project)",
+       "u": "https://www.sbbit.jp/article/cont1/188895"
+      },
+      {
+       "t": "Axios",
+       "u": "https://www.axios.com/2026/12/15/dario-amodei-anthropic-2027-ai-warning"
+      },
+      {
+       "t": "The Decoder",
+       "u": "https://the-decoder.com/sam-altman-says-openai-will-have-agi-by-the-end-of-2026-if-you-accept-his-definition/"
+      },
+      {
+       "t": "eWeek",
+       "u": "https://www.eweek.com/fr/news/sam-altman-openai-fully-automate-researchers-2028/"
+      },
+      {
+       "t": "Redwood Research",
+       "u": "https://blog.redwoodresearch.org/p/whats-up-with-anthropic-predicting"
+      }
+     ]
+    },
+    {
+     "fr": "USA–Chine. La trêve commerciale est prolongée les 23 et 24 décembre, du 10 janvier au 10 juillet 2027. La Chine maintient la suspension de ses contrôles d’octobre 2025 sur les terres rares. Selon Reuters, Pékin avait envisagé de larges contrôles si la loi sur les puces était promulguée ; elle est entrée en vigueur le 1er janvier et Pékin a prévenu de contre-mesures.",
+     "en": "USA–China. The trade truce is extended on 23–24 December, from 10 January to 10 July 2027. China keeps suspending its October 2025 rare-earth controls. According to Reuters, Beijing had weighed broad controls if the chip bill became law; it took effect on 1 January and Beijing warned of countermeasures.",
+     "src": [
+      {
+       "t": "Al Jazeera",
+       "u": "https://www.aljazeera.com/amp/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says"
+      },
+      {
+       "t": "Asia Times",
+       "u": "https://asiatimes.com/2026/12/us-china-trade-truce-extension-dispels-fears-of-rare-earth-ban/"
+      },
+      {
+       "t": "Business Recorder",
+       "u": "https://www.brecorder.com/news/amp/40455144"
+      },
+      {
+       "t": "Tech Times",
+       "u": "https://www.techtimes.com/articles/333108/20261229/trump-will-let-nvidia-blackwell-china-chip-ban-become-law-cloud-tracking-rules-wait.htm"
+      }
+     ]
+    },
+    {
+     "fr": "Énergie. L’EIA attend une demande d’électricité américaine record en 2026 et 2027. L’enchère de capacité de PJM de décembre 2026, pour l’année de livraison 2029-2030, manque environ 16 GW à l’exigence de fiabilité, au prix plafond de 337,83 $ par MW-jour ; le déficit dépasse le double de celui de chacune des deux enchères précédentes. Le 16 décembre, PJM avertit de possibles coupures contrôlées ou déconnexions de centres de données aux pics d’été dès 2027.",
+     "en": "Energy. The EIA expects record US electricity demand in 2026 and 2027. PJM’s December 2026 capacity auction, for delivery year 2029/2030, falls about 16 GW short of the reliability requirement, at the price cap of $337.83 per MW-day; the shortfall is more than double that of each of the two previous auctions. On 16 December, PJM warns of possible controlled outages or data-centre disconnections on summer peak days as early as 2027.",
+     "src": [
+      {
+       "t": "Utility Dive",
+       "u": "https://www.utilitydive.com/news/pjm-auction-falls-16-gw-short-of-reliability-requirement-prices-hit-cap-ag/886687/"
+      },
+      {
+       "t": "POWER Magazine",
+       "u": "https://www.powermag.com/pjm-capacity-shortfall-surges-to-16-3-gw-in-third-consecutive-auction-to-miss-reliability-target/"
+      },
+      {
+       "t": "Crypto Briefing",
+       "u": "https://cryptobriefing.com/pjm-warns-data-center-power-cuts-2027/"
+      },
+      {
+       "t": "T&D World",
+       "u": "https://www.tdworld.com/policy/news/55426460/reliability-crossroads-pjm-warns-load-shedding-risks-from-data-centers-could-emerge-in-2027-13-state-ferc-complaint-seeks-grid-control"
+      },
+      {
+       "t": "Semafor",
+       "u": "https://www.semafor.com/article/08/13/2026/us-power-demand-to-hit-new-highs-on-data-center-buildout"
+      }
+     ]
+    },
+    {
+     "fr": "À surveiller. 10 janvier : ancienne échéance de la trêve. Février : enchère incrémentale de PJM pour 2027-2028. 10 juillet : fin de la trêve. Été : risque de tension sur le réseau PJM. Milieu à fin 2027 : possible introduction en Bourse d’OpenAI. Second semestre : scénario de sécheresse de financement de TD Economics.",
+     "en": "Dates to watch. 10 January: former truce deadline. February: PJM incremental auction for 2027/28. 10 July: truce ends. Summer: grid-stress risk at PJM. Mid-to-late 2027: possible OpenAI IPO. Second half: TD Economics’ funding-drought scenario.",
+     "src": []
+    }
+   ],
+   "bridge": "",
+   "bridge_en": ""
+  }
+ ],
+ "notes": [
+  {
+   "fr": "Prévisions (singularité, capex, sécheresse de financement) : attribuées à leurs auteurs, jamais présentées comme établies. Les chiffres de capex ne sont pas comparables d’une source à l’autre : les périmètres diffèrent (hyperscalers retenus, baux inclus ou non).",
+   "en": "Forecasts (singularity, capex, funding drought) are attributed to their authors and never presented as established. Capex figures are not comparable across sources: scopes differ (hyperscalers included, leases or not)."
+  },
+  {
+   "fr": "Indice Artificial Analysis : changement de version (v4 puis v5 fin octobre 2026, v5.1 ensuite) ; les scores ne se comparent qu’au sein d’une même période. Les résultats de Grok 5 et de Muse Wonder Full hors indice sont auto-déclarés. Ce texte est relu par Claude, modèle d’Anthropic, partie prenante de la course : l’indice tiers a été retenu pour cette raison.",
+   "en": "Artificial Analysis index: version changes (v4, then v5 in late October 2026, v5.1 afterwards); scores are comparable only within a period. Grok 5 and Muse Wonder Full results outside the index are self-reported. This text is produced by Claude, an Anthropic model and a party to the race: the independent index was relied on for that reason."
+  },
+  {
+   "fr": "Parts de marché par couche (acte I) : synthèses secondaires, à lire comme des ordres de grandeur. Hélium : menace démontrée, aucun arrêt de production établi.",
+   "en": "Layer market shares (Act I): secondary syntheses, to be read as orders of magnitude. Helium: a demonstrated threat, no production stoppage established."
+  },
+  {
+   "fr": "Affaire Megaspeed : ne sont établis que les faits sourcés (enquêtes, inscription sur l’Entity List, inculpation à Singapour). Le rôle d’Alice Huang comme agent de renseignement n’est pas établi ; la livraison de puces à la Chine n’est pas prouvée. L’affaire Supermicro et les procédures SEC et californiennes ne sont pas traitées.",
+   "en": "Megaspeed affair: only sourced facts are established (probes, Entity List listing, Singapore charges). Alice Huang’s role as an intelligence asset is not established; delivery of chips to China is not proven. The Supermicro affair and the SEC and California proceedings are not covered."
+  },
+  {
+   "fr": "Usage et emploi : la mesure de Microsoft repose sur sa télémétrie. Census a élargi la question sur l’IA en novembre 2025 (rupture de série). Challenger compte des raisons annoncées par les employeurs, pas des emplois déjà remplacés. Stanford et ADP : échantillon d’entreprises clientes d’ADP, résultats descriptifs, non causaux.",
+   "en": "Usage and jobs: Microsoft’s measure relies on its own telemetry. Census broadened its AI question in November 2025 (series break). Challenger counts reasons announced by employers, not jobs already replaced. Stanford and ADP: a sample of ADP client firms, descriptive results, not causal."
+  },
+  {
+   "fr": "Sources de seconde main : S&P via Motley Fool, OpenAI via Longbridge, AI Futures Project via SBbit, Morgan Stanley via TIKR, Goldman via PYMNTS, Apollo via Benzinga. Comptages des élections : AP, 2 janvier 2027 ; ils peuvent avoir changé.",
+   "en": "Second-hand sources: S&P via Motley Fool, OpenAI via Longbridge, AI Futures Project via SBbit, Morgan Stanley via TIKR, Goldman via PYMNTS, Apollo via Benzinga. Election counts: AP, 2 January 2027; they may have changed."
+  }
+ ]
+}
