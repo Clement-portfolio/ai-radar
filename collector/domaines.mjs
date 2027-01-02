@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { compileWatchlist, tagText, itemText, titleText } from "./watch.mjs";
 import { slug } from "./acteurs.mjs";
-import { loadPacks, domainsConfig } from "./domaines/packs.mjs";
+import { loadPacks, domainsConfig, dataFile, KINDS } from "./domaines/packs.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 // Les domaines (règles de classement, chaîne de valeur) viennent des dossiers collector/domaines/<slug>/ ; ce fichier n'en contient aucun.
@@ -49,7 +49,7 @@ export function regionStats(regions, mine, now) {
   });
 }
 
-export function buildDomaines({ cfg = CFG, items, now = Date.now(), watchlist = null, watch = null, chains = CHAINS }) {
+export function buildDomaines({ cfg = CFG, items, now = Date.now(), watchlist = null, watch = null, chains = CHAINS, files = {} }) {
   const seen = new Set(), uniq = [];
   for (const it of items) if (!seen.has(it.id)) { seen.add(it.id); uniq.push(it); }
   const day = 86400e3;
@@ -61,7 +61,7 @@ export function buildDomaines({ cfg = CFG, items, now = Date.now(), watchlist = 
     const age = (it) => now - Date.parse(it.ts);
     const last = mine.reduce((m, it) => (it.ts > m ? it.ts : m), "");
     const { id, label, label_en, intro, intro_en, sources, pattern, links } = d;
-    return { id, label, label_en, intro, intro_en, sources, pattern, ids, groups: wg.map(({ names, ...g }) => g), links: links || [], regions: regionStats(d.regions, mine, now), chain: buildChain(chains[id], mine, watchlist, now), counts: { d7: mine.filter((it) => age(it) <= 7 * day).length, d30: mine.filter((it) => age(it) <= 30 * day).length, total: mine.length }, last_ts: last || null };
+    return { id, label, label_en, intro, intro_en, sources, pattern, ids, groups: wg.map(({ names, ...g }) => g), links: links || [], regions: regionStats(d.regions, mine, now), chain: buildChain(chains[id], mine, watchlist, now), counts: { d7: mine.filter((it) => age(it) <= 7 * day).length, d30: mine.filter((it) => age(it) <= 30 * day).length, total: mine.length }, last_ts: last || null, ...(files[id] ? { files: files[id] } : {}) };
   });
   return { v: 1, domains };
 }
@@ -70,7 +70,9 @@ async function main() {
   const dir = path.join(HERE, "..", "public", "data");
   const read = (f) => { try { return JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")).items || []; } catch { return []; } };
   const json = (f) => { try { return JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); } catch { return null; } };
-  const doc = buildDomaines({ items: [...read("fast-feed.json"), ...read("feed.json")], watchlist: json("watchlist.json"), watch: json("watch.json") });
+  // fichiers de données du domaine (sans « .json ») ; « chain » (chaîne éditoriale avec schémas) seulement s'il existe : le site masque l'onglet sinon
+  const files = Object.fromEntries(PACKS.map((p) => [p.id, Object.fromEntries(KINDS.filter((k) => k !== "chain" || fs.existsSync(path.join(dir, dataFile(p, k)))).map((k) => [k, dataFile(p, k).replace(/\.json$/, "")]))]));
+  const doc = buildDomaines({ items: [...read("fast-feed.json"), ...read("feed.json")], watchlist: json("watchlist.json"), watch: json("watch.json"), files });
   const file = path.join(dir, "domaines.json");
   let prev = null; try { prev = JSON.parse(fs.readFileSync(file, "utf8")); } catch {}
   if (prev && JSON.stringify(prev.domains) === JSON.stringify(doc.domains)) { console.log("Domaines : inchangé"); return; }

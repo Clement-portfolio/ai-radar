@@ -13,8 +13,8 @@ assert.equal(new Set(ids).size, ids.length, "identifiants de groupe uniques");
 for (const p of Object.keys(chain.parts)) assert.ok(W.byPart[p]?.length, `pièce « ${p} » sans groupe dans la watchlist`);
 for (const g of doc.groups) {
   if (g.domain) { // groupes de domaine (espace…) : pas de pièce de la chaîne ; au moins 3 entreprises et 2 requêtes
-    if (g.id === "space-secteur") { assert.ok(g.q.length >= 8 && g.kw && g.nx && g.cos.length === 0 && g.parts.length === 0, "groupe sectoriel : requêtes régionales, mots-clés et exclusions, aucune entreprise"); continue; }
-    assert.ok(g.q?.length >= 2 && g.cos.length >= 3 && g.cx && g.parts.length === 0, `groupe ${g.id} : requêtes, entreprises et contexte requis, aucune pièce`);
+    if (g.id === "space-secteur") { assert.ok(g.q.length >= 8 && g.kw && g.nx && g.cos.length === 0 && (g.parts || []).length === 0, "groupe sectoriel : requêtes régionales, mots-clés et exclusions, aucune entreprise"); continue; }
+    assert.ok(g.q?.length >= 2 && g.cos.length >= 3 && g.cx && (g.parts || []).length === 0, `groupe ${g.id} : requêtes, entreprises et contexte requis, aucune pièce`);
     continue;
   }
   assert.ok(g.q?.length >= 2 && g.cos.length >= 10 && g.kw, `groupe ${g.id} : requêtes, entreprises et mots-clés requis`);

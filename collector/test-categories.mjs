@@ -46,4 +46,7 @@ assert.ok(CATS.find((c) => c.id === "infra").label === "Infrastructure IA" && CA
 assert.ok(dom.domains.length >= 1 && CATS.find((c) => c.id === "applications").tabs.includes("domaines"));
 assert.ok(CATS.find((c) => c.id === "applications").tabs.includes("chaine-espace") && navTabs.includes("chaine-espace") && TABS.includes("chaine-espace"), "la chaîne de valeur de l'Espace doit être dans Applications, le menu et TABS");
 assert.ok(!CATS[0].tabs.includes("chaine-espace"), "pas de doublon du bouton Chaîne de valeur dans la vue macro");
+// « bientôt » = domaines pas encore créés : un domaine existant n'y figure pas (doublon dans le menu)
+const bientot = CATS.find((c) => c.id === "applications").soon || [];
+for (const d of dom.domains) assert.ok(!bientot.some((x) => x.label === d.label || x.label_en === d.label_en), `« ${d.label} » est déjà un domaine : le retirer de soon dans categories.js`);
 console.log("test-categories : OK");
