@@ -15,6 +15,8 @@ Un secteur d'application de l'IA (Espace, Robotique, Biologie…) = **un dossier
 
 Fichiers produits (ne pas éditer) : `public/data/chain-<slug>.json`, `acteurs-<slug>.json`, `insiders-<slug>.json`, `live-<slug>.json` (Espace garde l'ancien nom `espace-live.json`, déclaré dans `domaine.json > fichiers`), et `public/data/watchlist.json`, **assemblé** par `node collector/domaines/build.mjs` à partir de `collector/listes/watchlist-base.json` (infrastructure IA) et des `watchlist.json` des domaines.
 
+Le site lit, pour le domaine choisi, les fichiers que `domaines.json` déclare (`files`) : Général, Marché, Acteurs et Insiders suivent le domaine. `chain-<slug>.json` est la chaîne éditoriale avec schémas (écrite par Claude, jamais par un agent externe) ; tant qu'elle n'existe pas, l'onglet « Chaîne de valeur » est masqué pour ce domaine. Les étages de `chaine.json` servent au filtre des actualités, pas à cet onglet.
+
 ## Après toute modification
 
 ```

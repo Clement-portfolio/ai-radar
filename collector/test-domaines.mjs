@@ -66,4 +66,8 @@ assert.ok(!reg("Why us space tourists pay more").includes("us"), "« us » ne va
 const doc4 = buildDomaines({ now, items: [it({ id: "r1", ts: iso(1), orig: "ESA signs launch deal" }), it({ id: "r2", ts: iso(2), orig: "China launches satellites" }), it({ id: "r3", ts: iso(20), orig: "ESA and JAXA satellite pact" })] });
 const rs = Object.fromEntries(doc4.domains[0].regions.map((r) => [r.id, [r.d7, r.total]]));
 assert.deepEqual(rs, { eu: [1, 2], cn: [1, 1], in: [0, 0], row: [0, 1], us: [0, 0] });
+// fichiers de données déclarés par domaine (le site lit ceux du domaine choisi) ; absents si rien n'est passé
+const docF = buildDomaines({ now, items: [], files: { [doc4.domains[0].id]: { acteurs: "acteurs-x", live: "live-x" } } });
+assert.deepEqual(docF.domains[0].files, { acteurs: "acteurs-x", live: "live-x" });
+assert.equal(doc4.domains[0].files, undefined);
 console.log("test-domaines : OK");

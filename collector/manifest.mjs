@@ -2,6 +2,7 @@
 // Génère public/data/manifest.json. Sert de base à la page Sources, aux alertes de fraîcheur et au futur catalogue d'API.
 // Règle : on n'affirme une licence que si elle est connue ; sinon « à vérifier ». Rien n'est supposé.
 import fs from "node:fs/promises"; import path from "node:path"; import { fileURLToPath } from "node:url";
+import { loadPacks, dataFile } from "./domaines/packs.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.join(HERE, "..", "public", "data");
@@ -102,6 +103,14 @@ export const FILES = {
   "referentiel.json": { nature: "calcul", producteur: "referentiel/index.mjs", cadence: "horaire (agrégation des collecteurs spécialisés)", max_age_h: null, sources: ["editorial", "sec", "epoch", "ll2", "analystes", "rss_presse"], note: "Fiches structurées, couverture et pistes de veille. Les dates de vérification proviennent uniquement des collecteurs sources." },
   "revue.json": { nature: "calcul", producteur: "review.mjs", cadence: "quotidienne", max_age_h: null, sources: [], note: "Journal des chiffres modifiés par la revue automatique." },
 };
+
+// Fichiers produits pour chaque domaine (dossier collector/domaines/<slug>/) : inventoriés ici sans qu'un nouveau domaine oblige à éditer ce fichier. Les entrées écrites à la main ci-dessus priment.
+for (const p of loadPacks()) {
+  const nom = p.domaine.label, decl = (kind, e) => { const f = dataFile(p, kind); if (!FILES[f]) FILES[f] = e; };
+  decl("acteurs", { nature: "calcul", producteur: "domaines/acteurs.mjs (appelé par collect.mjs)", cadence: "toutes les 3 h", max_age_h: 8, sources: ["sec", "editorial"], note: `Fiches des acteurs du domaine ${nom} : chiffre d'affaires, carnet, position, clients, concurrents. Même forme que acteurs.json.` });
+  decl("insiders", { nature: "collecte", producteur: "domaines/insiders.mjs (appelé par collect.mjs)", cadence: "toutes les 3 h", max_age_h: 8, sources: ["google_news", "sec"], note: `Déclarations des dirigeants du domaine ${nom} et dépôts SEC Form 4 (90 jours) des sociétés cotées suivies.` });
+  decl("live", { nature: "collecte", producteur: "domaines/live.mjs (appelé par collect.mjs)", cadence: "revenus SEC : lecture quotidienne", max_age_h: 30, sources: ["sec"], note: `Chiffre d'affaires sur 12 mois des sociétés cotées suivies du domaine ${nom}.` });
+}
 
 const DATE_KEYS = ["generated_at", "updated_at", "fetched_at"];
 
